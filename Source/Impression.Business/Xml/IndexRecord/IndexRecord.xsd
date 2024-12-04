@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:complexType name="DocId">
+		<xs:sequence>
+			<xs:element name="SWISSRESIDENT" type="xs:token"/>
+			<xs:element name="SWISSABROAD" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Canton">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token"/>
+			<xs:element name="Value" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Customer">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Grammage">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token" minOccurs="0"/>
+			<xs:element name="FirstPageValue" type="xs:token"/>
+			<xs:element name="RemainingPagesValue" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PrintingLabelValue">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token"/>
+			<xs:element name="Value" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Id">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PP">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token"/>
+			<xs:element name="FirstPageValue" type="xs:token"/>
+			<xs:element name="RemainingPagesValue" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TypeMail">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token" minOccurs="0"/>
+			<xs:element name="PriorityAValue" type="xs:token"/>
+			<xs:element name="PriorityBValue" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SendingMail">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token"/>
+			<xs:element name="DefaultValue" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WaybackMail">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token"/>
+			<xs:element name="DefaultValue" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DomainOfInfluenceIds">
+		<xs:sequence>
+			<xs:element name="DomainOfInfluenceId" type="xs:token" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Annex">
+		<xs:sequence>
+			<xs:element name="Id" type="xs:token"/>
+			<xs:element name="AlwaysAvailable" type="xs:boolean" minOccurs="0" default="false"/>
+			<xs:element name="DomainOfInfluenceIds" type="DomainOfInfluenceIds" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Annexes">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token" minOccurs="0"/>
+			<xs:element name="Separator" type="xs:token" minOccurs="0"/>
+			<xs:element name="Annex" type="Annex" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AdditionalInformation">
+		<xs:sequence>
+			<xs:element name="Label" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IndexRecordAbraxas">
+		<xs:sequence>
+			<xs:element name="Header" type="xs:token"/>
+			<xs:element name="Separator" type="xs:token"/>
+			<xs:element name="DocId" type="DocId"/>
+			<xs:element name="Canton" type="Canton"/>
+			<xs:element name="Customer" type="Customer"/>
+			<xs:element name="Grammage" type="Grammage"/>
+			<xs:element name="Printing" type="PrintingLabelValue"/>
+			<xs:element name="Id" type="Id"/>
+			<xs:element name="PP" type="PP"/>
+			<xs:element name="TypeMail" type="TypeMail"/>
+			<xs:element name="SendingMail" type="SendingMail"/>
+			<xs:element name="WaybackMail" type="WaybackMail"/>
+			<xs:element name="Annexes" type="Annexes"/>
+			<xs:element name="AdditionalInformation" type="AdditionalInformation"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IndexRecordBaumer">
+		<xs:sequence>
+			<xs:element name="Header" type="xs:token"/>
+			<xs:element name="Separator" type="xs:token"/>
+			<xs:element name="PrintingIsDuplex" type="xs:boolean"/>
+			<xs:element name="Grammage" type="Grammage"/>
+			<xs:element name="TypeMail" type="TypeMail"/>
+			<xs:element name="Annexes" type="Annexes"/>
+			<xs:element name="Footer" type="xs:token"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IndexRecord">
+		<!-- IndexRecordAbraxas OR IndexRecordBaumer OR both BUT NOT none -->
+		<xs:choice>
+			<xs:sequence>
+				<xs:element name="IndexRecordAbraxas" type="IndexRecordAbraxas"/>
+				<xs:element name="IndexRecordBaumer" type="IndexRecordBaumer" minOccurs="0"/>
+			</xs:sequence>
+			<xs:element name="IndexRecordBaumer" type="IndexRecordBaumer"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:element name="IndexRecord" type="IndexRecord"/>
+</xs:schema>

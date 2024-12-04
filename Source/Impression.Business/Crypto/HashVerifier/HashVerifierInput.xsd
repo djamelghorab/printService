@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:simpleType name="HashAlgorithm" final="restriction">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="SHA256"/>
+			<xs:enumeration value="SHA512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="HashFile">
+		<xs:sequence>
+			<xs:element name="RelativeFilePath" type="xs:string" minOccurs="1"/>
+			<xs:element name="ExpectedHash" type="xs:string" minOccurs="1"/>
+			<xs:element name="HashAlgorithm" type="HashAlgorithm" minOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="HashVerifierInput">
+		<xs:sequence>
+			<xs:element name="HashFile" type="HashFile" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="HashVerifierInput" type="HashVerifierInput"/>
+</xs:schema>

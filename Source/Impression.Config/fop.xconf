@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<fop>
+	<renderers>
+		<renderer mime="application/pdf">
+			<fonts>
+				<auto-detect/>
+			</fonts>
+			<optimize-resources>true</optimize-resources>
+		</renderer>
+		<renderer mime="application/postscript">
+			<fonts>
+				<auto-detect/>
+				<font embed-url="file:///C:/Windows/Fonts/arial.ttf" encoding-mode="single-byte" embedding-mode="subset" kerning="yes">
+					<font-triplet name="Arial" style="normal" weight="normal"/>
+				</font>
+				<font embed-url="file:///C:/Windows/Fonts/arialbd.ttf" encoding-mode="single-byte" embedding-mode="subset" kerning="yes">
+					<font-triplet name="Arial" style="normal" weight="bold"/>
+				</font>
+				<font embed-url="file:///C:/Windows/Fonts/RobotoMono-Bold.ttf" encoding-mode="single-byte" embedding-mode="subset" kerning="yes">
+					<font-triplet name="Roboto Mono" style="normal" weight="bold"/>
+				</font>
+			</fonts>
+			<optimize-resources>true</optimize-resources>
+		</renderer>
+	</renderers>
+</fop>

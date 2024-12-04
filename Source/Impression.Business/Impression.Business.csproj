@@ -1,0 +1,99 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<OutputType>Library</OutputType>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+		<UseVSHostingProcess>true</UseVSHostingProcess>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Impression.Bo\Impression.Bo.csproj" />
+		<ProjectReference Include="..\Impression.Encryption\Impression.Encryption.csproj" />
+		<ProjectReference Include="..\Impression.Generated\Impression.Generated.csproj" />
+		<ProjectReference Include="..\Impression\Impression.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="Crypto\HashVerifier\HashVerifierInput.xml" />
+		<Content Include="Xml\Communes\CommunesBaleVille.xml" />
+		<Content Include="Xml\Communes\CommunesGrisons.xml" />
+		<Content Include="Xml\Communes\CommunesThurgovie.xml" />
+		<Content Include="Xml\IndexRecord\IndexRecordGrisons.xml" />
+		<Content Include="Xml\IndexRecord\IndexRecordBaleVille.xml" />
+		<Content Include="Xml\IndexRecord\IndexRecordThurgovie.xml" />
+		<Content Include="XslClear\CarteVoteFoBaleVille.xsl" />
+		<Content Include="XslClear\CarteVoteFoPoste.xsl" />
+		<Content Include="XslClear\CarteVoteFoThurgovie.xsl" />
+		<Content Include="XslClear\CarteVoteBaleVille.xsl" />
+		<Content Include="XslClear\CarteVotePoste.xsl" />
+		<Content Include="XslClear\CarteVoteThurgovie.xsl" />
+		<Content Include="XslClear\PrintedCardList.xsl" />
+		<Content Include="XslClear\DeliveryNoteFo.xsl" />
+		<Content Include="XslClear\DeliveryNote.xsl" />
+		<Content Include="XslClear\PrintedCardListFo.xsl" />
+		<EmbeddedResource Include="Messages\ErrorMessage_de.xml" />
+		<EmbeddedResource Include="Messages\ErrorMessage_fr.xml" />
+		<EmbeddedResource Include="Xsl\CarteVoteFoGrisons.xsl" />
+		<EmbeddedResource Include="Xsl\CarteVoteFoPoste.xsl" />
+		<EmbeddedResource Include="Xsl\CarteVoteFoThurgovie.xsl" />
+		<EmbeddedResource Include="Xsl\CarteVoteGrisons.xsl" />
+		<EmbeddedResource Include="Xsl\CarteVotePoste.xsl" />
+		<EmbeddedResource Include="Xsl\CarteVoteThurgovie.xsl" />
+		<EmbeddedResource Include="Xsl\DeliveryNoteBaleVille.xsl" />
+		<EmbeddedResource Include="Xsl\DeliveryNoteFoBaleVille.xsl" />
+		<EmbeddedResource Include="Xsl\DeliveryNoteFoGrisons.xsl" />
+		<EmbeddedResource Include="Xsl\DeliveryNoteFoPoste.xsl" />
+		<EmbeddedResource Include="Xsl\DeliveryNoteFoThurgovie.xsl" />
+		<EmbeddedResource Include="Xsl\DeliveryNoteGrisons.xsl" />
+		<EmbeddedResource Include="Xsl\DeliveryNotePoste.xsl" />
+		<EmbeddedResource Include="Xsl\DeliveryNoteThurgovie.xsl" />
+		<EmbeddedResource Include="Xsl\PrintedCardListBaleVille.xsl" />
+		<EmbeddedResource Include="Xsl\PrintedCardListFoBaleVille.xsl" />
+		<EmbeddedResource Include="Xsl\PrintedCardListFoGrisons.xsl" />
+		<EmbeddedResource Include="Xsl\PrintedCardListFoPoste.xsl" />
+		<EmbeddedResource Include="Xsl\PrintedCardListFoThurgovie.xsl" />
+		<EmbeddedResource Include="Xsl\PrintedCardListGrisons.xsl" />
+		<EmbeddedResource Include="Xsl\PrintedCardListPoste.xsl" />
+		<EmbeddedResource Include="Xsl\PrintedCardListThurgovie.xsl" />
+		<EmbeddedResource Include="Xsl\CarteVoteBaleVille.xsl" />
+		<EmbeddedResource Include="Xsl\CarteVoteFoBaleVille.xsl" />
+		<EmbeddedResource Include="XslWidget\BlocAdresseFo.xsl" />
+		<EmbeddedResource Include="XslWidget\BlocCodesFo.xsl" />
+		<EmbeddedResource Include="XslWidget\BlocAdresse.xsl" />
+		<EmbeddedResource Include="XslWidget\TableauVotationsFo.xsl" />
+		<EmbeddedResource Include="XslWidget\BlocCodes.xsl" />
+		<EmbeddedResource Include="XslWidget\TableauElectionsFo.xsl" />
+		<EmbeddedResource Include="XslWidget\CoverPage.xsl" />
+		<EmbeddedResource Include="XslWidget\CoverPageFo.xsl" />
+		<EmbeddedResource Include="XslWidget\TableauElectionsMultilingue.xsl" />
+		<EmbeddedResource Include="XslWidget\TableauVotationsMultilingue.xsl" />
+		<EmbeddedResource Include="XslWidget\IndexRecord.xsl" />
+		<EmbeddedResource Include="XslWidget\IndexRecordFo.xsl" />
+		<EmbeddedResource Include="Csv\countries_adresses.csv" />
+		<EmbeddedResource Include="Csv\countries_adresses_doc.csv" />
+		<EmbeddedResource Include="Csv\politesses.csv" />
+		<EmbeddedResource Include="Xsd\objet.xsd" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="Crypto\HashVerifier\HashVerifierInput.xsd">
+		  <SubType>Designer</SubType>
+		</None>
+		<None Update="Xml\Communes\Communes.xsd">
+			<SubType>Designer</SubType>
+		</None>
+		<None Update="Xml\IndexRecord\IndexRecord.xsd">
+			<SubType>Designer</SubType>
+		</None>
+		<None Update="Xsd\ErrorMessage.xsd">
+			<SubType>Designer</SubType>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.1" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Portable.BouncyCastle" Version="1.9.0" />
+		<PackageReference Include="Stateless" Version="5.16.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+	</ItemGroup>
+</Project>

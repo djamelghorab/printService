@@ -1,0 +1,30 @@
+﻿namespace Impression.Business.IndexRecord;
+
+public class IndexRecordAbraxasStructure
+{
+    public string Header { get; set; }
+    public string Separator { get; set; }
+    public string DocIdValue { get; set; }
+    public string CantonLabel { get; set; }
+    public string CantonValue { get; set; }
+    public string CustomerLabel { get; set; }
+    public string CustomerValue { get; set; }
+    public string GrammageLabel { get; set; }
+    public string GrammageValue { get; set; }
+    public string PrintingLabel { get; set; }
+    public string PrintingValue { get; set; }
+    public string IdLabel { get; set; }
+    public string IdValue { get; set; }
+    public string PpLabel { get; set; }
+    public string PpValue { get; set; }
+    public string TypeMailLabel { get; set; }
+    public string TypeMailValue { get; set; }
+    public string SendingMailLabel { get; set; }
+    public string SendingMailValue { get; set; }
+    public string WaybackMailLabel { get; set; }
+    public string WaybackMailValue { get; set; }
+    public string AnnexesLabel { get; set; }
+    public string AnnexesValue { get; set; }
+    public string AdditionalInformationLabel { get; set; }
+    public string AdditionalInformationValue { get; set; }
+}

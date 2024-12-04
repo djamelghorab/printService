@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<OutputType>WinExe</OutputType>
+		<IsWebBootstrapper>false</IsWebBootstrapper>
+		<PublishUrl>publish\</PublishUrl>
+		<Install>true</Install>
+		<InstallFrom>Disk</InstallFrom>
+		<UpdateEnabled>false</UpdateEnabled>
+		<UpdateMode>Foreground</UpdateMode>
+		<UpdateInterval>7</UpdateInterval>
+		<UpdateIntervalUnits>Days</UpdateIntervalUnits>
+		<UpdatePeriodically>false</UpdatePeriodically>
+		<UpdateRequired>false</UpdateRequired>
+		<MapFileExtensions>true</MapFileExtensions>
+		<ApplicationRevision>0</ApplicationRevision>
+		<ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+		<UseApplicationTrust>false</UseApplicationTrust>
+		<BootstrapperEnabled>true</BootstrapperEnabled>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<UseWindowsForms>False</UseWindowsForms>
+		<UseWPF>true</UseWPF>
+		<ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+		<PlatformTarget>x64</PlatformTarget>
+	</PropertyGroup>
+	<PropertyGroup>
+		<StartupObject>Impression.UI.App</StartupObject>
+	</PropertyGroup>
+	<ItemGroup>
+		<Resource Include="Resources\Images\LogoLaPoste.tif" />
+		<Resource Include="Resources\Images\IconLaPoste.ico" />
+		<Resource Include="Resources\Fonts\fontawesome-webfont.ttf" />
+		<Resource Include="Resources\Images\MyProgressBar.tif" />
+		<Resource Include="Resources\Images\MyFinishBar.tif" />
+		<Resource Include="Resources\Images\MyInitBar.tif" />
+		<None Include="..\Impression.Config\App.config">
+			<Link>App.config</Link>
+			<SubType>Designer</SubType>
+		</None>
+		<None Include="..\Impression.Config\fop.xconf">
+			<Link>fop.xconf</Link>
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Include="..\Impression.Config\Log4net.config">
+			<Link>Log4net.config</Link>
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Impression.App\Impression.App.csproj" />
+		<ProjectReference Include="..\Impression\Impression.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+	</ItemGroup>
+	<Target Name="AfterBuild">
+		<ItemGroup>
+			<MoveToLibFolder Include="$(OutputPath)*.dll ; $(OutputPath)*.pdb ; $(OutputPath)*.xml" />
+		</ItemGroup>
+	</Target>
+</Project>

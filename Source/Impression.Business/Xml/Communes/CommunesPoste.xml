@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Communes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Communes.xsd">
+	<Commune>
+		<Etranger>true</Etranger>
+		<PP>CH-1700 Fribourg</PP>
+		<AdresseRetour>Bureau électoral de la Commune de Fribourg
+			Wahlbüro der Gemeinde Freiburg
+			Place de l'Hôtel-de-Ville 3
+			1700 Fribourg
+			SWITZERLAND</AdresseRetour>
+		<PrioriteAller>
+			<Priorite>A</Priorite>
+		</PrioriteAller>
+		<PrioriteRetour>NePasAffranchirPayeeSuisseA</PrioriteRetour>
+		<FreeTextLines language="fr">
+			<TextLine>L'enveloppe-réponse doit être postée de manière à parvenir au bureau électoral avant la clôture du scrutin, soit déposée dans l'urne mise à disposition à la Maison de Ville jusqu'au vendredi précédant le scrutin, à 17h. Dès vendredi 17h et au plus tard jusqu'au dimanche du scrutin à 9h, elle peut être introduite dans la boîte aux lettres de la Maison de Ville.</TextLine>
+			<TextLine>Bureau de vote de la ville, rue des Chanoines 1
+
+				dimanche : 10h - 12h</TextLine>
+		</FreeTextLines>
+		<FreeTextLines language="de">
+			<TextLine>Bei vorzeitiger Stimmabgabe dient dieses Kuvert als Antwortkuvert und muss rechtzeitig der Post übergeben werden, so dass es vor der Schliessung des Urnengangs beim Wahlbüro eintrifft. Es kann auch bis Freitag vor dem Urnengang um 17 Uhr direkt beim Stadthaus abgegeben werden. Ab Freitag 17 Uhr bis spätestens Sonntag um 9 Uhr muss es dann in den Briefkasten des Stadthauses eingeworfen werden.</TextLine>
+			<TextLine>Stimmbüro der Stadt, Chorherrengasse 1
+
+				Sonntag : 10 - 12 Uhr</TextLine>
+		</FreeTextLines>
+	</Commune>
+	<Commune>
+		<NumeroOFS>2226</NumeroOFS>
+		<PP>CH-1733 Treyvaux</PP>
+		<AdresseRetour>Administration communale
+			Rte d'Arconciel 3
+			Case postale 23
+			1733 Treyvaux</AdresseRetour>
+		<PrioriteAller>
+			<Priorite>B</Priorite>
+		</PrioriteAller>
+		<PrioriteRetour>VeuillezAffranchir</PrioriteRetour>
+		<FreeTextLines language="fr">
+			<TextLine>L'enveloppe-réponse doit être postée de manière à parvenir au bureau électoral avant la clôture du scrutin, soit déposée dans l'urne mise à disposition au secrétariat communal ou dans la boîte à lettres de l’administration communale, au plus tard jusqu’au dimanche du scrutin à 10h.</TextLine>
+			<TextLine>Ouverture du bureau de vote
+
+				dimanche 11h - 12h</TextLine>
+		</FreeTextLines>
+		<FreeTextLines language="de">
+			<TextLine>Bei vorzeitiger Stimmabgabe dient dieses Kuvert als Antwortkuvert und muss rechtzeitig der Post übergeben werden, so dass es vor der Schliessung des Urnengangs beim Wahlbüro eintrifft. Es kann auch direkt bei der Gemeindeverwaltung abgegeben oder in den Briefkasten der Gemeindeverwaltung eingeworfen werden, bis spätestens Sonntag um 10 Uhr.</TextLine>
+			<TextLine>Öffnungszeiten - Stimmbüro
+
+				Sonntag 11 - 12 Uhr</TextLine>
+		</FreeTextLines>
+	</Commune>
+	<Commune>
+		<NumeroOFS>2148</NumeroOFS>
+		<PP>CH-1632 Riaz</PP>
+		<AdresseRetour>Bureau électoral de la commune de Riaz
+			Rue de la Gruyère 60
+			Case postale 45
+			1632 Riaz</AdresseRetour>
+		<PrioriteAller>
+			<Priorite>B</Priorite>
+		</PrioriteAller>
+		<PrioriteRetour>VeuillezAffranchir</PrioriteRetour>
+		<FreeTextLines language="fr">
+			<TextLine>L'enveloppe-réponse doit être postée de manière à parvenir au bureau électoral avant la clôture du scrutin, soit déposée dans l'urne mise à disposition au secrétariat communal ou dans la boîte à lettres de l’administration communale, au plus tard jusqu’au dimanche du scrutin à 10h.</TextLine>
+			<TextLine>Ouverture - Bureau de vote
+				Administration communale, rue de la Gruyère 60
+				Dimanche 9h30 - 12h</TextLine>
+		</FreeTextLines>
+		<FreeTextLines language="de">
+			<TextLine>Bei vorzeitiger Stimmabgabe dient dieses Kuvert als Antwortkuvert und muss rechtzeitig der Post übergeben werden, so dass es vor der Schliessung des Urnengangs beim Wahlbüro eintrifft. Es kann auch direkt bei der Gemeindeverwaltung abgegeben oder in den Briefkasten der Gemeindeverwaltung eingeworfen werden, bis spätestens Sonntag um 10 Uhr.</TextLine>
+			<TextLine>Öffnungszeiten
+				Stimmbüro von Riaz, rue de la Gruyère 60
+				Sonntag 9.30 Uhr - 12 Uhr</TextLine>
+		</FreeTextLines>
+	</Commune>
+	<Commune>
+		<NumeroOFS>2309</NumeroOFS>
+		<PP>CH-3184 Wünnewil</PP>
+		<AdresseRetour>Wahlbüro der Gemeinde
+			Wünnewil-Flamatt
+			Dorfstrasse 22
+			3184 Wünnewil</AdresseRetour>
+		<PrioriteAller>
+			<Priorite>B</Priorite>
+		</PrioriteAller>
+		<PrioriteRetour>NePasAffranchirA</PrioriteRetour>
+		<FreeTextLines language="fr">
+			<TextLine>L'enveloppe-réponse doit être postée de manière à parvenir au bureau électoral avant la clôture du scrutin, soit déposée dans l'urne mise à disposition jusqu'à 10h.
+				Wünnewil: Gemeindehaus
+				Flamatt: Begegnungszentrum, Ref. Kirchgemeinde</TextLine>
+			<TextLine>Heures d'ouverture du bureau de vote
+				Dimanche 11h - 12h
+				Wünnewil: Gemeindesaal
+				Flamatt: Primarschulhaus Au</TextLine>
+		</FreeTextLines>
+		<FreeTextLines language="de">
+			<TextLine>Bei vorzeitiger Stimmabgabe dient dieses Kuvert als Antwortkuvert und muss vor dem Abstimmungssonntag beim Wahlbüro eintreffen. Es kann auch am Abstimmungssonntag bis spätestens 10 Uhr in den nachgenannten Abstimmungsbriefkästen eingeworfen werden:
+				Wünnewil: Gemeindehaus
+				Flamatt: Begegnungszentrum, Ref. Kirchgemeinde</TextLine>
+			<TextLine>Öffnungszeiten des Wahllokals
+				Sonntag 11.00 - 12.00 Uhr
+				Wünnewil: Gemeindesaal
+				Flamatt: Primarschulhaus Au</TextLine>
+		</FreeTextLines>
+	</Commune>
+</Communes>

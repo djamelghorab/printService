@@ -1,0 +1,1819 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<configuration xmlns="http://www.evoting.ch/xmlns/config/6">
+  <header>
+    <fileDate>2020-12-05T16:15:42.033+01:00</fileDate>
+    <voterTotal>10</voterTotal>
+  </header>
+  <contest>
+    <contestIdentification>Post_E2E_DEV_5</contestIdentification>
+    <contestDefaultLanguage>de</contestDefaultLanguage>
+    <contestDate>2020-12-18</contestDate>
+    <contestDescription>
+      <contestDescriptionInfo>
+        <language>de</language>
+        <contestDescription>E-Voting Custom Incubator Test comb</contestDescription>
+      </contestDescriptionInfo>
+      <contestDescriptionInfo>
+        <language>fr</language>
+        <contestDescription>E-Voting Custom Incubator Test comb(fr)</contestDescription>
+      </contestDescriptionInfo>
+      <contestDescriptionInfo>
+        <language>it</language>
+        <contestDescription>E-Voting Custom Incubator Test comb(it)</contestDescription>
+      </contestDescriptionInfo>
+      <contestDescriptionInfo>
+        <language>rm</language>
+        <contestDescription>E-Voting Custom Incubator Test comb(rm)</contestDescription>
+      </contestDescriptionInfo>
+    </contestDescription>
+    <evotingFromDate>2020-12-07T08:04:00+01:00</evotingFromDate>
+    <evotingToDate>2021-03-31T00:00:00+02:00</evotingToDate>
+    <adminBoard>
+      <adminBoardIdentification>EA_Post_E2E_DEV_5</adminBoardIdentification>
+      <adminBoardName>EA_Post_E2E_DEV_5</adminBoardName>
+      <adminBoardDescription>EA_Post_E2E_DEV_5</adminBoardDescription>
+      <adminBoardThresholdValue>2</adminBoardThresholdValue>
+      <adminBoardMembers>
+        <adminBoardMemberName>EAM1</adminBoardMemberName>
+        <adminBoardMemberName>EAM2</adminBoardMemberName>
+      </adminBoardMembers>
+    </adminBoard>
+    <electoralBoard>
+      <electoralBoardIdentification>EA_Post_E2E_DEV_5</electoralBoardIdentification>
+      <electoralBoardName>EA_Post_E2E_DEV_5</electoralBoardName>
+      <electoralBoardDescription>EA_Post_E2E_DEV_5</electoralBoardDescription>
+      <electoralBoardMembers>
+        <electoralBoardMemberName>EAM1</electoralBoardMemberName>
+        <electoralBoardMemberName>EAM2</electoralBoardMemberName>
+      </electoralBoardMembers>
+    </electoralBoard>
+    <extendedAuthenticationKeys>
+      <keyName>birthYear</keyName>
+    </extendedAuthenticationKeys>
+    <electionGroupBallot>
+      <electionGroupIdentification>e379a16d-950a-4de6-8aa2-a1b35a986e7a</electionGroupIdentification>
+      <domainOfInfluence>1033803945</domainOfInfluence>
+      <electionGroupDescription>
+        <electionGroupDescriptionInfo>
+          <language>de</language>
+          <electionGroupDescriptionShort>Ständeratswahl</electionGroupDescriptionShort>
+          <electionGroupDescription>Ständeratswahl</electionGroupDescription>
+        </electionGroupDescriptionInfo>
+        <electionGroupDescriptionInfo>
+          <language>fr</language>
+          <electionGroupDescriptionShort>Ständeratswahl (fr)</electionGroupDescriptionShort>
+          <electionGroupDescription>Ständeratswahl (fr)</electionGroupDescription>
+        </electionGroupDescriptionInfo>
+        <electionGroupDescriptionInfo>
+          <language>it</language>
+          <electionGroupDescriptionShort>Ständeratswahl (it)</electionGroupDescriptionShort>
+          <electionGroupDescription>Ständeratswahl (it)</electionGroupDescription>
+        </electionGroupDescriptionInfo>
+        <electionGroupDescriptionInfo>
+          <language>rm</language>
+          <electionGroupDescriptionShort>Ständeratswahl (rm)</electionGroupDescriptionShort>
+          <electionGroupDescription>Ständeratswahl (rm)</electionGroupDescription>
+        </electionGroupDescriptionInfo>
+      </electionGroupDescription>
+      <electionGroupPosition>1</electionGroupPosition>
+      <electionInformation>
+        <election>
+          <electionIdentification>1-2</electionIdentification>
+          <typeOfElection>2</typeOfElection>
+          <electionDescription>
+            <electionDescriptionInfo>
+              <language>de</language>
+              <electionDescriptionShort>Ständeratswahl</electionDescriptionShort>
+              <electionDescription>Ständeratswahl</electionDescription>
+            </electionDescriptionInfo>
+            <electionDescriptionInfo>
+              <language>fr</language>
+              <electionDescriptionShort>Ständeratswahl (fr)</electionDescriptionShort>
+              <electionDescription>Ständeratswahl (fr)</electionDescription>
+            </electionDescriptionInfo>
+            <electionDescriptionInfo>
+              <language>it</language>
+              <electionDescriptionShort>Ständeratswahl (it)</electionDescriptionShort>
+              <electionDescription>Ständeratswahl (it)</electionDescription>
+            </electionDescriptionInfo>
+            <electionDescriptionInfo>
+              <language>rm</language>
+              <electionDescriptionShort>Ständeratswahl (rm)</electionDescriptionShort>
+              <electionDescription>Ständeratswahl (rm)</electionDescription>
+            </electionDescriptionInfo>
+          </electionDescription>
+          <electionPosition>1</electionPosition>
+          <numberOfMandates>2</numberOfMandates>
+          <writeInsAllowed>true</writeInsAllowed>
+          <candidateAccumulation>1</candidateAccumulation>
+          <minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
+        </election>
+        <candidate>
+          <candidateIdentification>1-1</candidateIdentification>
+          <mrMrs>1</mrMrs>
+          <familyName>Keller-Sutter</familyName>
+          <firstName>Karin</firstName>
+          <callName>Karin</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>22.12.1963, Ständerätin, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>22.12.1963, Ständerätin, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>22.12.1963, Ständerätin, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>22.12.1963, Ständerätin, Wil</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1963-12-22</dateOfBirth>
+          <sex>2</sex>
+          <incumbent>
+            <incumbent>true</incumbent>
+            <incumbentText>
+              <incumbentTextInfo>
+                <language>de</language>
+                <incumbentText>Bisher</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>fr</language>
+                <incumbentText>sortant/e</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>it</language>
+                <incumbentText>uscente</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>rm</language>
+                <incumbentText>uscant</incumbentText>
+              </incumbentTextInfo>
+            </incumbentText>
+          </incumbent>
+          <dwellingAddress>
+            <street>Von-Thurnstrasse 6</street>
+            <town>Wil</town>
+          </dwellingAddress>
+          <swiss />
+          <position>1</position>
+          <referenceOnPosition>1</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>1 Keller-Sutter Karin</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>1 Keller-Sutter Karin</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>1 Keller-Sutter Karin</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>1 Keller-Sutter Karin</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>22.12.1963, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>22.12.1963, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>22.12.1963, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>22.12.1963, Wil</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <candidate>
+          <candidateIdentification>1-2</candidateIdentification>
+          <mrMrs>2</mrMrs>
+          <familyName>Rechsteiner</familyName>
+          <firstName>Paul</firstName>
+          <callName>Paul</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>26.08.1952, Ständerat, St.Gallen</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>26.08.1952, Ständerat, St.Gallen</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>26.08.1952, Ständerat, St.Gallen</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>26.08.1952, Ständerat, St.Gallen</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1952-08-26</dateOfBirth>
+          <sex>1</sex>
+          <incumbent>
+            <incumbent>true</incumbent>
+            <incumbentText>
+              <incumbentTextInfo>
+                <language>de</language>
+                <incumbentText>Bisher</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>fr</language>
+                <incumbentText>sortant/e</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>it</language>
+                <incumbentText>uscente</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>rm</language>
+                <incumbentText>uscant</incumbentText>
+              </incumbentTextInfo>
+            </incumbentText>
+          </incumbent>
+          <dwellingAddress>
+            <street>Davidstrasse 45</street>
+            <town>St.Gallen</town>
+          </dwellingAddress>
+          <swiss />
+          <position>2</position>
+          <referenceOnPosition>2</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>2 Rechsteiner Paul</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>2 Rechsteiner Paul</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>2 Rechsteiner Paul</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>2 Rechsteiner Paul</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>26.08.1952, St.Gallen</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>26.08.1952, St.Gallen</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>26.08.1952, St.Gallen</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>26.08.1952, St.Gallen</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <candidate>
+          <candidateIdentification>1-3</candidateIdentification>
+          <mrMrs>2</mrMrs>
+          <familyName>Ammann</familyName>
+          <firstName>Richard</firstName>
+          <callName>Richard</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>30.01.1959, Kantonsrat, Sekundarlehrer, Abtwil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>30.01.1959, Kantonsrat, Sekundarlehrer, Abtwil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>30.01.1959, Kantonsrat, Sekundarlehrer, Abtwil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>30.01.1959, Kantonsrat, Sekundarlehrer, Abtwil</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1959-01-30</dateOfBirth>
+          <sex>1</sex>
+          <incumbent>
+            <incumbent>false</incumbent>
+          </incumbent>
+          <dwellingAddress>
+            <street>Sonnenbüelstrasse 4</street>
+            <town>Abtwil</town>
+          </dwellingAddress>
+          <swiss />
+          <position>3</position>
+          <referenceOnPosition>3</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>3 Ammann Richard</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>3 Ammann Richard</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>3 Ammann Richard</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>3 Ammann Richard</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>30.01.1959, Abtwil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>30.01.1959, Abtwil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>30.01.1959, Abtwil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>30.01.1959, Abtwil</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <candidate>
+          <candidateIdentification>1-4</candidateIdentification>
+          <mrMrs>2</mrMrs>
+          <familyName>Ammann</familyName>
+          <firstName>Thomas</firstName>
+          <callName>Thomas</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>13.07.1964, Gemeindepräsident, Rüthi</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>13.07.1964, Gemeindepräsident, Rüthi</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>13.07.1964, Gemeindepräsident, Rüthi</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>13.07.1964, Gemeindepräsident, Rüthi</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1964-07-13</dateOfBirth>
+          <sex>1</sex>
+          <incumbent>
+            <incumbent>false</incumbent>
+          </incumbent>
+          <dwellingAddress>
+            <street>Buchholzstrasse 3</street>
+            <town>Rüthi</town>
+          </dwellingAddress>
+          <swiss />
+          <position>4</position>
+          <referenceOnPosition>4</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>4 Ammann Thomas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>4 Ammann Thomas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>4 Ammann Thomas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>4 Ammann Thomas</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>13.07.1964, Rüthi</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>13.07.1964, Rüthi</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>13.07.1964, Rüthi</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>13.07.1964, Rüthi</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <candidate>
+          <candidateIdentification>1-5</candidateIdentification>
+          <mrMrs>1</mrMrs>
+          <familyName>Gilli</familyName>
+          <firstName>Yvonne</firstName>
+          <callName>Yvonne</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>07.03.1957, Dr.med., Fachärztin für Allgemeine Innere Medizin FMH, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>07.03.1957, Dr.med., Fachärztin für Allgemeine Innere Medizin FMH, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>07.03.1957, Dr.med., Fachärztin für Allgemeine Innere Medizin FMH, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>07.03.1957, Dr.med., Fachärztin für Allgemeine Innere Medizin FMH, Wil</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1957-03-07</dateOfBirth>
+          <sex>2</sex>
+          <incumbent>
+            <incumbent>false</incumbent>
+          </incumbent>
+          <dwellingAddress>
+            <street>Weierhofgasse 16</street>
+            <town>Wil</town>
+          </dwellingAddress>
+          <swiss />
+          <position>5</position>
+          <referenceOnPosition>5</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>5 Gilli Yvonne</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>5 Gilli Yvonne</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>5 Gilli Yvonne</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>5 Gilli Yvonne</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>07.03.1957, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>07.03.1957, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>07.03.1957, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>07.03.1957, Wil</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <candidate>
+          <candidateIdentification>1-6</candidateIdentification>
+          <mrMrs>2</mrMrs>
+          <familyName>Graf</familyName>
+          <firstName>Andreas</firstName>
+          <callName>Andreas</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>22.01.1963, Unternehmer, Steinach</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>22.01.1963, Unternehmer, Steinach</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>22.01.1963, Unternehmer, Steinach</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>22.01.1963, Unternehmer, Steinach</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1963-01-22</dateOfBirth>
+          <sex>1</sex>
+          <incumbent>
+            <incumbent>false</incumbent>
+          </incumbent>
+          <dwellingAddress>
+            <street>Steinacherwiesen 512</street>
+            <town>Steinach</town>
+          </dwellingAddress>
+          <swiss />
+          <position>6</position>
+          <referenceOnPosition>6</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>6 Graf Andreas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>6 Graf Andreas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>6 Graf Andreas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>6 Graf Andreas</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>22.01.1963, Steinach</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>22.01.1963, Steinach</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>22.01.1963, Steinach</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>22.01.1963, Steinach</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <candidate>
+          <candidateIdentification>1-7</candidateIdentification>
+          <mrMrs>1</mrMrs>
+          <familyName>Kessler</familyName>
+          <firstName>Margrit</firstName>
+          <callName>Margrit</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>25.12.1948, Präsidentin SPO-Patientenschutz, Altstätten</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>25.12.1948, Präsidentin SPO-Patientenschutz, Altstätten</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>25.12.1948, Präsidentin SPO-Patientenschutz, Altstätten</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>25.12.1948, Präsidentin SPO-Patientenschutz, Altstätten</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1948-12-25</dateOfBirth>
+          <sex>2</sex>
+          <incumbent>
+            <incumbent>false</incumbent>
+          </incumbent>
+          <dwellingAddress>
+            <street>Parkstrasse 14</street>
+            <town>Altstätten</town>
+          </dwellingAddress>
+          <swiss />
+          <position>7</position>
+          <referenceOnPosition>7</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>7 Kessler Margrit</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>7 Kessler Margrit</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>7 Kessler Margrit</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>7 Kessler Margrit</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>25.12.1948, Altstätten</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>25.12.1948, Altstätten</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>25.12.1948, Altstätten</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>25.12.1948, Altstätten</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <candidate>
+          <candidateIdentification>1-8</candidateIdentification>
+          <mrMrs>2</mrMrs>
+          <familyName>Müller</familyName>
+          <firstName>Thomas</firstName>
+          <callName>Thomas</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>01.12.1952, lic.iur., Stadtpräsident, Rechtsanwalt, Rorschach</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>01.12.1952, lic.iur., Stadtpräsident, Rechtsanwalt, Rorschach</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>01.12.1952, lic.iur., Stadtpräsident, Rechtsanwalt, Rorschach</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>01.12.1952, lic.iur., Stadtpräsident, Rechtsanwalt, Rorschach</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1952-12-01</dateOfBirth>
+          <sex>1</sex>
+          <incumbent>
+            <incumbent>false</incumbent>
+          </incumbent>
+          <dwellingAddress>
+            <street>Promenadenstrasse 93</street>
+            <town>Rorschach</town>
+          </dwellingAddress>
+          <swiss />
+          <position>8</position>
+          <referenceOnPosition>8</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>8 Müller Thomas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>8 Müller Thomas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>8 Müller Thomas</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>8 Müller Thomas</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>01.12.1952, Rorschach</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>01.12.1952, Rorschach</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>01.12.1952, Rorschach</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>01.12.1952, Rorschach</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <candidate>
+          <candidateIdentification>1-9</candidateIdentification>
+          <mrMrs>2</mrMrs>
+          <familyName>Oppliger</familyName>
+          <firstName>Hans</firstName>
+          <callName>Hans</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>11.01.1957, Dipl.Ing.Agr. ETH, Projektberater, Frümsen</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>11.01.1957, Dipl.Ing.Agr. ETH, Projektberater, Frümsen</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>11.01.1957, Dipl.Ing.Agr. ETH, Projektberater, Frümsen</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>11.01.1957, Dipl.Ing.Agr. ETH, Projektberater, Frümsen</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1957-01-11</dateOfBirth>
+          <sex>1</sex>
+          <incumbent>
+            <incumbent>false</incumbent>
+          </incumbent>
+          <dwellingAddress>
+            <street>Spengelgass 12</street>
+            <town>Frümsen</town>
+          </dwellingAddress>
+          <swiss />
+          <position>9</position>
+          <referenceOnPosition>9</referenceOnPosition>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>9 Oppliger Hans</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>9 Oppliger Hans</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>9 Oppliger Hans</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>9 Oppliger Hans</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>11.01.1957, Frümsen</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>11.01.1957, Frümsen</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>11.01.1957, Frümsen</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>11.01.1957, Frümsen</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+        </candidate>
+        <list>
+          <listIdentification>98c6f2c2-287f-3c73-8ea3-d40ae7ec3ff2</listIdentification>
+          <listIndentureNumber>99</listIndentureNumber>
+          <listDescription>
+            <listDescriptionInfo>
+              <language>de</language>
+              <listDescriptionShort>Leer</listDescriptionShort>
+              <listDescription>Leere Liste</listDescription>
+            </listDescriptionInfo>
+            <listDescriptionInfo>
+              <language>fr</language>
+              <listDescriptionShort>Leer</listDescriptionShort>
+              <listDescription>Leere Liste</listDescription>
+            </listDescriptionInfo>
+            <listDescriptionInfo>
+              <language>it</language>
+              <listDescriptionShort>Leer</listDescriptionShort>
+              <listDescription>Leere Liste</listDescription>
+            </listDescriptionInfo>
+            <listDescriptionInfo>
+              <language>rm</language>
+              <listDescriptionShort>Leer</listDescriptionShort>
+              <listDescription>Leere Liste</listDescription>
+            </listDescriptionInfo>
+          </listDescription>
+          <listOrderOfPrecedence>99</listOrderOfPrecedence>
+          <listEmpty>true</listEmpty>
+          <candidatePosition>
+            <candidateListIdentification>204343eb-f938-30b8-a882-0324f74e3a51</candidateListIdentification>
+            <positionOnList>1</positionOnList>
+            <candidateReferenceOnPosition>99.01</candidateReferenceOnPosition>
+            <candidateTextOnPosition>
+              <candidateTextInfo>
+                <language>de</language>
+                <candidateText>Kein Name ausgewählt</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>fr</language>
+                <candidateText>Aucun nom sélectionné</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>it</language>
+                <candidateText>Nessun nominativo selezionato</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>rm</language>
+                <candidateText>Nagin num selecziunà</candidateText>
+              </candidateTextInfo>
+            </candidateTextOnPosition>
+          </candidatePosition>
+          <candidatePosition>
+            <candidateListIdentification>a95eb60d-5de2-3eee-80eb-4bd77733c757</candidateListIdentification>
+            <positionOnList>2</positionOnList>
+            <candidateReferenceOnPosition>99.02</candidateReferenceOnPosition>
+            <candidateTextOnPosition>
+              <candidateTextInfo>
+                <language>de</language>
+                <candidateText>Kein Name ausgewählt</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>fr</language>
+                <candidateText>Aucun nom sélectionné</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>it</language>
+                <candidateText>Nessun nominativo selezionato</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>rm</language>
+                <candidateText>Nagin num selecziunà</candidateText>
+              </candidateTextInfo>
+            </candidateTextOnPosition>
+          </candidatePosition>
+          <displayListLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>99 Leere Liste</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>99 Leere Liste</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>99 Leere Liste</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>99 Leere Liste</displayLineText>
+            </displayLineInfo>
+          </displayListLine1>
+        </list>
+        <writeInCandidate>
+          <writeInCandidateIdentification>write-in-identification-1</writeInCandidateIdentification>
+          <position>1</position>
+        </writeInCandidate>
+        <writeInCandidate>
+          <writeInCandidateIdentification>write-in-identification-2</writeInCandidateIdentification>
+          <position>2</position>
+        </writeInCandidate>
+      </electionInformation>
+    </electionGroupBallot>
+    <voteInformation>
+      <vote>
+        <voteIdentification>1038046106-1</voteIdentification>
+        <domainOfInfluence>1033803945</domainOfInfluence>
+        <voteDescription>
+          <voteDescriptionInfo>
+            <language>de</language>
+            <voteDescription>Bund</voteDescription>
+          </voteDescriptionInfo>
+          <voteDescriptionInfo>
+            <language>fr</language>
+            <voteDescription>Bund</voteDescription>
+          </voteDescriptionInfo>
+          <voteDescriptionInfo>
+            <language>it</language>
+            <voteDescription>Bund</voteDescription>
+          </voteDescriptionInfo>
+          <voteDescriptionInfo>
+            <language>rm</language>
+            <voteDescription>Bund</voteDescription>
+          </voteDescriptionInfo>
+        </voteDescription>
+        <votePosition>1</votePosition>
+        <ballot>
+          <ballotIdentification>1045844777</ballotIdentification>
+          <ballotPosition>1</ballotPosition>
+          <ballotDescription>
+            <ballotDescriptionInfo>
+              <language>de</language>
+              <ballotDescriptionLong>Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank!»</ballotDescriptionLong>
+              <ballotDescriptionShort>Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank!»</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>fr</language>
+              <ballotDescriptionLong>Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank!»</ballotDescriptionLong>
+              <ballotDescriptionShort>Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank!»</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>it</language>
+              <ballotDescriptionLong>Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank!»</ballotDescriptionLong>
+              <ballotDescriptionShort>Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank!»</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>rm</language>
+              <ballotDescriptionLong>Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank!»</ballotDescriptionLong>
+              <ballotDescriptionShort>Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank!»</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+          </ballotDescription>
+          <standardBallot>
+            <questionIdentification>1045844777-EVotingAbstimmungsfrage</questionIdentification>
+            <questionNumber>1</questionNumber>
+            <answerType>2</answerType>
+            <ballotQuestion>
+              <ballotQuestionInfo>
+                <language>de</language>
+                <ballotQuestionTitle>Wollen Sie die Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie die Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank! (Vollgeld-Initiative)» annehmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>fr</language>
+                <ballotQuestionTitle>Wollen Sie die Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie die Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank! (Vollgeld-Initiative)» annehmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>it</language>
+                <ballotQuestionTitle>Wollen Sie die Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie die Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank! (Vollgeld-Initiative)» annehmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>rm</language>
+                <ballotQuestionTitle>Wollen Sie die Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie die Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank! (Vollgeld-Initiative)» annehmen?</ballotQuestion>
+              </ballotQuestionInfo>
+            </ballotQuestion>
+            <answer>
+              <answerIdentification>10511384-a04d-37c8-8ea8-89f14c2c8ea4</answerIdentification>
+              <answerPosition>1</answerPosition>
+              <standardAnswerType>YES</standardAnswerType>
+              <answerInfo>
+                <language>de</language>
+                <answer>Ja</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Oui</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>Si</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Gea</answer>
+              </answerInfo>
+            </answer>
+            <answer>
+              <answerIdentification>036828d2-ee6c-3982-9a50-b9c1c25180d8</answerIdentification>
+              <answerPosition>2</answerPosition>
+              <standardAnswerType>NO</standardAnswerType>
+              <answerInfo>
+                <language>de</language>
+                <answer>Nein</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Non</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>No</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Na</answer>
+              </answerInfo>
+            </answer>
+            <answer>
+              <answerIdentification>b29eed57-98e5-32bd-a21a-3cb50c98fc5f</answerIdentification>
+              <answerPosition>3</answerPosition>
+              <standardAnswerType>EMPTY</standardAnswerType>
+              <hiddenAnswer>true</hiddenAnswer>
+              <answerInfo>
+                <language>de</language>
+                <answer>Leer</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Blanc</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>Bianco</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Vid</answer>
+              </answerInfo>
+            </answer>
+          </standardBallot>
+        </ballot>
+        <ballot>
+          <ballotIdentification>1045844779</ballotIdentification>
+          <ballotPosition>2</ballotPosition>
+          <ballotDescription>
+            <ballotDescriptionInfo>
+              <language>de</language>
+              <ballotDescriptionLong>Bundesgesetz über Geldspiele (Geldspielgesetz, BGS)</ballotDescriptionLong>
+              <ballotDescriptionShort>Bundesgesetz über Geldspiele (Geldspielgesetz, BGS)</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>fr</language>
+              <ballotDescriptionLong>Bundesgesetz über Geldspiele (Geldspielgesetz, BGS)</ballotDescriptionLong>
+              <ballotDescriptionShort>Bundesgesetz über Geldspiele (Geldspielgesetz, BGS)</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>it</language>
+              <ballotDescriptionLong>Bundesgesetz über Geldspiele (Geldspielgesetz, BGS)</ballotDescriptionLong>
+              <ballotDescriptionShort>Bundesgesetz über Geldspiele (Geldspielgesetz, BGS)</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>rm</language>
+              <ballotDescriptionLong>Bundesgesetz über Geldspiele (Geldspielgesetz, BGS)</ballotDescriptionLong>
+              <ballotDescriptionShort>Bundesgesetz über Geldspiele (Geldspielgesetz, BGS)</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+          </ballotDescription>
+          <standardBallot>
+            <questionIdentification>1045844779-EVotingAbstimmungsfrage</questionIdentification>
+            <questionNumber>2</questionNumber>
+            <answerType>2</answerType>
+            <ballotQuestion>
+              <ballotQuestionInfo>
+                <language>de</language>
+                <ballotQuestionTitle>Wollen Sie das Bundesgesetz vom 29. September 2017 über Geldspiele (Geldspielgesetz, BGS) annehmen?</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie das Bundesgesetz vom 29. September 2017 über Geldspiele (Geldspielgesetz, BGS) annehmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>fr</language>
+                <ballotQuestionTitle>Wollen Sie das Bundesgesetz vom 29. September 2017 über Geldspiele (Geldspielgesetz, BGS) annehmen?</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie das Bundesgesetz vom 29. September 2017 über Geldspiele (Geldspielgesetz, BGS) annehmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>it</language>
+                <ballotQuestionTitle>Wollen Sie das Bundesgesetz vom 29. September 2017 über Geldspiele (Geldspielgesetz, BGS) annehmen?</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie das Bundesgesetz vom 29. September 2017 über Geldspiele (Geldspielgesetz, BGS) annehmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>rm</language>
+                <ballotQuestionTitle>Wollen Sie das Bundesgesetz vom 29. September 2017 über Geldspiele (Geldspielgesetz, BGS) annehmen?</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie das Bundesgesetz vom 29. September 2017 über Geldspiele (Geldspielgesetz, BGS) annehmen?</ballotQuestion>
+              </ballotQuestionInfo>
+            </ballotQuestion>
+            <answer>
+              <answerIdentification>accd3377-8cc0-3d1a-abd4-a6f439d554e0</answerIdentification>
+              <answerPosition>1</answerPosition>
+              <standardAnswerType>YES</standardAnswerType>
+              <answerInfo>
+                <language>de</language>
+                <answer>Ja</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Oui</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>Si</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Gea</answer>
+              </answerInfo>
+            </answer>
+            <answer>
+              <answerIdentification>6bc7bfc0-5671-37ab-9512-fb024e11cc26</answerIdentification>
+              <answerPosition>2</answerPosition>
+              <standardAnswerType>NO</standardAnswerType>
+              <answerInfo>
+                <language>de</language>
+                <answer>Nein</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Non</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>No</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Na</answer>
+              </answerInfo>
+            </answer>
+            <answer>
+              <answerIdentification>92449bfc-b847-35a2-ad75-75b10aba0565</answerIdentification>
+              <answerPosition>3</answerPosition>
+              <standardAnswerType>EMPTY</standardAnswerType>
+              <hiddenAnswer>true</hiddenAnswer>
+              <answerInfo>
+                <language>de</language>
+                <answer>Leer</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Blanc</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>Bianco</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Vid</answer>
+              </answerInfo>
+            </answer>
+          </standardBallot>
+        </ballot>
+      </vote>
+    </voteInformation>
+    <voteInformation>
+      <vote>
+        <voteIdentification>1038046106-2</voteIdentification>
+        <domainOfInfluence>1033803945</domainOfInfluence>
+        <voteDescription>
+          <voteDescriptionInfo>
+            <language>de</language>
+            <voteDescription>Kanton St. Gallen</voteDescription>
+          </voteDescriptionInfo>
+          <voteDescriptionInfo>
+            <language>fr</language>
+            <voteDescription>Kanton St. Gallen</voteDescription>
+          </voteDescriptionInfo>
+          <voteDescriptionInfo>
+            <language>it</language>
+            <voteDescription>Kanton St. Gallen</voteDescription>
+          </voteDescriptionInfo>
+          <voteDescriptionInfo>
+            <language>rm</language>
+            <voteDescription>Kanton St. Gallen</voteDescription>
+          </voteDescriptionInfo>
+        </voteDescription>
+        <votePosition>1</votePosition>
+        <ballot>
+          <ballotIdentification>1045844957</ballotIdentification>
+          <ballotPosition>3</ballotPosition>
+          <ballotDescription>
+            <ballotDescriptionInfo>
+              <language>de</language>
+              <ballotDescriptionLong>Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse</ballotDescriptionLong>
+              <ballotDescriptionShort>Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>fr</language>
+              <ballotDescriptionLong>Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse</ballotDescriptionLong>
+              <ballotDescriptionShort>Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>it</language>
+              <ballotDescriptionLong>Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse</ballotDescriptionLong>
+              <ballotDescriptionShort>Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>rm</language>
+              <ballotDescriptionLong>Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse</ballotDescriptionLong>
+              <ballotDescriptionShort>Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+          </ballotDescription>
+          <standardBallot>
+            <questionIdentification>1045844957-EVotingAbstimmungsfrage</questionIdentification>
+            <questionNumber>3</questionNumber>
+            <answerType>2</answerType>
+            <ballotQuestion>
+              <ballotQuestionInfo>
+                <language>de</language>
+                <ballotQuestionTitle>Wollen Sie dem Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse zustimmen</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie dem Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse zustimmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>fr</language>
+                <ballotQuestionTitle>Wollen Sie dem Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse zustimmen</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie dem Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse zustimmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>it</language>
+                <ballotQuestionTitle>Wollen Sie dem Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse zustimmen</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie dem Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse zustimmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>rm</language>
+                <ballotQuestionTitle>Wollen Sie dem Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse zustimmen</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie dem Kantonsratsbeschluss über eine Einmaleinlage in die St.Galler Pensionskasse zustimmen?</ballotQuestion>
+              </ballotQuestionInfo>
+            </ballotQuestion>
+            <answer>
+              <answerIdentification>ce84154f-0a5a-3e93-85a6-92ec1986b6c6</answerIdentification>
+              <answerPosition>1</answerPosition>
+              <standardAnswerType>YES</standardAnswerType>
+              <answerInfo>
+                <language>de</language>
+                <answer>Ja</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Oui</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>Si</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Gea</answer>
+              </answerInfo>
+            </answer>
+            <answer>
+              <answerIdentification>00af9ff3-ef95-3204-b5fe-137f73858f6b</answerIdentification>
+              <answerPosition>2</answerPosition>
+              <standardAnswerType>NO</standardAnswerType>
+              <answerInfo>
+                <language>de</language>
+                <answer>Nein</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Non</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>No</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Na</answer>
+              </answerInfo>
+            </answer>
+            <answer>
+              <answerIdentification>f4dc42ec-bce4-37d0-9eb9-858243fb488b</answerIdentification>
+              <answerPosition>3</answerPosition>
+              <standardAnswerType>EMPTY</standardAnswerType>
+              <hiddenAnswer>true</hiddenAnswer>
+              <answerInfo>
+                <language>de</language>
+                <answer>Leer</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Blanc</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>Bianco</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Vid</answer>
+              </answerInfo>
+            </answer>
+          </standardBallot>
+        </ballot>
+        <ballot>
+          <ballotIdentification>1045844956</ballotIdentification>
+          <ballotPosition>4</ballotPosition>
+          <ballotDescription>
+            <ballotDescriptionInfo>
+              <language>de</language>
+              <ballotDescriptionLong>VI. Nachtrag zum Gesetz über die Universität St.Gallen</ballotDescriptionLong>
+              <ballotDescriptionShort>VI. Nachtrag zum Gesetz über die Universität St.Gallen</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>fr</language>
+              <ballotDescriptionLong>VI. Nachtrag zum Gesetz über die Universität St.Gallen</ballotDescriptionLong>
+              <ballotDescriptionShort>VI. Nachtrag zum Gesetz über die Universität St.Gallen</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>it</language>
+              <ballotDescriptionLong>VI. Nachtrag zum Gesetz über die Universität St.Gallen</ballotDescriptionLong>
+              <ballotDescriptionShort>VI. Nachtrag zum Gesetz über die Universität St.Gallen</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+            <ballotDescriptionInfo>
+              <language>rm</language>
+              <ballotDescriptionLong>VI. Nachtrag zum Gesetz über die Universität St.Gallen</ballotDescriptionLong>
+              <ballotDescriptionShort>VI. Nachtrag zum Gesetz über die Universität St.Gallen</ballotDescriptionShort>
+            </ballotDescriptionInfo>
+          </ballotDescription>
+          <standardBallot>
+            <questionIdentification>1045844956-EVotingAbstimmungsfrage</questionIdentification>
+            <questionNumber>4</questionNumber>
+            <answerType>2</answerType>
+            <ballotQuestion>
+              <ballotQuestionInfo>
+                <language>de</language>
+                <ballotQuestionTitle>Wollen Sie dem VI. Nachtrag zum Gesetz über die Universität St.Gallen (Ausbildung von Arztinnen und</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie dem VI. Nachtrag zum Gesetz über die Universität St.Gallen (Ausbildung von Arztinnen und Ärzten in St.Gallen – Joint Medical Master) zustimmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>fr</language>
+                <ballotQuestionTitle>Wollen Sie dem VI. Nachtrag zum Gesetz über die Universität St.Gallen (Ausbildung von Arztinnen und</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie dem VI. Nachtrag zum Gesetz über die Universität St.Gallen (Ausbildung von Arztinnen und Ärzten in St.Gallen – Joint Medical Master) zustimmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>it</language>
+                <ballotQuestionTitle>Wollen Sie dem VI. Nachtrag zum Gesetz über die Universität St.Gallen (Ausbildung von Arztinnen und</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie dem VI. Nachtrag zum Gesetz über die Universität St.Gallen (Ausbildung von Arztinnen und Ärzten in St.Gallen – Joint Medical Master) zustimmen?</ballotQuestion>
+              </ballotQuestionInfo>
+              <ballotQuestionInfo>
+                <language>rm</language>
+                <ballotQuestionTitle>Wollen Sie dem VI. Nachtrag zum Gesetz über die Universität St.Gallen (Ausbildung von Arztinnen und</ballotQuestionTitle>
+                <ballotQuestion>Wollen Sie dem VI. Nachtrag zum Gesetz über die Universität St.Gallen (Ausbildung von Arztinnen und Ärzten in St.Gallen – Joint Medical Master) zustimmen?</ballotQuestion>
+              </ballotQuestionInfo>
+            </ballotQuestion>
+            <answer>
+              <answerIdentification>a56d1cb2-1578-3636-9537-ded89b4c4715</answerIdentification>
+              <answerPosition>1</answerPosition>
+              <standardAnswerType>YES</standardAnswerType>
+              <answerInfo>
+                <language>de</language>
+                <answer>Ja</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Oui</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>Si</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Gea</answer>
+              </answerInfo>
+            </answer>
+            <answer>
+              <answerIdentification>3cbabd4b-6ee1-3546-93ce-54a128658d1d</answerIdentification>
+              <answerPosition>2</answerPosition>
+              <standardAnswerType>NO</standardAnswerType>
+              <answerInfo>
+                <language>de</language>
+                <answer>Nein</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Non</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>No</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Na</answer>
+              </answerInfo>
+            </answer>
+            <answer>
+              <answerIdentification>a1a65c61-eae0-3a13-8aea-1c55e27d7809</answerIdentification>
+              <answerPosition>3</answerPosition>
+              <standardAnswerType>EMPTY</standardAnswerType>
+              <hiddenAnswer>true</hiddenAnswer>
+              <answerInfo>
+                <language>de</language>
+                <answer>Leer</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>fr</language>
+                <answer>Blanc</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>it</language>
+                <answer>Bianco</answer>
+              </answerInfo>
+              <answerInfo>
+                <language>rm</language>
+                <answer>Vid</answer>
+              </answerInfo>
+            </answer>
+          </standardBallot>
+        </ballot>
+      </vote>
+    </voteInformation>
+  </contest>
+  <authorizations>
+    <authorization>
+      <authorizationIdentification>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorizationIdentification>
+      <authorizationName>ACH_NW-MU-9501</authorizationName>
+      <authorizationAlias>NW-CH-1|NW-MU-9501</authorizationAlias>
+      <authorizationTest>false</authorizationTest>
+      <authorizationFromDate>2020-12-07T08:04:00+01:00</authorizationFromDate>
+      <authorizationToDate>2021-03-31T00:00:00+02:00</authorizationToDate>
+      <authorizationGracePeriod>900</authorizationGracePeriod>
+      <authorizationObject>
+        <domainOfInfluence>
+          <domainOfInfluenceIdentification>1033803945</domainOfInfluenceIdentification>
+          <domainOfInfluenceType>CH</domainOfInfluenceType>
+          <domainOfInfluenceName>1033803945</domainOfInfluenceName>
+        </domainOfInfluence>
+        <countingCircle>
+          <countingCircleIdentification>NW-MU-9501</countingCircleIdentification>
+          <countingCircleName>ACH_NW-MU-9501</countingCircleName>
+        </countingCircle>
+      </authorizationObject>
+    </authorization>
+  </authorizations>
+  <register>
+    <voter>
+      <voterIdentification>1000001</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>MALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 1</officialName>
+        <firstName>Testurne</firstName>
+        <sex>1</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>2</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 1</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000002</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>FEMALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 2</officialName>
+        <firstName>Testurne</firstName>
+        <sex>2</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>1</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 2</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000003</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>MALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 3</officialName>
+        <firstName>Testurne</firstName>
+        <sex>1</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>2</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 3</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000004</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>FEMALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 4</officialName>
+        <firstName>Testurne</firstName>
+        <sex>2</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>1</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 4</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000005</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>MALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 5</officialName>
+        <firstName>Testurne</firstName>
+        <sex>1</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>2</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 5</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000006</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>FEMALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 6</officialName>
+        <firstName>Testurne</firstName>
+        <sex>2</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>1</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 6</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000007</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>MALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 7</officialName>
+        <firstName>Testurne</firstName>
+        <sex>1</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>2</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 7</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000008</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>FEMALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 8</officialName>
+        <firstName>Testurne</firstName>
+        <sex>2</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>1</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 8</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000009</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>MALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 9</officialName>
+        <firstName>Testurne</firstName>
+        <sex>1</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>2</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 9</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+    <voter>
+      <voterIdentification>1000010</voterIdentification>
+      <authorization>c55d84a5-6f92-3839-9aa4-4b9f716af340</authorization>
+      <extendedAuthenticationKeys>
+        <extendedAuthenticationKey>
+          <name>birthYear</name>
+          <value>1944</value>
+        </extendedAuthenticationKey>
+      </extendedAuthenticationKeys>
+      <sex>FEMALE</sex>
+      <voterType>SWISSRESIDENT</voterType>
+      <person>
+        <officialName>Testurne 10</officialName>
+        <firstName>Testurne</firstName>
+        <sex>2</sex>
+        <dateOfBirth>1944-06-01</dateOfBirth>
+        <languageOfCorrespondance>de</languageOfCorrespondance>
+        <residenceCountryId>CH</residenceCountryId>
+        <municipality>
+          <municipalityId>2309</municipalityId>
+          <municipalityName>Wünnewil-Flamatt</municipalityName>
+        </municipality>
+        <physicalAddress>
+          <mrMrs>1</mrMrs>
+          <firstName>Testurne</firstName>
+          <lastName>Testurne 10</lastName>
+          <street>Street</street>
+          <houseNumber>5</houseNumber>
+          <zipCode>6370</zipCode>
+          <town>Stans</town>
+          <country>CH</country>
+          <countryNameShort>--</countryNameShort>
+          <frankingArea>SWITZERLAND</frankingArea>
+        </physicalAddress>
+      </person>
+    </voter>
+  </register>
+  <signature>XE7CA07TzCRolg8JnGmhn2/Wz7YNAPb+/kF1wgZU/U9zdVljmFuh6TPW93dqtDV3/z/g5wlHN6UZDAFegLUkclLxdH3qumxr7UA0wnVafKiRZGIlefSNW5dk4C6iMveRms3RDJ9Q/SI8x4amBwIJU330HdGVwqemi5RowLDCr8KEh4NCsgqasm11giz4tvAGvL1YBQQpD58g1I5HzKthifYqYOo6akbx02yJlVS/45JzRzKF8dGVXM7Cu8RYRSHt0Ox4xy2Qsqnn6pHbUr7A6nqEGcWOTsRze7dRBWCDm+UrkzW8xM4YBdkycIjQIls8gkfA7z4Lutunc2W0IB30b7Fi377WuOz4XHfNEey8hY+8+H4wgQUWm8ynEJxqfOu7RL+XYA0+PzrAdZ3KG3LEBCfjwg2hH/9Dg5vxv79BxVWfIXNWcGjaCkcGAUCnLlXIpYsm91zc5ieiDX6oV9WrDvmmpQXkYhJij3i6M5LprpNUHlKGYL9Jn2VeZLdTSyaI</signature>
+</configuration>

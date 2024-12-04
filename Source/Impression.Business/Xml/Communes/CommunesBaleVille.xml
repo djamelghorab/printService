@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Communes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Communes.xsd">
+	<Commune>
+		<Etranger>true</Etranger>
+		<PP>CH-4001&#13;&#10;Basel</PP>
+		<AdresseRetour>Staatskanzlei Basel-Stadt
+			Wahlen und Abstimmungen
+			Marktplatz 9
+			Postfach
+			4001 Basel
+			SWITZERLAND</AdresseRetour>
+		<PrioriteAller>
+			<Priorite>A</Priorite>
+		</PrioriteAller>
+		<PrioriteRetour>PasDImage</PrioriteRetour>
+		<Datamatrix>
+			<FileAller>BS/DMC/DMC_Hinweg_alle_Gemeinden.bmp</FileAller>
+		</Datamatrix>
+		<FreeTextLines language="de">
+			<TextLine>Telefon: +41 61 267 48 68</TextLine>
+			<TextLine>E-Mail: abstimmungen@bs.ch</TextLine>
+			<TextLine>Montag bis Freitag 09.00 – 12.00 / 13.30 - 17.00 Uhr</TextLine>
+			<TextLine></TextLine>
+			<TextLine></TextLine>
+			<TextLine>www.abstimmungen.bs.ch</TextLine>
+		</FreeTextLines>
+		<EvotingHelpdeskInfoTextLines language="de">
+			<TextLine>Telefon: +41 61 267 48 68, Montag bis Freitag 09.00–12.00 / 13.30–17.00 Uhr</TextLine>
+			<TextLine>E-Mail: abstimmungen@bs.ch</TextLine>
+			<TextLine>www.abstimmungen.bs.ch</TextLine>
+		</EvotingHelpdeskInfoTextLines>
+		<BureauxDeVote>
+			<BureauDeVote>
+				<Adresse>Rathaus, Marktplatz 9,</Adresse>
+				<EstAccessiblePersonneMobiliteReduite>true</EstAccessiblePersonneMobiliteReduite>
+				<Remarque></Remarque>
+			</BureauDeVote>
+			<BureauDeVote>
+				<Adresse>Hotel Gaia, Centralbahnstrasse 13/15,</Adresse>
+				<EstAccessiblePersonneMobiliteReduite>true</EstAccessiblePersonneMobiliteReduite>
+				<Remarque>(Bitte Eingang an der Heumattstrasse benützen)</Remarque>
+			</BureauDeVote>
+			<BureauDeVote>
+				<Adresse>Polizeiwache Clara, Clarastrasse 38, 2. Stock,</Adresse>
+				<EstAccessiblePersonneMobiliteReduite>true</EstAccessiblePersonneMobiliteReduite>
+				<Remarque></Remarque>
+			</BureauDeVote>
+		</BureauxDeVote>
+		<BureauxDeVoteHorairesOuverture>
+			<FormatDateDebut>Samstag, %, 14.00 - 17.00 Uhr</FormatDateDebut>
+			<FormatDateFin>Sonntag, %, 09.00 - 12.00 Uhr</FormatDateFin>
+		</BureauxDeVoteHorairesOuverture>
+	</Commune>
+	<Commune>
+		<NumeroOFS>2701</NumeroOFS>
+		<PP>4001&#13;&#10;Basel</PP>
+		<AdresseRetour>Staatskanzlei Basel-Stadt
+			Wahlen und Abstimmungen
+			Marktplatz 9
+			Postfach
+			4001 Basel</AdresseRetour>
+		<PrioriteAller>
+			<Priorite>B</Priorite>
+		</PrioriteAller>
+		<PrioriteRetour>DiePostBGASNichtFrankierenFett</PrioriteRetour>
+		<Datamatrix>
+			<FileAller>BS/DMC/DMC_Hinweg_alle_Gemeinden.bmp</FileAller>
+			<FileRetour>BS/DMC/DMC_Ruckweg_B-Post_GAS_Basel-Stadt.bmp</FileRetour>
+		</Datamatrix>
+		<FreeTextLines language="de">
+			<TextLine>Telefon: +41 61 267 48 68</TextLine>
+			<TextLine>E-Mail: abstimmungen@bs.ch</TextLine>
+			<TextLine>Montag bis Freitag 09.00 – 12.00 / 13.30 - 17.00 Uhr</TextLine>
+			<TextLine></TextLine>
+			<TextLine></TextLine>
+			<TextLine>www.abstimmungen.bs.ch</TextLine>
+		</FreeTextLines>
+		<EvotingHelpdeskInfoTextLines language="de">
+			<TextLine>Telefon: +41 61 267 48 68, Montag bis Freitag 09.00–12.00 / 13.30–17.00 Uhr</TextLine>
+			<TextLine>E-Mail: abstimmungen@bs.ch</TextLine>
+			<TextLine>www.abstimmungen.bs.ch</TextLine>
+		</EvotingHelpdeskInfoTextLines>
+		<BureauxDeVote>
+			<BureauDeVote>
+				<Adresse>Rathaus, Marktplatz 9,</Adresse>
+				<EstAccessiblePersonneMobiliteReduite>true</EstAccessiblePersonneMobiliteReduite>
+				<Remarque></Remarque>
+			</BureauDeVote>
+			<BureauDeVote>
+				<Adresse>Hotel Gaia, Centralbahnstrasse 13/15,</Adresse>
+				<EstAccessiblePersonneMobiliteReduite>true</EstAccessiblePersonneMobiliteReduite>
+				<Remarque>(Bitte Eingang an der Heumattstrasse benützen)</Remarque>
+			</BureauDeVote>
+			<BureauDeVote>
+				<Adresse>Polizeiwache Clara, Clarastrasse 38, 2. Stock,</Adresse>
+				<EstAccessiblePersonneMobiliteReduite>true</EstAccessiblePersonneMobiliteReduite>
+				<Remarque></Remarque>
+			</BureauDeVote>
+		</BureauxDeVote>
+		<BureauxDeVoteHorairesOuverture>
+			<FormatDateDebut>Samstag, %, 14.00 - 17.00 Uhr</FormatDateDebut>
+			<FormatDateFin>Sonntag, %, 09.00 - 12.00 Uhr</FormatDateFin>
+		</BureauxDeVoteHorairesOuverture>
+	</Commune>
+	<Commune>
+		<NumeroOFS>2702</NumeroOFS>
+		<PP>4126&#13;&#10;Bettingen</PP>
+		<AdresseRetour>Gemeindeverwaltung Bettingen
+			Wahlen und Abstimmungen
+			Talweg 2
+			4126 Bettingen
+			&#160;</AdresseRetour>
+		<PrioriteAller>
+			<Priorite>B</Priorite>
+		</PrioriteAller>
+		<PrioriteRetour>DiePostBGASNichtFrankierenFett</PrioriteRetour>
+		<Datamatrix>
+			<FileAller>BS/DMC/DMC_Hinweg_alle_Gemeinden.bmp</FileAller>
+			<FileRetour>BS/DMC/DMC_Ruckweg_B-Post_GAS_Bettingen.bmp</FileRetour>
+		</Datamatrix>
+		<FreeTextLines language="de">
+			<TextLine>Telefon: +41 61 267 00 99</TextLine>
+			<TextLine>E-Mail: info@bettingen.ch</TextLine>
+			<TextLine>Montag bis Freitag 08.00 – 12.00 / 14.00 - 17.00 Uhr</TextLine>
+			<TextLine>Freitag nur per E-Mail erreichbar</TextLine>
+			<TextLine></TextLine>
+			<TextLine>www.bettingen.bs.ch</TextLine>
+		</FreeTextLines>
+		<EvotingHelpdeskInfoTextLines language="de">
+			<TextLine>Telefon: +41 61 267 48 68, Montag bis Freitag 09.00–12.00 / 13.30–17.00 Uhr</TextLine>
+			<TextLine>E-Mail: abstimmungen@bs.ch</TextLine>
+			<TextLine>www.abstimmungen.bs.ch</TextLine>
+		</EvotingHelpdeskInfoTextLines>
+		<BureauxDeVote>
+			<BureauDeVote>
+				<Adresse>Gemeindehaus, Talweg 2,</Adresse>
+				<EstAccessiblePersonneMobiliteReduite>true</EstAccessiblePersonneMobiliteReduite>
+				<Remarque></Remarque>
+			</BureauDeVote>
+		</BureauxDeVote>
+		<BureauxDeVoteHorairesOuverture>
+			<FormatDateDebut></FormatDateDebut>
+			<FormatDateFin>Sonntag, %, 10.30– 11.00 Uhr</FormatDateFin>
+		</BureauxDeVoteHorairesOuverture>
+	</Commune>
+	<Commune>
+		<NumeroOFS>2703</NumeroOFS>
+		<PP>4125&#13;&#10;Riehen</PP>
+		<AdresseRetour>Gemeindeverwaltung Riehen
+			Wahlen und Abstimmungen
+			Wettsteinstrasse 1
+			4125 Riehen
+			&#160;</AdresseRetour>
+		<PrioriteAller>
+			<Priorite>B</Priorite>
+		</PrioriteAller>
+		<PrioriteRetour>DiePostBGASNichtFrankierenFett</PrioriteRetour>
+		<Datamatrix>
+			<FileAller>BS/DMC/DMC_Hinweg_alle_Gemeinden.bmp</FileAller>
+			<FileRetour>BS/DMC/DMC_Ruckweg_B-Post_GAS_Riehen.bmp</FileRetour>
+		</Datamatrix>
+		<FreeTextLines language="de">
+			<TextLine>Telefon: +41 61 646 81 11</TextLine>
+			<TextLine>E-Mail: kundenzentrum@riehen.ch</TextLine>
+			<TextLine>MO, DI, DO 08.00 - 12.00 / 14.00 - 16.30 Uhr</TextLine>
+			<TextLine>MI 08.00 - 12.00 / 14.00 - 18.00 Uhr</TextLine>
+			<TextLine>FR 08.00 - 15.00 Uhr</TextLine>
+			<TextLine>www.riehen.ch</TextLine>
+		</FreeTextLines>
+		<EvotingHelpdeskInfoTextLines language="de">
+			<TextLine>Telefon: +41 61 267 48 68, Montag bis Freitag 09.00–12.00 / 13.30–17.00 Uhr</TextLine>
+			<TextLine>E-Mail: abstimmungen@bs.ch</TextLine>
+			<TextLine>www.abstimmungen.bs.ch</TextLine>
+		</EvotingHelpdeskInfoTextLines>
+		<BureauxDeVote>
+			<BureauDeVote>
+				<Adresse>Gemeindehaus, Wettsteinstrasse 1,</Adresse>
+				<EstAccessiblePersonneMobiliteReduite>true</EstAccessiblePersonneMobiliteReduite>
+				<Remarque></Remarque>
+			</BureauDeVote>
+		</BureauxDeVote>
+		<BureauxDeVoteHorairesOuverture>
+			<FormatDateDebut></FormatDateDebut>
+			<FormatDateFin>Sonntag, %, 10.00– 12.00 Uhr</FormatDateFin>
+		</BureauxDeVoteHorairesOuverture>
+	</Commune>
+</Communes>

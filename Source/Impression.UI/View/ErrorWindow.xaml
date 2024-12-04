@@ -1,0 +1,49 @@
+﻿<Window x:Class="Impression.UI.View.ErrorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Impression" Height="500" Width="600"
+        WindowStyle="ThreeDBorderWindow"
+        Background="#C0392B"
+        Icon="{StaticResource IconImage}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="12*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Style="{StaticResource MyErrorWarningLabel}"
+               Grid.Row="0" Grid.Column="0"
+               Content="Oops, des erreurs sont survenues :"/>
+
+        <!-- DETAIL -->
+        <ScrollViewer x:Name="_detailScrollViewer"
+                      Grid.Row="1" Grid.Column="0"
+                      VerticalScrollBarVisibility="Auto">
+
+            <ItemsControl x:Name="errors_listView"
+                          ItemsSource="{Binding Errors}"
+                          Margin="30">
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+
+                        <TextBlock Text="{Binding Message}" />
+
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+
+                        <WrapPanel Orientation="Horizontal" />
+
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>

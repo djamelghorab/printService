@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ErrorMessages xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../Impression.Business/Xsd/ErrorMessage/ErrorMessage.xsd">
+
+	<!-- ERROR -->
+	<ErrorMessage Id="DisFileFinderDirectoryNotFound">
+		<Message>Vérifier votre configuration</Message>
+		<Description>Un répertoire est manquant ou le nom du canton est erroné.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="DisFileFinderFileNotFound">
+		<Message>Vérifier votre configuration</Message>
+		<Description>Un fichier est manquant.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="DisFileFinderIncorrectFilesQuantity">
+		<Message>Vérifier votre configuration</Message>
+		<Description>Plusieurs fichiers existent au lieu d'un seul.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="GsConverterCommandConsumeExecutionErrorFinished">
+		<Message>Impossible de générer le PDF</Message>
+		<Description>Fermez tous les PDF ouverts puis recommencer l'impression.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="PsPostProcessorCommandMiseSousPliNotRendered">
+		<Message>Le fichier PS généré ne contient pas de code OMR</Message>
+		<Description>Vérifiez l'installation de la police OB______.TTF se trouvant à l'emplacement \Impression\Fonts.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="CodeIndexAddOptionIndexAlreadyExists">
+		<Message>Le fichier '%EVOTING_FILE%' contient des codes non uniques</Message>
+		<Description>Vérifiez le fichier '%EVOTING_FILE%' et corrigez-le avant de regénérer les certificats.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="CodeMergerMergeCandidatCode1OptionIdNotFound">
+		<Message>Le code de vérification d'un candidat n'a pas été trouvé dans le fichier '%EVOTING_FILE%'</Message>
+		<Description>Vérifiez que les ID des électeurs du fichier '%ELECTOR_FILE%' se trouvent dans le fichier '%EVOTING_FILE%'. Vérifiez aussi que les ID des élections et des listes de candidats du fichier '%CANDIDATE_FILE%' soient présents dans le fichier '%EVOTING_FILE%' pour l'électeur en question.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="CodeMergerMergeListeCode1OptionIdNotFound">
+		<Message>Le code de vérification d'une liste n'a pas été trouvé dans le fichier '%EVOTING_FILE%'</Message>
+		<Description>Vérifiez que les ID des électeurs du fichier '%ELECTOR_FILE%' se trouvent dans le fichier '%EVOTING_FILE%'. Vérifiez aussi que les ID des élections et des listes de candidats du fichier '%CANDIDATE_FILE%' soient présents dans le fichier '%EVOTING_FILE%' pour l'électeur en question.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="CodeMergerReturnCodeOptionidNotFound">
+		<Message>Le code de vérification n'a pas été trouvé dans le fichier '%EVOTING_FILE%'</Message>
+		<Description>Vérifiez que les ID des électeurs du fichier '%ELECTOR_FILE%' se trouvent dans le fichier '%EVOTING_FILE%'.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="FopPsRendererCommandConsumeFontNotInstalled">
+		<Message>Une police n'a pas été installée</Message>
+		<Description>Vérifiez que les différentes polices disponibles dans le dossier \Impression-%CANTON%\Fonts ont été installées.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="FopPsRendererCommandConsumeFontNotFound">
+		<Message>La police ci-dessous n'a pas pu être chargée</Message>
+		<Description>Veuillez vérifier que la police est installée et contrôler la configuration du fichier fop.xconf.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="DefaultError">
+		<Message>Une erreur est survenue</Message>
+		<Description>Faites parvenir le fichier des logs à la Poste qui vous soutiendra dans la résolution du problème.</Description>
+	</ErrorMessage>
+	<!-- /ERROR -->
+
+	<!-- WARNING -->
+	<ErrorMessage Id="ScrutinMergerNomPrenomIsLong">
+		<Message>Le nom du candidat est trop long</Message>
+		<Description>Veuillez-vous assurer que le nom du candidat s'affiche bien dans le layout. Dans le cas contraire, il faudrait régénérer les certificats après avoir ajusté le nom du candidat dans les données d’entrées.</Description>
+	</ErrorMessage>
+	<ErrorMessage Id="DefaultWarning">
+		<Message>Une opération ne s'est pas déroulée comme prévue et requiert votre attention</Message>
+		<Description>Si un doute persiste, faites parvenir le fichier des logs à la Poste qui vous soutiendra dans la résolution du problème.</Description>
+	</ErrorMessage>
+	<!-- /WARNING -->
+
+</ErrorMessages>

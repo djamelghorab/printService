@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="ErrorMessages">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ErrorMessage" maxOccurs="unbounded" type="ErrorMessage" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="ErrorMessage">
+		<xs:sequence>
+			<xs:element name="Message" type="xs:string"/>
+			<xs:element name="Description" type="xs:string"/>
+		</xs:sequence>
+		<xs:attribute name="Id" use="required" type="xs:string" />
+	</xs:complexType>
+</xs:schema>
