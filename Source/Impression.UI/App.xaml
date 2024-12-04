@@ -18,9 +18,9 @@
             <!-- Images -->
             <BitmapImage x:Key="FinishBarImage" UriSource="Resources/Images/MyFinishBar.tif" />
             <BitmapImage x:Key="InitBarImage" UriSource="Resources/Images/MyInitBar.tif" />
-            <BitmapImage x:Key="LogoImage" UriSource="Resources/Images/LogoLaPoste.tif" />
+            <BitmapImage x:Key="LogoImage" UriSource="Resources/Images/LogoSwissPost.tif" />
             <BitmapImage x:Key="ProgressBarImage" UriSource="Resources/Images/MyProgressBar.tif" />
-            <BitmapImage x:Key="IconImage" UriSource="Resources/Images/IconLaPoste.ico" />
+            <BitmapImage x:Key="IconImage" UriSource="Resources/Images/IconSwissPost.ico" />
 
             <!-- MENU STYLE -->
             <Style x:Key="MyMenuTabItem" TargetType="TabItem">

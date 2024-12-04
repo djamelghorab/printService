@@ -1,4 +1,4 @@
-﻿using Impression.Business.Configuration.Interfaces;
+﻿using Impression.CantonConfiguration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 using Org.BouncyCastle.Cms;
@@ -43,13 +43,13 @@ public class Signer
             {
                 allFilesExist = false;
 
-                Logger.Error(ErrorEnum.SignerFileNotExists,
+                Logger.Error(Error.SignerFileNotExists,
                     "Path : [{0}]",
                     path);
             }
         }
 
-        Ensure.IsTrue(allFilesExist, ErrorEnum.SignerFileNotExists);
+        Ensure.IsTrue(allFilesExist, Error.SignerFileNotExists);
     }
     private void SignFile(
         string pathDataToSign,
@@ -61,7 +61,7 @@ public class Signer
         using var dataToSignStream = new FileStream(pathDataToSign, FileMode.Open, FileAccess.Read, FileShare.Read);
         using var signatureFileStream = new FileStream(pathSignature, FileMode.OpenOrCreate, FileAccess.Write);
         using var keyStoreStream = new FileStream(pathKeyStore, FileMode.Open, FileAccess.Read);
-        var password = File.ReadAllText(pathKeyStorePassword);
+        string password = File.ReadAllText(pathKeyStorePassword);
 
         SignStream(dataToSignStream, signatureFileStream, keyStoreStream, password, keyName);
     }
@@ -73,7 +73,7 @@ public class Signer
         string password,
         string keyName)
     {
-        var pkcs12Store = new Pkcs12Store();
+        var pkcs12Store = new Pkcs12StoreBuilder().Build();
         pkcs12Store.Load(keyStore, password.ToCharArray());
 
         var privateKey = pkcs12Store.GetKey(keyName);

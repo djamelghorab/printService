@@ -4,9 +4,6 @@ using System.Windows;
 
 namespace Impression.UI.Translation;
 
-/// <summary>
-/// https://www.wpftutorial.net/LocalizeMarkupExtension.html
-/// </summary>
 public class TranslationData : IWeakEventListener, INotifyPropertyChanged
 {
     private readonly string _key;
@@ -38,6 +35,6 @@ public class TranslationData : IWeakEventListener, INotifyPropertyChanged
 
     private void OnLanguageChanged(object sender, EventArgs _)
     {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Value"));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Value)));
     }
 }

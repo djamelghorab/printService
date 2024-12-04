@@ -1,7 +1,7 @@
-﻿using Impression.Bo.CarteVote;
-using Impression.Bo.EvotingConfig.Register;
-using Impression.Business.Configuration.Interfaces;
+﻿using Impression.Bo.EvotingConfig.Register;
+using Impression.Bo.VotingCard;
 using Impression.Business.Utils.Ext;
+using Impression.CantonConfiguration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 
@@ -18,115 +18,89 @@ public class ImageMergerStandard : IImageMerger
     {
         _imageMergerConfig = imageMergerConfig;
 
-        Ensure.IsNotNull(_imageMergerConfig.ImageCanton, ErrorEnum.ImageMergerStandardCtorImageCantonNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageCommune, ErrorEnum.ImageMergerStandardCtorImageCommuneNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageAllerPriorityA, ErrorEnum.ImageMergerStandardCtorImageAllerPriorityANull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageAllerPriorityB, ErrorEnum.ImageMergerStandardCtorImageAllerPriorityBNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageRetourVeuillezAffranchir, ErrorEnum.ImageMergerStandardCtorImageRetourVeuillezAffranchirNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageRetourNePasAffranchirA, ErrorEnum.ImageMergerStandardCtorImageRetourNePasAffranchirANull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageRetourNePasAffranchirPayeeSuisseA, ErrorEnum.ImageMergerStandardCtorImageRetourNePasAffranchirPayeeSuisseANull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageRetourNePasAffranchirPayeeSuisseB, ErrorEnum.ImageMergerStandardCtorImageRetourNePasAffranchirPayeeSuisseBNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageRetourDiePostECRNePasAffranchir, ErrorEnum.ImageMergerStandardCtorImageRetourDiePostECRNePasAffranchirNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageCanton, Error.ImageMergerStandardCtorImageCantonNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageMunicipality, Error.ImageMergerStandardCtorImageMunicipalityNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityA, Error.ImageMergerStandardCtorImageOutgoingMailPriorityANull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityB, Error.ImageMergerStandardCtorImageOutgoingMailPriorityBNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageReturnPleaseApplyPostage, Error.ImageMergerStandardCtorImageReturnPleaseApplyPostageNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageReturnNoPostageA, Error.ImageMergerStandardCtorImageReturnNoPostageANull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageReturnNoPostageSwissPaidA, Error.ImageMergerStandardCtorImageReturnNoPostageSwissPaidANull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageReturnNoPostageSwissPaidB, Error.ImageMergerStandardCtorImageReturnNoPostageSwissPaidBNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageReturnSwissPostECRNoPostage, Error.ImageMergerStandardCtorImageReturnSwissPostECRNoPostageNull);
 
         Logger.Info("ImageMergerStandard config");
-        Logger.Info("ImageCanton                            : [{0}]", _imageMergerConfig.ImageCanton);
-        Logger.Info("ImageCommune                           : [{0}]", _imageMergerConfig.ImageCommune);
-        Logger.Info("ImageAllerPriorityA                    : [{0}]", _imageMergerConfig.ImageAllerPriorityA);
-        Logger.Info("ImageAllerPriorityB                    : [{0}]", _imageMergerConfig.ImageAllerPriorityB);
-        Logger.Info("ImageRetourVeuillezAffranchir          : [{0}]", _imageMergerConfig.ImageRetourVeuillezAffranchir);
-        Logger.Info("ImageRetourNePasAffranchirA            : [{0}]", _imageMergerConfig.ImageRetourNePasAffranchirA);
-        Logger.Info("ImageRetourNePasAffranchirPayeeSuisseA : [{0}]", _imageMergerConfig.ImageRetourNePasAffranchirPayeeSuisseA);
-        Logger.Info("ImageRetourNePasAffranchirPayeeSuisseB : [{0}]", _imageMergerConfig.ImageRetourNePasAffranchirPayeeSuisseB);
-        Logger.Info("ImageRetourDiePostECRNePasAffranchir   : [{0}]", _imageMergerConfig.ImageRetourDiePostECRNePasAffranchir);
+        Logger.Info("ImageCanton                      : [{0}]", _imageMergerConfig.ImageCanton);
+        Logger.Info("ImageMunicipality                : [{0}]", _imageMergerConfig.ImageMunicipality);
+        Logger.Info("ImageOutgoingMailPriorityA       : [{0}]", _imageMergerConfig.ImageOutgoingMailPriorityA);
+        Logger.Info("ImageOutgoingMailPriorityB       : [{0}]", _imageMergerConfig.ImageOutgoingMailPriorityB);
+        Logger.Info("ImageReturnPleaseApplyPostage    : [{0}]", _imageMergerConfig.ImageReturnPleaseApplyPostage);
+        Logger.Info("ImageReturnNoPostageA            : [{0}]", _imageMergerConfig.ImageReturnNoPostageA);
+        Logger.Info("ImageReturnNoPostageSwissPaidA   : [{0}]", _imageMergerConfig.ImageReturnNoPostageSwissPaidA);
+        Logger.Info("ImageReturnNoPostageSwissPaidB   : [{0}]", _imageMergerConfig.ImageReturnNoPostageSwissPaidB);
+        Logger.Info("ImageReturnSwissPostECRNoPostage : [{0}]", _imageMergerConfig.ImageReturnSwissPostECRNoPostage);
     }
 
-    public void Merge(CarteVote carteVote)
+    public void Merge(VotingCardLayout votingCard)
     {
-        if (carteVote == null)
+        if (votingCard == null)
         {
             return;
         }
 
-        Logger.Info("Merge [Reference: {0}]", carteVote.Reference);
+        Logger.Info("Merge [Reference: {0}]", votingCard.VoterIdentification);
 
-        SetImageCantonOrCommune(carteVote);
-        SetImageAllerPriority(carteVote);
-        SetImageRetourPriority(carteVote);
+        SetImageCantonOrMunicipality(votingCard);
+        SetImageOutgoingMailPriority(votingCard);
+        SetImageReturnMailPriority(votingCard);
     }
 
-    internal void SetImageCantonOrCommune(CarteVote carteVote)
+    internal void SetImageCantonOrMunicipality(VotingCardLayout votingCard)
     {
         string image;
-        if (carteVote.TypeElecteur == VoterType.SuisseEtranger && (!string.IsNullOrEmpty(_imageMergerConfig.ImageCommuneSuisseEtranger)))
+        if (votingCard.VoterType == VoterType.SwissAbroad && (!string.IsNullOrEmpty(_imageMergerConfig.ImageMunicipalitySwissAbroad)))
         {
-            image = _imageMergerConfig.ImageCommuneSuisseEtranger;
+            image = _imageMergerConfig.ImageMunicipalitySwissAbroad;
         }
         else
         {
-            if (string.IsNullOrEmpty(carteVote.NoOfsCommune))
+            if (string.IsNullOrEmpty(votingCard.MunicipalityId))
             {
-                Logger.Error(ErrorEnum.ImageMergerStandardNoOfsCommuneIsNullOrEmpty,
-                    "Voter Identification : [{0}]", carteVote.VoterIdentification);
-                carteVote.ImageCommune = string.Empty;
+                Logger.Error(Error.ImageMergerStandardMunicipalityIdIsNullOrEmpty,
+                    "Voter Identification : [{0}]", votingCard.VoterIdentification);
+                votingCard.ImageMunicipality = string.Empty;
                 return;
             }
 
-            image = string.Format(_imageMergerConfig.ImageCommune, carteVote.NoOfsCommune);
+            image = string.Format(_imageMergerConfig.ImageMunicipality, votingCard.MunicipalityId);
         }
 
-        carteVote.ImageCommune = image.FopPath();
+        votingCard.ImageMunicipality = image.FopPath();
     }
 
-    private void SetImageAllerPriority(CarteVote carteVote)
+    private void SetImageOutgoingMailPriority(VotingCardLayout votingCard)
     {
-        string image;
-        switch (carteVote.PrioriteAller)
+        string image = votingCard.OutgoingMailPriorityType switch
         {
-            case PrioriteAllerEnum.A:
-                image = _imageMergerConfig.ImageAllerPriorityA;
-                break;
-            case PrioriteAllerEnum.B:
-                image = _imageMergerConfig.ImageAllerPriorityB;
-                break;
-            default:
-                image = _imageMergerConfig.ImageAllerPriorityB;
-                break;
-        }
-
-        carteVote.ImageAllerPriority = image.FopPath();
+            PriorityType.A => _imageMergerConfig.ImageOutgoingMailPriorityA,
+            PriorityType.B => _imageMergerConfig.ImageOutgoingMailPriorityB,
+            _ => _imageMergerConfig.ImageOutgoingMailPriorityB,
+        };
+        votingCard.ImageOutgoingMailPriority = image.FopPath();
     }
 
-    private void SetImageRetourPriority(CarteVote carteVote)
+    private void SetImageReturnMailPriority(VotingCardLayout votingCard)
     {
-        string image;
-        switch (carteVote.PrioriteRetour)
+        string image = votingCard.ReturnMail switch
         {
-            case PrioriteRetourEnum.PasDImage:
-                image = _imageMergerConfig.ImageRetourVide;
-                break;
-            case PrioriteRetourEnum.VeuillezAffranchir:
-                image = _imageMergerConfig.ImageRetourVeuillezAffranchir;
-                break;
-            case PrioriteRetourEnum.NePasAffranchirA:
-                image = _imageMergerConfig.ImageRetourNePasAffranchirA;
-                break;
-            case PrioriteRetourEnum.NePasAffranchirPayeeSuisseA:
-                image = _imageMergerConfig.ImageRetourNePasAffranchirPayeeSuisseA;
-                break;
-            case PrioriteRetourEnum.NePasAffranchirPayeeSuisseB:
-                image = _imageMergerConfig.ImageRetourNePasAffranchirPayeeSuisseB;
-                break;
-            case PrioriteRetourEnum.DiePostECRNePasAffranchir:
-                image = _imageMergerConfig.ImageRetourDiePostECRNePasAffranchir;
-                break;
-            case PrioriteRetourEnum.DiePostBGASNichtFrankierenFett:
-                image = _imageMergerConfig.ImageRetourDiePostBGASNichtFrankierenFett;
-                break;
-            default:
-                image = _imageMergerConfig.ImageRetourVeuillezAffranchir;
-                break;
-        }
-
-        carteVote.ImageRetourPriority = image.FopPath();
+            ReturnMailType.NoImage => _imageMergerConfig.ImageReturnEmpty,
+            ReturnMailType.PleaseApplyPostage => _imageMergerConfig.ImageReturnPleaseApplyPostage,
+            ReturnMailType.NoPostageA => _imageMergerConfig.ImageReturnNoPostageA,
+            ReturnMailType.NoPostageSwissPaidA => _imageMergerConfig.ImageReturnNoPostageSwissPaidA,
+            ReturnMailType.NoPostageSwissPaidB => _imageMergerConfig.ImageReturnNoPostageSwissPaidB,
+            ReturnMailType.SwissPostECRNoPostage => _imageMergerConfig.ImageReturnSwissPostECRNoPostage,
+            ReturnMailType.SwissPostBGASNoPostageBold => _imageMergerConfig.ImageReturnSwissPostBGASNoPostageBold,
+            _ => _imageMergerConfig.ImageReturnPleaseApplyPostage,
+        };
+        votingCard.ImageReturnMailPriority = image.FopPath();
     }
 }

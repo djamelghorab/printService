@@ -1,12 +1,12 @@
-﻿using Impression.UI.Wpf;
+﻿using Impression.Extensions;
+using Impression.UI.Wpf;
 using log4net;
 using log4net.Appender;
 using log4net.Core;
 using log4net.Filter;
 using log4net.Repository.Hierarchy;
+using System;
 using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Windows.Input;
 
@@ -44,7 +44,7 @@ public class ViewError : INotifyPropertyChanged
         set
         {
             _errorEnum = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("ErrorEnum"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(ErrorEnum)));
         }
     }
 
@@ -54,7 +54,7 @@ public class ViewError : INotifyPropertyChanged
         set
         {
             _message = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Message"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Message)));
         }
     }
 
@@ -64,7 +64,7 @@ public class ViewError : INotifyPropertyChanged
         set
         {
             _description = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Description"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Description)));
         }
     }
 
@@ -74,7 +74,7 @@ public class ViewError : INotifyPropertyChanged
         set
         {
             _detail = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Detail"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Detail)));
         }
     }
 
@@ -84,7 +84,7 @@ public class ViewError : INotifyPropertyChanged
         set
         {
             _counter = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Counter"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Counter)));
         }
     }
 
@@ -105,13 +105,9 @@ public class ViewError : INotifyPropertyChanged
             if (filterHead.LevelMax == Level.Error &&
                 filterHead.LevelMin == Level.Error)
             {
-                string filePath = appender.File;
 
-                if (File.Exists(filePath))
-                {
-                    Process.Start("C:\\Windows\\explorer.exe", filePath);
-                }
-
+                var fileUri = new Uri(appender.File);
+                fileUri.OpenInWindowsExplorer();
                 return;
             }
         }

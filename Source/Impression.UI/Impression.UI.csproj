@@ -24,19 +24,18 @@
 		<PlatformTarget>x64</PlatformTarget>
 	</PropertyGroup>
 	<PropertyGroup>
+		<SonarQubeTestProject>false</SonarQubeTestProject>
+	</PropertyGroup>
+	<PropertyGroup>
 		<StartupObject>Impression.UI.App</StartupObject>
 	</PropertyGroup>
 	<ItemGroup>
-		<Resource Include="Resources\Images\LogoLaPoste.tif" />
-		<Resource Include="Resources\Images\IconLaPoste.ico" />
+		<Resource Include="Resources\Images\LogoSwissPost.tif" />
+		<Resource Include="Resources\Images\IconSwissPost.ico" />
 		<Resource Include="Resources\Fonts\fontawesome-webfont.ttf" />
 		<Resource Include="Resources\Images\MyProgressBar.tif" />
 		<Resource Include="Resources\Images\MyFinishBar.tif" />
 		<Resource Include="Resources\Images\MyInitBar.tif" />
-		<None Include="..\Impression.Config\App.config">
-			<Link>App.config</Link>
-			<SubType>Designer</SubType>
-		</None>
 		<None Include="..\Impression.Config\fop.xconf">
 			<Link>fop.xconf</Link>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -45,13 +44,16 @@
 			<Link>Log4net.config</Link>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
+		<None Include="..\Impression.Config\VotingCardPrintService.config" Link="VotingCardPrintService.config">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Impression.App\Impression.App.csproj" />
 		<ProjectReference Include="..\Impression\Impression.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
 	</ItemGroup>
 	<Target Name="AfterBuild">
 		<ItemGroup>

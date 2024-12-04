@@ -1,6 +1,6 @@
 ﻿using Impression.Bo.EvotingConfig;
 using Impression.Bo.EvotingConfig.Register;
-using Impression.Business.Configuration.Interfaces;
+using Impression.CantonConfiguration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 using Impression.Generated.EvotingConfig.V60;
@@ -14,74 +14,72 @@ public class VotersTransformer
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VotersTransformer));
 
-    private readonly IElecteurTransformerConfig _config;
-    private readonly DomainOfInfluenceTransformer _droitTransformer;
-    private readonly AddressTransformer _adresseTransformer;
+    private static readonly string VoterIdLogTemplate = "voterIdentification : [{0}]";
+    private readonly IElectorTransformerConfig _electorTransformerConfig;
+    private readonly DomainOfInfluenceTransformer _domainOfInfluenceTransformer;
+    private readonly AddressTransformer _addressTransformer;
 
     public VotersTransformer(
-        IElecteurTransformerConfig electeurGravityTransformerConfig,
-        DomainOfInfluenceTransformer droitTransformer,
-        AddressTransformer adresseTransformer)
+        IElectorTransformerConfig electorTransformerConfig,
+        DomainOfInfluenceTransformer domainOfInfluenceTransformer,
+        AddressTransformer addressTransformer)
     {
-        _config = electeurGravityTransformerConfig;
-        _droitTransformer = droitTransformer;
-        _adresseTransformer = adresseTransformer;
+        _electorTransformerConfig = electorTransformerConfig;
+        _domainOfInfluenceTransformer = domainOfInfluenceTransformer;
+        _addressTransformer = addressTransformer;
     }
 
-    public List<VoterBo> Transform(EvotingConfigFile<configuration> evotingConfigFile)
+    public List<VoterBo> Transform(EvotingConfigFileBo<configuration> evotingConfigFile)
     {
-        var configuration = evotingConfigFile.configuration;
+        var evotingConfigFileConfiguration = evotingConfigFile.Configuration;
 
-        Ensure.IsNotNull(configuration, ErrorEnum.ElecteurGravityTransformerTransformConfigurationNull);
-        Ensure.IsNotNull(configuration.register, ErrorEnum.ElecteurGravityTransformerTransformConfigurationRegisterNull);
+        Ensure.IsNotNull(evotingConfigFileConfiguration, Error.ElectorDisTransformerTransformConfigurationNull);
+        Ensure.IsNotNull(evotingConfigFileConfiguration.register, Error.ElectorDisTransformerTransformConfigurationRegisterNull);
 
-        Logger.Debug("Transform [contestIdentification: {0}]", configuration.contest.contestIdentification);
+        Logger.Debug("Transform [contestIdentification: {0}]", evotingConfigFileConfiguration.contest.contestIdentification);
 
-        var fileinfo = new FileInfo(evotingConfigFile.FileName);
-        var meta = new MetadataBo
+        var evotingConfigFileInfo = new FileInfo(evotingConfigFile.FileName);
+        var metadata = new MetadataBo
         {
-            FI10NomFichier = fileinfo.Name,
-            VO11DateScrutin = configuration.header.fileDate.ToString("dd.MM.yyyy")
+            EvotingConfigFileName = evotingConfigFileInfo.Name,
+            HeaderFileDate = evotingConfigFileConfiguration.header.fileDate.ToString("dd.MM.yyyy"),
+            NumberOfEnvelope = evotingConfigFileConfiguration.register.Length
         };
 
-        meta.NombreEnveloppe = configuration.register.Length;
-
-        meta.NoCommune = "2294"; //?
-
-        var electeurs = new List<VoterBo>();
+        var voters = new List<VoterBo>();
 
         int i = 0;
-        foreach (var voter in configuration.register)
+        foreach (var voterType in evotingConfigFileConfiguration.register)
         {
-            var electeur = Transform(configuration, voter, meta, i++);
-            electeurs.Add(electeur);
+            var voter = Transform(evotingConfigFileConfiguration, voterType, metadata, i++);
+            voters.Add(voter);
         }
 
-        return electeurs;
+        return voters;
     }
 
-    private VoterBo Transform(configuration configuration, voterType voter, MetadataBo meta, int position)
+    private VoterBo Transform(configuration configuration, voterType voterType, MetadataBo metadata, int position)
     {
-        var electeur = new VoterBo
+        var voter = new VoterBo
         {
-            Metadata = meta
+            Metadata = metadata
         };
 
-        if (voter == null)
+        if (voterType == null)
         {
-            string nomFichier = string.Empty;
-            if (meta != null)
+            string fileName = string.Empty;
+            if (metadata != null)
             {
-                nomFichier = meta.FI10NomFichier;
+                fileName = metadata.EvotingConfigFileName;
             }
-            Logger.Warning(WarningEnum.ElecteurGravityTransformerVoterIsNull,
-                "NomFichier : [{0}]", nomFichier);
-            return electeur;
+            Logger.Warning(Warning.ElectorDisTransformerVoterIsNull,
+                "FileName : [{0}]", fileName);
+            return voter;
         }
 
-        electeur.TypeElecteur = TypeElecteur(voter.voterIdentification, voter.voterType1);
+        voter.VoterType = VoterType(voterType.voterIdentification, voterType.voterType1);
 
-        if (voter.person != null)
+        if (voterType.person != null)
         {
             //20180322
             //Après avoir repassé sur des tests unitaires, j'ai remarqué que ça ne sert à rien de tester
@@ -89,191 +87,190 @@ public class VotersTransformer
             //et DateTime ne peux pas être null (Contrairement au type DateTime?).
             //Donc ici on veut tester que la dateOfBirth a été spécifié et pour ce faire on peut utiliser la
             //propriété DateTime.MinValue
-            electeur.AnneeDeNaissance = voter.person.dateOfBirth != DateTime.MinValue
-                ? voter.person.dateOfBirth.ToString("yyyy")
+            voter.DateOfBirth = voterType.person.dateOfBirth != DateTime.MinValue
+                ? voterType.person.dateOfBirth.ToString("yyyy")
                 : string.Empty;
 
-            electeur.Langue = Langue(voter.person.languageOfCorrespondance, voter.voterIdentification);
+            voter.LanguageOfCorrespondence = Langue(voterType.person.languageOfCorrespondance, voterType.voterIdentification);
 
-            if (voter.person.municipality != null)
+            if (voterType.person.municipality != null)
             {
-                electeur.NoOfsCommune = voter.person.municipality.municipalityId;
-                electeur.Ville2 = voter.person.municipality.municipalityName;
+                voter.MunicipalityId = voterType.person.municipality.municipalityId;
+                voter.MunicipalityName = voterType.person.municipality.municipalityName;
             }
 
-            if (voter.person.physicalAddress != null)
+            if (voterType.person.physicalAddress != null)
             {
-                electeur = PhysicalAddress(electeur,
-                    voter.voterIdentification,
-                    voter.person.languageOfCorrespondance,
-                    voter.person.physicalAddress);
+                voter = PhysicalAddress(voter,
+                    voterType.voterIdentification,
+                    voterType.person.languageOfCorrespondance,
+                    voterType.person.physicalAddress);
             }
             else
             {
-                electeur.Exp1Civilite = string.Empty;
-                electeur.NomPrenom = string.Empty;
-                electeur.ReportNomPrenom = string.Empty;
+                voter.CourtesyTitle = string.Empty;
+                voter.LastNameFirstName = string.Empty;
+                voter.ReportLastNameFirstName = string.Empty;
             }
         }
 
-        electeur.VoterIdentification = voter.voterIdentification;
-        electeur.RefElecteur = voter.voterIdentification;
-        electeur.RefElecteurFribourg = voter.voterIdentification;
+        voter.VoterIdentification = voterType.voterIdentification;
 
-        electeur.Droit = _droitTransformer.Transform(configuration.authorizations, voter.authorization);
+        voter.Authorizations = _domainOfInfluenceTransformer.Transform(configuration.authorizations, voterType.authorization);
 
-        electeur.Position = position;
+        voter.Position = position;
 
         //20160629
         //URL du site de votation et Empreinte numérique modifiés selon
         //les dernières spécifications
-        electeur.Finger = _config.TextFingerPrint;
-        electeur.Vote = _config.TextUrlWebSite;
+        voter.FingerPrint = _electorTransformerConfig.TextFingerPrint;
+        voter.EvotingWebSite = _electorTransformerConfig.TextUrlWebSite;
 
-        electeur.DomaineDInfluence = DomainOfInfluence(configuration.authorizations, voter.authorization);
+        voter.DomainsOfInfluence = DomainOfInfluence(configuration.authorizations, voterType.authorization);
 
-        electeur.AuthorizationIdentification = voter.authorization;
+        voter.AuthorizationIdentification = voterType.authorization;
 
-        return electeur;
+        return voter;
     }
 
-    private VoterType TypeElecteur(string voterIdentification, voterTypeType voterType1)
+    private VoterType VoterType(string voterIdentification, voterTypeType voterType1)
     {
         switch (voterType1)
         {
             case voterTypeType.SWISSABROAD:
-                return VoterType.SuisseEtranger;
+                return Bo.EvotingConfig.Register.VoterType.SwissAbroad;
             case voterTypeType.FOREIGNER:
-                return VoterType.Etranger;
+                return Bo.EvotingConfig.Register.VoterType.Foreigner;
             case voterTypeType.SWISSRESIDENT:
-                return VoterType.SuisseResident;
+                return Bo.EvotingConfig.Register.VoterType.SwissResident;
         }
 
-        Logger.Warning(WarningEnum.ElecteurGravityTransformerUnknownTypeElecteur,
-                "voterIdentification : [{0}]", voterIdentification);
-        return VoterType.Unknown;
+        Logger.Warning(Warning.VotersTransformerUnknownVoterType,
+                VoterIdLogTemplate, voterIdentification);
+        return Bo.EvotingConfig.Register.VoterType.Unknown;
     }
 
-    private LangueEnum Langue(languageType languageOfCorrespondance, string voterIdentification)
+    private VoterLanguage Langue(languageType languageOfCorrespondence, string voterIdentification)
     {
-        if (languageOfCorrespondance == languageType.de)
+        if (languageOfCorrespondence == languageType.de)
         {
-            return LangueEnum.Allemand;
+            return VoterLanguage.German;
         }
 
-        if (languageOfCorrespondance == languageType.fr)
+        if (languageOfCorrespondence == languageType.fr)
         {
-            return LangueEnum.Francais;
+            return VoterLanguage.French;
         }
 
-        if (languageOfCorrespondance == languageType.it)
+        if (languageOfCorrespondence == languageType.it)
         {
-            return LangueEnum.Italien;
+            return VoterLanguage.Italian;
         }
 
-        Logger.Warning(WarningEnum.ElecteurGravityTransformerLangRomanchHasBeenReplacedByFrancais,
-                "voterIdentification : [{0}]", voterIdentification);
-        return LangueEnum.Francais;
+        Logger.Warning(Warning.ElectorDisTransformerLangRomanshHasBeenReplacedByFrench,
+                VoterIdLogTemplate, voterIdentification);
+        return VoterLanguage.French;
     }
 
-    private string NomPrenom(string voterIdentification,
+    private string LastNameFirstName(string voterIdentification,
         string lastName,
         string firstName,
         string[] belowNameLine)
     {
         if (string.IsNullOrEmpty(lastName) && string.IsNullOrEmpty(firstName))
         {
-            Logger.Warning(WarningEnum.ElecteurGravityTransformerLastNameAndFirstNameAreMissing,
-                "Voter ID : [{0}]", voterIdentification);
+            Logger.Warning(Warning.ElectorDisTransformerLastNameAndFirstNameAreMissing,
+                VoterIdLogTemplate, voterIdentification);
         }
         else if (string.IsNullOrEmpty(lastName))
         {
-            Logger.Warning(WarningEnum.ElecteurGravityTransformerLastNameIsMissing,
-                "Voter ID : [{0}]", voterIdentification);
+            Logger.Warning(Warning.ElectorDisTransformerLastNameIsMissing,
+                VoterIdLogTemplate, voterIdentification);
         }
         else if (string.IsNullOrEmpty(firstName))
         {
-            Logger.Warning(WarningEnum.ElecteurGravityTransformerFirstNameIsMissing,
-                "Voter ID : [{0}]", voterIdentification);
+            Logger.Warning(Warning.ElectorDisTransformerFirstNameIsMissing,
+                VoterIdLogTemplate, voterIdentification);
         }
 
-        string nomprenom = string.Format("{0} {1}", lastName, firstName).Trim();
+        string lastNameFirstName = string.Format("{0} {1}", lastName, firstName).Trim();
 
-        if (string.IsNullOrEmpty(nomprenom))
+        if (string.IsNullOrEmpty(lastNameFirstName))
         {
             if (belowNameLine == null)
             {
-                Logger.Warning(WarningEnum.ElecteurGravityTransformerBelowNameLineIsMissing,
-                    "Voter ID : [{0}]", voterIdentification);
+                Logger.Warning(Warning.ElectorDisTransformerBelowNameLineIsMissing,
+                    VoterIdLogTemplate, voterIdentification);
             }
             else
             {
-                nomprenom = string.Join(" ", belowNameLine).Trim();
+                lastNameFirstName = string.Join(" ", belowNameLine).Trim();
             }
         }
 
-        return nomprenom;
+        return lastNameFirstName;
     }
 
-    private VoterBo PhysicalAddress(VoterBo electeur,
+    private VoterBo PhysicalAddress(VoterBo voter,
         string voterIdentification,
-        languageType languageOfCorrespondance,
+        languageType languageOfCorrespondence,
         physicalAddressType physicalAddress)
     {
         if (physicalAddress == null)
         {
-            return electeur;
+            return voter;
         }
 
-        electeur.Exp1Civilite = _adresseTransformer.CourtesyTitle(voterIdentification,
-            languageOfCorrespondance.ToString(),
+        voter.CourtesyTitle = _addressTransformer.CourtesyTitle(voterIdentification,
+            languageOfCorrespondence.ToString(),
             physicalAddress.mrMrs,
             physicalAddress.mrMrsSpecified);
 
-        electeur = _adresseTransformer.Transform(electeur,
-                languageOfCorrespondance,
+        voter = _addressTransformer.Transform(voter,
+                languageOfCorrespondence,
                 physicalAddress,
                 voterIdentification,
-                electeur.TypeElecteur);
+                voter.VoterType);
 
-        electeur.NomPrenom = NomPrenom(voterIdentification,
+        voter.LastNameFirstName = LastNameFirstName(voterIdentification,
             physicalAddress.lastName,
             physicalAddress.firstName,
             physicalAddress.belowNameLine);
 
-        electeur.ReportNomPrenom = electeur.NomPrenom;
+        voter.ReportLastNameFirstName = voter.LastNameFirstName;
 
-        electeur.FrankingArea = FrankingArea(voterIdentification, physicalAddress);
+        voter.FrankingArea = FrankingArea(voterIdentification, physicalAddress);
 
-        return electeur;
+        return voter;
     }
 
-    internal FrankingArea FrankingArea(string voterIdentification,
+    internal FrankingArea FrankingArea(
+        string voterIdentification,
         physicalAddressType physicalAddress)
     {
-        var result = Bo.EvotingConfig.Register.FrankingArea.Unknown;
+        var frankingArea = Bo.EvotingConfig.Register.FrankingArea.Unknown;
 
         if (physicalAddress == null
             || !physicalAddress.frankingAreaSpecified)
         {
-            return result;
+            return frankingArea;
         }
 
         string sFrankingArea = physicalAddress.frankingArea.ToString();
 
-        bool succeed = Enum.TryParse(sFrankingArea, true, out result);
+        bool success = Enum.TryParse(sFrankingArea, true, out frankingArea);
 
-        if (!succeed)
+        if (!success)
         {
-            Logger.Error(ErrorEnum.ElecteurGravityTransformerFrankingAreaFailed,
-                "Voter id : [{0}]", voterIdentification);
+            Logger.Error(Error.ElectorDisTransformerFrankingAreaFailed,
+                VoterIdLogTemplate, voterIdentification);
         }
 
-        return result;
+        return frankingArea;
     }
 
     /// <summary>
-    /// Voter (Electeur)
+    /// Voter
     ///    AuthorizationID (1)
     /// 
     ///         | 1
@@ -292,44 +289,44 @@ public class VotersTransformer
     ///  Vote (votation / election)
     ///     DomainInfluence (1)
     /// </summary>
-    private DomainOfInfluenceBo[] DomainOfInfluence(authorizationType[] authorizations, string voterAuthorization)
+    private DomainOfInfluenceBo[] DomainOfInfluence(authorizationType[] authorizationTypes, string voterAuthorization)
     {
-        var result = new List<DomainOfInfluenceBo>();
+        var domainsOfInfluence = new List<DomainOfInfluenceBo>();
 
-        if (authorizations == null)
+        if (authorizationTypes == null)
         {
-            return result.ToArray();
+            return domainsOfInfluence.ToArray();
         }
 
-        foreach (var auth in authorizations)
+        foreach (var authorizationType in authorizationTypes)
         {
-            if (voterAuthorization == auth.authorizationIdentification)
+            if (voterAuthorization == authorizationType.authorizationIdentification)
             {
-                var domains = DomainOfInfluence(auth);
-                result.AddRange(domains);
+                var domains = DomainOfInfluence(authorizationType);
+                domainsOfInfluence.AddRange(domains);
             }
         }
 
-        return result.ToArray();
+        return domainsOfInfluence.ToArray();
     }
 
-    private List<DomainOfInfluenceBo> DomainOfInfluence(authorizationType auth)
+    private List<DomainOfInfluenceBo> DomainOfInfluence(authorizationType authorizationType)
     {
-        var result = new List<DomainOfInfluenceBo>();
+        var domainsOfInfluence = new List<DomainOfInfluenceBo>();
 
-        foreach (var ob in auth.authorizationObject)
+        foreach (var authorizationObjectType in authorizationType.authorizationObject)
         {
-            if (ob != null && ob.domainOfInfluence != null)
+            if (authorizationObjectType != null && authorizationObjectType.domainOfInfluence != null)
             {
-                var d = new DomainOfInfluenceBo()
+                var domainOfInfluence = new DomainOfInfluenceBo()
                 {
-                    Id = ob.domainOfInfluence.domainOfInfluenceIdentification,
-                    Type = ob.domainOfInfluence.domainOfInfluenceType1.ToString(),
+                    Id = authorizationObjectType.domainOfInfluence.domainOfInfluenceIdentification,
+                    Type = authorizationObjectType.domainOfInfluence.domainOfInfluenceType1.ToString(),
                 };
-                result.Add(d);
+                domainsOfInfluence.Add(domainOfInfluence);
             }
         }
 
-        return result;
+        return domainsOfInfluence;
     }
 }

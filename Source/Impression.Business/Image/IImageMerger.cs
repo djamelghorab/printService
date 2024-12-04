@@ -1,9 +1,8 @@
-﻿using Impression.Bo.CarteVote;
-
+﻿using Impression.Bo.VotingCard;
 
 namespace Impression.Business.Image;
 
 public interface IImageMerger
 {
-    void Merge(CarteVote carteVote);
+    void Merge(VotingCardLayout votingCard);
 }

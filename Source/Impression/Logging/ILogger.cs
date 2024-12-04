@@ -7,9 +7,9 @@ public interface ILogger
 {
     void Debug(string message, params object[] args);
     void Info(string message, params object[] args);
-    void Warning(WarningEnum warning, string format, params object[] args);
-    void Error(ErrorEnum error);
-    void Error(ErrorEnum error, Exception exception);
-    void Error(ErrorEnum error, string message, params object[] args);
-    void ErrorAndException(ErrorEnum error, string message, params object[] args);
+    void Warning(Warning warning, string format, params object[] args);
+    void Error(Error error);
+    void Error(Error error, Exception exception);
+    void Error(Error error, string message, params object[] args);
+    void ErrorAndException(Error error, string message, params object[] args);
 }

@@ -15,11 +15,11 @@ public class CandidateNameLengthCheckerStandard : ICandidateNameLengthChecker
         _length = length;
     }
 
-    public bool IsCandidateNameLong(string candidateId, string nomprenom)
+    public bool IsCandidateNameTooLong(string candidateId, string familyNameCallName)
     {
-        if (_active && nomprenom.Length > _length)
+        if (_active && familyNameCallName.Length > _length)
         {
-            Logger.Warning(WarningEnum.ScrutinMergerNomPrenomIsLong,
+            Logger.Warning(Warning.ContestMergerFamilyNameCallNameTooLong,
                 "Candidate Id : [{0}]",
                 candidateId);
             return true;

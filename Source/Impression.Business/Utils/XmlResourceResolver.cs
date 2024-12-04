@@ -38,9 +38,9 @@ public class XmlResourceResolver : XmlResolver
 
                 result = assembly.GetManifestResourceStream(embeddedResourceName);
             }
-            catch (Exception e)
+            catch (Exception exception)
             {
-                Logger.Debug(e.Message);
+                Logger.Debug(exception.Message);
                 throw;
             }
         }
@@ -58,7 +58,7 @@ public class XmlResourceResolver : XmlResolver
         }
 
         int start = uri.LastIndexOf("//") + 2;
-        int end = uri.LastIndexOf("?");
+        int end = uri.LastIndexOf('?');
         int length = end - start;
 
         result = uri.Substring(start, length);
@@ -75,7 +75,7 @@ public class XmlResourceResolver : XmlResolver
             return result;
         }
 
-        int start = uri.LastIndexOf("?") + 1;
+        int start = uri.LastIndexOf('?') + 1;
 
         result = uri.Substring(start);
 

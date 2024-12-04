@@ -1,5 +1,6 @@
-﻿using Impression.Bo.CarteVote;
+﻿using Impression.Bo.VotingCard;
 using Impression.Generated.IndexRecordXml;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,22 +8,24 @@ namespace Impression.Business.IndexRecord;
 
 public class IndexRecordCommonMerger
 {
-    internal string GetTypeMailValue(TypeMail typeMail,
-            CarteVote carteVote)
+    internal string GetPriorityTypeMailValue(
+        TypeMail typeMail,
+        VotingCardLayout votingCard)
     {
-        string result = carteVote.PrioriteAller == PrioriteAllerEnum.A ? typeMail.PriorityAValue : typeMail.PriorityBValue;
+        string result = votingCard.OutgoingMailPriorityType == PriorityType.A ? typeMail.PriorityAValue : typeMail.PriorityBValue;
         return result;
     }
 
-    internal string GetAnnexesValue(Annexes annexes,
-        CarteVote carteVote)
+    internal string GetAnnexesValue(
+        Annexes annexes,
+        VotingCardLayout votingCard)
     {
         if (annexes == null)
         {
             return string.Empty;
         }
 
-        var domainOfInfluenceIdList = GetDomainOfInfluenceIdList(carteVote);
+        var domainOfInfluenceIdList = GetDomainOfInfluenceIdList(votingCard);
         var annexesValueList = new List<string>();
 
         foreach (var annexe in annexes.Annex)
@@ -33,13 +36,13 @@ public class IndexRecordCommonMerger
                 continue;
             }
 
-            foreach (string alias in annexe.DomainOfInfluenceIds)
+            bool domainOfInfluenceMatch = Array.Exists(
+                annexe.DomainOfInfluenceIds,
+                x => domainOfInfluenceIdList.Contains(x));
+
+            if (domainOfInfluenceMatch)
             {
-                if (domainOfInfluenceIdList.Contains(alias))
-                {
-                    annexesValueList.Add(annexe.Id);
-                    break;
-                }
+                annexesValueList.Add(annexe.Id);
             }
         }
 
@@ -49,9 +52,9 @@ public class IndexRecordCommonMerger
         return annexeValue;
     }
 
-    internal IEnumerable<string> GetDomainOfInfluenceIdList(CarteVote carteVote)
+    internal IEnumerable<string> GetDomainOfInfluenceIdList(VotingCardLayout votingCard)
     {
-        foreach (var domain in carteVote.DomaineDInfluence)
+        foreach (var domain in votingCard.DomainsOfInfluence)
         {
             yield return domain.Id;
         }

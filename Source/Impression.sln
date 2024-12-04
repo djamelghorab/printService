@@ -22,11 +22,10 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{770B5040-56F8-47F1-B0F9-21E560691B7C}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
+		README.md = README.md
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Impression.Generated", "Impression.Generated\Impression.Generated.csproj", "{09B87EB0-B80E-43D1-85D5-A589DDF198A6}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Impression.Encryption", "Impression.Encryption\Impression.Encryption.csproj", "{944AE18C-B9B7-4882-815F-D2743C048B98}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -146,18 +145,6 @@ Global
 		{09B87EB0-B80E-43D1-85D5-A589DDF198A6}.Release|x64.Build.0 = Release|Any CPU
 		{09B87EB0-B80E-43D1-85D5-A589DDF198A6}.Release|x86.ActiveCfg = Release|Any CPU
 		{09B87EB0-B80E-43D1-85D5-A589DDF198A6}.Release|x86.Build.0 = Release|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Debug|x64.Build.0 = Debug|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Debug|x86.Build.0 = Debug|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Release|Any CPU.Build.0 = Release|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Release|x64.ActiveCfg = Release|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Release|x64.Build.0 = Release|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Release|x86.ActiveCfg = Release|Any CPU
-		{944AE18C-B9B7-4882-815F-D2743C048B98}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -166,8 +153,6 @@ Global
 		SolutionGuid = {320BCD66-647D-4749-B82F-39A90CF1FE4C}
 	EndGlobalSection
 EndGlobal
-
-
 
 
 

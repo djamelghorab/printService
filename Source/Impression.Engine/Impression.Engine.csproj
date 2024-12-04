@@ -7,12 +7,16 @@
 	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
 		<UseVSHostingProcess>true</UseVSHostingProcess>
 	</PropertyGroup>
+	<PropertyGroup>
+		<SonarQubeTestProject>false</SonarQubeTestProject>
+	</PropertyGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Impression.Bo\Impression.Bo.csproj" />
 		<ProjectReference Include="..\Impression.Business\Impression.Business.csproj" />
+		<ProjectReference Include="..\Impression.Generated\Impression.Generated.csproj" />
 		<ProjectReference Include="..\Impression\Impression.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
 	</ItemGroup>
 </Project>

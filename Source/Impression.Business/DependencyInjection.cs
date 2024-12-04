@@ -1,5 +1,4 @@
-using Impression.Business.Communes;
-using Impression.Business.Configuration;
+using Impression.Business.CoverPages;
 using Impression.Business.Crypto.Encryption;
 using Impression.Business.Crypto.HashVerifier;
 using Impression.Business.Crypto.Signature;
@@ -15,14 +14,17 @@ using Impression.Business.EvotingPrint;
 using Impression.Business.Image;
 using Impression.Business.IndexRecord;
 using Impression.Business.Messages;
+using Impression.Business.Municipalities;
 using Impression.Business.Render;
-using Impression.Business.Render.ContinuedBackPage;
+using Impression.Business.Render.ContinuedBack;
+using Impression.Business.Render.Numbering;
 using Impression.Business.Report;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;
 using Impression.Business.Utils.Code128;
 using Impression.Business.Utils.Process;
 using Impression.Business.VotingCard;
+using Impression.CantonConfiguration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Text;
 using System.Xml;
@@ -35,287 +37,286 @@ public static class DependencyInjection
     public static IServiceCollection AddBusiness(this IServiceCollection services, IConfiguration config)
     {
         services
-            .AddConfiguration(config)
-            .AddScoped<Language>(sp =>
+            .AddSingleton<Language>(serviceProvider =>
             {
                 return new Language(config.UiLang);
             })
-            .AddScoped<Code128BConverter>()
-            .AddScoped<ICodeDisplayFormat, CodeDisplayFormat>()
-            .AddScoped<MessageTranslator>(sp =>
+            .AddSingleton<Code128BConverter>()
+            .AddSingleton<CoverPageBusiness>()
+            .AddSingleton<ICodeDisplayFormat, CodeDisplayFormat>()
+            .AddSingleton<MessageTranslator>(serviceProvider =>
             {
                 return new MessageTranslator(config.Canton);
             })
-            .AddScoped<PsPostProcessor>()
-            .AddScoped<ICsvCountryProvider>(sp =>
+            .AddSingleton<PostScriptProcessor>()
+            .AddSingleton<ICsvCountryProvider>(serviceProvider =>
             {
-                return new CsvCountryProvider(config.CsvCountryAdresses);
+                return new CsvCountryProvider(config.CsvCountryAddresses);
             })
-            .AddScoped<CsvPolitessesProvider>(sp =>
+            .AddSingleton<CsvCourtesyTitlesProvider>(serviceProvider =>
             {
-                return new CsvPolitessesProvider(config.CsvPolitesses);
+                return new CsvCourtesyTitlesProvider(config.CsvCourtesyTitles);
             })
-            .AddScoped<AddressTransformer>()
-            .AddScoped<DomainOfInfluenceTransformer>()
-            .AddScoped<VotersTransformer>()
-            .AddScoped<DisFileFinder>()
-            .AddScoped<EvotingConfigReader<Generated.EvotingConfig.V60.configuration>>(sp =>
+            .AddSingleton<AddressTransformer>()
+            .AddSingleton<DomainOfInfluenceTransformer>()
+            .AddSingleton<VotersTransformer>()
+            .AddSingleton<DisFileFinder>()
+            .AddSingleton<EvotingConfigReader<Generated.EvotingConfig.V60.configuration>>(serviceProvider =>
             {
                 return new EvotingConfigReader<Generated.EvotingConfig.V60.configuration>(Encoding.UTF8);
             })
-            .AddScoped<ReponsesProvider>()
-            .AddScoped<VotesTransformer>(sp =>
+            .AddSingleton<AnswersProvider>()
+            .AddSingleton<VotesTransformer>(serviceProvider =>
             {
-                return new VotesTransformer(sp.GetRequiredService<ReponsesProvider>(), config.Canton);
+                return new VotesTransformer(serviceProvider.GetRequiredService<AnswersProvider>(), config.Canton);
             })
-            .AddScoped<ElectionsTransformer>(sp =>
+            .AddSingleton<ElectionsTransformer>(serviceProvider =>
             {
                 return new ElectionsTransformer(config.ElectionWriteInsName);
             })
-            .AddScoped<AuthorizationsTransformer>()
-            .AddScoped<ContestTransformer>()
-            .AddScoped<CommunesFileReader>()
-            .AddScoped<IndexRecordFileReader>()
-            .AddScoped<HashVerifier>(sp => new HashVerifier(config.ThirdPartyDir))
-            .AddScoped<SignatureVerifier>(sp =>
+            .AddSingleton<AuthorizationsTransformer>()
+            .AddSingleton<ContestTransformer>()
+            .AddSingleton<MunicipalityFileReader>()
+            .AddSingleton<IndexRecordFileReader>()
+            .AddSingleton<HashVerifier>(serviceProvider => new HashVerifier(config.ThirdPartyDir))
+            .AddSingleton<SignatureVerifier>(serviceProvider =>
             {
                 return new SignatureVerifier(
                     config,
-                    sp.GetRequiredService<ProcessManager>());
+                    serviceProvider.GetRequiredService<ProcessManager>());
             })
-            .AddScoped<Signer>()
-            .AddScoped<EvotingPrintReader>()
-            .AddScoped<EvotingPrintTransformer>()
-            .AddScoped<VotersMerger>()
-            .AddScoped<ContestMerger>()
-            .AddScoped<CommuneSearcher>()
-            .AddScoped<CommuneMerger>(sp =>
+            .AddSingleton<Signer>()
+            .AddSingleton<EvotingPrintReader>()
+            .AddSingleton<EvotingPrintTransformer>()
+            .AddSingleton<VotersMerger>()
+            .AddSingleton<ContestMerger>()
+            .AddSingleton<MunicipalitySearcher>()
+            .AddSingleton<MunicipalityMerger>(serviceProvider =>
             {
-                return new CommuneMerger(
+                return new MunicipalityMerger(
                     config.ImageDir,
-                    sp.GetRequiredService<CommuneSearcher>());
+                    serviceProvider.GetRequiredService<MunicipalitySearcher>());
             })
-            .AddScoped<IndexRecordCommonMerger>()
-            .AddScoped<IndexRecordAbraxasMerger>()
-            .AddScoped<IndexRecordBaumerMerger>()
-            .AddScoped<IndexRecordMerger>()
-            .AddScoped<CarteVoteConfigReader>()
-            .AddScoped<CarteVoteConfigMerger>()
-            .AddScoped<ReportMerger>(sp =>
+            .AddSingleton<IndexRecordCommonMerger>()
+            .AddSingleton<IndexRecordAbraxasMerger>()
+            .AddSingleton<IndexRecordBaumerMerger>()
+            .AddSingleton<IndexRecordMerger>()
+            .AddSingleton<VotingCardConfigReader>()
+            .AddSingleton<VotingCardConfigMerger>()
+            .AddSingleton<ReportMerger>(serviceProvider =>
             {
                 return new ReportMerger(
                     config,
                     config.Debug);
             })
-            .AddScoped<ReportWriter>(sp =>
+            .AddSingleton<ReportWriter>(serviceProvider =>
             {
                 return new ReportWriter();
             })
-            .AddScoped<ProgressManager>()
-            .AddScoped<CarteVoteXmlWriter>(sp =>
+            .AddSingleton<ProgressManager>()
+            .AddSingleton<VotingCardXmlWriter>(serviceProvider =>
             {
-                return new CarteVoteXmlWriter(
+                return new VotingCardXmlWriter(
                     config,
                     config.Debug);
             })
-            .AddScoped<ProcessManager>()
-            .AddScoped<XmlWriterSettings>(sp =>
+            .AddSingleton<ProcessManager>()
+            .AddSingleton<XmlWriterSettings>(serviceProvider =>
             {
                 return new XmlWriterSettings
                 {
-                    Encoding = config.CarteXmlEncoding,
-                    Indent = config.CarteXmlIndent,
-                    Async = config.CarteXmlAsync
+                    Encoding = config.CardXmlEncoding,
+                    Indent = config.CardXmlIndent,
+                    Async = config.CardXmlAsync
                 };
             })
-            .AddScoped<GsConverter>(sp =>
+            .AddSingleton<GhostScriptConverter>(serviceProvider =>
             {
-                return new GsConverter(
-                    sp.GetRequiredService<ProcessManager>(),
+                return new GhostScriptConverter(
+                    serviceProvider.GetRequiredService<ProcessManager>(),
                     config.GsPath,
                     config.GsArgs);
             })
-            .AddScoped<CodeMerger>()
-            .AddScoped<ContestValidator>()
-            .AddScoped<XsdSchemaReader>()
-            .AddScoped<XmlSchema>(sp =>
+            .AddSingleton<CodeMerger>()
+            .AddSingleton<ContestValidator>()
+            .AddSingleton<XsdSchemaReader>()
+            .AddSingleton<XmlSchema>(serviceProvider =>
             {
-                return sp.GetRequiredService<XsdSchemaReader>().Read(config.XsdEmbeddedResourceBallot);
+                return serviceProvider.GetRequiredService<XsdSchemaReader>().Read(config.XsdEmbeddedResourceBallot);
             })
-            .AddScoped<BallotQuestionFormatter>()
-            .AddScoped<Decryptor>()
-            .AddScoped<XmlResourceResolver>()
-            .AddScoped<XslTransformer>()
-            .AddScoped<FopRenderer>(sp =>
+            .AddSingleton<BallotQuestionFormatter>()
+            .AddSingleton<XmlResourceResolver>()
+            .AddSingleton<XslTransformer>()
+            .AddSingleton<FopRenderer>(serviceProvider =>
             {
                 return new FopRenderer(
-                    sp.GetRequiredService<ProcessManager>(),
+                    serviceProvider.GetRequiredService<ProcessManager>(),
                     config.FopPath,
                     config.FopXconf,
                     config.FopOpts,
                     config.JrePath);
             })
-            .AddScoped<AxCrypt>()
-            .AddScoped<FileZipper>()
-            .AddScoped<DebugSupervisor>()
-            .AddScoped<Supervisor.Supervisor>()
-            .AddScoped<ISupervisor>(sp =>
+            .AddSingleton<FileEncryptor>()
+            .AddSingleton<FileZipper>()
+            .AddSingleton<DebugSupervisor>()
+            .AddSingleton<StateSupervisor>()
+            .AddSingleton<IStateSupervisor>(serviceProvider =>
             {
-                ISupervisor supervisor = config.Debug
-                   ? sp.GetRequiredService<DebugSupervisor>()
-                   : sp.GetRequiredService<Supervisor.Supervisor>();
+                IStateSupervisor stateSupervisor = config.Debug
+                   ? serviceProvider.GetRequiredService<DebugSupervisor>()
+                   : serviceProvider.GetRequiredService<StateSupervisor>();
 
-                return supervisor;
+                return stateSupervisor;
             });
 
         switch (config.Canton)
         {
-            case Enums.CantonEnum.BaleVille:
-                AddBaleVille(services, config);
+            case Enums.Canton.BS:
+                AddBS(services, config);
                 break;
-            case Enums.CantonEnum.Grisons:
-                AddGrisons(services, config);
+            case Enums.Canton.GR:
+                AddGR(services, config);
                 break;
-            case Enums.CantonEnum.Poste:
-                AddPoste(services, config);
+            case Enums.Canton.SwissPost:
+                AddSwissPost(services, config);
                 break;
-            case Enums.CantonEnum.Thurgovie:
-                AddThurgovie(services, config);
+            case Enums.Canton.TG:
+                AddTG(services, config);
                 break;
         }
 
         return services;
     }
 
-    public static IServiceCollection AddBaleVille(this IServiceCollection services, IConfiguration config)
+    public static IServiceCollection AddBS(this IServiceCollection services, IConfiguration config)
     {
         return services
-            .AddScoped<NumerotationCertificat>(sp =>
+            .AddSingleton<VotingCardNumbering>(serviceProvider =>
             {
                 return null;
             })
-            .AddScoped<IContinuedBackPage>(sp =>
+            .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPageLineChecker(active: true);
+                return new ContinuedBackPage(active: true);
             })
-            .AddScoped<IImageMerger>(sp =>
+            .AddSingleton<IImageMerger>(serviceProvider =>
             {
                 return new ImageMergerStandard(config);
             })
-            .AddScoped<IDateTimeFormatter>(sp =>
+            .AddSingleton<IDateTimeFormatter>(serviceProvider =>
             {
                 return new DateTimeFormatter_dddd_dd_MMMM_yyyy_HH_mm_DE();
             })
-            .AddScoped<IVotationNumerotation>(sp =>
+            .AddSingleton<IVoteNumbering>(serviceProvider =>
             {
-                return new VotationNumerotationParDomaineDInfluence(active: false);
+                return new VoteNumberingByDomainOfInfluence(active: false);
             })
-            .AddScoped<ICandidateNameLengthChecker>(sp =>
+            .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
             {
-                return new CandidateNameLengthCheckerStandard(active: true, config.ElectionCandidatNomPrenomLongueurMax);
+                return new CandidateNameLengthCheckerStandard(active: true, config.ElectionCandidateSurnameFirstNameMaximumLength);
             })
-            .AddScoped<IIndicationDateFinUrneVoteElectroniqueFormater>(sp =>
+            .AddSingleton<IEvotingEndDateFormatter>(serviceProvider =>
             {
-                return new IndicationDateFinUrneVoteElectroniqueFormaterHeureFuseauHoraire(active: false);
+                return new EvotingEndDateFormatterSummerWinterTime(active: false);
             });
     }
 
-    public static IServiceCollection AddGrisons(this IServiceCollection services, IConfiguration config)
+    public static IServiceCollection AddGR(this IServiceCollection services, IConfiguration config)
     {
         return services
-            .AddScoped<NumerotationCertificat>(sp =>
+            .AddSingleton<VotingCardNumbering>(serviceProvider =>
             {
                 return null;
             })
-            .AddScoped<IContinuedBackPage>(sp =>
+            .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPageLineChecker(active: true);
+                return new ContinuedBackPage(active: true);
             })
-            .AddScoped<IImageMerger>(sp =>
+            .AddSingleton<IImageMerger>(serviceProvider =>
             {
                 return new ImageMergerStandard(config);
             })
-            .AddScoped<IDateTimeFormatter>(sp =>
+            .AddSingleton<IDateTimeFormatter>(serviceProvider =>
             {
                 return new DateTimeFormatter_dd_MM_yyyy_HH_mm();
             })
-            .AddScoped<IVotationNumerotation>(sp =>
+            .AddSingleton<IVoteNumbering>(serviceProvider =>
             {
-                return new VotationNumerotationParDomaineDInfluence(active: false);
+                return new VoteNumberingByDomainOfInfluence(active: false);
             })
-            .AddScoped<ICandidateNameLengthChecker>(sp =>
+            .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
             {
-                return new CandidateNameLengthCheckerStandard(active: true, config.ElectionCandidatNomPrenomLongueurMax);
+                return new CandidateNameLengthCheckerStandard(active: true, config.ElectionCandidateSurnameFirstNameMaximumLength);
             })
-            .AddScoped<IIndicationDateFinUrneVoteElectroniqueFormater>(sp =>
+            .AddSingleton<IEvotingEndDateFormatter>(serviceProvider =>
             {
-                return new IndicationDateFinUrneVoteElectroniqueFormaterHeureFuseauHoraire(active: true);
+                return new EvotingEndDateFormatterSummerWinterTime(active: true);
             });
     }
 
-    public static IServiceCollection AddPoste(this IServiceCollection services, IConfiguration config)
+    public static IServiceCollection AddSwissPost(this IServiceCollection services, IConfiguration config)
     {
         return services
-            .AddScoped<NumerotationCertificat>(sp =>
+            .AddSingleton<VotingCardNumbering>(serviceProvider =>
             {
                 return null;
             })
-            .AddScoped<IContinuedBackPage>(sp =>
+            .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPageLineChecker(active: false);
+                return new ContinuedBackPage(active: false);
             })
-            .AddScoped<IImageMerger>(sp =>
+            .AddSingleton<IImageMerger>(serviceProvider =>
             {
-                return new ImageMergerPoste(config);
+                return new ImageMergerSwissPost(config);
             })
-            .AddScoped<IDateTimeFormatter>(sp =>
+            .AddSingleton<IDateTimeFormatter>(serviceProvider =>
             {
                 return new DateTimeFormatterBlank();
             })
-            .AddScoped<IVotationNumerotation>(sp =>
+            .AddSingleton<IVoteNumbering>(serviceProvider =>
             {
-                return new VotationNumerotationParDomaineDInfluence(active: true);
+                return new VoteNumberingByDomainOfInfluence(active: true);
             })
-            .AddScoped<ICandidateNameLengthChecker>(sp =>
+            .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
             {
                 return new CandidateNameLengthCheckerStandard(active: false);
             })
-            .AddScoped<IIndicationDateFinUrneVoteElectroniqueFormater>(sp =>
+            .AddSingleton<IEvotingEndDateFormatter>(serviceProvider =>
             {
-                return new IndicationDateFinUrneVoteElectroniqueFormaterHeureFuseauHoraire(active: false);
+                return new EvotingEndDateFormatterSummerWinterTime(active: false);
             });
     }
 
-    public static IServiceCollection AddThurgovie(this IServiceCollection services, IConfiguration config)
+    public static IServiceCollection AddTG(this IServiceCollection services, IConfiguration config)
     {
         return services
-            .AddScoped<NumerotationCertificat>(sp =>
+            .AddSingleton<VotingCardNumbering>(serviceProvider =>
             {
                 return null;
             })
-            .AddScoped<IContinuedBackPage>(sp =>
+            .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPageLineChecker(active: false);
+                return new ContinuedBackPage(active: false);
             })
-            .AddScoped<IImageMerger>(sp =>
+            .AddSingleton<IImageMerger>(serviceProvider =>
             {
                 return new ImageMergerStandard(config);
             })
-            .AddScoped<IDateTimeFormatter>(sp =>
+            .AddSingleton<IDateTimeFormatter>(serviceProvider =>
             {
                 return new DateTimeFormatter_dddd_dd_MM_yyyy_HH_mm_MEZ_MESZ_DE();
             })
-            .AddScoped<IVotationNumerotation>(sp =>
+            .AddSingleton<IVoteNumbering>(serviceProvider =>
             {
-                return new VotationNumerotationParDomaineDInfluence(active: true);
+                return new VoteNumberingByDomainOfInfluence(active: true);
             })
-            .AddScoped<ICandidateNameLengthChecker>(sp =>
+            .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
             {
                 return new CandidateNameLengthCheckerStandard(active: false);
             })
-            .AddScoped<IIndicationDateFinUrneVoteElectroniqueFormater>(sp =>
+            .AddSingleton<IEvotingEndDateFormatter>(serviceProvider =>
             {
-                return new IndicationDateFinUrneVoteElectroniqueFormaterHeureFuseauHoraire(active: false);
+                return new EvotingEndDateFormatterSummerWinterTime(active: false);
             });
     }
 }

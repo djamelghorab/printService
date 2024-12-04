@@ -1,36 +1,37 @@
-﻿using Impression.Bo.CarteVote;
-using Impression.Bo.EvotingConfig.Register;
-using Impression.Generated.CommunesXml;
+﻿using Impression.Bo.EvotingConfig.Register;
+using Impression.Bo.VotingCard;
 using Impression.Generated.IndexRecordXml;
+using Impression.Generated.MunicipalitiesXml;
 
 namespace Impression.Business.IndexRecord;
 
 public class IndexRecordAbraxasMerger
 {
-    private readonly IndexRecordCommonMerger _commonMerger;
+    private readonly IndexRecordCommonMerger _indexRecordCommonMerger;
 
-    public IndexRecordAbraxasMerger(IndexRecordCommonMerger commonMerger)
+    public IndexRecordAbraxasMerger(IndexRecordCommonMerger indexRecordCommonMerger)
     {
-        _commonMerger = commonMerger;
+        _indexRecordCommonMerger = indexRecordCommonMerger;
     }
 
-    public void Merge(CarteVote carteVote,
+    public void Merge(
+        VotingCardLayout votingCard,
         IndexRecordAbraxas indexRecord,
-        Commune commune)
+        Municipality municipality)
     {
-        if (carteVote == null)
+        if (votingCard == null)
         {
             return;
         }
 
         if (indexRecord == null)
         {
-            carteVote.FirstPageIndexRecordAbraxas = string.Empty;
-            carteVote.RemainingPagesIndexRecordAbraxas = string.Empty;
+            votingCard.FirstPageIndexRecordAbraxas = string.Empty;
+            votingCard.RemainingPagesIndexRecordAbraxas = string.Empty;
             return;
         }
 
-        if (commune == null)
+        if (municipality == null)
         {
             return;
         }
@@ -41,33 +42,33 @@ public class IndexRecordAbraxasMerger
             Separator = indexRecord.Separator,
             CantonLabel = indexRecord.Canton.Label,
             CantonValue = indexRecord.Canton.Value,
-            DocIdValue = GetDocIdValue(indexRecord, carteVote),
+            DocIdValue = GetDocIdValue(indexRecord, votingCard),
             CustomerLabel = indexRecord.Customer.Label,
-            CustomerValue = carteVote.NoOfsCommune,
+            CustomerValue = votingCard.MunicipalityId,
             GrammageLabel = indexRecord.Grammage.Label,
             GrammageValue = indexRecord.Grammage.FirstPageValue,
             PrintingLabel = indexRecord.Printing.Label,
             PrintingValue = indexRecord.Printing.Value,
             IdLabel = indexRecord.Id.Label,
-            IdValue = carteVote.VoterIdentification,
+            IdValue = votingCard.VoterIdentification,
             PpLabel = indexRecord.PP.Label,
             TypeMailLabel = indexRecord.TypeMail.Label,
-            TypeMailValue = _commonMerger.GetTypeMailValue(indexRecord.TypeMail, carteVote),
-            SendingMailLabel = indexRecord.SendingMail.Label,
-            SendingMailValue = GetSendingMailValue(indexRecord, carteVote, commune),
-            WaybackMailLabel = indexRecord.WaybackMail.Label,
-            WaybackMailValue = GetWaybackMailValue(indexRecord, carteVote, commune),
+            TypeMailValue = _indexRecordCommonMerger.GetPriorityTypeMailValue(indexRecord.TypeMail, votingCard),
+            OutgoingMailLabel = indexRecord.SendingMail.Label,
+            OutgoingMailValue = GetOutgoingMailValue(indexRecord, municipality),
+            ReturnMailLabel = indexRecord.WaybackMail.Label,
+            ReturnMailValue = GetReturnMailValue(indexRecord, municipality),
             AnnexesLabel = indexRecord.Annexes.Label,
-            AnnexesValue = _commonMerger.GetAnnexesValue(indexRecord.Annexes, carteVote),
+            AnnexesValue = _indexRecordCommonMerger.GetAnnexesValue(indexRecord.Annexes, votingCard),
             AdditionalInformationLabel = indexRecord.AdditionalInformation.Label,
-            AdditionalInformationValue = carteVote.RefElecteurFribourg,
+            AdditionalInformationValue = votingCard.AdditionalInformationValue,
         };
 
         string firstPageIndexRecord = GetFirstPageIndexRecord(indexRecord, indexRecordStructure);
-        string remainingpagesIndexRecord = GetRemainingPageIndexRecord(indexRecord, indexRecordStructure);
+        string remainingPagesIndexRecord = GetRemainingPageIndexRecord(indexRecord, indexRecordStructure);
 
-        carteVote.FirstPageIndexRecordAbraxas = firstPageIndexRecord;
-        carteVote.RemainingPagesIndexRecordAbraxas = remainingpagesIndexRecord;
+        votingCard.FirstPageIndexRecordAbraxas = firstPageIndexRecord;
+        votingCard.RemainingPagesIndexRecordAbraxas = remainingPagesIndexRecord;
     }
 
     internal string GetFirstPageIndexRecord(IndexRecordAbraxas indexRecord,
@@ -75,10 +76,7 @@ public class IndexRecordAbraxasMerger
     {
         indexRecordStructure.GrammageValue = indexRecord.Grammage.FirstPageValue;
         indexRecordStructure.PpValue = indexRecord.PP.FirstPageValue;
-
-        string result = FormatIndexRecord(indexRecordStructure);
-
-        return result;
+        return FormatIndexRecord(indexRecordStructure);
     }
 
     internal string GetRemainingPageIndexRecord(IndexRecordAbraxas indexRecord,
@@ -86,20 +84,17 @@ public class IndexRecordAbraxasMerger
     {
         indexRecordStructure.GrammageValue = indexRecord.Grammage.RemainingPagesValue;
         indexRecordStructure.PpValue = indexRecord.PP.RemainingPagesValue;
-
-        string result = FormatIndexRecord(indexRecordStructure);
-
-        return result;
+        return FormatIndexRecord(indexRecordStructure);
     }
 
     internal string GetDocIdValue(IndexRecordAbraxas indexRecord,
-        CarteVote carteVote)
+        VotingCardLayout votingCard)
     {
-        if (carteVote.TypeElecteur == VoterType.SuisseResident)
+        if (votingCard.VoterType == VoterType.SwissResident)
         {
             return indexRecord.DocId.SWISSRESIDENT;
         }
-        else if (carteVote.TypeElecteur == VoterType.SuisseEtranger)
+        else if (votingCard.VoterType == VoterType.SwissAbroad)
         {
             return indexRecord.DocId.SWISSABROAD;
         }
@@ -109,32 +104,32 @@ public class IndexRecordAbraxasMerger
         }
     }
 
-    internal string GetSendingMailValue(IndexRecordAbraxas indexRecord,
-        CarteVote carteVote,
-        Commune commune)
+    internal string GetOutgoingMailValue(
+        IndexRecordAbraxas indexRecord,
+        Municipality municipality)
     {
-        string sendingMailValue = indexRecord.SendingMail.DefaultValue;
+        string outgoingMailValue = indexRecord.SendingMail.DefaultValue;
 
-        if (commune.IndexRecord != null && !string.IsNullOrEmpty(commune.IndexRecord.SendingMailValue))
+        if (municipality.IndexRecord != null && !string.IsNullOrEmpty(municipality.IndexRecord.SendingMailValue))
         {
-            return commune.IndexRecord.SendingMailValue;
+            return municipality.IndexRecord.SendingMailValue;
         }
 
-        return sendingMailValue;
+        return outgoingMailValue;
     }
 
-    internal string GetWaybackMailValue(IndexRecordAbraxas indexRecord,
-        CarteVote carteVote,
-        Commune commune)
+    internal string GetReturnMailValue(
+        IndexRecordAbraxas indexRecord,
+        Municipality municipality)
     {
-        string waybackMailValue = indexRecord.WaybackMail.DefaultValue;
+        string returnMailValue = indexRecord.WaybackMail.DefaultValue;
 
-        if (commune.IndexRecord != null && !string.IsNullOrEmpty(commune.IndexRecord.WaybackMailValue))
+        if (municipality.IndexRecord != null && !string.IsNullOrEmpty(municipality.IndexRecord.WaybackMailValue))
         {
-            return commune.IndexRecord.WaybackMailValue;
+            return municipality.IndexRecord.WaybackMailValue;
         }
 
-        return waybackMailValue;
+        return returnMailValue;
     }
 
     internal string FormatIndexRecord(IndexRecordAbraxasStructure indexRecordStructure)
@@ -165,8 +160,8 @@ public class IndexRecordAbraxasMerger
             indexRecordStructure.IdLabel, indexRecordStructure.IdValue,
             indexRecordStructure.PpLabel, indexRecordStructure.PpValue,
             indexRecordStructure.TypeMailLabel, indexRecordStructure.TypeMailValue,
-            indexRecordStructure.SendingMailLabel, indexRecordStructure.SendingMailValue,
-            indexRecordStructure.WaybackMailLabel, indexRecordStructure.WaybackMailValue,
+            indexRecordStructure.OutgoingMailLabel, indexRecordStructure.OutgoingMailValue,
+            indexRecordStructure.ReturnMailLabel, indexRecordStructure.ReturnMailValue,
             indexRecordStructure.AnnexesLabel, indexRecordStructure.AnnexesValue,
             indexRecordStructure.AdditionalInformationLabel, indexRecordStructure.AdditionalInformationValue);
 

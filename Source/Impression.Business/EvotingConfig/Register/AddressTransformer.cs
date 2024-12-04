@@ -1,5 +1,5 @@
 ﻿using Impression.Bo.EvotingConfig.Register;
-using Impression.Business.Configuration.Interfaces;
+using Impression.CantonConfiguration.Interfaces;
 using Impression.Enums;
 using Impression.Generated.EvotingConfig.V60;
 using System;
@@ -13,148 +13,148 @@ public class AddressTransformer
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(AddressTransformer));
 
-    private readonly IAdresseTransformerConfig _config;
+    private readonly IAddressTransformerConfig _config;
     private readonly ICsvCountryProvider _csvCountryProvider;
-    private readonly CsvPolitessesProvider _csvPolitessesProvider;
-    private readonly Regex _regexSupprimeMultiplesEspaces;
+    private readonly CsvCourtesyTitlesProvider _csvCourtesyTitlesProvider;
+    private readonly Regex _regexDeleteMultiplesSpaces;
 
     public AddressTransformer(
-        IAdresseTransformerConfig config,
+        IAddressTransformerConfig addressTransformerConfig,
         ICsvCountryProvider csvCountryProvider,
-        CsvPolitessesProvider csvPolitessesProvider)
+        CsvCourtesyTitlesProvider csvCourtesyTitlesProvider)
     {
-        _config = config;
+        _config = addressTransformerConfig;
         _csvCountryProvider = csvCountryProvider;
-        _csvPolitessesProvider = csvPolitessesProvider;
-        _regexSupprimeMultiplesEspaces = new Regex("[ ]{2,}", RegexOptions.Compiled);
+        _csvCourtesyTitlesProvider = csvCourtesyTitlesProvider;
+        _regexDeleteMultiplesSpaces = new Regex("[ ]{2,}", RegexOptions.Compiled, TimeSpan.FromSeconds(1));
     }
 
-    public VoterBo Transform(VoterBo electeur,
-        languageType languageOfCorrespondance,
+    public VoterBo Transform(VoterBo voter,
+        languageType languageOfCorrespondence,
         physicalAddressType address,
         string voterIdentification,
-        VoterType typeElecteur)
+        VoterType voterType)
     {
-        if (electeur == null)
+        if (voter == null)
         {
             return null;
         }
 
         if (address == null)
         {
-            return electeur;
+            return voter;
         }
 
-        electeur.FirstName = string.IsNullOrEmpty(address.firstName) ? string.Empty : address.firstName;
-        electeur.LastName = string.IsNullOrEmpty(address.lastName) ? string.Empty : address.lastName;
-        electeur.StreetHouseNumberDwellingNumber = Street(voterIdentification, typeElecteur, address);
-        electeur.PostOfficeBox = PostOfficeBox(address.postOfficeBoxText,
+        voter.FirstName = string.IsNullOrEmpty(address.firstName) ? string.Empty : address.firstName;
+        voter.LastName = string.IsNullOrEmpty(address.lastName) ? string.Empty : address.lastName;
+        voter.StreetHouseNumberDwellingNumber = Street(voterIdentification, voterType, address);
+        voter.PostOfficeBox = PostOfficeBox(address.postOfficeBoxText,
             address.postOfficeBoxNumberSpecified,
             address.postOfficeBoxNumber);
-        electeur.ZipCode = string.IsNullOrEmpty(address.zipCode) ? string.Empty : address.zipCode;
-        electeur.Town = string.IsNullOrEmpty(address.town) ? string.Empty : address.town;
-        electeur.Country = string.IsNullOrEmpty(address.country) ? string.Empty : address.country;
+        voter.ZipCode = string.IsNullOrEmpty(address.zipCode) ? string.Empty : address.zipCode;
+        voter.Town = string.IsNullOrEmpty(address.town) ? string.Empty : address.town;
+        voter.Country = string.IsNullOrEmpty(address.country) ? string.Empty : address.country;
 
-        electeur = ObtainAdresses(electeur, voterIdentification, languageOfCorrespondance, address, typeElecteur);
+        voter = ObtainAddresses(voter, voterIdentification, languageOfCorrespondence, address, voterType);
 
-        return electeur;
+        return voter;
     }
 
-    internal VoterBo ObtainAdresses(VoterBo electeur,
+    internal VoterBo ObtainAddresses(VoterBo voter,
         string voterIdentification,
-        languageType languageOfCorrespondance,
+        languageType languageOfCorrespondence,
         physicalAddressType physicalAddress,
-        VoterType typeElecteur)
+        VoterType voterType)
     {
-        string[] adresses = Array.Empty<string>();
+        string[] addresses = [];
 
         if (physicalAddress != null)
         {
-            adresses = GenerateAdresses(languageOfCorrespondance,
+            addresses = GenerateAddresses(languageOfCorrespondence,
                 physicalAddress,
                 voterIdentification,
-                typeElecteur);
+                voterType);
         }
 
-        if (adresses.Length < _config.AdresseNbLignesMinimum)
+        if (addresses.Length < _config.MinimumAddressLinesNumber)
         {
-            Logger.Warning(WarningEnum.AdresseGravityTransformerAdressesLessThanMinimum,
-            "voterIdentification : [{0}], minimum : {1}", voterIdentification, _config.AdresseNbLignesMinimum);
+            Logger.Warning(Warning.AddressDisTransformerAddressesLessThanMinimum,
+            "voterIdentification : [{0}], minimum : {1}", voterIdentification, _config.MinimumAddressLinesNumber);
         }
 
-        if (adresses.Length > _config.AdresseNbLignesMaximum)
+        if (addresses.Length > _config.MaximumAddressLinesNumber)
         {
-            Logger.Warning(WarningEnum.AdresseGravityTransformerAdressesMoreThanMaximum,
-            "voterIdentification : [{0}], maximum : {1}", voterIdentification, _config.AdresseNbLignesMaximum);
+            Logger.Warning(Warning.AddressDisTransformerAddressesMoreThanMaximum,
+            "voterIdentification : [{0}], maximum : {1}", voterIdentification, _config.MaximumAddressLinesNumber);
         }
 
-        adresses = adresses.Take(_config.AdresseNbLignesMaximum).ToArray();
+        addresses = addresses.Take(_config.MaximumAddressLinesNumber).ToArray();
 
-        electeur.Adresse1 = adresses.Any() ? adresses[0] : string.Empty;
-        electeur.Adresse2 = adresses.Length > 1 ? adresses[1] : string.Empty;
-        electeur.Adresse3 = adresses.Length > 2 ? adresses[2] : string.Empty;
-        electeur.Adresse4 = adresses.Length > 3 ? adresses[3] : string.Empty;
-        electeur.Adresse5 = adresses.Length > 4 ? adresses[4] : string.Empty;
-        electeur.Adresse6 = adresses.Length > 5 ? adresses[5] : string.Empty;
-        electeur.Adresse7 = adresses.Length > 6 ? adresses[6] : string.Empty;
+        voter.AddressSpace1 = addresses.Length != 0 ? addresses[0] : string.Empty;
+        voter.AddressSpace2 = addresses.Length > 1 ? addresses[1] : string.Empty;
+        voter.AddressSpace3 = addresses.Length > 2 ? addresses[2] : string.Empty;
+        voter.AddressSpace4 = addresses.Length > 3 ? addresses[3] : string.Empty;
+        voter.AddressSpace5 = addresses.Length > 4 ? addresses[4] : string.Empty;
+        voter.AddressSpace6 = addresses.Length > 5 ? addresses[5] : string.Empty;
+        voter.AddressSpace7 = addresses.Length > 6 ? addresses[6] : string.Empty;
 
-        return electeur;
+        return voter;
     }
 
-    internal string[] GenerateAdresses(languageType languageOfCorrespondance,
-        physicalAddressType address, string voterIdentification, VoterType typeElecteur)
+    internal string[] GenerateAddresses(languageType languageOfCorrespondance,
+        physicalAddressType address, string voterIdentification, VoterType voterType)
     {
-        var adresses = new List<string>();
+        var addresses = new List<string>();
 
         if (address == null)
         {
-            return adresses.ToArray();
+            return addresses.ToArray();
         }
 
-        string politesse = CourtesyTitle(voterIdentification, languageOfCorrespondance.ToString(), address.mrMrs, address.mrMrsSpecified);
+        string courtesyTitle = CourtesyTitle(voterIdentification, languageOfCorrespondance.ToString(), address.mrMrs, address.mrMrsSpecified);
         string title = Title(address.title);
 
         string name;
-        if (_config.AdresseMrMrsMemeLigneNomPrenom)
+        if (_config.AddressHasSameLineSirMmeLastNameFirstName)
         {
-            name = string.Format("{0} {1} {2} {3}", politesse, title, address.lastName, address.firstName).Trim();
+            name = string.Format("{0} {1} {2} {3}", courtesyTitle, title, address.lastName, address.firstName).Trim();
         }
         else
         {
-            adresses.Add(politesse);
+            addresses.Add(courtesyTitle);
             name = string.Format("{0} {1} {2}", title, address.lastName, address.firstName).Trim();
         }
 
-        name = _regexSupprimeMultiplesEspaces.Replace(name, " ");
-        adresses.Add(name);
-        adresses.AddRange(GetStringArray(address.belowNameLine));
+        name = _regexDeleteMultiplesSpaces.Replace(name, " ");
+        addresses.Add(name);
+        addresses.AddRange(GetStringArray(address.belowNameLine));
 
-        string street = Street(voterIdentification, typeElecteur, address);
-        adresses.Add(street);
-        adresses.AddRange(GetStringArray(address.belowStreetLine));
+        string street = Street(voterIdentification, voterType, address);
+        addresses.Add(street);
+        addresses.AddRange(GetStringArray(address.belowStreetLine));
 
         string postOfficeBox = PostOfficeBox(address.postOfficeBoxText,
             address.postOfficeBoxNumberSpecified,
             address.postOfficeBoxNumber);
 
-        adresses.Add(postOfficeBox);
+        addresses.Add(postOfficeBox);
 
-        adresses.AddRange(GetStringArray(address.belowPostOfficeBoxLine));
+        addresses.AddRange(GetStringArray(address.belowPostOfficeBoxLine));
 
-        string town = ZipTown(address);
-        adresses.Add(town);
-        adresses.AddRange(GetStringArray(address.belowTownLine));
+        string zipTown = ZipTown(address);
+        addresses.Add(zipTown);
+        addresses.AddRange(GetStringArray(address.belowTownLine));
 
-        string country = GetCountry(voterIdentification, address.country, typeElecteur);
-        adresses.Add(country);
-        adresses.AddRange(GetStringArray(address.belowCountryLine));
+        string country = GetCountry(voterIdentification, address.country, voterType);
+        addresses.Add(country);
+        addresses.AddRange(GetStringArray(address.belowCountryLine));
 
-        adresses = adresses.Where(s => !string.IsNullOrEmpty(s)).ToList();
+        addresses = addresses.Where(s => !string.IsNullOrEmpty(s)).ToList();
 
-        return adresses.ToArray();
+        return addresses.ToArray();
     }
 
-    internal string CourtesyTitle(string voterIdentification, string languageOfCorrespondance, mrMrsType mrMrsEnum, bool mrMrsSpecified)
+    internal string CourtesyTitle(string voterIdentification, string languageOfCorrespondence, mrMrsType mrMrsType, bool mrMrsSpecified)
     {
         string result = string.Empty;
 
@@ -164,7 +164,7 @@ public class AddressTransformer
         }
 
         string mrMrs = string.Empty;
-        switch (mrMrsEnum)
+        switch (mrMrsType)
         {
             case mrMrsType.Item1:
                 mrMrs = "1";
@@ -177,14 +177,14 @@ public class AddressTransformer
                 break;
         }
 
-        if (!_config.AdresseMrMrsPresent)
+        if (!_config.AddressHasSirMme)
         {
             return result;
         }
 
-        if (!_csvPolitessesProvider.TryByLanguageAndMrMrs(languageOfCorrespondance, mrMrs, out result))
+        if (!_csvCourtesyTitlesProvider.TryByLanguageAndMrMrs(languageOfCorrespondence, mrMrs, out result))
         {
-            Logger.Warning(WarningEnum.AdresseGravityTransformerCourtesyTitleNotFound,
+            Logger.Warning(Warning.AddressDisTransformerCourtesyTitleNotFound,
                 "Voter id : [{0}]",
                 voterIdentification);
         }
@@ -196,7 +196,7 @@ public class AddressTransformer
     {
         string result = string.Empty;
 
-        if (!_config.AdresseTitlePresent)
+        if (!_config.AddressHasTitle)
         {
             return result;
         }
@@ -224,13 +224,13 @@ public class AddressTransformer
         return result.ToArray();
     }
 
-    internal string Street(string voterIdentification, VoterType typeElecteur, physicalAddressType address)
+    internal string Street(string voterIdentification, VoterType voterType, physicalAddressType address)
     {
         string street;
 
         if (string.IsNullOrEmpty(address.street))
         {
-            Logger.Warning(WarningEnum.AdresseGravityTransformerStreetIsMissing,
+            Logger.Warning(Warning.AddressDisTransformerStreetIsMissing,
                 "Voter ID : [{0}]", voterIdentification);
         }
 
@@ -238,7 +238,7 @@ public class AddressTransformer
         bool streetAfterHouseNumber = false;
         string dwellingNumber = null;
 
-        if (typeElecteur != VoterType.SuisseResident)
+        if (voterType != VoterType.SwissResident)
         {
             streetAfterHouseNumber = StreetAfterHouseNumber(voterIdentification, address.country);
         }
@@ -289,46 +289,39 @@ public class AddressTransformer
         if (!string.IsNullOrEmpty(countryIso2)
             && _csvCountryProvider.TryByIso2(countryIso2, out var country))
         {
-            return country.NumberStreet;
+            return country.HasStreetAfterHouseNumber;
         }
         else
         {
-            Logger.Warning(WarningEnum.AdresseGravityTransformerUnableToUnderstandCodeCountryIso2,
-                "IdElecteur : [{0}]", voterIdentification);
+            Logger.Warning(Warning.AddressDisTransformerUnableToUnderstandCodeCountryIso2,
+                "voterIdentification : [{0}]", voterIdentification);
             return false;
         }
     }
 
-    internal string ZipTown(physicalAddressType adress)
+    internal string ZipTown(physicalAddressType address)
     {
-        string zipCode = adress.zipCode;
-        string town = adress.town;
-        var zipTownEnum = Bo.EvotingConfig.Register.ZipTown.SameLineZipTown;
+        string zipCode = address.zipCode;
+        string town = address.town;
+        bool townAfterZip = true;
 
-        if (_csvCountryProvider.TryByIso2(adress.country, out var country))
+        if (_csvCountryProvider.TryByIso2(address.country, out var country))
         {
-            zipTownEnum = country.ZipTown;
+            townAfterZip = country.HasTownAfterZip;
         }
 
-        string result;
-        switch (zipTownEnum)
-        {
-            case Bo.EvotingConfig.Register.ZipTown.SameLineTownZip:
-                result = string.Format("{0} {1}", town, zipCode).Trim();
-                break;
-            default:
-                result = string.Format("{0} {1}", zipCode, town).Trim();
-                break;
-        }
+        string result = townAfterZip ?
+            string.Format("{0} {1}", zipCode, town).Trim() :
+            string.Format("{0} {1}", town, zipCode).Trim();
 
         return result;
     }
 
-    internal string GetCountry(string voterIdentification, string country, VoterType typeElecteur)
+    internal string GetCountry(string voterIdentification, string country, VoterType voterType)
     {
         string countryName = string.Empty;
 
-        if (typeElecteur != VoterType.SuisseResident)
+        if (voterType != VoterType.SwissResident)
         {
             countryName = GetCountryName(voterIdentification, country);
         }
@@ -350,8 +343,8 @@ public class AddressTransformer
         }
         else
         {
-            Logger.Warning(WarningEnum.AdresseGravityTransformerUnableToUnderstandCodeCountryIso2,
-                "IdElecteur : [{0}]", voterIdentification);
+            Logger.Warning(Warning.AddressDisTransformerUnableToUnderstandCodeCountryIso2,
+                "voterIdentification : [{0}]", voterIdentification);
             return string.Empty;
         }
     }

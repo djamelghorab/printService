@@ -2,7 +2,9 @@
 
 namespace Impression.Business.EvotingConfig.OpeningHours;
 
+#pragma warning disable CA1707, S101
 public class DateTimeFormatter_dd_MM_yyyy_HH_mm : IDateTimeFormatter
+#pragma warning restore CA1707, S101
 {
     public string FormatDe(DateTime dateFrom, DateTime dateTo)
     {

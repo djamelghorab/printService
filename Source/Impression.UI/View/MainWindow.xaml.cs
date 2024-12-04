@@ -30,37 +30,37 @@ public partial class MainWindow : Window
         _viewMain.Stop();
     }
 
-    private void clickStart(object sender, RoutedEventArgs e)
+    private void ClickStart(object sender, RoutedEventArgs e)
     {
         _viewMain.Start();
     }
 
-    private void clickStop(object sender, RoutedEventArgs e)
+    private void ClickStop(object sender, RoutedEventArgs e)
     {
         _viewMain.Stop();
     }
 
-    private void clickClear(object sender, RoutedEventArgs e)
+    private void ClickClear(object sender, RoutedEventArgs e)
     {
         _viewMain.Clear();
     }
 
-    private void clickErrors(object sender, RoutedEventArgs e)
+    private void ClickErrors(object sender, RoutedEventArgs e)
     {
         _errorWindow.Show();
     }
 
-    private void mouseEnterStart(object sender, RoutedEventArgs e)
+    private void MouseEnterStart(object sender, RoutedEventArgs e)
     {
         _viewMain.MouseEnterStart();
     }
 
-    private void mouseEnterStop(object sender, RoutedEventArgs e)
+    private void MouseEnterStop(object sender, RoutedEventArgs e)
     {
         _viewMain.MouseEnterStop();
     }
 
-    private void mouseEnterClear(object sender, RoutedEventArgs e)
+    private void MouseEnterClear(object sender, RoutedEventArgs e)
     {
         _viewMain.MouseEnterClear();
     }

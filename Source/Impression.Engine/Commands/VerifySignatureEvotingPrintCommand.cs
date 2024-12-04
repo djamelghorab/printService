@@ -2,7 +2,6 @@
 using Impression.Business.Utils;
 using Impression.Engine.Data;
 using Impression.Enums;
-using System;
 using System.Threading;
 
 namespace Impression.Engine.Commands;
@@ -28,16 +27,21 @@ public class VerifySignatureEvotingPrintCommand : ICommand
         _evotingFilesDirectory = evotingFilesDirectory;
     }
 
-    public void Consume(ProduceData data, Action<ItemTypeEnum, ProduceData> produce, CancellationToken cancellationToken)
+    public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         string evotingPrintFile = _disFileFinder.FindEvotingPrint(_evotingFilesDirectory);
-        var produceData = new ProduceData(evotingPrintFile, evotingPrintFile);
-        Logger.Debug("EvotinPrint [file: {0}]", evotingPrintFile);
+        var outputData = new ProducedData(evotingPrintFile, evotingPrintFile);
+        Logger.Debug("EvotingPrint [file: {0}]", evotingPrintFile);
         Logger.Info("VerifySignature Verification enabled : [{0}]", _verificationEnabled);
 
         if (!_verificationEnabled)
         {
-            produce(ItemTypeEnum.EvotingPrintVerified, produceData);
+            producer.Produce<ReadInputEvotingPrintCommand>(outputData);
+            return;
+        }
+
+        if (cancellationToken.IsCancellationRequested)
+        {
             return;
         }
 
@@ -47,10 +51,10 @@ public class VerifySignatureEvotingPrintCommand : ICommand
 
         if (!verified)
         {
-            Logger.ErrorAndException(ErrorEnum.VerifySignatureEvotingPrintCommandConsumeVerifyFailed,
+            Logger.ErrorAndException(Error.VerifySignatureEvotingPrintCommandConsumeVerifyFailed,
                 "File : [{0}]", evotingPrintFile);
         }
 
-        produce(ItemTypeEnum.EvotingPrintVerified, produceData);
+        producer.Produce<ReadInputEvotingPrintCommand>(outputData);
     }
 }

@@ -7,72 +7,68 @@ namespace Impression.Business.EvotingPrint;
 
 public class CodeIndex
 {
-    private readonly Dictionary<string, VotingCardBo> _voterIndex = [];
-    private readonly Dictionary<string, CodeIdentifierBo> _optionIndex = [];
+    private readonly Dictionary<string, VotingCardCodeBo> _votingCardIndex = [];
+    private readonly Dictionary<string, CodeIdentifierBo> _codeIdentifierIndex = [];
 
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(CodeIndex));
 
-    public VotingCardBo Voter(string voterId)
+    public VotingCardCodeBo VotingCard(string voterIdentification)
     {
-        return _voterIndex[voterId];
+        return _votingCardIndex[voterIdentification];
     }
 
-    public bool ContainsVoter(string voterId)
+    public bool ContainsVotingCard(string voterId)
     {
-        return _voterIndex.ContainsKey(voterId);
+        return _votingCardIndex.ContainsKey(voterId);
     }
 
-    public string Option(VotingCardBo voter, string optionId)
+    public string GetCodeIdentifier(VotingCardCodeBo votingCard, string optionId)
     {
-        string key = string.Format("{0}_{1}", voter.VoterIdentification, optionId);
-        Ensure.IsTrue(_optionIndex.ContainsKey(key), ErrorEnum.CodeIndexIndexMismatch);
-        return _optionIndex[key].ChoiceReturnCode;
+        string key = string.Format("{0}_{1}", votingCard.VoterIdentification, optionId);
+        Ensure.IsTrue(_codeIdentifierIndex.ContainsKey(key), Error.CodeIndexIndexMismatch);
+        return _codeIdentifierIndex[key].ChoiceReturnCode;
     }
 
-    public bool ContainsOption(VotingCardBo voter, string optionId)
+    public bool ContainsCodeIdentifier(VotingCardCodeBo votingCard, string optionId)
     {
-        string key = string.Format("{0}_{1}", voter.VoterIdentification, optionId);
-        return _optionIndex.ContainsKey(key);
+        string key = string.Format("{0}_{1}", votingCard.VoterIdentification, optionId);
+        return _codeIdentifierIndex.ContainsKey(key);
     }
 
     public bool IsEmpty()
     {
-        return _voterIndex.Count <= 0 || _optionIndex.Count <= 0;
+        return _votingCardIndex.Count <= 0 || _codeIdentifierIndex.Count <= 0;
     }
 
     public void AddEvotingPrint(EvotingPrintBo evotingPrint)
     {
         foreach (var votingCard in evotingPrint.VotingCards)
         {
-            AddVoter(votingCard.VoterIdentification, votingCard);
+            AddVotingCard(votingCard.VoterIdentification, votingCard);
         }
 
         foreach (var votingCard in evotingPrint.VotingCards)
         {
             foreach (var option in votingCard.CodeIdentifiers)
             {
-                AddOption(votingCard, option);
+                AddCodeIdentifier(votingCard, option);
             }
         }
     }
 
-    public void AddVoter(string voterid, VotingCardBo voter)
+    public void AddVotingCard(string voterId, VotingCardCodeBo votingCard)
     {
-        if (_voterIndex.ContainsKey(voterid))
+        if (!_votingCardIndex.TryAdd(voterId, votingCard))
         {
-            Logger.Error(ErrorEnum.CodeIndexAddVoterIndexAlreadyExists, "Key : [{0}]", voterid);
-        }
-        else
-        {
-            _voterIndex.Add(voterid, voter);
+            Logger.Error(Error.CodeIndexAddVotingCardIndexAlreadyExists, "Key : [{0}]", voterId);
         }
     }
 
-    public void AddOption(VotingCardBo voter, CodeIdentifierBo o)
+    public void AddCodeIdentifier(VotingCardCodeBo votingCard, CodeIdentifierBo codeIdentifier)
     {
-        string key = string.Format("{0}_{1}", voter.VoterIdentification, o.Key);
+        string key = string.Format("{0}_{1}", votingCard.VoterIdentification, codeIdentifier.Key);
 
-        if (_optionIndex.ContainsKey(key))
+        if (_codeIdentifierIndex.TryGetValue(key, out var value))
         {
             /// il est possible d'avoir des codes à double dans le fichier de Print
             /// Nous désactivons cette erreur uniquement dans le cas où la clé 
@@ -95,17 +91,17 @@ public class CodeIndex
             /// 			<choiceCode>6039</choiceCode>
             /// 		</candidate>
 
-            var exists = _optionIndex[key];
-            if (exists.Key == o.Key
-                && exists.ChoiceReturnCode == o.ChoiceReturnCode)
+            var existingCodeIdentifier = value;
+            if (existingCodeIdentifier.Key == codeIdentifier.Key
+                && existingCodeIdentifier.ChoiceReturnCode == codeIdentifier.ChoiceReturnCode)
             {
                 return;
             }
-            Logger.Error(ErrorEnum.CodeIndexAddOptionIndexAlreadyExists, "Key : [{0}]", key);
+            Logger.Error(Error.CodeIndexAddCodeIdentifierIndexAlreadyExists, "Key : [{0}]", key);
         }
         else
         {
-            _optionIndex.Add(key, o);
+            _codeIdentifierIndex.Add(key, codeIdentifier);
         }
     }
 }

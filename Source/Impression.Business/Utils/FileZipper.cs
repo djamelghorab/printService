@@ -6,16 +6,16 @@ namespace Impression.Business.Utils;
 
 public class FileZipper
 {
-    public void Add(string zipfile, List<string> filesPath)
+    public void Add(string zipFile, List<string> filesPath)
     {
-        var zipinfo = new FileInfo(zipfile);
+        var zipInfo = new FileInfo(zipFile);
 
-        var mode = zipinfo.Exists ? ZipArchiveMode.Update : ZipArchiveMode.Create;
-        using var archive = ZipFile.Open(zipfile, mode);
+        var zipArchiveMode = zipInfo.Exists ? ZipArchiveMode.Update : ZipArchiveMode.Create;
+        using var zipArchive = ZipFile.Open(zipFile, zipArchiveMode);
         foreach (string filePath in filesPath)
         {
             var fileInfo = new FileInfo(filePath);
-            archive.CreateEntryFromFile(filePath, fileInfo.Name, CompressionLevel.Optimal);
+            zipArchive.CreateEntryFromFile(filePath, fileInfo.Name, CompressionLevel.Optimal);
         }
     }
 }

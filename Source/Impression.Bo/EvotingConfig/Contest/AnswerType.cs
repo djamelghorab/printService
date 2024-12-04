@@ -2,11 +2,11 @@
 {
     public enum AnswerType
     {
-        Oui,
-        Non,
-        Blanc,
+        Yes,
+        No,
+        Empty,
         Initiative,
-        Contreprojet,
+        CounterProposal,
         Unknown,
     }
 

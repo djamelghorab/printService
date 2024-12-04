@@ -1,42 +1,42 @@
 ﻿using Impression.Enums;
-using System;
+using Impression.Exceptions;
 
 namespace Impression.Contract;
 
 public static class Ensure
 {
-    public static void Fail(ErrorEnum errorCode)
+    public static void Fail(Error errorCode)
     {
-        throw new Exception(errorCode.ToString());
+        throw new EnsureException(errorCode.ToString());
     }
 
-    public static void IsNotNull(object notnull, ErrorEnum errorCode)
+    public static void IsNotNull(object checkedObject, Error errorCode)
     {
-        if (notnull == null)
+        if (checkedObject == null)
         {
             Fail(errorCode);
         }
     }
 
-    public static void IsNull(object shallBeNull, ErrorEnum errorCode)
+    public static void IsNull(object checkedObject, Error errorCode)
     {
-        if (shallBeNull != null)
+        if (checkedObject != null)
         {
             Fail(errorCode);
         }
     }
 
-    public static void IsNotNullOrEmpty(string notnull, ErrorEnum errorCode)
+    public static void IsNotNullNorEmpty(string checkedString, Error errorCode)
     {
-        if (string.IsNullOrEmpty(notnull))
+        if (string.IsNullOrEmpty(checkedString))
         {
             Fail(errorCode);
         }
     }
 
-    public static void IsTrue(bool shouldBeTrue, ErrorEnum errorCode)
+    public static void IsTrue(bool checkedBool, Error errorCode)
     {
-        if (!shouldBeTrue)
+        if (!checkedBool)
         {
             Fail(errorCode);
         }

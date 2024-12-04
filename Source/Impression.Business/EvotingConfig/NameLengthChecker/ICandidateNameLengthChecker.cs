@@ -2,5 +2,5 @@
 
 public interface ICandidateNameLengthChecker
 {
-    bool IsCandidateNameLong(string candidateId, string nomprenom);
+    bool IsCandidateNameTooLong(string candidateId, string familyNameCallName);
 }

@@ -9,21 +9,21 @@ public class EvotingPrintReader
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(EvotingPrintReader));
 
-    public votingCardList Read(string filename)
+    public votingCardList Read(string fileName)
     {
-        Logger.Debug("Read [Filename: {0}]", filename);
+        Logger.Debug("Read [fileName: {0}]", fileName);
 
-        if (filename == null || !File.Exists(filename))
+        if (fileName == null || !File.Exists(fileName))
         {
-            Logger.Error(ErrorEnum.EvotingPrintReaderFileNotFound, "Read [Filename: {0}]", filename);
+            Logger.Error(Error.EvotingPrintReaderFileNotFound, "Read [FileName: {0}]", fileName);
             return null;
         }
 
-        var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read, FileShare.Read);
+        var fileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read);
 
         using (fileStream)
         {
-            return Read(fileStream, filename);
+            return Read(fileStream, fileName);
         }
     }
 
@@ -31,8 +31,8 @@ public class EvotingPrintReader
     {
         Logger.Debug("Read [byte[]: {0}]", content.Length);
 
-        using var mem = new MemoryStream(content);
-        return Read(mem, "InMemory.xml");
+        using var memoryStream = new MemoryStream(content);
+        return Read(memoryStream, "InMemory.xml");
     }
 
     public votingCardList Read(Stream stream, string streamName)
@@ -40,8 +40,8 @@ public class EvotingPrintReader
         Logger.Debug("Read [stream : {0}]", stream.GetType().ToString());
         Logger.Debug("Read [streamName : {0}]", streamName);
 
-        using var file = new StreamReader(stream);
-        var reader = new XmlSerializer(typeof(votingCardList));
-        return (votingCardList)reader.Deserialize(file);
+        using var streamReader = new StreamReader(stream);
+        var xmlSerializer = new XmlSerializer(typeof(votingCardList));
+        return (votingCardList)xmlSerializer.Deserialize(streamReader);
     }
 }
