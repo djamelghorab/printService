@@ -61,8 +61,8 @@
                         Grid.Column="1" Grid.Row="0"
                         Style="{StaticResource MyRubanButton}"
         			    Content="&#xf144;"
-                        Click="clickStart"
-                        MouseEnter="mouseEnterStart"
+                        Click="ClickStart"
+                        MouseEnter="MouseEnterStart"
                         Visibility="{Binding StartButtonVisibility}" />
 
                 <!-- BUTTON STOP -->
@@ -70,8 +70,8 @@
                         Grid.Column="1" Grid.Row="0"
                         Style="{StaticResource MyRubanButton}"
         			    Content="&#xf28d;"
-                        Click="clickStop"
-                        MouseEnter="mouseEnterStop"
+                        Click="ClickStop"
+                        MouseEnter="MouseEnterStop"
                         Visibility="{Binding StopButtonVisibility}"/>
 
                 <!-- BUTTON CLEAR -->
@@ -79,8 +79,8 @@
                         Grid.Column="3" Grid.Row="0"
                         Style="{StaticResource MyRubanButton}"
         			    Content="&#xF28B;"
-                        Click="clickClear"
-                        MouseEnter="mouseEnterClear"
+                        Click="ClickClear"
+                        MouseEnter="MouseEnterClear"
                         Visibility="{Binding ClearButtonVisibility}" />
 
                 <!-- LABEL BUTTON DESCRIPTION -->

@@ -1,8 +1,9 @@
 ﻿using Impression.Bo.EvotingConfig.Contest;
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.Report;
-using Impression.Business.Configuration.Interfaces;
 using Impression.Business.Utils.Ext;
+using Impression.CantonConfiguration.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -13,109 +14,113 @@ public class ReportMerger
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ReportMerger));
 
     private const string TestFileNamingConvention = "test_control";
-    private readonly IReportMergerConfig _config;
+    private readonly IReportMergerConfig _reportMergerConfig;
     private readonly bool _isDebug;
 
-    public ReportMerger(IReportMergerConfig config, bool isDebug)
+    public ReportMerger(IReportMergerConfig reportMergerConfig, bool isDebug)
     {
-        _config = config;
+        _reportMergerConfig = reportMergerConfig;
         _isDebug = isDebug;
     }
 
-    public void Merge(Bo.Report.Report report)
+    public void Merge(ReportLayout report)
     {
-        Logger.Debug("Merge [Report with config : {0}]", _config.ReportTitre);
+        Logger.Debug("Merge [Report with config : {0}]", _reportMergerConfig.ReportTitle);
 
         report.DeliveryNote.Debug = _isDebug;
         report.PrintedCardList.Debug = _isDebug;
 
-        report.DeliveryNote.LogoPath = _config.ReportLogo.FopPath();
-        report.DeliveryNote.Entete = _config.ReportEntete;
-        report.DeliveryNote.Titre = _config.ReportTitre;
-        report.DeliveryNote.SousTitre = _config.ReportSousTitre;
-        report.DeliveryNote.BulletinVoteDu = _config.ReportBulletinVoteDu;
-        report.DeliveryNote.Description = _config.ReportDescription;
-        report.DeliveryNote.Complement = _config.ReportComplement;
-        report.DeliveryNote.TotalTestElectorsLabel = _config.ReportTotalTestElectors;
-        report.DeliveryNote.TotalProductionElectorsLabel = _config.ReportTotalProductionElectors;
-        report.DeliveryNote.TotalElectorsLabel = _config.ReportTotalElectors;
-        report.DeliveryNote.Livraison = _config.ReportLivraison;
-        report.DeliveryNote.Signature = _config.ReportSignature;
-        report.DeliveryNote.Processus = _config.ReportProcessus;
-        report.DeliveryNote.Nom = _config.ReportNom;
-        report.DeliveryNote.DateSignature = _config.ReportDateSignature;
-        report.DeliveryNote.CentreDImpression = _config.ReportCentreDImpression;
-        report.PrintedCardList.EnteteListe = _config.ReportEnteteListe;
-        report.PrintedCardList.SuisseDeLEtranger = _config.ReportSuisseDeLEtranger;
-        report.PrintedCardList.Page = _config.ReportPage;
-        report.PrintedCardList.PageSur = _config.ReportPageSur;
-        report.PrintedCardList.ColonneRefElecteur = _config.ReportColonneRefElecteur;
-        report.PrintedCardList.ColonneElecteur = _config.ReportColonneElecteur;
+        report.DeliveryNote.LogoPath = _reportMergerConfig.ReportLogo.FopPath();
+        report.DeliveryNote.Header = _reportMergerConfig.ReportHeader;
+        report.DeliveryNote.Title = _reportMergerConfig.ReportTitle;
+        report.DeliveryNote.SubTitle = _reportMergerConfig.ReportSubTitle;
+        report.DeliveryNote.BallotStartText = _reportMergerConfig.ReportBallotStartText;
+        report.DeliveryNote.Description = _reportMergerConfig.ReportDescription;
+        report.DeliveryNote.Complement = _reportMergerConfig.ReportComplement;
+        report.DeliveryNote.TotalTestElectorsLabel = _reportMergerConfig.ReportTotalTestElectors;
+        report.DeliveryNote.TotalProductionElectorsLabel = _reportMergerConfig.ReportTotalProductionElectors;
+        report.DeliveryNote.TotalElectorsLabel = _reportMergerConfig.ReportTotalElectors;
+        report.DeliveryNote.DeliveredGroups = _reportMergerConfig.ReportDeliveredGroups;
+        report.DeliveryNote.Signature = _reportMergerConfig.ReportSignature;
+        report.DeliveryNote.Process = _reportMergerConfig.ReportProcess;
+        report.DeliveryNote.Name = _reportMergerConfig.ReportName;
+        report.DeliveryNote.DateSignature = _reportMergerConfig.ReportDateSignature;
+        report.DeliveryNote.PrintingCenter = _reportMergerConfig.ReportPrintingCenter;
+        report.PrintedCardList.ListHeaderLabel = _reportMergerConfig.ReportHeaderList;
+        report.PrintedCardList.SwissAbroadLabel = _reportMergerConfig.ReportSwissAbroad;
+        report.PrintedCardList.PageLabel = _reportMergerConfig.ReportPageLocalized;
+        report.PrintedCardList.OfLabel = _reportMergerConfig.ReportOfLocalized;
+        report.PrintedCardList.IdentifierNumberLabel = _reportMergerConfig.ReportVoterIdentificationColumn;
+        report.PrintedCardList.ElectorLabel = _reportMergerConfig.ReportElectorColumn;
     }
 
-    public void Merge(Bo.Report.Report report, ContestBo scrutin)
+    public void Merge(ReportLayout report, ContestBo contest)
     {
-        Logger.Debug("Merge [Report with ballot : {0}]", _config.ReportTitre);
+        Logger.Debug("Merge [Report with ballot : {0}]", _reportMergerConfig.ReportTitle);
 
-        report.DeliveryNote.DateBulletinVote = scrutin.Date;
-        report.DeliveryNote.BulletinVoteDu = string.Format(report.DeliveryNote.BulletinVoteDu, report.DeliveryNote.DateBulletinVote);
+        report.DeliveryNote.BallotStartDateText = contest.Date.ToString("dd.MM.yyyy");
+        report.DeliveryNote.BallotStartText = string.Format(report.DeliveryNote.BallotStartText, report.DeliveryNote.BallotStartDateText);
     }
 
-    public void Merge(Bo.Report.Report report, IEnumerable<VoterBo> electeurs)
+    public void Merge(ReportLayout report, IEnumerable<VoterBo> voters)
     {
-        Logger.Debug("Merge [Report with voters : {0}]", _config.ReportTitre);
+        Logger.Debug("Merge [Report with voters : {0}]", _reportMergerConfig.ReportTitle);
 
-        UpdateDateListeElectorale(report, electeurs);
+        UpdateFileDate(report, voters);
         UpdateComplement(report);
 
-        foreach (var electeur in electeurs)
+        foreach (var voter in voters)
         {
-            AddElecteur(report, electeur);
-
-            UpdateGroupe(report, electeur);
+            AddVoter(report, voter);
+            UpdateGroup(report, voter);
         }
 
         UpdateDescription(report);
     }
 
-    private void UpdateDateListeElectorale(Bo.Report.Report report, IEnumerable<VoterBo> electeurs)
+    private void UpdateFileDate(ReportLayout report, IEnumerable<VoterBo> voters)
     {
-        if (report.DeliveryNote.DateListeElectorale != "")
+        if (report.DeliveryNote.FileDate != "")
         {
             return;
         }
 
-        if (!electeurs.Any())
+        if (!voters.Any())
         {
             return;
         }
 
-        report.DeliveryNote.DateListeElectorale = electeurs.First().Metadata.VO11DateScrutin;
+        report.DeliveryNote.FileDate = voters.First().Metadata.HeaderFileDate;
     }
 
-    private void UpdateComplement(Bo.Report.Report report)
+    private void UpdateComplement(ReportLayout report)
     {
-        report.DeliveryNote.Complement = string.Format(report.DeliveryNote.Complement, report.DeliveryNote.DateListeElectorale);
+        report.DeliveryNote.Complement = string.Format(report.DeliveryNote.Complement, report.DeliveryNote.FileDate);
     }
 
-    private void UpdateDescription(Bo.Report.Report report)
+    private void UpdateDescription(ReportLayout report)
     {
         report.DeliveryNote.Description = string.Format(report.DeliveryNote.Description, report.DeliveryNote.TotalElectors);
     }
 
-    private void AddElecteur(Bo.Report.Report report, VoterBo electeur)
+    private void AddVoter(ReportLayout report, VoterBo voter)
     {
-        var electorReport = CreateElecteur(electeur);
-        report.PrintedCardList.Electeurs.Add(electorReport);
-        IncrementCounters(report, electeur);
+        var electorReport = CreateElector(voter);
+        report.PrintedCardList.Electors.Add(electorReport);
+        IncrementCounters(report, voter);
     }
 
-    private void IncrementCounters(Bo.Report.Report report, VoterBo electeur)
+    private void IncrementCounters(ReportLayout report, VoterBo voter)
     {
-        var inputFileName = electeur?.Metadata?.FI10NomFichier;
+        string inputFileName = voter?.Metadata?.EvotingConfigFileName;
+
+        if (inputFileName == null)
+        {
+            return;
+        }
 
         // DIS files containing test_control are test files
-        if (inputFileName.ToLowerInvariant().Contains(TestFileNamingConvention))
+        if (inputFileName.Contains(TestFileNamingConvention, StringComparison.InvariantCultureIgnoreCase))
         {
             report.DeliveryNote.TotalTestElectors += 1;
         }
@@ -127,65 +132,61 @@ public class ReportMerger
         report.DeliveryNote.TotalElectors += 1;
     }
 
-    private void UpdateGroupe(Bo.Report.Report report, VoterBo electeur)
+    private void UpdateGroup(ReportLayout report, VoterBo voter)
     {
-        var meta = electeur.Metadata;
+        var metadata = voter.Metadata;
 
-        string nomFichier = meta.FI10NomFichier;
+        string fileName = metadata.EvotingConfigFileName;
 
-        if (!UpdateIfGroupeExists(report, nomFichier))
+        if (!UpdateIfGroupExists(report, fileName))
         {
-            AddGroupe(report, nomFichier);
+            AddGroupe(report, fileName);
         }
     }
 
-    private void AddGroupe(Bo.Report.Report report, string nomFichier)
+    private void AddGroupe(ReportLayout report, string fileName)
     {
-        var groupe = CreateGroupe(nomFichier);
+        var group = CreateGroup(fileName);
 
-        if (report.DeliveryNote.Groupes == null)
+        if (report.DeliveryNote.Groups == null)
         {
-            report.DeliveryNote.Groupes = new List<Groupe>();
+            report.DeliveryNote.Groups = [];
         }
 
-        report.DeliveryNote.Groupes.Add(groupe);
+        report.DeliveryNote.Groups.Add(group);
     }
 
-    private Electeur CreateElecteur(VoterBo electeur)
+    private Elector CreateElector(VoterBo voter)
     {
-        var electorReport = new Electeur
+        return new Elector
         {
-            Reference = electeur.RefElecteur,
-            NomPrenom = electeur.ReportNomPrenom,
-            Adresse2 = electeur.Adresse2,
-            Adresse3 = electeur.Adresse3,
-            Adresse4 = electeur.Adresse4,
-            Adresse5 = electeur.Adresse5,
-            Adresse6 = electeur.Adresse6,
-            Adresse7 = electeur.Adresse7
+            VoterIdentification = voter.VoterIdentification,
+            LastNameFirstName = voter.ReportLastNameFirstName,
+            AddressSpace2 = voter.AddressSpace2,
+            AddressSpace3 = voter.AddressSpace3,
+            AddressSpace4 = voter.AddressSpace4,
+            AddressSpace5 = voter.AddressSpace5,
+            AddressSpace6 = voter.AddressSpace6,
+            AddressSpace7 = voter.AddressSpace7
         };
-
-        return electorReport;
     }
 
-    private Groupe CreateGroupe(string nomFichier)
+    private Group CreateGroup(string fileName)
     {
-        var groupe = new Groupe
+        return new Group
         {
-            NomFichier = nomFichier,
-            NbElecteurs = 1,
+            EvotingConfigFileName = fileName,
+            NumberOfElectors = 1,
         };
-
-        return groupe;
     }
 
-    private bool UpdateIfGroupeExists(Bo.Report.Report report, string nomFichier)
+    private bool UpdateIfGroupExists(ReportLayout report, string fileName)
     {
-        foreach (var groupe in report.DeliveryNote.Groupes)
+        foreach (var group in report.DeliveryNote.Groups)
         {
-            if (nomFichier == groupe.NomFichier)
+            if (fileName == group.EvotingConfigFileName)
             {
-                groupe.NbElecteurs += 1;
+                group.NumberOfElectors += 1;
                 return true;
             }
         }

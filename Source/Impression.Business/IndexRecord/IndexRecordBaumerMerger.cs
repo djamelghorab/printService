@@ -1,58 +1,62 @@
-﻿using Impression.Bo.CarteVote;
+﻿using Impression.Bo.VotingCard;
 using Impression.Generated.IndexRecordXml;
 
 namespace Impression.Business.IndexRecord;
 
 public partial class IndexRecordBaumerMerger
 {
-    private readonly IndexRecordCommonMerger _commonMerger;
+    private readonly IndexRecordCommonMerger _indexRecordCommonMerger;
 
-    public IndexRecordBaumerMerger(IndexRecordCommonMerger commonMerger)
+    public IndexRecordBaumerMerger(IndexRecordCommonMerger indexRecordCommonMerger)
     {
-        _commonMerger = commonMerger;
+        _indexRecordCommonMerger = indexRecordCommonMerger;
     }
 
-    public void Merge(CarteVote carteVote,
+    public void Merge(
+        VotingCardLayout votingCard,
         IndexRecordBaumer indexRecord)
     {
-        if (carteVote == null)
+        if (votingCard == null)
         {
             return;
         }
 
-        carteVote.FirstPageIndexRecordBaumer = string.Empty;
-        carteVote.RemainingPagesIndexRecordBaumer = string.Empty;
+        votingCard.FirstPageIndexRecordBaumer = string.Empty;
+        votingCard.RemainingPagesIndexRecordBaumer = string.Empty;
 
         if (indexRecord == null)
         {
             return;
         }
 
-        carteVote.FirstPageIndexRecordBaumer = GetFirstPageIndexRecord(carteVote, indexRecord);
-        carteVote.RemainingPagesIndexRecordBaumer = GetRemainingPageIndexRecord(carteVote, indexRecord);
+        votingCard.FirstPageIndexRecordBaumer = GetFirstPageIndexRecord(votingCard, indexRecord);
+        votingCard.RemainingPagesIndexRecordBaumer = GetRemainingPageIndexRecord(votingCard, indexRecord);
     }
 
-    internal string GetFirstPageIndexRecord(CarteVote carteVote,
+    internal string GetFirstPageIndexRecord(
+        VotingCardLayout votingCard,
         IndexRecordBaumer indexRecord)
     {
-        return GetIndexRecord(carteVote,
+        return GetIndexRecord(votingCard,
             indexRecord,
             indexRecord.Grammage.FirstPageValue);
     }
 
-    internal string GetRemainingPageIndexRecord(CarteVote carteVote,
+    internal string GetRemainingPageIndexRecord(
+        VotingCardLayout votingCard,
         IndexRecordBaumer indexRecord)
     {
-        return GetIndexRecord(carteVote,
+        return GetIndexRecord(votingCard,
             indexRecord,
             indexRecord.Grammage.RemainingPagesValue);
     }
 
-    internal string GetIndexRecord(CarteVote carteVote,
+    internal string GetIndexRecord(
+        VotingCardLayout votingCard,
         IndexRecordBaumer indexRecord,
         string grammage)
     {
-        var structureBase = IndexRecordStructureBase(carteVote,
+        var structureBase = IndexRecordStructureBase(votingCard,
             indexRecord);
 
         structureBase.Grammage = grammage;
@@ -61,7 +65,8 @@ public partial class IndexRecordBaumerMerger
         return result;
     }
 
-    internal IndexRecordBaumerStructure IndexRecordStructureBase(CarteVote carteVote,
+    internal IndexRecordBaumerStructure IndexRecordStructureBase(
+        VotingCardLayout votingCard,
         IndexRecordBaumer indexRecord)
     {
         var indexRecordStructure = new IndexRecordBaumerStructure
@@ -69,18 +74,18 @@ public partial class IndexRecordBaumerMerger
             Header = indexRecord.Header,
             Separator = indexRecord.Separator,
             PrintingIsDuplex = GetPrintingIsDuplex(indexRecord.PrintingIsDuplex),
-            VoterIdentification = carteVote.VoterIdentification,
+            VoterIdentification = votingCard.VoterIdentification,
             Grammage = string.Empty,
-            TypeMail = _commonMerger.GetTypeMailValue(indexRecord.TypeMail, carteVote),
-            FirstName = carteVote.FirstName,
-            LastName = carteVote.LastName,
-            PostOfficeBox = carteVote.PostOfficeBox,
-            StreetHouseNumberDwellingNumber = carteVote.StreetHouseNumberDwellingNumber,
-            Country = carteVote.Country,
-            ZipCode = carteVote.ZipCode,
-            Town = carteVote.Town,
-            Annexes = _commonMerger.GetAnnexesValue(indexRecord.Annexes, carteVote),
-            VotingCardId = carteVote.VotingCardId,
+            TypeMail = _indexRecordCommonMerger.GetPriorityTypeMailValue(indexRecord.TypeMail, votingCard),
+            FirstName = votingCard.FirstName,
+            LastName = votingCard.LastName,
+            PostOfficeBox = votingCard.PostOfficeBox,
+            StreetHouseNumberDwellingNumber = votingCard.StreetHouseNumberDwellingNumber,
+            Country = votingCard.Country,
+            ZipCode = votingCard.ZipCode,
+            Town = votingCard.Town,
+            Annexes = _indexRecordCommonMerger.GetAnnexesValue(indexRecord.Annexes, votingCard),
+            VotingCardId = votingCard.VotingCardId,
             Footer = indexRecord.Footer,
         };
 
@@ -92,33 +97,33 @@ public partial class IndexRecordBaumerMerger
         return printingIsDuplex.ToString();
     }
 
-    internal string FormatIndexRecord(IndexRecordBaumerStructure ir)
+    internal string FormatIndexRecord(IndexRecordBaumerStructure indexRecordStructure)
     {
         string result = string.Empty;
 
-        if (ir == null)
+        if (indexRecordStructure == null)
         {
             return result;
         }
 
-        result += $"{ir.Header}{ir.Separator}";
-        result += $"{ir.PrintingIsDuplex}{ir.Separator}";
-        result += $"{ir.VoterIdentification}{ir.Separator}{ir.Separator}";
+        result += $"{indexRecordStructure.Header}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.PrintingIsDuplex}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.VoterIdentification}{indexRecordStructure.Separator}{indexRecordStructure.Separator}";
         //Deux séparateur à la suite car OUTPUT_RUN_ID ne doit pas être affiché
         //Se référer à la spécification si besoins
-        result += $"{ir.Grammage}{ir.Separator}";
-        result += $"{ir.TypeMail}{ir.Separator}";
-        result += $"{ir.FirstName}{ir.Separator}";
-        result += $"{ir.LastName}{ir.Separator}";
-        result += $"{ir.PostOfficeBox}{ir.Separator}";
-        result += $"{ir.StreetHouseNumberDwellingNumber}{ir.Separator}";
-        result += $"{ir.Country}{ir.Separator}";
-        result += $"{ir.ZipCode}{ir.Separator}";
-        result += $"{ir.Town}{ir.Separator}{ir.Separator}{ir.Separator}";
+        result += $"{indexRecordStructure.Grammage}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.TypeMail}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.FirstName}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.LastName}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.PostOfficeBox}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.StreetHouseNumberDwellingNumber}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.Country}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.ZipCode}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.Town}{indexRecordStructure.Separator}{indexRecordStructure.Separator}{indexRecordStructure.Separator}";
         //Trois séparateurs à la suite (car POST_ITEM_ID et BTR_PERSID ne doivent pas être affichés)
-        result += $"{ir.Annexes}{ir.Separator}";
-        result += $"{ir.VotingCardId}{ir.Separator}";
-        result += $"{ir.Footer}";
+        result += $"{indexRecordStructure.Annexes}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.VotingCardId}{indexRecordStructure.Separator}";
+        result += $"{indexRecordStructure.Footer}";
 
         return result;
     }

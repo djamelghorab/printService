@@ -14,174 +14,184 @@ public class VotesTransformer
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VotesTransformer));
 
-    private readonly ReponsesProvider _reponses;
-    private readonly CantonEnum _canton;
+    private readonly AnswersProvider _answersProvider;
+    private readonly Canton _canton;
 
-    public VotesTransformer(ReponsesProvider reponses, CantonEnum canton)
+    public VotesTransformer(AnswersProvider answersProvider, Canton canton)
     {
-        _reponses = reponses;
+        _answersProvider = answersProvider;
         _canton = canton;
     }
 
-    public VoteBo[] Transform(string contestIdentification, voteInformationType[] votesInformation)
+    public QuestionBo[] Transform(
+        string contestIdentification,
+        voteInformationType[] voteInformationTypes)
     {
-        if (votesInformation == null)
+        if (voteInformationTypes == null)
         {
-            return null;
+            return [];
         }
 
-        var objets = new List<VoteBo>();
+        var questions = new List<QuestionBo>();
 
-        foreach (var voteInformation in votesInformation)
+        foreach (var voteInformationType in voteInformationTypes)
         {
-            var result = Objets(contestIdentification, voteInformation);
+            var result = Questions(contestIdentification, voteInformationType);
             if (result != null)
             {
-                objets.AddRange(result);
+                questions.AddRange(result);
             }
         }
 
-        return objets.ToArray();
+        return questions.ToArray();
     }
 
-    private VoteBo[] Objets(string contestIdentification, voteInformationType voteInformation)
+    private QuestionBo[] Questions(
+        string contestIdentification,
+        voteInformationType voteInformationType)
     {
-        var objets = new List<VoteBo>();
+        var questions = new List<QuestionBo>();
 
-        var vote = voteInformation.vote;
-        string voteidentification = vote.voteIdentification;
+        var vote = voteInformationType.vote;
+        string voteIdentification = vote.voteIdentification;
 
         var voteDescription = VoteDescription(vote.voteDescription);
 
         foreach (var ballot in vote.ballot)
         {
-            var result = Ballot(
+            var question = Ballot(
                 contestIdentification,
-                voteidentification,
+                voteIdentification,
                 ballot,
                 vote.domainOfInfluence,
                 voteDescription);
-            objets.AddRange(result);
+            questions.AddRange(question);
         }
 
-        return objets.ToArray();
+        return questions.ToArray();
     }
 
-    private VoteBo[] Ballot(
+    private QuestionBo[] Ballot(
         string contestIdentification,
-        string voteidentification,
+        string voteIdentification,
         ballotType ballot,
-        string domaineofinfluence,
-        LabelLanguageValueBo[] voteDescription)
+        string domainOfInfluence,
+        LabelLanguageValueBo[] voteDescriptionArray)
     {
         if (!int.TryParse(ballot.ballotPosition, out int ballotPosition))
         {
             Logger.Error(
-                ErrorEnum.VotationGravityTransformerObjetsBallotPositionInvalid,
+                Error.VotesTransformerObjectsBallotPositionInvalid,
                 "Fail to parse ballot id : [{0}]",
                 ballot.ballotIdentification);
         }
 
-        var objets = new List<VoteBo>();
+        var questions = new List<QuestionBo>();
 
         if (ballot.Item.GetType().Equals(typeof(standardBallotType)))
         {
-            var result = StandardBallot(
+            var standardQuestion = StandardBallot(
                 contestIdentification,
-                voteidentification,
+                voteIdentification,
                 (standardBallotType)ballot.Item,
-                domaineofinfluence,
-                voteDescription,
+                domainOfInfluence,
+                voteDescriptionArray,
                 ballotPosition);
-            objets.Add(result);
+            questions.Add(standardQuestion);
         }
 
         if (ballot.Item.GetType().Equals(typeof(variantBallotType)))
         {
-            var result = VariantBallot(
+            var variantQuestion = VariantBallot(
                 contestIdentification,
-                voteidentification,
+                voteIdentification,
                 (variantBallotType)ballot.Item,
-                domaineofinfluence,
-                voteDescription,
+                domainOfInfluence,
+                voteDescriptionArray,
                 ballotPosition);
-            objets.AddRange(result);
+            questions.AddRange(variantQuestion);
         }
 
-        return objets.ToArray();
+        return questions.ToArray();
     }
 
-    private VoteBo StandardBallot(string contestIdentification,
-        string voteidentification,
-        standardBallotType item,
-        string domaineofinfluence,
-        LabelLanguageValueBo[] voteDescription,
+    private QuestionBo StandardBallot(
+        string contestIdentification,
+        string voteIdentification,
+        standardBallotType standardBallotType,
+        string domainOfInfluence,
+        LabelLanguageValueBo[] voteDescriptionArray,
         int ballotPosition)
     {
-        string libellefr = Libelle(item.ballotQuestion, languageType.fr);
-        Libelle(item.ballotQuestion, languageType.de);
-        LibelleTitre(item.ballotQuestion, languageType.fr);
-        LibelleTitre(item.ballotQuestion, languageType.de);
-        var ballotQuestion = BallotQuestion(item.ballotQuestion);
-        var ballotQuestionTitle = BallotQuestionTitle(item.ballotQuestion);
-        var complexite = Complexite(item.answerType);
-        var reponses = Reponses(contestIdentification, voteidentification, item.questionIdentification, item.answer);
+        string labelFr = Label(standardBallotType.ballotQuestion, languageType.fr);
+        Label(standardBallotType.ballotQuestion, languageType.de);
+        LabelTitle(standardBallotType.ballotQuestion, languageType.fr);
+        LabelTitle(standardBallotType.ballotQuestion, languageType.de);
+        var ballotQuestion = BallotQuestion(standardBallotType.ballotQuestion);
+        var ballotQuestionTitle = BallotQuestionTitle(standardBallotType.ballotQuestion);
+        var complexity = Complexity(standardBallotType.answerType);
+        var answers = Answers(contestIdentification, voteIdentification, standardBallotType.questionIdentification, standardBallotType.answer);
 
-        var objet = new VoteBo
+        var question = new QuestionBo
         {
-            VoteIdentification = voteidentification,
-            Complexite = complexite,
-            ContestIdentifier = 0,
-            DomaineDInfluence = domaineofinfluence,
-            VoteDescription = voteDescription,
-            Libelle = libellefr,
+            VoteIdentification = voteIdentification,
+            Complexity = complexity,
+            DomainOfInfluence = domainOfInfluence,
+            VoteDescription = voteDescriptionArray,
+            BallotQuestionFr = labelFr,
             BallotQuestion = ballotQuestion,
             BallotQuestionTitle = ballotQuestionTitle,
-            NoCommune = 0,
-            NoCommuneSpecified = false,
-            NoObjet = ballotPosition,
-            CodeObjet = item.questionNumber,
-            Reponses = reponses,
+            Position = ballotPosition,
+            Number = standardBallotType.questionNumber,
+            Answers = answers,
             IsTieBreakQuestion = false,
         };
 
-        return objet;
+        return question;
     }
 
-    private AnswerBo[] Reponses(string contestIdentification, string voteidentification, string questionIdentification, standardAnswerType[] answers)
+    private AnswerBo[] Answers(
+        string contestIdentification,
+        string voteIdentification,
+        string questionIdentification,
+        standardAnswerType[] standardAnswerTypes)
     {
-        CheckNumberOfAnswers(answers.Length, questionIdentification);
+        CheckNumberOfAnswers(standardAnswerTypes.Length, questionIdentification);
 
-        var options = new List<AnswerBo>();
+        var answers = new List<AnswerBo>();
 
-        foreach (var answer in answers)
+        foreach (var standardAnswerType in standardAnswerTypes)
         {
-            var option = Reponse(contestIdentification, voteidentification, questionIdentification, answer.answerIdentification, answer.answerInfo);
-            if (option != null)
+            var answer = Answer(contestIdentification, voteIdentification, questionIdentification, standardAnswerType.answerIdentification, standardAnswerType.answerInfo);
+            if (answer != null)
             {
-                options.Add(option);
+                answers.Add(answer);
             }
         }
 
-        return options.ToArray();
+        return answers.ToArray();
     }
 
-    private AnswerBo[] Reponses(string contestIdentification, string voteidentification, string questionIdentification, tiebreakAnswerType[] answers)
+    private AnswerBo[] Answers(
+        string contestIdentification,
+        string voteIdentification,
+        string questionIdentification,
+        tiebreakAnswerType[] tiebreakAnswerTypes)
     {
-        CheckNumberOfAnswers(answers.Length, questionIdentification);
+        CheckNumberOfAnswers(tiebreakAnswerTypes.Length, questionIdentification);
 
-        var options = new List<AnswerBo>();
+        var answers = new List<AnswerBo>();
 
-        foreach (var answer in answers)
+        foreach (var tiebreakAnswerType in tiebreakAnswerTypes)
         {
-            var option = Reponse(contestIdentification, voteidentification, questionIdentification, answer.answerIdentification, answer.answerInfo);
-            if (option != null)
+            var answer = Answer(contestIdentification, voteIdentification, questionIdentification, tiebreakAnswerType.answerIdentification, tiebreakAnswerType.answerInfo);
+            if (answer != null)
             {
-                options.Add(option);
+                answers.Add(answer);
             }
         }
 
-        return options.ToArray();
+        return answers.ToArray();
     }
 
     private void CheckNumberOfAnswers(int number, string questionIdentification)
@@ -189,67 +199,68 @@ public class VotesTransformer
         if (number != 3)
         {
             Logger.Warning(
-                WarningEnum.VotationGravityTransformerIncorrectNumberOfAnswers,
+                Warning.VotesTransformerIncorrectNumberOfAnswers,
                 "Votation question should have 3 answers for questionIdentification [{0}]",
                 questionIdentification);
         }
     }
 
-    private AnswerBo Reponse(string contestIdentification,
-        string voteidentification,
+    private AnswerBo Answer(
+        string contestIdentification,
+        string voteIdentification,
         string questionIdentification,
         string answerIdentification,
-        answerInformationType[] answers)
+        answerInformationType[] answerInformationTypes)
     {
-        string key = CodeIndexKey.Create(
+        string codeIndexKey = CodeIndexKey.CreateAnswerCodeIdentifierKey(
                 contestIdentification,
-                voteidentification,
+                voteIdentification,
                 questionIdentification,
                 answerIdentification);
 
-        var option = new AnswerBo
+        var answer = new AnswerBo
         {
-            CodeIdentifierKey = key,
-            Reponse = Reponse(answers),
-            AnswerInfo = answers.Select(answerInfo => new LabelLanguageValueBo
+            CodeIdentifierKey = codeIndexKey,
+            StandardAnswerType = AnswerType(answerInformationTypes),
+            AnswerLabel = answerInformationTypes.Select(answerInfo => new LabelLanguageValueBo
             {
                 Language = answerInfo.language.ToString(),
                 Value = answerInfo.answer
             }).ToArray(),
         };
 
-        return option;
+        return answer;
     }
 
-    private AnswerType Reponse(answerInformationType[] translations)
+    private AnswerType AnswerType(answerInformationType[] translations)
     {
-        if (_canton == CantonEnum.Grisons)
+        if (_canton == Canton.GR)
         {
-            // GR uses AnswerInfo tag to display votations labels
+            // GR uses Answer tag to display votations labels
             // Soon this same behavior will be implemented for all cantons
-            return AnswerType.Unknown;
+            return Bo.EvotingConfig.Contest.AnswerType.Unknown;
         }
 
-        var ltranslations = new List<answerInformationType>(translations);
-        ltranslations.Sort(SortHelper.Compare);
+        var translationsList = new List<answerInformationType>(translations);
+        translationsList.Sort(SortHelper.Compare);
 
-        foreach (var t in ltranslations)
+        foreach (var translation in translationsList)
         {
-            string key = t.answer.ToLower();
-            if (_reponses.ContainsKey(key))
+            string answerInformationType = translation.answer.ToLower();
+            if (_answersProvider.ContainsKey(answerInformationType))
             {
-                return _reponses.Get(key);
+                return _answersProvider.Get(answerInformationType);
             }
         }
 
         var error = new StringBuilder();
-        foreach (var t in ltranslations)
+        foreach (var translation in translationsList)
         {
-            error.AppendFormat("{0};", t.answer.ToLower());
+            error.AppendFormat("{0};", translation.answer.ToLower());
         }
-        Logger.Error(ErrorEnum.VotationGravityTransformerReponseUnknownResponse, "AcceptableAnswer: {0}", error);
+        Logger.Error(Error.VotesTransformerAnswerUnknownAnswer, "AcceptableAnswer: {0}", error);
 
-        return AnswerType.Unknown;
+        return Bo.EvotingConfig.Contest.AnswerType.Unknown;
     }
 
     /// <summary>
@@ -268,11 +279,11 @@ public class VotesTransformer
     /// 20160414
     /// On ne se préocupe que du type 2 et 4
     /// </summary>
-    private Complexity Complexite(standardBallotTypeAnswerType answertype)
+    private Complexity Complexity(standardBallotTypeAnswerType standardBallotTypeAnswerType)
     {
-        return answertype == standardBallotTypeAnswerType.Item4
-            ? Complexity.Complexe
-            : Complexity.Simple;
+        return standardBallotTypeAnswerType == standardBallotTypeAnswerType.Item4
+            ? Bo.EvotingConfig.Contest.Complexity.Complex
+            : Bo.EvotingConfig.Contest.Complexity.Simple;
     }
 
     /// <summary>
@@ -291,11 +302,11 @@ public class VotesTransformer
     /// 20160414
     /// On ne se préocupe que du type 2 et 4
     /// </summary>
-    private Complexity Complexite(standardQuestionTypeAnswerType answertype)
+    private Complexity Complexity(standardQuestionTypeAnswerType standardQuestionTypeAnswerType)
     {
-        return answertype == standardQuestionTypeAnswerType.Item4
-            ? Complexity.Complexe
-            : Complexity.Simple;
+        return standardQuestionTypeAnswerType == standardQuestionTypeAnswerType.Item4
+            ? Bo.EvotingConfig.Contest.Complexity.Complex
+            : Bo.EvotingConfig.Contest.Complexity.Simple;
     }
 
     /// <summary>
@@ -314,212 +325,220 @@ public class VotesTransformer
     /// 20160414
     /// On ne se préocupe que du type 2 et 4
     /// </summary>
-    private Complexity Complexite(tieBreakQuestionTypeAnswerType answertype)
+    private Complexity Complexity(tieBreakQuestionTypeAnswerType tiebreakQuestionTypeAnswerType)
     {
-        return answertype == tieBreakQuestionTypeAnswerType.Item4
-            ? Complexity.Complexe
-            : Complexity.Simple;
+        return tiebreakQuestionTypeAnswerType == tieBreakQuestionTypeAnswerType.Item4
+            ? Bo.EvotingConfig.Contest.Complexity.Complex
+            : Bo.EvotingConfig.Contest.Complexity.Simple;
     }
 
-    private string Libelle(ballotQuestionTypeBallotQuestionInfo[] ballotQuestions, languageType language)
+    private string Label(
+        ballotQuestionTypeBallotQuestionInfo[] ballotQuestionTypeBallotQuestionInfoArray,
+        languageType languageType)
     {
-        string[] answers = ballotQuestions
-            .Where(i => i.language == language)
-            .Select(i => i.ballotQuestion)
+        string[] answers = ballotQuestionTypeBallotQuestionInfoArray
+            .Where(b => b.language == languageType)
+            .Select(b => b.ballotQuestion)
             .ToArray();
 
-        string libelle = string.Join(Environment.NewLine, answers);
+        string label = string.Join(Environment.NewLine, answers);
 
-        return libelle;
+        return label;
     }
 
-    internal string LibelleTitre(ballotQuestionTypeBallotQuestionInfo[] ballotQuestions, languageType language)
+    internal string LabelTitle(
+        ballotQuestionTypeBallotQuestionInfo[] ballotQuestionTypeBallotQuestionInfoArray,
+        languageType languageType)
     {
-        string[] answers = ballotQuestions
-            .Where(i => i.language == language)
-            .Select(i => i.ballotQuestionTitle)
+        string[] answers = ballotQuestionTypeBallotQuestionInfoArray
+            .Where(b => b.language == languageType)
+            .Select(b => b.ballotQuestionTitle)
             .ToArray();
 
-        string libelle = string.Join(Environment.NewLine, answers);
+        string label = string.Join(Environment.NewLine, answers);
 
-        return libelle;
+        return label;
     }
 
-    private LabelLanguageValueBo[] BallotQuestionTitle(ballotQuestionTypeBallotQuestionInfo[] ballotQuestions)
+    private LabelLanguageValueBo[] BallotQuestionTitle(
+        ballotQuestionTypeBallotQuestionInfo[] ballotQuestionTypeBallotQuestionInfoArray)
     {
-        var result = new List<LabelLanguageValueBo>();
+        var labelsLanguageValue = new List<LabelLanguageValueBo>();
 
-        if (ballotQuestions == null)
+        if (ballotQuestionTypeBallotQuestionInfoArray == null)
         {
-            return result.ToArray();
+            return labelsLanguageValue.ToArray();
         }
 
-        foreach (var ballotQuestion in ballotQuestions)
+        foreach (var ballotQuestionTypeBallotQuestionInfo in ballotQuestionTypeBallotQuestionInfoArray)
         {
-            if (!string.IsNullOrEmpty(ballotQuestion.ballotQuestionTitle))
+            if (!string.IsNullOrEmpty(ballotQuestionTypeBallotQuestionInfo.ballotQuestionTitle))
             {
-                result.Add(new LabelLanguageValueBo
+                labelsLanguageValue.Add(new LabelLanguageValueBo
                 {
-                    Language = ballotQuestion.language.ToString(),
-                    Value = ballotQuestion.ballotQuestionTitle
+                    Language = ballotQuestionTypeBallotQuestionInfo.language.ToString(),
+                    Value = ballotQuestionTypeBallotQuestionInfo.ballotQuestionTitle
                 });
             }
         }
 
-        return result.ToArray();
+        return labelsLanguageValue.ToArray();
     }
 
-    private LabelLanguageValueBo[] BallotQuestion(ballotQuestionTypeBallotQuestionInfo[] ballotQuestions)
+    private LabelLanguageValueBo[] BallotQuestion(
+        ballotQuestionTypeBallotQuestionInfo[] ballotQuestionTypeBallotQuestionInfoArray)
     {
-        var result = new List<LabelLanguageValueBo>();
+        var labelsLanguageValue = new List<LabelLanguageValueBo>();
 
-        if (ballotQuestions == null)
+        if (ballotQuestionTypeBallotQuestionInfoArray == null)
         {
-            return result.ToArray();
+            return labelsLanguageValue.ToArray();
         }
 
-        foreach (var ballotQuestion in ballotQuestions)
+        foreach (var ballotQuestionTypeBallotQuestionInfo in ballotQuestionTypeBallotQuestionInfoArray)
         {
-            if (!string.IsNullOrEmpty(ballotQuestion.ballotQuestion))
+            if (!string.IsNullOrEmpty(ballotQuestionTypeBallotQuestionInfo.ballotQuestion))
             {
-                result.Add(new LabelLanguageValueBo
+                labelsLanguageValue.Add(new LabelLanguageValueBo
                 {
-                    Language = ballotQuestion.language.ToString(),
-                    Value = ballotQuestion.ballotQuestion
+                    Language = ballotQuestionTypeBallotQuestionInfo.language.ToString(),
+                    Value = ballotQuestionTypeBallotQuestionInfo.ballotQuestion
                 });
             }
         }
 
-        return result.ToArray();
+        return labelsLanguageValue.ToArray();
     }
 
-    private LabelLanguageValueBo[] VoteDescription(voteDescriptionInformationTypeVoteDescriptionInfo[] voteDescriptions)
+    private LabelLanguageValueBo[] VoteDescription(
+        voteDescriptionInformationTypeVoteDescriptionInfo[] voteDescriptionInformationTypeVoteDescriptionInfoArray)
     {
-        var result = new List<LabelLanguageValueBo>();
+        var labelsLanguageValue = new List<LabelLanguageValueBo>();
 
-        if (voteDescriptions == null)
+        if (voteDescriptionInformationTypeVoteDescriptionInfoArray == null)
         {
-            return result.ToArray();
+            return labelsLanguageValue.ToArray();
         }
 
-        foreach (var voteDescription in voteDescriptions)
+        foreach (var voteDescriptionInformationTypeVoteDescriptionInfo in voteDescriptionInformationTypeVoteDescriptionInfoArray)
         {
-            if (!string.IsNullOrEmpty(voteDescription.voteDescription))
+            if (!string.IsNullOrEmpty(voteDescriptionInformationTypeVoteDescriptionInfo.voteDescription))
             {
-                result.Add(new LabelLanguageValueBo
+                labelsLanguageValue.Add(new LabelLanguageValueBo
                 {
-                    Language = voteDescription.language.ToString(),
-                    Value = voteDescription.voteDescription
+                    Language = voteDescriptionInformationTypeVoteDescriptionInfo.language.ToString(),
+                    Value = voteDescriptionInformationTypeVoteDescriptionInfo.voteDescription
                 });
             }
         }
 
-        return result.ToArray();
+        return labelsLanguageValue.ToArray();
     }
 
     /// Les VariantBallot contiennent une structure standardisée :
     /// 1a question simple
     /// 1b question simple
     /// 1c question complexe
-    private VoteBo[] VariantBallot(string contestIdentification, string voteidentification,
-        variantBallotType variantBallot, string domaineofinfluence, LabelLanguageValueBo[] voteDescription, int ballotPosition)
-    {
-        if (variantBallot == null)
-        {
-            return null;
-        }
-
-        var objets = new List<VoteBo>();
-
-        var questions = variantBallot.standardQuestion;
-        Ensure.IsNotNull(questions, ErrorEnum.VotationGravityTransformerObjetsVariantBallotQuestionNull);
-        Ensure.IsTrue(questions.Length == 2, ErrorEnum.VotationGravityTransformerObjetsVariantBallotInvalidQuestion);
-
-        var objet1a = VariantBallotObjet(contestIdentification, voteidentification, questions[0], domaineofinfluence, voteDescription, ballotPosition);
-        objets.Add(objet1a);
-
-        var objet1b = VariantBallotObjet(contestIdentification, voteidentification, questions[1], domaineofinfluence, voteDescription, ballotPosition);
-        objets.Add(objet1b);
-
-        var tiebreak = variantBallot.tieBreakQuestion[0];
-
-        var objet1c = VariantBallotTieBreakObjet(contestIdentification, voteidentification, tiebreak, domaineofinfluence, voteDescription, ballotPosition);
-        objets.Add(objet1c);
-
-        return objets.ToArray();
-    }
-
-    private VoteBo VariantBallotObjet(string contestIdentification,
-        string voteidentification,
-        standardQuestionType standardQuestionType,
-        string domaineofinfluence,
-        LabelLanguageValueBo[] voteDescription,
+    private QuestionBo[] VariantBallot(
+        string contestIdentification,
+        string voteIdentification,
+        variantBallotType variantBallotType,
+        string domainOfInfluence,
+        LabelLanguageValueBo[] voteDescriptionArray,
         int ballotPosition)
     {
-        string libellefr = Libelle(standardQuestionType.ballotQuestion, languageType.fr);
-        Libelle(standardQuestionType.ballotQuestion, languageType.de);
-        LibelleTitre(standardQuestionType.ballotQuestion, languageType.fr);
-        LibelleTitre(standardQuestionType.ballotQuestion, languageType.de);
+        if (variantBallotType == null)
+        {
+            return [];
+        }
+
+        var questions = new List<QuestionBo>();
+
+        var standardQuestionTypes = variantBallotType.standardQuestion;
+        Ensure.IsNotNull(standardQuestionTypes, Error.VotesTransformerObjectsVariantBallotQuestionNull);
+        Ensure.IsTrue(standardQuestionTypes.Length == 2, Error.VotesTransformerObjectsVariantBallotInvalidQuestion);
+
+        var questions1 = VariantBallotObjet(contestIdentification, voteIdentification, standardQuestionTypes[0], domainOfInfluence, voteDescriptionArray, ballotPosition);
+        questions.Add(questions1);
+
+        var questions2 = VariantBallotObjet(contestIdentification, voteIdentification, standardQuestionTypes[1], domainOfInfluence, voteDescriptionArray, ballotPosition);
+        questions.Add(questions2);
+
+        var tiebreakQuestionTypes = variantBallotType.tieBreakQuestion[0];
+
+        var tiebreakQuestion = VariantBallotTiebreakQuestion(contestIdentification, voteIdentification, tiebreakQuestionTypes, domainOfInfluence, voteDescriptionArray, ballotPosition);
+        questions.Add(tiebreakQuestion);
+
+        return questions.ToArray();
+    }
+
+    private QuestionBo VariantBallotObjet(
+        string contestIdentification,
+        string voteIdentification,
+        standardQuestionType standardQuestionType,
+        string domainOfInfluence,
+        LabelLanguageValueBo[] voteDescriptionArray,
+        int ballotPosition)
+    {
+        string ballotQuestionFr = Label(standardQuestionType.ballotQuestion, languageType.fr);
+        Label(standardQuestionType.ballotQuestion, languageType.de);
+        LabelTitle(standardQuestionType.ballotQuestion, languageType.fr);
+        LabelTitle(standardQuestionType.ballotQuestion, languageType.de);
         var ballotQuestion = BallotQuestion(standardQuestionType.ballotQuestion);
         var ballotQuestionTitle = BallotQuestionTitle(standardQuestionType.ballotQuestion);
-        var complexite = Complexite(standardQuestionType.answerType);
-        var reponses = Reponses(contestIdentification, voteidentification, standardQuestionType.questionIdentification, standardQuestionType.answer);
+        var complexity = Complexity(standardQuestionType.answerType);
+        var answers = Answers(contestIdentification, voteIdentification, standardQuestionType.questionIdentification, standardQuestionType.answer);
 
-        var objet = new VoteBo
+        var question = new QuestionBo
         {
-            VoteIdentification = voteidentification,
-            Complexite = complexite,
-            ContestIdentifier = 0,
-            DomaineDInfluence = domaineofinfluence,
-            VoteDescription = voteDescription,
-            Libelle = libellefr,
+            VoteIdentification = voteIdentification,
+            Complexity = complexity,
+            DomainOfInfluence = domainOfInfluence,
+            VoteDescription = voteDescriptionArray,
+            BallotQuestionFr = ballotQuestionFr,
             BallotQuestion = ballotQuestion,
             BallotQuestionTitle = ballotQuestionTitle,
-            NoCommune = 0,
-            NoCommuneSpecified = false,
-            NoObjet = ballotPosition,
-            CodeObjet = standardQuestionType.questionNumber,
-            Reponses = reponses,
+            Position = ballotPosition,
+            Number = standardQuestionType.questionNumber,
+            Answers = answers,
             IsTieBreakQuestion = false,
         };
 
-        return objet;
+        return question;
     }
 
-    private VoteBo VariantBallotTieBreakObjet(string contestIdentification,
-        string voteidentification,
-        tieBreakQuestionType tieBreakQuestionType,
-        string domaineofinfluence,
-        LabelLanguageValueBo[] voteDescription,
+    private QuestionBo VariantBallotTiebreakQuestion(
+        string contestIdentification,
+        string voteIdentification,
+        tieBreakQuestionType tiebreakQuestionType,
+        string domainOfInfluence,
+        LabelLanguageValueBo[] voteDescriptionArray,
         int ballotPosition)
     {
-        string libellefr = Libelle(tieBreakQuestionType.ballotQuestion, languageType.fr);
-        Libelle(tieBreakQuestionType.ballotQuestion, languageType.de);
-        LibelleTitre(tieBreakQuestionType.ballotQuestion, languageType.fr);
-        LibelleTitre(tieBreakQuestionType.ballotQuestion, languageType.de);
-        var ballotQuestion = BallotQuestion(tieBreakQuestionType.ballotQuestion);
-        var ballotQuestionTitle = BallotQuestionTitle(tieBreakQuestionType.ballotQuestion);
-        var complexite = Complexite(tieBreakQuestionType.answerType);
-        var reponses = Reponses(contestIdentification, voteidentification, tieBreakQuestionType.questionIdentification, tieBreakQuestionType.answer);
+        string ballotQuestionFr = Label(tiebreakQuestionType.ballotQuestion, languageType.fr);
+        Label(tiebreakQuestionType.ballotQuestion, languageType.de);
+        LabelTitle(tiebreakQuestionType.ballotQuestion, languageType.fr);
+        LabelTitle(tiebreakQuestionType.ballotQuestion, languageType.de);
+        var ballotQuestion = BallotQuestion(tiebreakQuestionType.ballotQuestion);
+        var ballotQuestionTitle = BallotQuestionTitle(tiebreakQuestionType.ballotQuestion);
+        var complexity = Complexity(tiebreakQuestionType.answerType);
+        var answers = Answers(contestIdentification, voteIdentification, tiebreakQuestionType.questionIdentification, tiebreakQuestionType.answer);
 
-        var objet = new VoteBo
+        var question = new QuestionBo
         {
-            VoteIdentification = voteidentification,
-            Complexite = complexite,
-            ContestIdentifier = 0,
-            DomaineDInfluence = domaineofinfluence,
-            VoteDescription = voteDescription,
-            Libelle = libellefr,
+            VoteIdentification = voteIdentification,
+            Complexity = complexity,
+            DomainOfInfluence = domainOfInfluence,
+            VoteDescription = voteDescriptionArray,
+            BallotQuestionFr = ballotQuestionFr,
             BallotQuestion = ballotQuestion,
             BallotQuestionTitle = ballotQuestionTitle,
-            NoCommune = 0,
-            NoCommuneSpecified = false,
-            NoObjet = ballotPosition,
-            CodeObjet = tieBreakQuestionType.questionNumber,
-            Reponses = reponses,
+            Position = ballotPosition,
+            Number = tiebreakQuestionType.questionNumber,
+            Answers = answers,
             IsTieBreakQuestion = true,
         };
 
-        return objet;
+        return question;
     }
 }

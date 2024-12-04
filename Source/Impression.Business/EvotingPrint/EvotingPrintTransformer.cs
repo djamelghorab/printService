@@ -12,59 +12,61 @@ public class EvotingPrintTransformer
 
     public EvotingPrintBo Transform(votingCardList votingCardList)
     {
-        Ensure.IsNotNull(votingCardList, ErrorEnum.EvotingPrintTransformerTransformVotingCardListNull);
-        Ensure.IsNotNull(votingCardList.contest, ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestNull);
+        Ensure.IsNotNull(votingCardList, Error.EvotingPrintTransformerTransformVotingCardListNull);
+        Ensure.IsNotNull(votingCardList.contest, Error.EvotingPrintTransformerTransformVotingCardListContestNull);
         Ensure.IsNotNull(votingCardList.contest.contestIdentification,
-            ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestContestIdentificationNull);
+            Error.EvotingPrintTransformerTransformVotingCardListContestContestIdentificationNull);
 
         Logger.Debug("Transform [votingCardList: {0}]", votingCardList.contest.contestIdentification);
 
-        var contestIdentification = votingCardList.contest.contestIdentification;
+        string contestIdentification = votingCardList.contest.contestIdentification;
         var votingCards = votingCardList.contest.votingCard;
 
         return new EvotingPrintBo
         {
-            VotingCards = VotingCards(votingCards, contestIdentification)
+            VotingCards = TransformVotingCards(votingCards, contestIdentification)
         };
     }
 
-    private List<VotingCardBo> VotingCards(
+    private List<VotingCardCodeBo> TransformVotingCards(
         votingCardType[] votingCards,
         string contestIdentification)
     {
-        var voters = new List<VotingCardBo>();
+        var voters = new List<VotingCardCodeBo>();
 
         if (votingCards != null)
         {
             foreach (var votingCard in votingCards)
             {
-                voters.Add(Voter(votingCard, contestIdentification));
+                voters.Add(TransformVoter(votingCard, contestIdentification));
             }
         }
 
         return voters;
     }
 
-    private VotingCardBo Voter(votingCardType votingCard, string contestIdentification)
+    private VotingCardCodeBo TransformVoter(
+        votingCardType votingCard,
+        string contestIdentification)
     {
-        Ensure.IsNotNull(votingCard.voterIdentification, ErrorEnum.EvotingPrintTransformerTransformVotingCardVoterIdentificationNull);
-        Ensure.IsNotNull(votingCard.votingCardId, ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestVotingCardVotingCardIdNull);
-        Ensure.IsNotNull(votingCard.startVotingKey, ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestVotingCardStartVotingKeyNull);
-        Ensure.IsNotNull(votingCard.ballotCastingKey, ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestVotingCardBallotCastingKeyNull);
-        Ensure.IsNotNull(votingCard.voteCastReturnCode, ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestVotingCardVoteCastCodeNull);
+        Ensure.IsNotNull(votingCard.voterIdentification, Error.EvotingPrintTransformerTransformVotingCardVoterIdentificationNull);
+        Ensure.IsNotNull(votingCard.votingCardId, Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardVotingCardIdNull);
+        Ensure.IsNotNull(votingCard.startVotingKey, Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardStartVotingKeyNull);
+        Ensure.IsNotNull(votingCard.ballotCastingKey, Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardBallotCastingKeyNull);
+        Ensure.IsNotNull(votingCard.voteCastReturnCode, Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardVoteCastCodeNull);
 
-        return new VotingCardBo
+        return new VotingCardCodeBo
         {
             VoterIdentification = votingCard.voterIdentification,
             VotingCardId = votingCard.votingCardId,
             StartVotingKey = votingCard.startVotingKey,
             BallotCastingKey = votingCard.ballotCastingKey,
             VoteCastReturnCode = votingCard.voteCastReturnCode,
-            CodeIdentifiers = Options(votingCard, contestIdentification),
+            CodeIdentifiers = CreateCodeIdentifiers(votingCard, contestIdentification),
         };
     }
 
-    private List<CodeIdentifierBo> Options(
+    private List<CodeIdentifierBo> CreateCodeIdentifiers(
         votingCardType votingCard,
         string contestIdentification)
     {
@@ -74,13 +76,13 @@ public class EvotingPrintTransformer
         {
             foreach (var election in votingCard.election)
             {
-                var optionElection = OptionsElection(contestIdentification, election);
+                var optionElection = CreateOptionElection(contestIdentification, election);
                 optionIdentifiers.AddRange(optionElection);
 
                 if (election.writeInCandidate != null
                     && election.writeInCandidate.Length > 0)
                 {
-                    var optionWriteIns = OptionsWriteInsElection(contestIdentification, election);
+                    var optionWriteIns = CreateOptionWriteInsElection(contestIdentification, election);
                     optionIdentifiers.AddRange(optionWriteIns);
                 }
             }
@@ -90,15 +92,15 @@ public class EvotingPrintTransformer
         {
             foreach (var vote in votingCard.vote)
             {
-                var constestOptions = OptionsVote(contestIdentification, vote);
-                optionIdentifiers.AddRange(constestOptions);
+                var contestOptions = CreateOptionVote(contestIdentification, vote);
+                optionIdentifiers.AddRange(contestOptions);
             }
         }
 
         return optionIdentifiers;
     }
 
-    private List<CodeIdentifierBo> OptionsWriteInsElection(
+    private List<CodeIdentifierBo> CreateOptionWriteInsElection(
         string contestIdentification,
         electionType election)
     {
@@ -106,7 +108,7 @@ public class EvotingPrintTransformer
 
         foreach (var writeInCandidate in election.writeInCandidate)
         {
-            string key = CodeIndexKey.CreateWriteIns(
+            string key = CodeIndexKey.CreateWriteInsCodeIdentifierKey(
                 contestIdentification,
                 election.electionIdentification,
                 writeInCandidate.writeInCandidateIdentification);
@@ -122,13 +124,13 @@ public class EvotingPrintTransformer
 
         return optionIdentifiers;
     }
-    private List<CodeIdentifierBo> OptionsElection(
+    private List<CodeIdentifierBo> CreateOptionElection(
         string contestIdentification,
         electionType election)
     {
         if (election.candidate == null && election.list == null)
         {
-            Logger.Error(ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestVotingCardElectionListAndCandidateNull,
+            Logger.Error(Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardElectionListAndCandidateNull,
                 "Election id : {0}", election.electionIdentification);
         }
 
@@ -138,7 +140,7 @@ public class EvotingPrintTransformer
         {
             foreach (var candidate in election.candidate)
             {
-                var option = OptionsElectionCandidate(contestIdentification, election, candidate);
+                var option = CreateOptionElectionCandidate(contestIdentification, election, candidate);
                 optionIdentifiers.AddRange(option);
             }
         }
@@ -147,12 +149,12 @@ public class EvotingPrintTransformer
         {
             foreach (var list in election.list)
             {
-                var optionList = OptionsElectionList(contestIdentification, election, list);
+                var optionList = CreateOptionElectionList(contestIdentification, election, list);
                 optionIdentifiers.Add(optionList);
 
                 foreach (var candidate in list.candidate)
                 {
-                    var optionListCandidate = OptionsElectionListCandidate(contestIdentification, election, list, candidate);
+                    var optionListCandidate = CreateOptionElectionListCandidate(contestIdentification, election, list, candidate);
                     optionIdentifiers.AddRange(optionListCandidate);
                 }
             }
@@ -161,12 +163,12 @@ public class EvotingPrintTransformer
         return optionIdentifiers;
     }
 
-    private List<CodeIdentifierBo> OptionsElectionCandidate(
+    private List<CodeIdentifierBo> CreateOptionElectionCandidate(
         string contestIdentification,
         electionType election,
         candidateType candidate)
     {
-        Ensure.IsNotNull(candidate.choiceReturnCode, ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestVotingCardElectionCandidateChoiceCodeNull);
+        Ensure.IsNotNull(candidate.choiceReturnCode, Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardElectionCandidateChoiceCodeNull);
 
         var optionIdentifiers = new List<CodeIdentifierBo>();
         int optionIndex = 0;
@@ -174,21 +176,21 @@ public class EvotingPrintTransformer
         foreach (string choiceReturnCode in candidate.choiceReturnCode)
         {
             optionIndex++;
-            var option = OptionsElectionCandidateChoiceCode(contestIdentification, election, candidate, optionIndex, choiceReturnCode);
+            var option = CreateOptionElectionCandidateCodes(contestIdentification, election, candidate, optionIndex, choiceReturnCode);
             optionIdentifiers.Add(option);
         }
 
         return optionIdentifiers;
     }
 
-    private CodeIdentifierBo OptionsElectionCandidateChoiceCode(
+    private CodeIdentifierBo CreateOptionElectionCandidateCodes(
         string contestIdentification,
         electionType election,
         candidateType candidate,
         int option,
         string choiceCode)
     {
-        string key = CodeIndexKey.CreateCandidateCentered(
+        string key = CodeIndexKey.CreateCandidateCenteredCodeIdentifierKey(
             contestIdentification,
             election.electionIdentification,
             candidate.candidateIdentification,
@@ -201,12 +203,12 @@ public class EvotingPrintTransformer
         };
     }
 
-    private CodeIdentifierBo OptionsElectionList(
+    private CodeIdentifierBo CreateOptionElectionList(
         string contestIdentification,
         electionType election,
         listType list)
     {
-        string key = CodeIndexKey.CreateList(
+        string key = CodeIndexKey.CreateListCodeIdentifierKey(
             contestIdentification,
             election.electionIdentification,
             list.listIdentification);
@@ -218,7 +220,7 @@ public class EvotingPrintTransformer
         };
     }
 
-    private List<CodeIdentifierBo> OptionsElectionListCandidate(
+    private List<CodeIdentifierBo> CreateOptionElectionListCandidate(
         string contestIdentification,
         electionType election,
         listType list,
@@ -231,7 +233,7 @@ public class EvotingPrintTransformer
         {
             choiceReturnCodeIndex++;
 
-            string key = CodeIndexKey.CreateCandidateList(
+            string key = CodeIndexKey.CreateCandidateCodeIdentifierKey(
                 contestIdentification,
                 election.electionIdentification,
                 list.listIdentification,
@@ -250,45 +252,45 @@ public class EvotingPrintTransformer
         return result;
     }
 
-    private List<CodeIdentifierBo> OptionsVote(string contestIdentification, voteType vote)
+    private List<CodeIdentifierBo> CreateOptionVote(string contestIdentification, voteType vote)
     {
-        Ensure.IsNotNull(vote.question, ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestVotingCardVoteQuestionNull);
+        Ensure.IsNotNull(vote.question, Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardVoteQuestionNull);
 
         var questions = new List<CodeIdentifierBo>();
 
         foreach (var question in vote.question)
         {
-            var answers = OptionsVoteQuestion(contestIdentification, vote, question);
+            var answers = CreateOptionVoteQuestion(contestIdentification, vote, question);
             questions.AddRange(answers);
         }
 
         return questions;
     }
 
-    private List<CodeIdentifierBo> OptionsVoteQuestion(
+    private List<CodeIdentifierBo> CreateOptionVoteQuestion(
         string contestIdentification,
         voteType vote,
         questionType question)
     {
-        Ensure.IsNotNull(question.answer, ErrorEnum.EvotingPrintTransformerTransformVotingCardListContestVotingCardVoteQuestionAnswerNull);
+        Ensure.IsNotNull(question.answer, Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardVoteQuestionAnswerNull);
 
         var answers = new List<CodeIdentifierBo>();
 
         foreach (var answer in question.answer)
         {
-            var choiceCodes = OptionsVoteQuestionAnswer(contestIdentification, vote, question, answer);
+            var choiceCodes = CreateOptionVoteQuestionAnswer(contestIdentification, vote, question, answer);
             answers.Add(choiceCodes);
         }
 
         return answers;
     }
 
-    private CodeIdentifierBo OptionsVoteQuestionAnswer(string contestIdentification,
+    private CodeIdentifierBo CreateOptionVoteQuestionAnswer(string contestIdentification,
                                                         voteType vote,
                                                         questionType question,
                                                         answerType answer)
     {
-        string key = CodeIndexKey.Create(
+        string key = CodeIndexKey.CreateAnswerCodeIdentifierKey(
             contestIdentification,
             vote.voteIdentification,
             question.questionIdentification,

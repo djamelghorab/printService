@@ -1,66 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ErrorMessages xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../Impression.Business/Xsd/ErrorMessage/ErrorMessage.xsd">
 
-	<!-- ERROR -->
-	<ErrorMessage Id="DisFileFinderDirectoryNotFound">
-		<Message>Überprüfen Sie die Konfiguration</Message>
-		<Description>Ein Verzeichnis fehlt oder der Name des Kantons ist falsch.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="DisFileFinderFileNotFound">
-		<Message>Überprüfen Sie die Konfiguration</Message>
-		<Description>Eine Datei fehlt.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="DisFileFinderIncorrectFilesQuantity">
-		<Message>Überprüfen Sie die Konfiguration</Message>
-		<Description>Es sind mehrere Dateien statt nur einer vorhanden.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="GsConverterCommandConsumeExecutionErrorFinished">
-		<Message>PDF Datei kann nicht erstellt werden</Message>
-		<Description>Bitte alle geöffneten PDF-Dateien schliessen und die Generierung neu starten.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="PsPostProcessorCommandMiseSousPliNotRendered">
-		<Message>Die PS-Datei enthält keinen OMR-Code</Message>
-		<Description>Stellen Sie sicher, dass die Schriftart OB______.TTF im Verzeichnis \Impression\Fonts installiert wurde.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="CodeIndexAddOptionIndexAlreadyExists">
-		<Message>Die Datei '%EVOTING_FILE%' enthält nicht eindeutige IDs</Message>
-		<Description>Überprüfen und korrigieren Sie die Datei '%EVOTING_FILE%', bevor Sie die Generierung neu starten.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="CodeMergerMergeCandidatCode1OptionIdNotFound">
-		<Message>Der Verifizierungscode eines Kandidaten konnte in der Datei '%EVOTING_FILE%' nicht gefunden werden</Message>
-		<Description>Prüfen Sie, dass die voterId aus der Datei '%ELECTOR_FILE%' in der Datei '%EVOTING_FILE%' existiert. Prüfen Sie auch, dass sich die IDs der Wahlen und der Kandidatenlisten aus der Datei '%CANDIDATE_FILE%' für den jeweiligen Wähler in der Datei '%EVOTING_FILE%' befinden.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="CodeMergerMergeListeCode1OptionIdNotFound">
-		<Message>Der Verifizierungscode einer Liste konnte in der Datei '%EVOTING_FILE%' nicht gefunden werden</Message>
-		<Description>Prüfen Sie, dass die voterId aus der Datei '%ELECTOR_FILE%' in der Datei '%EVOTING_FILE%' existiert. Prüfen Sie auch, dass sich die IDs der Wahlen und der Kandidatenlisten aus der Datei '%CANDIDATE_FILE%' für den jeweiligen Wähler in der Datei '%EVOTING_FILE%' befinden.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="CodeMergerReturnCodeOptionidNotFound">
-		<Message>Der Verifizierungscode konnte in der Datei '%EVOTING_FILE%' nicht gefunden werden</Message>
-		<Description>Prüfen Sie, dass die voterId aus der Datei '%ELECTOR_FILE%' in der Datei '%EVOTING_FILE%' existiert.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="FopPsRendererCommandConsumeFontNotInstalled">
-		<Message>Eine Schriftart ist nicht installiert</Message>
-		<Description>Bitte stellen Sie sicher, dass die verschiedenen Schriftarten aus dem Verzeichnis \Impression-%CANTON%\Fonts installiert wurden.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="FopPsRendererCommandConsumeFontNotFound">
-		<Message>Die folgende Schriftart konnte nicht geladen werden</Message>
-		<Description>Bitte überprüfen Sie, ob die Schriftart installiert ist und überprüfen Sie die Konfiguration der Datei fop.xconf.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="DefaultError">
-		<Message>Etwas ist schiefgelaufen</Message>
-		<Description>Senden Sie die Log-Datei an die Post, die Sie bei der Problemlösung unterstützen wird.</Description>
-	</ErrorMessage>
-	<!-- /ERROR -->
+  <!-- ERROR -->
+  <ErrorMessage Id="DisFileFinderDirectoryNotFound">
+    <Message>Überprüfen Sie die Konfiguration</Message>
+    <Description>Ein Verzeichnis fehlt oder der Name des Kantons ist falsch.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="DisFileFinderFileNotFound">
+    <Message>Überprüfen Sie die Konfiguration</Message>
+    <Description>Eine Datei fehlt.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="DisFileFinderIncorrectFilesQuantity">
+    <Message>Überprüfen Sie die Konfiguration</Message>
+    <Description>Es sind mehrere Dateien statt nur einer vorhanden.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="GhostScriptConverterCommandConsumeExecutionErrorFinished">
+    <Message>PDF Datei kann nicht erstellt werden</Message>
+    <Description>Bitte alle geöffneten PDF-Dateien schliessen und die Generierung neu starten.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="PsPostProcessorCommandEnvelopeStuffingNotRendered">
+    <Message>Die PS-Datei enthält keinen OMR-Code</Message>
+    <Description>Stellen Sie sicher, dass die Schriftart OB______.TTF im Verzeichnis \Impression\Fonts installiert wurde.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="CodeIndexAddCodeIdentifierIndexAlreadyExists">
+    <Message>Die Datei '%EVOTING_FILE%' enthält nicht eindeutige IDs</Message>
+    <Description>Überprüfen und korrigieren Sie die Datei '%EVOTING_FILE%', bevor Sie die Generierung neu starten.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="CodeMergerMergeCandidateCode1OptionIdNotFound">
+    <Message>Der Verifizierungscode eines Kandidaten konnte in der Datei '%EVOTING_FILE%' nicht gefunden werden</Message>
+    <Description>Prüfen Sie, dass die voterId aus der Datei '%ELECTOR_FILE%' in der Datei '%EVOTING_FILE%' existiert. Prüfen Sie auch, dass sich die IDs der Wahlen und der Kandidatenlisten aus der Datei '%CANDIDATE_FILE%' für den jeweiligen Wähler in der Datei '%EVOTING_FILE%' befinden.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="CodeMergerMergeListCode1OptionIdNotFound">
+    <Message>Der Verifizierungscode einer Liste konnte in der Datei '%EVOTING_FILE%' nicht gefunden werden</Message>
+    <Description>Prüfen Sie, dass die voterId aus der Datei '%ELECTOR_FILE%' in der Datei '%EVOTING_FILE%' existiert. Prüfen Sie auch, dass sich die IDs der Wahlen und der Kandidatenlisten aus der Datei '%CANDIDATE_FILE%' für den jeweiligen Wähler in der Datei '%EVOTING_FILE%' befinden.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="CodeMergerReturnCodeOptionidNotFound">
+    <Message>Der Verifizierungscode konnte in der Datei '%EVOTING_FILE%' nicht gefunden werden</Message>
+    <Description>Prüfen Sie, dass die voterId aus der Datei '%ELECTOR_FILE%' in der Datei '%EVOTING_FILE%' existiert.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="FopPsRendererCommandConsumeFontNotInstalled">
+    <Message>Eine Schriftart ist nicht installiert</Message>
+    <Description>Bitte stellen Sie sicher, dass die verschiedenen Schriftarten aus dem Verzeichnis \Impression-%CANTON%\Fonts installiert wurden.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="FopPsRendererCommandConsumeFontNotFound">
+    <Message>Die folgende Schriftart konnte nicht geladen werden</Message>
+    <Description>Bitte überprüfen Sie, ob die Schriftart installiert ist und überprüfen Sie die Konfiguration der Datei fop.xconf.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="DefaultError">
+    <Message>Etwas ist schiefgelaufen</Message>
+    <Description>Senden Sie die Log-Datei an die Post, die Sie bei der Problemlösung unterstützen wird.</Description>
+  </ErrorMessage>
+  <!-- /ERROR -->
 
-	<!-- WARNING -->
-	<ErrorMessage Id="ScrutinMergerNomPrenomIsLong">
-		<Message>Der Name des Kandidaten ist zu lang.</Message>
-		<Description>Achten Sie darauf, dass der Name des Kandidaten im Layout korrekt angezeigt wird. Andernfalls sollten die Stimmrechtsausweise neu generiert werden, nachdem der Name des Kandidaten in den Eingabedaten angepasst wurde.</Description>
-	</ErrorMessage>
-	<ErrorMessage Id="DefaultWarning">
-		<Message>Eine Aktion konnte nicht wie vorgesehen durchgeführt werden und erfordert eine Problembehebung</Message>
-		<Description>Bei Unsicherheiten, senden Sie die Log-Datei an die Post, die Sie bei der Problemlösung unterstützen wird.</Description>
-	</ErrorMessage>
-	<!-- /WARNING -->
+  <!-- WARNING -->
+  <ErrorMessage Id="ContestMergerFamilyNameCallNameTooLong">
+    <Message>Der Name des Kandidaten ist zu lang.</Message>
+    <Description>Achten Sie darauf, dass der Name des Kandidaten im Layout korrekt angezeigt wird. Andernfalls sollten die Stimmrechtsausweise neu generiert werden, nachdem der Name des Kandidaten in den Eingabedaten angepasst wurde.</Description>
+  </ErrorMessage>
+  <ErrorMessage Id="DefaultWarning">
+    <Message>Eine Aktion konnte nicht wie vorgesehen durchgeführt werden und erfordert eine Problembehebung</Message>
+    <Description>Bei Unsicherheiten, senden Sie die Log-Datei an die Post, die Sie bei der Problemlösung unterstützen wird.</Description>
+  </ErrorMessage>
+  <!-- /WARNING -->
 
 </ErrorMessages>

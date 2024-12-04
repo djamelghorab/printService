@@ -4,24 +4,24 @@ namespace Impression.Business.Utils.Process;
 
 public class ProcessRunResult
 {
-    public ProcessRunResultEnum ProcessRunResultEnum { get; }
+    public ProcessRunResultState ProcessRunResultState { get; }
     public Exception Error { get; }
     public int? ExitCode { get; }
 
-    private ProcessRunResult(ProcessRunResultEnum result, int? exitCode, Exception error)
+    private ProcessRunResult(ProcessRunResultState result, int? exitCode, Exception error)
     {
-        ProcessRunResultEnum = result;
+        ProcessRunResultState = result;
         Error = error;
         ExitCode = exitCode;
     }
 
-    internal static ProcessRunResult Exception(Exception e)
+    internal static ProcessRunResult Exception(Exception exception)
     {
-        return new ProcessRunResult(ProcessRunResultEnum.Exception, null, e);
+        return new ProcessRunResult(ProcessRunResultState.Exception, null, exception);
     }
 
     internal static ProcessRunResult Finished(int exitCode)
     {
-        return new ProcessRunResult(ProcessRunResultEnum.Finished, exitCode, null);
+        return new ProcessRunResult(ProcessRunResultState.Finished, exitCode, null);
     }
 }

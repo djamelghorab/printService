@@ -1,51 +1,45 @@
-# Voting Card Print Service
+# How to compile the VCPS project in Microsoft Visual Studio
 
-The Voting Card Print Service is a Windows desktop application that generates civic ability certificates.
-The software accepts XML data files as input and output PostScript and PDF files.
+Follow these steps to build and run the .NET solution in Microsoft Visual Studio.
 
-### Main technologies
+## Install the Integrated Development Environment (IDE)
 
-- Windows Presentation Foundation
-- Microsoft .NET
+Install Microsoft Visual Studio 2022 with the **.NET desktop development** workload.
 
-# Launch the project
+## Install Third-party Dependencies
 
-Follow these steps to launch the .NET solution.
+Follow the instructions in the "Dependencies" chapter of the `README.md` file located in the `/Build` directory to install the necessary third-party dependencies.
 
-## IDE
+## Install Fonts
 
-Install Microsoft Visual Studio 2022 with **.NET desktop development** workload.
+Install the fonts in the `/Font` directory. Make sure to install them for all users (requires administrator rights).
 
-## Java
+## Configure the Application
 
-Install Java version 17+ and set the JAVA_HOME environment variable.
+Locate the application configuration file: `/Source/Impression.Config/VotingCardPrintService.config`. 
+Set the parameter `VCPS.Directory.BaseDir` to match the directory where you extracted the source code. This directory must include /Source, /3rdparty, /Image.
 
-## Install third-party dependencies
+### Configure Signatures (optional)
 
-Follow the **Dependencies** chapter of the README.md in the **/Build** directory in order to install third-party dependencies.
+If you enable signature verification and generation using the `VCPS.Supervisor.SignatureEnabled` parameter, configure the following settings:
 
-## Fonts
+	VCPS.Signature.SignatureKeyStore
+	VCPS.Signature.SignatureKeyStorePassword
+	VCPS.Signature.SignatureVerifyXmlSignatureTool
 
-Install fonts in the **/Font** directory. They must be installed for all users (as administrator).
+### Configure Encryption (optional)
 
-## Configure application
+If you enable the encryption for output files using the `VCPS.Supervisor.EncryptionPsExecution` and `VCPS.Supervisor.EncryptionPdfExecution` parameters, configure these settings:
 
-Find the app configuration file in **/Source/Impression.Config/App.config**. Set **Impression.BaseDir** parameter to match the directory where you extracted the source code (Direcory containing /Source, /3rdparty, /Image).
+	VCPS.Encryption.EncryptionPassword
+	VCPS.Encryption.FileCryptorPath
 
-### Configure the signature tool
+## Configure Logs (optional)
 
-If you enable the verification and generation of signatures with the **Impression.Signature.Enabled** parameter, you must configure the following parameters:
+By default, logs are written to `C:/Temp/`. To change this, modify the logging configuration in the file `/Source/Impression.Config/Log4net.config`.
 
-	Impression.Signature.KeyStore
-	Impression.Signature.KeyStorePassword
-	Impression.Signature.Verify.XmlSignatureTool
+## Launch the Project
 
-## Configure logs (optionnal)
-
-By default the logs are written to **C:/Temp/**. If you want to change this, you can configure the log with the configuration file in **/Source/Impression.Config/Log4net.config**.
-
-## Launch
-
-1. Open **/Source/Impression.sln**
+1. Open the solution file `/Source/Impression.sln`
 2. Select **Impression.UI** as startup project
-3. Start **Impression.UI**
+3. Start the project by running **Impression.UI**

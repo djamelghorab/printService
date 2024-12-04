@@ -1,6 +1,6 @@
-﻿using Impression.Bo.CarteVote;
-using Impression.Bo.EvotingConfig.Contest;
+﻿using Impression.Bo.EvotingConfig.Contest;
 using Impression.Bo.EvotingConfig.Register;
+using Impression.Bo.VotingCard;
 using Impression.Business.EvotingConfig.NameLengthChecker;
 using Impression.Business.EvotingConfig.OpeningHours;
 using Impression.Business.EvotingPrint;
@@ -11,6 +11,9 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using CandidateType = Impression.Bo.VotingCard.CandidateType;
+using CenteredType = Impression.Bo.VotingCard.CenteredType;
+using TypeOfElection = Impression.Bo.VotingCard.TypeOfElection;
 
 namespace Impression.Business.EvotingConfig.Contest;
 
@@ -18,164 +21,146 @@ public class ContestMerger
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ContestMerger));
 
-    private readonly IDateTimeFormatter _datesHeuresOuvertureUrneElectroniqueFormater;
-    private readonly ICandidateNameLengthChecker _candidatesSubstring;
+    private readonly IDateTimeFormatter _dateTimeFormatter;
+    private readonly ICandidateNameLengthChecker _candidateNameLengthChecker;
 
-    public ContestMerger(IDateTimeFormatter datesHeuresOuvertureUrneElectroniqueFormater,
-        ICandidateNameLengthChecker candidatesSubstring)
+    public ContestMerger(
+        IDateTimeFormatter dateTimeFormatter,
+        ICandidateNameLengthChecker candidateNameLengthChecker)
     {
-        _datesHeuresOuvertureUrneElectroniqueFormater = datesHeuresOuvertureUrneElectroniqueFormater;
-        _candidatesSubstring = candidatesSubstring;
+        _dateTimeFormatter = dateTimeFormatter;
+        _candidateNameLengthChecker = candidateNameLengthChecker;
     }
 
-    public void Merge(CarteVote c, ContestBo s)
+    public void Merge(VotingCardLayout votingCardLayout, ContestBo contest)
     {
-        var votationFribourg = Votation(s, c.DomaineDInfluence);
+        var questions = Questions(contest, votingCardLayout.DomainsOfInfluence);
 
         var elections = new List<ElectionBo>();
 
-        if (c.DomaineDInfluence != null)
+        if (votingCardLayout.DomainsOfInfluence != null)
         {
-            elections = Elections(s, c.DomaineDInfluence);
+            elections = Elections(contest, votingCardLayout.DomainsOfInfluence);
         }
 
-        c.DateScrutin_DD_MM_YYYY = Date_DD_MMMM_YYYY(s.Date);
-        c.DateScrutin_DD_MMMM_YYYY_DE = Date_DD_MMMM_YYYY_DE(s.Date);
+        votingCardLayout.ContestDate_DD_MM_YYYY = Date_DD_MMMM_YYYY(contest.Date);
+        votingCardLayout.ContestDate_DD_MMMM_YYYY_DE = Date_DD_MMMM_YYYY_DE(contest.Date);
 
-        HeureOuvertureFermetureUrne(c, s);
+        OpeningAndClosingHourBallotBox(votingCardLayout, contest);
 
-        c.GroupeVotation = GroupeVotation(votationFribourg, c.DomaineDInfluence);
+        votingCardLayout.Votes = Votes(questions, votingCardLayout.DomainsOfInfluence);
 
-        c.Elections = Elections(elections, c.DomaineDInfluence);
+        votingCardLayout.Elections = Elections(elections, votingCardLayout.DomainsOfInfluence);
 
-        c.ScrutinDuTitreFrDe = ScrutinDuTitreFrDe(c.GroupeVotation, c.Elections);
+        votingCardLayout.ContestOfFrDe = ContestOfFrDe(votingCardLayout.Votes, votingCardLayout.Elections);
     }
 
-    internal void HeureOuvertureFermetureUrne(CarteVote c, ContestBo s)
+    internal void OpeningAndClosingHourBallotBox(VotingCardLayout votingCardLayout, ContestBo contest)
     {
-        c.DatesHeuresOuvertureUrneElectroniqueFr = string.Empty;
-        c.DatesHeuresOuvertureUrneElectroniqueDe = string.Empty;
+        votingCardLayout.StartDateEvoteFr = string.Empty;
+        votingCardLayout.StartDateEvoteDe = string.Empty;
 
-        if (c.ElecteurAuthorization == null || s.Authorizations == null)
+        if (votingCardLayout.VoterAuthorization == null || contest.Authorizations == null)
         {
             return;
         }
 
-        string electeurAuthorization = c.ElecteurAuthorization;
+        var authorizationMatchingVoter = Array.Find(
+            contest.Authorizations,
+            x => x.AuthorizationIdentification.Equals(
+                votingCardLayout.VoterAuthorization,
+                StringComparison.Ordinal));
 
-        foreach (var scrutinAuthorization in s.Authorizations)
-        {
-            if (scrutinAuthorization.authorizationIdentification.Equals(electeurAuthorization, StringComparison.Ordinal))
-            {
-                c.DatesHeuresOuvertureUrneElectroniqueFr = _datesHeuresOuvertureUrneElectroniqueFormater.FormatFr(
-                    scrutinAuthorization.authorizationFromDate,
-                    scrutinAuthorization.authorizationToDate);
-                c.DatesHeuresOuvertureUrneElectroniqueDe = _datesHeuresOuvertureUrneElectroniqueFormater.FormatDe(
-                    scrutinAuthorization.authorizationFromDate,
-                    scrutinAuthorization.authorizationToDate);
-            }
-        }
+        votingCardLayout.StartDateEvoteFr = _dateTimeFormatter.FormatFr(
+            authorizationMatchingVoter.AuthorizationFromDate,
+            authorizationMatchingVoter.AuthorizationToDate);
+        votingCardLayout.StartDateEvoteDe = _dateTimeFormatter.FormatDe(
+            authorizationMatchingVoter.AuthorizationFromDate,
+            authorizationMatchingVoter.AuthorizationToDate);
     }
 
     /// <summary>
-    /// Parse une string en DateTime et retourne la date au format "dd.MM.yyyy".
-    /// sDate 01/01/2018 12:00 -> 01.01.2018
+    /// Retourne la date au format "dd.MM.yyyy".
+    /// cDate 01/01/2018 12:00 -> 01.01.2018
     /// </summary>
-    /// <param name="sDate"></param>
+    /// <param name="contestDate"></param>
     /// <returns></returns>
-    internal string Date_DD_MMMM_YYYY(string sDate)
+    internal string Date_DD_MMMM_YYYY(DateTime contestDate)
     {
-        if (string.IsNullOrEmpty(sDate))
-        {
-            return string.Empty;
-        }
-
-        var dateTime = DateTime.Parse(sDate);
-
-        string result = dateTime.ToString("dd.MM.yyyy");
-        return result;
+        return contestDate.ToString("dd.MM.yyyy");
     }
 
     /// <summary>
-    /// Parse une string en DateTime et retourne la date au format "d. MMMM yyyy" avec une culture "de-DE".
-    /// sDate 01/01/2018 12:00 -> 1. Januar 2018
+    /// Retourne la date au format "d. MMMM yyyy" avec une culture "de-DE".
+    /// cDate 01/01/2018 12:00 -> 1. Januar 2018
     /// </summary>
-    /// <param name="sDate"></param>
+    /// <param name="contestDate"></param>
     /// <returns></returns>
-    internal string Date_DD_MMMM_YYYY_DE(string sDate)
+    internal string Date_DD_MMMM_YYYY_DE(DateTime contestDate)
     {
-        if (string.IsNullOrEmpty(sDate))
-        {
-            return string.Empty;
-        }
-
-        var dateTime = DateTime.Parse(sDate);
-
         var culture = CultureInfo.CreateSpecificCulture("de-DE");
-        string result = dateTime.ToString("d. MMMM yyyy", culture);
-        return result;
+        return contestDate.ToString("d. MMMM yyyy", culture);
     }
 
-    private string ScrutinDuTitreFrDe(List<GroupeVotation> votationsFribourg, List<Election> electionsFribourg)
+    private string ContestOfFrDe(List<Vote> votes, List<Election> elections)
     {
-        string scrutinDu = "Scrutin du / Urnengang vom";
-        string votationDu = "Votation du / Abstimmung vom";
-        string electionDu = "Election du / Wahl vom";
+        string contestOfFrDe = "Scrutin du / Urnengang vom";
+        string voteOfFrDe = "Votation du / Abstimmung vom";
+        string electionOfFrDe = "Election du / Wahl vom";
 
-        bool hasVotations = votationsFribourg != null && votationsFribourg.Any();
-        bool hasElections = electionsFribourg != null && electionsFribourg.Any();
+        bool hasVotes = votes != null && votes.Count != 0;
+        bool hasElections = elections != null && elections.Count != 0;
 
-        if (hasVotations && !hasElections)
+        if (hasVotes && !hasElections)
         {
-            return votationDu;
+            return voteOfFrDe;
         }
-        else if (hasElections && !hasVotations)
+        else if (hasElections && !hasVotes)
         {
-            return electionDu;
+            return electionOfFrDe;
         }
         else
         {
-            return scrutinDu;
+            return contestOfFrDe;
         }
     }
 
-    private IEnumerable<VoteBo> Votation(ContestBo s, DomainOfInfluenceBo[] domainesdinfluence)
+    private ElectionBo ElectionInDomainOfInfluence(ElectionBo election, DomainOfInfluenceBo[] domainsOfInfluence)
     {
-        if (s.Votations == null)
-        {
-            return new List<VoteBo>();
-        }
-        if (domainesdinfluence == null)
-        {
-            return new List<VoteBo>();
-        }
-
-        var result = new List<VoteBo>();
-        foreach (var objet in s.Votations)
-        {
-            foreach (var domaine in domainesdinfluence)
-            {
-                if (objet.DomaineDInfluence == domaine.Id)
-                {
-                    result.Add(objet);
-                }
-            }
-        }
-        return result;
-    }
-
-    private List<ElectionBo> Elections(ContestBo s, DomainOfInfluenceBo[] droitselecteur)
-    {
-        if (s.Elections == null)
+        if (election == null)
         {
             return null;
+        }
+        else
+        {
+            return InDomainOfInfluence(domainsOfInfluence, election.DomainOfInfluence) ? election : null;
+        }
+    }
+
+    private bool InDomainOfInfluence(DomainOfInfluenceBo[] domainsOfInfluence, string domainOfInfluenceElection)
+    {
+        foreach (var domainOfInfluence in domainsOfInfluence)
+        {
+            if (domainOfInfluenceElection == domainOfInfluence.Id)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private List<ElectionBo> Elections(ContestBo contest, DomainOfInfluenceBo[] domainsOfInfluence)
+    {
+        if (contest.Elections == null)
+        {
+            return [];
         }
 
         var elections = new List<ElectionBo>();
 
-        foreach (var election in s.Elections)
+        foreach (var election in contest.Elections)
         {
-            var electionTmp = ElectionInDomainDInfluence(election, droitselecteur);
+            var electionTmp = ElectionInDomainOfInfluence(election, domainsOfInfluence);
             if (electionTmp != null)
             {
                 elections.Add(electionTmp);
@@ -185,37 +170,21 @@ public class ContestMerger
         return elections;
     }
 
-    private ElectionBo ElectionInDomainDInfluence(ElectionBo election, DomainOfInfluenceBo[] droitselecteur)
-    {
-        return election == null ? null : InDomainDInfluence(droitselecteur, election.DomaineDInfluence) ? election : null;
-    }
-
-    private bool InDomainDInfluence(DomainOfInfluenceBo[] domainesDinfluenceCarteVote, string domaineDinfluenceElection)
-    {
-        foreach (var domaineDinfluenceCarteVote in domainesDinfluenceCarteVote)
-        {
-            if (domaineDinfluenceElection == domaineDinfluenceCarteVote.Id)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private List<Election> Elections(List<ElectionBo> electionsXml,
-        DomainOfInfluenceBo[] domainesDinfluence)
+    private List<Election> Elections(
+        List<ElectionBo> electionsXml,
+        DomainOfInfluenceBo[] domainsOfInfluence)
     {
         if (electionsXml == null
             || electionsXml.Count == 0)
         {
-            return null;
+            return [];
         }
 
         var elections = new List<Election>();
 
         foreach (var electionXml in electionsXml)
         {
-            var electionToAdd = Election(electionXml, domainesDinfluence);
+            var electionToAdd = Election(electionXml, domainsOfInfluence);
 
             if (electionToAdd != null)
             {
@@ -226,8 +195,9 @@ public class ContestMerger
         return elections;
     }
 
-    private Election Election(ElectionBo electionXml,
-        DomainOfInfluenceBo[] domainesDinfluence)
+    private Election Election(
+        ElectionBo electionXml,
+        DomainOfInfluenceBo[] domainsOfInfluence)
     {
         if (electionXml == null)
         {
@@ -236,92 +206,92 @@ public class ContestMerger
 
         var typeOfElection = TypeOfElection(electionXml);
         var centeredType = CenteredType(electionXml);
-        ListBo listeVideCandidatsBlancs = null;
+        ElectoralListBo blankCandidatesEmptyList = null;
 
-        if (centeredType != CenteredTypeEnum.CandidateCentered)
+        if (centeredType != Bo.VotingCard.CenteredType.CandidateCentered)
         {
-            listeVideCandidatsBlancs = ListeVideCandidatsBlancs(electionXml);
+            blankCandidatesEmptyList = BlankCandidatesEmptyList(electionXml);
         }
 
         var result = new Election
         {
             TypeOfElection = typeOfElection,
             CenteredType = centeredType,
-            Cumul = electionXml.Cumul,
+            Accumulation = electionXml.CandidateAccumulation,
             ElectionIdentification = electionXml.ElectionIdentification,
-            ElectionDescription = LabelLanguageValue(electionXml.ElectionDescription),
-            ElectionDescriptionShort = LabelLanguageValue(electionXml.ElectionDescriptionShort),
-            DomaineDInfluence = DomaineDInfluence(electionXml.DomaineDInfluence, domainesDinfluence),
+            ElectionDescription = LanguageLabels(electionXml.ElectionDescription),
+            ElectionDescriptionShort = LanguageLabels(electionXml.ElectionDescriptionShort),
+            DomainOfInfluence = DomainOfInfluence(electionXml.DomainOfInfluence, domainsOfInfluence),
 
-            Listes = (from liste in electionXml.Listes
-                      select List(liste, electionXml, listeVideCandidatsBlancs)).ToList()
+            Lists = (from list in electionXml.Lists
+                     select ElectoralList(list, electionXml, blankCandidatesEmptyList)).ToList()
         };
 
         return result;
     }
 
-    private TypeOfElectionEnum TypeOfElection(ElectionBo electionXml)
+    private TypeOfElection TypeOfElection(ElectionBo electionXml)
     {
-        bool succeed = Enum.TryParse<TypeOfElectionEnum>(electionXml.TypeOfElection.ToString(), false, out var result);
-        if (!succeed || result == TypeOfElectionEnum.Unknown)
+        bool success = Enum.TryParse<TypeOfElection>(electionXml.TypeOfElection.ToString(), false, out var result);
+        if (!success || result == Bo.VotingCard.TypeOfElection.Unknown)
         {
-            Logger.Error(ErrorEnum.ScrutinMergerTypeOfElectionFailed,
+            Logger.Error(Error.ContestMergerTypeOfElectionFailed,
                 "Election id : [{0}]", electionXml.ElectionIdentification);
         }
 
         return result;
     }
 
-    private CenteredTypeEnum CenteredType(ElectionBo electionXml)
+    private CenteredType CenteredType(ElectionBo electionXml)
     {
-        bool succeed = Enum.TryParse<CenteredTypeEnum>(electionXml.CenteredType.ToString(), false, out var result);
-        if (!succeed || result == CenteredTypeEnum.Unknown)
+        bool success = Enum.TryParse<CenteredType>(electionXml.CenteredType.ToString(), false, out var result);
+        if (!success || result == Bo.VotingCard.CenteredType.Unknown)
         {
-            Logger.Error(ErrorEnum.ScrutinMergerCenteredTypeFailed,
+            Logger.Error(Error.ContestMergerCenteredTypeFailed,
                 "Election id : [{0}]", electionXml.ElectionIdentification);
         }
 
         return result;
     }
 
-    private ListBo ListeVideCandidatsBlancs(ElectionBo electionEch0157)
+    private ElectoralListBo BlankCandidatesEmptyList(ElectionBo election)
     {
-        var listes = electionEch0157.Listes;
+        var lists = election.Lists;
 
-        foreach (var liste in listes)
+        foreach (var list in lists)
         {
-            if (liste.ListEmpty)
+            if (list.IsListEmpty)
             {
-                return liste;
+                return list;
             }
         }
 
-        Logger.Error(ErrorEnum.ScrutinMergerListeVideCandidatsBlancsListeVideCandidatsBlancsNotFound, "Election id: [{0}]", electionEch0157.ElectionIdentification);
+        Logger.Error(Error.ContestMergerBlankCandidatesEmptyListBlankCandidatesEmptyListNotFound, "Election id: [{0}]", election.ElectionIdentification);
 
         return null;
     }
 
-    private Liste List(ListBo liste,
+    private ElectoralList ElectoralList(
+        ElectoralListBo list,
         ElectionBo election,
-        ListBo listeVideCandidatsBlancs)
+        ElectoralListBo blankCandidatesEmptyList)
     {
-        var candidatsBlancs = Array.Empty<CandidateBo>();
-        if (listeVideCandidatsBlancs != null)
+        var blankCandidates = Array.Empty<CandidateBo>();
+        if (blankCandidatesEmptyList != null)
         {
-            candidatsBlancs = listeVideCandidatsBlancs.Candidats;
+            blankCandidates = blankCandidatesEmptyList.Candidates;
         }
 
-        var result = new Liste
+        var result = new ElectoralList
         {
-            Ordre = liste.Ordre,
-            Code1OptionId = liste.CodeIdentifierKey,
-            // Code2OptionId = listeVideCandidatsBlancs != null ? listeVideCandidatsBlancs.OptionIdentifier : string.Empty,
-            No = liste.NoOfficiel,
-            NomPrenom = string.Empty, //ListDescription est utilisé pour Gravity
-            ListDescription = LabelLanguageValue(liste.ListDescription),
-            ListDescriptionShort = LabelLanguageValue(liste.ListDescriptionShort),
-            Candidats = Candidates(liste.Candidats, election, candidatsBlancs),
-            ListEmpty = liste.ListEmpty
+            OrderOfPrecedence = list.OrderOfPrecedence,
+            Code1OptionId = list.CodeIdentifierKey,
+            // Code2OptionId = blankCandidatesEmptyList != null ? blankCandidatesEmptyList.OptionIdentifier : string.Empty,
+            IndentureNumber = list.IndentureNumber,
+            ListDescription = LanguageLabels(list.ListDescription),
+            ListDescriptionShort = LanguageLabels(list.ListDescriptionShort),
+            Candidates = Candidates(list.Candidates, election, blankCandidates),
+            IsListEmpty = list.IsListEmpty
         };
 
         return result;
@@ -332,9 +302,9 @@ public class ContestMerger
     //Cette propriété était utilisé uniquement à cet endroit pour que les données 
     //de sorties soient dans le même ordre que les données d'entrées.
     //En effet, le multithreading pouvait modifier cet ordre.
-    private List<Candidat> OrderAndConvert(List<Tuple<int, Candidat>> tuples)
+    private List<Candidate> OrderAndConvert(List<Tuple<int, Candidate>> tuples)
     {
-        var result = new List<Candidat>();
+        var result = new List<Candidate>();
 
         tuples = tuples.OrderBy(x => x.Item1).ToList();
 
@@ -346,234 +316,261 @@ public class ContestMerger
         return result;
     }
 
-    private List<Candidat> Candidates(CandidateBo[] candidats,
+    private List<Candidate> Candidates(
+        CandidateBo[] candidatesBo,
         ElectionBo election,
-        CandidateBo[] candidatsBlancs)
+        CandidateBo[] blankCandidates)
     {
-        Logger.Debug("Merge [Candidats.Length and Cumul of Election id : {0}]", election.ElectionIdentification);
+        Logger.Debug("Merge [Candidates.Length and Accumulation of Election id : {0}]", election.ElectionIdentification);
 
-        if (election.Cumul != 1
-            && election.Cumul != 2
-            && election.Cumul != 3)
+        if (election.CandidateAccumulation != 1
+            && election.CandidateAccumulation != 2
+            && election.CandidateAccumulation != 3)
         {
-            Logger.Error(ErrorEnum.ScrutinMergerCandidatsGravityInvalidCumul, "Merge [Election.Cumul of Election id : {0}]", election.ElectionIdentification);
+            Logger.Error(Error.ContestMergerCandidatesDisInvalidAccumulation, "Merge [Election.Accumulation of Election id : {0}]", election.ElectionIdentification);
         }
 
-        var candidatsToReturn = new ConcurrentDictionary<string, Tuple<int, Candidat>>();
+        var candidatesToReturn = new ConcurrentDictionary<string, Tuple<int, Candidate>>();
 
         // 2017.11.08
         // Si la liste des candidats blancs est trop petite, le programme génère une erreur volontairement et s'arrête. 
-        if (candidatsBlancs.Length < candidats.Length
+        if (blankCandidates.Length < candidatesBo.Length
             && election.CenteredType != Bo.EvotingConfig.Contest.CenteredType.CandidateCentered)
         {
-            Logger.Error(ErrorEnum.ScrutinMergerListeCandidatsBlancsNotComplete,
-                "candidatsBlancs.Length and candidats.Length of election id : [{0}]",
+            Logger.Error(Error.ContestMergerListBlankCandidatesNotComplete,
+                "blankCandidates.Length and candidates.Length of election id : [{0}]",
                 election.ElectionIdentification);
 
-            return OrderAndConvert(candidatsToReturn.Values.ToList());
+            return OrderAndConvert(candidatesToReturn.Values.ToList());
         }
 
-        int tri = 0;
+        int sort = 0;
 
-        foreach (var candidat in candidats)
+        foreach (var candidateBo in candidatesBo)
         {
-            string key = candidat.CandidatType != CandidateType.Candidat
+            string key = candidateBo.CandidateType != Bo.EvotingConfig.Contest.CandidateType.Candidate
                 ? Guid.NewGuid().ToString()
-                : candidat.NoOfficiel;
+                : candidateBo.ReferenceOnPosition;
 
-            string numero = candidat.NoOfficiel;
+            string referenceOnPosition = candidateBo.ReferenceOnPosition;
 
             string code1Key;
             string code2Key = string.Empty;
             string code3Key = string.Empty;
 
-            if (candidat.CandidatType != CandidateType.WriteIns)
+            if (candidateBo.CandidateType != Bo.EvotingConfig.Contest.CandidateType.WriteIns)
             {
-                code1Key = CodeIndexKey.CreateCandidate(candidat.CodeIdentifierKey, 1);
-                code2Key = CodeIndexKey.CreateCandidate(candidat.CodeIdentifierKey, 2);
-                code3Key = CodeIndexKey.CreateCandidate(candidat.CodeIdentifierKey, 3);
+                code1Key = CodeIndexKey.CreateCandidateCodeOptionId(candidateBo.CodeIdentifierKey, 1);
+                code2Key = CodeIndexKey.CreateCandidateCodeOptionId(candidateBo.CodeIdentifierKey, 2);
+                code3Key = CodeIndexKey.CreateCandidateCodeOptionId(candidateBo.CodeIdentifierKey, 3);
             }
             else
             {
-                code1Key = candidat.CodeIdentifierKey;
+                code1Key = candidateBo.CodeIdentifierKey;
             }
 
-            string nomPrenom = NomPrenom(candidat);
-            var candidatType = CandidatType(candidat);
+            string familyNameCallName = FamilyNameCallName(candidateBo);
+            var candidateType = CandidateType(candidateBo);
 
-            candidatsToReturn.AddOrUpdate(key,
-                (_) => new Tuple<int, Candidat>(
-                    tri,
-                    new Candidat
+            candidatesToReturn.AddOrUpdate(key,
+                (_) => new Tuple<int, Candidate>(
+                    sort,
+                    new Candidate
                     {
-                        CandidatType = candidatType,
-                        No = numero,
-                        NomPrenom = nomPrenom,
-                        CandidateText = LabelLanguageValue(candidat.CandidateText),
+                        CandidateType = candidateType,
+                        ReferenceOnPosition = referenceOnPosition,
+                        FamilyNameCallName = familyNameCallName,
+                        CandidateText = LanguageLabels(candidateBo.CandidateText),
                         Code1OptionId = code1Key,
                         Code2OptionId = code2Key,
                         Code3OptionId = code3Key,
-                        Sort = (int)candidatType,
+                        Sort = (int)candidateType,
                     }
                 ),
-                (_, t) =>
+                (_, candidateTuple) =>
                 {
                     // Dans le cas de 1 candidats présent plusieurs fois dans une liste, il est possible 
                     // que nous arrivions dans ce cas borderline. Ne rien faire avec ce candidat si il est
                     // complètement identique
-                    var c = t.Item2;
+                    var candidate = candidateTuple.Item2;
 
-                    if (c.CandidatType.ToString() == candidat.CandidatType.ToString()
-                        && c.No == numero
-                        && c.NomPrenom == nomPrenom
-                        && c.Code1OptionId == code1Key
-                        && c.Code2OptionId == code2Key
-                        && c.Code3OptionId == code3Key)
+                    if (candidate.CandidateType.ToString() == candidateBo.CandidateType.ToString()
+                        && candidate.ReferenceOnPosition == referenceOnPosition
+                        && candidate.FamilyNameCallName == familyNameCallName
+                        && candidate.Code1OptionId == code1Key
+                        && candidate.Code2OptionId == code2Key
+                        && candidate.Code3OptionId == code3Key)
                     {
-                        return t;
+                        return candidateTuple;
                     }
 
-                    Logger.Error(ErrorEnum.ScrutinMergerCandidatsGravityInvalidCandidatDefinition,
-                        "Merge [Candidat.OptionIdentifier of candidat id : {0}]", candidat.CodeIdentifierKey);
+                    Logger.Error(Error.ContestMergerCandidatesDisInvalidCandidateDefinition,
+                        "Merge [Candidate.OptionIdentifier of candidate id : {0}]", candidateBo.CodeIdentifierKey);
 
-                    return t;
+                    return candidateTuple;
                 }
             );
 
-            tri++;
+            sort++;
         }
 
-        return OrderAndConvert(candidatsToReturn.Values.ToList());
+        return OrderAndConvert(candidatesToReturn.Values.ToList());
     }
 
-    internal string NomPrenom(CandidateBo candidat)
+    internal string FamilyNameCallName(CandidateBo candidate)
     {
         string result = string.Empty;
 
         //20181123
         //Les candidats sont gérés au niveau de la XSL, ici on return string.empty.
         //Ils prennent la valeur multilingue du CandidatText.
-        if (candidat.CandidatType == CandidateType.CandidatBlanc)
+        if (candidate.CandidateType == Bo.EvotingConfig.Contest.CandidateType.EmptyCandidate)
         {
             return result;
         }
 
-        if (candidat.CandidatType == CandidateType.WriteIns)
+        if (candidate.CandidateType == Bo.EvotingConfig.Contest.CandidateType.WriteIns)
         {
-            result = candidat.Nom;
+            result = candidate.FamilyName;
             return result;
         }
 
-        result = string.Format("{0} {1}", candidat.Nom, candidat.Prenom);
-        _candidatesSubstring.IsCandidateNameLong(candidat.CodeIdentifierKey, result);
+        result = string.Format("{0} {1}", candidate.FamilyName, candidate.CallName);
+        _candidateNameLengthChecker.IsCandidateNameTooLong(candidate.CodeIdentifierKey, result);
 
         return result;
     }
 
-    internal CandidatTypeEnum CandidatType(CandidateBo candidat)
+    internal CandidateType CandidateType(CandidateBo candidate)
     {
-        if (candidat.CandidatType == CandidateType.Unknown)
+        if (candidate.CandidateType == Bo.EvotingConfig.Contest.CandidateType.Unknown)
         {
-            Logger.Warning(WarningEnum.ScrutinMergerCandidatTypeUnknown,
-                "Candidat Id : [{0}]", candidat.CodeIdentifierKey);
+            Logger.Warning(Warning.ContestMergerCandidateTypeUnknown,
+                "Candidate Id : [{0}]", candidate.CodeIdentifierKey);
         }
 
-        string value = candidat.CandidatType.ToString();
+        string sCandidatType = candidate.CandidateType.ToString();
 
-        bool succeed = Enum.TryParse<CandidatTypeEnum>(value, false, out var result);
+        bool success = Enum.TryParse<CandidateType>(sCandidatType, false, out var result);
 
-        Ensure.IsTrue(succeed, ErrorEnum.ScrutinMergerCandidatTypeTryParseFailed);
+        Ensure.IsTrue(success, Error.ContestMergerCandidateTypeTryParseFailed);
 
         return result;
     }
 
-    private List<Votation> Votation(IEnumerable<VoteBo> votations)
+    private List<QuestionBo> Questions(ContestBo contest, DomainOfInfluenceBo[] domainsOfInfluence)
     {
-        var result = from v in votations
-                     select new Votation
+        if (contest.Questions == null)
+        {
+            return [];
+        }
+        if (domainsOfInfluence == null)
+        {
+            return [];
+        }
+
+        var result = new List<QuestionBo>();
+        foreach (var question in contest.Questions)
+        {
+            foreach (var domainOfInfluence in domainsOfInfluence)
+            {
+                if (question.DomainOfInfluence == domainOfInfluence.Id)
+                {
+                    result.Add(question);
+                }
+            }
+        }
+        return result;
+    }
+
+    private List<Question> Questions(IEnumerable<QuestionBo> questions)
+    {
+        var result = from question in questions
+                     select new Question
                      {
-                         No = v.CodeObjet,
-                         NoObjet = v.NoObjet,
-                         Grouped = false,
-                         Objet = v.Libelle,
-                         BallotQuestion = LabelLanguageValue(v.BallotQuestion),
-                         BallotQuestionTitle = LabelLanguageValue(v.BallotQuestionTitle),
-                         OuiOptionId = OptionId(AnswerType.Oui, v.Reponses),
-                         NonOptionId = OptionId(AnswerType.Non, v.Reponses),
-                         BlancOptionId = OptionId(AnswerType.Blanc, v.Reponses),
-                         InitiativeOptionId = OptionId(AnswerType.Initiative, v.Reponses),
-                         ContreProjetOptionId = OptionId(AnswerType.Contreprojet, v.Reponses),
-                         Answers = v.Reponses.Select(r => new Answer
+                         Number = question.Number,
+                         Position = question.Position,
+                         IsGrouped = false,
+                         BallotQuestionFr = question.BallotQuestionFr,
+                         BallotQuestion = LanguageLabels(question.BallotQuestion),
+                         BallotQuestionTitle = LanguageLabels(question.BallotQuestionTitle),
+                         YesIdentificationCode = OptionId(AnswerType.Yes, question.Answers),
+                         NoIdentificationCode = OptionId(AnswerType.No, question.Answers),
+                         BlankIdentificationCode = OptionId(AnswerType.Empty, question.Answers),
+                         InitiativeIdentificationCode = OptionId(AnswerType.Initiative, question.Answers),
+                         CounterProposalIdentificationCode = OptionId(AnswerType.CounterProposal, question.Answers),
+                         Answers = question.Answers.Select(answer => new Answer
                          {
-                             AnswerInfo = LabelLanguageValue(r.AnswerInfo),
-                             CodeOptionId = r.CodeIdentifierKey
+                             AnswerLabel = LanguageLabels(answer.AnswerLabel),
+                             CodeOptionId = answer.CodeIdentifierKey
                          }).ToList(),
-                         IsTieBreakQuestion = v.IsTieBreakQuestion,
+                         IsTieBreakQuestion = question.IsTieBreakQuestion,
                      };
 
-        var listresult = result.ToList();
+        var questionsList = result.ToList();
 
-        ApplyGroup(listresult);
+        ApplyGroup(questionsList);
 
-        return listresult;
+        return questionsList;
     }
 
-    private List<GroupeVotation> GroupeVotation(IEnumerable<VoteBo> votations,
-        DomainOfInfluenceBo[] domainesDInfluence)
+    private List<Vote> Votes(IEnumerable<QuestionBo> questions,
+        DomainOfInfluenceBo[] domainsOfInfluence)
     {
         var dictionary =
-            new Dictionary<string, List<VoteBo>>();
+            new Dictionary<string, List<QuestionBo>>();
 
-        var keys = votations.Select(v => v.DomaineDInfluence).Distinct();
-
-        foreach (string key in keys)
-        {
-            dictionary.Add(key, new List<VoteBo>());
-        }
-
-        foreach (var v in votations)
-        {
-            dictionary[v.DomaineDInfluence].Add(v);
-        }
-
-        var listresult = new List<GroupeVotation>();
+        var keys = questions.Select(question => question.DomainOfInfluence).Distinct();
 
         foreach (string key in keys)
         {
-            var domaineDInfluence = DomaineDInfluence(key, domainesDInfluence);
-            var voteDescription = LabelLanguageValue(dictionary[key].First().VoteDescription);
+            dictionary.Add(key, []);
+        }
 
-            listresult.Add(
-                new GroupeVotation
+        foreach (var question in questions)
+        {
+            dictionary[question.DomainOfInfluence].Add(question);
+        }
+
+        var votes = new List<Vote>();
+
+        foreach (string key in keys)
+        {
+            var domainOfInfluence = DomainOfInfluence(key, domainsOfInfluence);
+            var voteDescription = LanguageLabels(dictionary[key][0].VoteDescription);
+
+            votes.Add(
+                new Vote
                 {
-                    DomaineDInfluence = domaineDInfluence,
-                    VoteIdentification = dictionary[key].First().VoteIdentification,
-                    VoteDescription = voteDescription,
-                    Votation = Votation(dictionary[key])
+                    DomainOfInfluence = domainOfInfluence,
+                    Identification = dictionary[key][0].VoteIdentification,
+                    Description = voteDescription,
+                    Questions = Questions(dictionary[key])
                 }
             );
         }
 
-        foreach (var result in listresult)
+        foreach (var vote in votes)
         {
-            ApplyGroup(result.Votation);
+            ApplyGroup(vote.Questions);
         }
 
-        return listresult;
+        return votes;
     }
 
-    private DomainOfInfluenceBo DomaineDInfluence(string domaineDInfluenceId,
-        DomainOfInfluenceBo[] domainesDInfluence)
+    private DomainOfInfluenceBo DomainOfInfluence(
+        string domainOfInfluenceId,
+        DomainOfInfluenceBo[] domainsOfInfluence)
     {
-        foreach (var domaineDInfluence in domainesDInfluence)
+        foreach (var domainOfInfluence in domainsOfInfluence)
         {
-            if (domaineDInfluence.Id == domaineDInfluenceId)
+            if (domainOfInfluence.Id == domainOfInfluenceId)
             {
-                return domaineDInfluence;
+                return domainOfInfluence;
             }
         }
 
-        Logger.Error(ErrorEnum.ScrutinMergerDomaineDInfluenceNotFound, "Domain influence ID : {0}", domaineDInfluenceId);
+        Logger.Error(Error.ContestMergerDomainOfInfluenceNotFound, "Domain of influence ID : {0}", domainOfInfluenceId);
 
         return new DomainOfInfluenceBo();
     }
@@ -602,55 +599,55 @@ public class ContestMerger
     /// votation 3   |
     /// 
     /// </summary>
-    /// <param name="votations"></param>
-    private void ApplyGroup(List<Votation> votations)
+    /// <param name="questions"></param>
+    private void ApplyGroup(List<Question> questions)
     {
-        Votation previous = null;
-        foreach (var votation in votations)
+        Question previousQuestion = null;
+        foreach (var question in questions)
         {
-            if (previous == null)
+            if (previousQuestion == null)
             {
-                previous = votation;
+                previousQuestion = question;
                 continue;
             }
 
-            if (votation == null)
+            if (question == null)
             {
                 continue;
             }
 
-            if (votation.NoObjet == previous.NoObjet)
+            if (question.Position == previousQuestion.Position)
             {
-                previous.Grouped = true;
+                previousQuestion.IsGrouped = true;
             }
 
-            previous = votation;
+            previousQuestion = question;
         }
     }
 
-    private string OptionId(AnswerType reponse, AnswerBo[] option)
+    private string OptionId(AnswerType AnswerType, AnswerBo[] answers)
     {
-        foreach (var o in option)
+        foreach (var answer in answers)
         {
-            if (o.Reponse == reponse)
+            if (answer.StandardAnswerType == AnswerType)
             {
-                return o.CodeIdentifierKey;
+                return answer.CodeIdentifierKey;
             }
         }
         return string.Empty;
     }
 
-    internal LanguageLabels LabelLanguageValue(LabelLanguageValueBo[] labelLanguageValues)
+    internal LanguageLabels LanguageLabels(LabelLanguageValueBo[] labelLanguageValues)
     {
         var result = new LanguageLabels();
 
         if (labelLanguageValues == null)
         {
-            result.Dico = new Dictionary<string, string>();
+            result.LanguageValuesDictionary = [];
             return result;
         }
 
-        result.Dico = labelLanguageValues.ToDictionary(label => label.Language.ToLower(),
+        result.LanguageValuesDictionary = labelLanguageValues.ToDictionary(label => label.Language.ToLower(),
                                                        label => label.Value);
         return result;
     }

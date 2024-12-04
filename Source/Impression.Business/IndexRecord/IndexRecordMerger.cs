@@ -1,8 +1,8 @@
-﻿using Impression.Bo.CarteVote;
-using Impression.Business.Communes;
+﻿using Impression.Bo.VotingCard;
+using Impression.Business.Municipalities;
 using Impression.Enums;
-using Impression.Generated.CommunesXml;
 using Impression.Generated.IndexRecordXml;
+using Impression.Generated.MunicipalitiesXml;
 using System.Collections.Generic;
 
 namespace Impression.Business.IndexRecord;
@@ -11,30 +11,32 @@ public class IndexRecordMerger
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(IndexRecordMerger));
 
-    private readonly CommuneSearcher _communeSearcher;
+    private readonly MunicipalitySearcher _municipalitySearcher;
     private readonly IndexRecordAbraxasMerger _indexRecordAbraxasMerger;
     private readonly IndexRecordBaumerMerger _indexRecordBaumerMerger;
 
-    public IndexRecordMerger(CommuneSearcher communeSearcher,
+    public IndexRecordMerger(
+        MunicipalitySearcher municipalitySearcher,
         IndexRecordAbraxasMerger indexRecordAbraxasMerger,
         IndexRecordBaumerMerger indexRecordBaumerMerger)
     {
-        _communeSearcher = communeSearcher;
+        _municipalitySearcher = municipalitySearcher;
         _indexRecordAbraxasMerger = indexRecordAbraxasMerger;
         _indexRecordBaumerMerger = indexRecordBaumerMerger;
     }
 
-    public void Merge(CarteVote carteVote,
+    public void Merge(
+        VotingCardLayout votingCard,
         Generated.IndexRecordXml.IndexRecord indexRecord,
-        Dictionary<string, Commune> communes)
+        Dictionary<string, Municipality> municipalities)
     {
         if (indexRecord == null)
         {
-            carteVote.FirstPageIndexRecordAbraxas = string.Empty;
-            carteVote.RemainingPagesIndexRecordAbraxas = string.Empty;
+            votingCard.FirstPageIndexRecordAbraxas = string.Empty;
+            votingCard.RemainingPagesIndexRecordAbraxas = string.Empty;
 
-            carteVote.FirstPageIndexRecordBaumer = string.Empty;
-            carteVote.RemainingPagesIndexRecordBaumer = string.Empty;
+            votingCard.FirstPageIndexRecordBaumer = string.Empty;
+            votingCard.RemainingPagesIndexRecordBaumer = string.Empty;
 
             return;
         }
@@ -45,9 +47,10 @@ public class IndexRecordMerger
 
             if (item.GetType() == typeof(IndexRecordAbraxas))
             {
-                MergeAbraxas(carteVote,
+                MergeAbraxas(
+                    votingCard,
                     (IndexRecordAbraxas)item,
-                    communes);
+                    municipalities);
                 continue;
             }
 
@@ -55,26 +58,28 @@ public class IndexRecordMerger
             {
                 var indexRecordBaumer = (IndexRecordBaumer)item;
 
-                _indexRecordBaumerMerger.Merge(carteVote,
+                _indexRecordBaumerMerger.Merge(
+                    votingCard,
                     indexRecordBaumer);
             }
         }
     }
 
-    private void MergeAbraxas(CarteVote carteVote,
+    private void MergeAbraxas(
+        VotingCardLayout votingCard,
         IndexRecordAbraxas indexRecordAbraxas,
-        Dictionary<string, Commune> communes)
+        Dictionary<string, Municipality> municipalities)
     {
-        var commune = _communeSearcher.GetCommune(communes, carteVote);
+        var municipality = _municipalitySearcher.GetMunicipality(municipalities, votingCard);
 
-        if (commune == null)
+        if (municipality == null)
         {
-            Logger.Error(ErrorEnum.IndexRecordMergerGetCommuneNonexistantKey, "Key [{0}]", carteVote.NoOfsCommune);
+            Logger.Error(Error.IndexRecordMergerGetMunicipalityNonexistentKey, "Key [{0}]", votingCard.MunicipalityId);
             return;
         }
 
-        _indexRecordAbraxasMerger.Merge(carteVote,
+        _indexRecordAbraxasMerger.Merge(votingCard,
             indexRecordAbraxas,
-            commune);
+            municipality);
     }
 }

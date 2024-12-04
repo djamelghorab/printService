@@ -17,48 +17,48 @@ public class EvotingConfigReader<T>
         _encoding = encoding;
     }
 
-    public EvotingConfigFile<T> Read(string filename)
+    public EvotingConfigFileBo<T> Read(string fileName)
     {
-        Logger.Debug("Read [Filename: {0}]", filename);
-        var filestream = new FileStream(filename, FileMode.Open, FileAccess.Read, FileShare.Read);
-        using (filestream)
+        Logger.Debug("Read [FileName: {0}]", fileName);
+        var fileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using (fileStream)
         {
-            return Read(filestream, filename);
+            return Read(fileStream, fileName);
         }
     }
 
-    public EvotingConfigFile<T> Read(byte[] content)
+    public EvotingConfigFileBo<T> Read(byte[] content)
     {
         Logger.Debug("Read [content: {0}]", content.Length);
-        using var mem = new MemoryStream(content);
-        return Read(mem, "InMemoryEvotingConfig.xml");
+        using var memoryStream = new MemoryStream(content);
+        return Read(memoryStream, "InMemoryEvotingConfig.xml");
     }
 
-    private EvotingConfigFile<T> Read(Stream stream, string streamname)
+    private EvotingConfigFileBo<T> Read(Stream stream, string streamName)
     {
         Logger.Debug("Read [stream : {0}]", stream.GetType().ToString());
-        Logger.Debug("Read [streamname : {0}]", streamname);
+        Logger.Debug("Read [streamName : {0}]", streamName);
 
-        using var file = new StreamReader(stream, _encoding);
-        var reader = new XmlSerializer(typeof(T));
-        var configuration = (T)reader.Deserialize(file);
+        using var fileReader = new StreamReader(stream, _encoding);
+        var xmlSerializer = new XmlSerializer(typeof(T));
+        var configuration = (T)xmlSerializer.Deserialize(fileReader);
 
-        var result = new EvotingConfigFile<T>
+        var result = new EvotingConfigFileBo<T>
         {
-            configuration = configuration,
-            FileName = Path.GetFileName(streamname),
+            Configuration = configuration,
+            FileName = Path.GetFileName(streamName),
         };
 
         return result;
     }
 
-    public void Write(T gravtiy, string filename)
+    public void Write(T file, string fileName)
     {
-        Logger.Debug("Write [Filename: {0}]", filename);
+        Logger.Debug("Write [FileName: {0}]", fileName);
 
-        using var stream = new FileStream(filename, FileMode.Create, FileAccess.Write, FileShare.None);
-        using var writer = new XmlTextWriter(stream, _encoding);
-        var reader = new XmlSerializer(typeof(T));
-        reader.Serialize(writer, gravtiy);
+        using var fileStream = new FileStream(fileName, FileMode.Create, FileAccess.Write, FileShare.None);
+        using var xmlTextWriter = new XmlTextWriter(fileStream, _encoding);
+        var xmlSerializer = new XmlSerializer(typeof(T));
+        xmlSerializer.Serialize(xmlTextWriter, file);
     }
 }

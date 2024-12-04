@@ -10,7 +10,7 @@ public class DisFileFinder
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(DisFileFinder));
 
-    public List<string> ListConfiguration(string directory)
+    public List<string> FindEvotingConfig(string directory)
     {
         Logger.Debug("ListConfiguration [{0}]", directory);
 
@@ -31,11 +31,11 @@ public class DisFileFinder
 
         if (files.Count == 0)
         {
-            Logger.Error(ErrorEnum.DisFileFinderFileNotFound, "[File : Directory {0} has no file with pattern 'evoting-print']", directory);
+            Logger.Error(Error.DisFileFinderFileNotFound, "[File : Directory {0} has no file with pattern 'evoting-print']", directory);
         }
         else if (files.Count > 1)
         {
-            Logger.Error(ErrorEnum.DisFileFinderIncorrectFilesQuantity, "[File : Directory {0} has too many files with pattern 'evoting-print']", directory);
+            Logger.Error(Error.DisFileFinderIncorrectFilesQuantity, "[File : Directory {0} has too many files with pattern 'evoting-print']", directory);
         }
 
         return files.FirstOrDefault();
@@ -51,9 +51,9 @@ public class DisFileFinder
         {
             files = Directory.EnumerateFiles(directory, pattern).ToList();
         }
-        catch (Exception e)
+        catch (Exception exception)
         {
-            Logger.Error(ErrorEnum.DisFileFinderDirectoryNotFound, "[Directory : {0} was not found] [Technical message : {1}]", directory, e.Message);
+            Logger.Error(Error.DisFileFinderDirectoryNotFound, "[Directory : {0} was not found] [Technical message : {1}]", directory, exception.Message);
         }
 
         return files;
