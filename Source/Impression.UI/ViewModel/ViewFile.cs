@@ -31,7 +31,7 @@ public class ViewFile : INotifyPropertyChanged
         set
         {
             _status = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Status"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Status)));
         }
     }
 
@@ -41,7 +41,7 @@ public class ViewFile : INotifyPropertyChanged
         set
         {
             _run = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Run"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Run)));
         }
     }
 
@@ -51,7 +51,7 @@ public class ViewFile : INotifyPropertyChanged
         set
         {
             _background = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Background"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Background)));
         }
     }
 
@@ -61,7 +61,7 @@ public class ViewFile : INotifyPropertyChanged
         set
         {
             _height = value;
-            StaticPropertyChanged(typeof(ViewFile), new PropertyChangedEventArgs("Height"));
+            StaticPropertyChanged(null, new PropertyChangedEventArgs(nameof(Height)));
         }
     }
 
@@ -71,7 +71,7 @@ public class ViewFile : INotifyPropertyChanged
         set
         {
             _width = value;
-            StaticPropertyChanged(typeof(ViewFile), new PropertyChangedEventArgs("Width"));
+            StaticPropertyChanged(null, new PropertyChangedEventArgs(nameof(Width)));
         }
     }
 
@@ -90,12 +90,12 @@ public class ViewFile : INotifyPropertyChanged
 
     private void LanguageChanged(object sender, EventArgs e)
     {
-        PropertyChanged(this, new PropertyChangedEventArgs("Status"));
+        PropertyChanged(this, new PropertyChangedEventArgs(nameof(Status)));
     }
 
     private bool CanOpenPdf()
     {
-        return Status == TranslationsEnum.StatusFinished.ToString();
+        return Status == Translations.StatusFinished.ToString();
     }
 
     private void OpenPdf()

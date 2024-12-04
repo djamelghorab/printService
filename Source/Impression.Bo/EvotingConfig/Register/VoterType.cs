@@ -3,7 +3,7 @@
 public enum VoterType
 {
     Unknown = 0,
-    SuisseResident,
-    SuisseEtranger,
-    Etranger
+    SwissResident,
+    SwissAbroad,
+    Foreigner
 }

@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace Impression.Business.Utils.Process;
 
-public class ProcessManager : IDisposable
+public sealed class ProcessManager : IDisposable
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ProcessManager));
 
@@ -38,11 +38,10 @@ public class ProcessManager : IDisposable
         string[] argumentValues = null,
         IImmutableDictionary<string, string> environmentVariables = null)
     {
-        environmentVariables = environmentVariables ?? new Dictionary<string, string>().ToImmutableDictionary();
+        environmentVariables ??= new Dictionary<string, string>().ToImmutableDictionary();
 
         Logger.Debug("exe [{0}]", exe);
         Logger.Debug("argumentTemplate [{0}]", argumentTemplate);
-        Logger.Debug("argumentValueList [{0}]", string.Join(' ', argumentValues ?? []));
         Logger.Debug(
             "environmentVariables [{0}]",
             String.Join(" | ", environmentVariables.Select(x => $"{x.Key} => {x.Value}")));
@@ -65,9 +64,9 @@ public class ProcessManager : IDisposable
         process.OutputDataReceived += output;
         process.ErrorDataReceived += error;
 
-        foreach (KeyValuePair<string, string> entry in environmentVariables)
+        foreach (var environmentVariable in environmentVariables)
         {
-            process.StartInfo.EnvironmentVariables[entry.Key] = entry.Value;
+            process.StartInfo.EnvironmentVariables[environmentVariable.Key] = environmentVariable.Value;
         }
 
         try
@@ -81,13 +80,13 @@ public class ProcessManager : IDisposable
 
             _runningprocess.TryRemove(process, out object _);
         }
-        catch (Exception e)
+        catch (Exception exception)
         {
-            Logger.Error(ErrorEnum.ProcessManagerRunException, e);
-            Logger.Error(ErrorEnum.ProcessManagerRunException, "FileName [{0}]", exe);
-            Logger.Error(ErrorEnum.ProcessManagerRunException, "Arguments [{0}]", string.Join(' ', arguments));
+            Logger.Error(Error.ProcessManagerRunException, exception);
+            Logger.Error(Error.ProcessManagerRunException, "FileName [{0}]", exe);
+            Logger.Error(Error.ProcessManagerRunException, "Arguments [{0}]", string.Join(' ', arguments));
 
-            return ProcessRunResult.Exception(e);
+            return ProcessRunResult.Exception(exception);
         }
         return ProcessRunResult.Finished(process.ExitCode);
     }

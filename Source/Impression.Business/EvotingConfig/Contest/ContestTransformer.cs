@@ -10,40 +10,40 @@ namespace Impression.Business.EvotingConfig.Contest;
 
 public class ContestTransformer
 {
-    private readonly VotesTransformer _votationTransformer;
-    private readonly ElectionsTransformer _electionTransformer;
-    private readonly AuthorizationsTransformer _authorizationTransformer;
+    private readonly VotesTransformer _votesTransformer;
+    private readonly ElectionsTransformer _electionsTransformer;
+    private readonly AuthorizationsTransformer _authorizationsTransformer;
 
     public ContestTransformer(
-        VotesTransformer votationTransformer,
-        ElectionsTransformer electionTransformer,
-        AuthorizationsTransformer authorizationTransformer)
+        VotesTransformer votesTransformer,
+        ElectionsTransformer electionsTransformer,
+        AuthorizationsTransformer authorizationsTransformer)
     {
-        _votationTransformer = votationTransformer;
-        _electionTransformer = electionTransformer;
-        _authorizationTransformer = authorizationTransformer;
+        _votesTransformer = votesTransformer;
+        _electionsTransformer = electionsTransformer;
+        _authorizationsTransformer = authorizationsTransformer;
     }
 
     public ContestBo Transform(configuration configuration)
     {
-        Ensure.IsNotNull(configuration, ErrorEnum.ScrutinGravityTransformerTransformConfigurationNull);
+        Ensure.IsNotNull(configuration, Error.ContestDisTransformerTransformConfigurationNull);
 
-        string scrutinDate = configuration.contest.contestDate.ToString("dd.MM.yyyy");
+        var contestDate = configuration.contest.contestDate;
         string contestIdentification = configuration.contest.contestIdentification;
 
-        var votations = _votationTransformer.Transform(contestIdentification, configuration.contest.voteInformation);
-        var elections = _electionTransformer.Transform(contestIdentification, configuration.contest.electionGroupBallot);
-        var authorizations = _authorizationTransformer.Transform(configuration.authorizations);
+        var questions = _votesTransformer.Transform(contestIdentification, configuration.contest.voteInformation);
+        var elections = _electionsTransformer.Transform(contestIdentification, configuration.contest.electionGroupBallot);
+        var authorizations = _authorizationsTransformer.Transform(configuration.authorizations);
 
-        var scrutin = new ContestBo
+        var contest = new ContestBo
         {
-            Date = scrutinDate,
-            Numero = contestIdentification,
-            Votations = votations,
+            Date = contestDate,
+            ContestIdentification = contestIdentification,
+            Questions = questions,
             Elections = elections,
             Authorizations = authorizations
         };
 
-        return scrutin;
+        return contest;
     }
 }

@@ -23,14 +23,14 @@ public class LanguageChangedEventManager : WeakEventManager
         }
     }
 
-    public static void AddListener(TranslationManager source, IWeakEventListener listener)
+    public static void AddListener(TranslationManager source, IWeakEventListener weakEventListener)
     {
-        CurrentManager.ProtectedAddListener(source, listener);
+        CurrentManager.ProtectedAddListener(source, weakEventListener);
     }
 
-    public static void RemoveListener(TranslationManager source, IWeakEventListener listener)
+    public static void RemoveListener(TranslationManager source, IWeakEventListener weakEventListener)
     {
-        CurrentManager.ProtectedRemoveListener(source, listener);
+        CurrentManager.ProtectedRemoveListener(source, weakEventListener);
     }
 
     private void OnLanguageChanged(object sender, EventArgs e)

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 
 namespace Impression.UI.Translation;
 
@@ -29,16 +28,13 @@ public class TranslationManager
         }
     }
 
-    public IEnumerable<CultureInfo> Languages => TranslationProvider != null ? TranslationProvider.Languages : Enumerable.Empty<CultureInfo>();
+    public IEnumerable<CultureInfo> Languages => TranslationProvider != null ? TranslationProvider.Languages : [];
 
     public static TranslationManager Instance
     {
         get
         {
-            if (_translationManager == null)
-            {
-                _translationManager = new TranslationManager();
-            }
+            _translationManager ??= new TranslationManager();
             return _translationManager;
         }
     }

@@ -32,7 +32,7 @@ public class ViewMain : INotifyPropertyChanged
     private Visibility _startButtonVisibility;
     private Visibility _stopButtonVisibility;
     private Visibility _clearButtonVisibility;
-    private string _rubanButtonDescription;
+    private string _ribbonButtonDescription;
 
     private int _widthTabItem;
 
@@ -42,7 +42,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _run = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Run"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Run)));
         }
     }
 
@@ -52,7 +52,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _queue = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Queue"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Queue)));
         }
     }
 
@@ -62,7 +62,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _messageState = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("MessageState"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(MessageState)));
         }
     }
 
@@ -72,7 +72,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _visibilityInitBar = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("VisibilityInitBar"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(VisibilityInitBar)));
         }
     }
 
@@ -82,7 +82,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _visibilityProgressBar = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("VisibilityProgressBar"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(VisibilityProgressBar)));
         }
     }
 
@@ -92,7 +92,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _visibilityFinishBar = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("VisibilityFinishBar"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(VisibilityFinishBar)));
         }
     }
 
@@ -102,7 +102,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _debug = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Debug"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Debug)));
         }
     }
 
@@ -112,21 +112,21 @@ public class ViewMain : INotifyPropertyChanged
 
     public ObservableCollection<ViewWarning> Warnings { get; }
 
-    public static ObservableCollection<ViewError> ErrorsOnlyForDesign { get; } = new ObservableCollection<ViewError>(){
-        new ViewError{
-            ErrorEnum = ErrorEnum.ErrorsOnlyForDesign.ToString(),
+    public static ObservableCollection<ViewError> ErrorsOnlyForDesign { get; } = [
+        new() {
+            ErrorEnum = Error.ErrorsOnlyForDesign.ToString(),
             Description = @"Vérifiez l'installation de la police OB______.TTF se trouvant à l'emplacement C:\Impression\Fonts.",
             Message = "Le fichier PS généré ne contient pas de code OMR",
             Detail = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras finibus accumsan vehicula. Nam iaculis suscipit sapien vitae blandit. Nam consequat, enim vel lacinia euismod, metus est luctus est, a ultrices libero est sed nibh."
         },
 
-        new ViewError{
-            ErrorEnum = ErrorEnum.ErrorsOnlyForDesign.ToString(),
+        new() {
+            ErrorEnum = Error.ErrorsOnlyForDesign.ToString(),
             Description = @"Vérifiez l'installation de la police OB______.TTF se trouvant à l'emplacement C:\Impression\Fonts.",
             Message = "Le fichier PS généré ne contient pas de code OMR",
             Detail = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras finibus accumsan vehicula. Nam iaculis suscipit sapien vitae blandit. Nam consequat, enim vel lacinia euismod, metus est luctus est, a ultrices libero est sed nibh."
         }
-    };
+    ];
 
     public int NbErrors
     {
@@ -134,7 +134,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _nbErrors = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("NbErrors"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(NbErrors)));
         }
     }
 
@@ -144,7 +144,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _nbWarnings = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("NbWarnings"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(NbWarnings)));
         }
     }
 
@@ -154,7 +154,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _startButtonVisibility = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("StartButtonVisibility"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(StartButtonVisibility)));
         }
     }
 
@@ -164,7 +164,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _stopButtonVisibility = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("StopButtonVisibility"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(StopButtonVisibility)));
         }
     }
 
@@ -174,16 +174,16 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _clearButtonVisibility = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("ClearButtonVisibility"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(ClearButtonVisibility)));
         }
     }
 
-    public string RubanButtonDescription
+    public string RibbonButtonDescription
     {
-        get => _rubanButtonDescription;
+        get => _ribbonButtonDescription;
         set
         {
-            _rubanButtonDescription = value;
+            _ribbonButtonDescription = value;
             PropertyChanged(this, new PropertyChangedEventArgs("RubanButtonDescription"));
         }
     }
@@ -194,7 +194,7 @@ public class ViewMain : INotifyPropertyChanged
         set
         {
             _widthTabItem = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("WidthTabItem"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(WidthTabItem)));
         }
     }
 
@@ -202,9 +202,9 @@ public class ViewMain : INotifyPropertyChanged
 
     public ViewMain()
     {
-        Files = new ObservableCollection<ViewFile>();
-        Errors = new ObservableCollection<ViewError>();
-        Warnings = new ObservableCollection<ViewWarning>();
+        Files = [];
+        Errors = [];
+        Warnings = [];
 
         _modelImpression = new ModelImpression(this);
 
@@ -239,8 +239,10 @@ public class ViewMain : INotifyPropertyChanged
 
         _modelImpression.ResizeWidthTabItem(widthSpaceWrapPanelWithMargin);
 
-        _modelImpression.ResizeFileItems(widthSpaceWrapPanelWithMargin,
-            (int)e.NewSize.Width, (int)e.NewSize.Height, scrollBarWidth);
+        _modelImpression.ResizeFileItems(
+            widthSpaceWrapPanelWithMargin,
+            (int)e.NewSize.Width,
+            scrollBarWidth);
     }
 
     public void Start()
@@ -260,22 +262,22 @@ public class ViewMain : INotifyPropertyChanged
 
     public void MouseEnterStart()
     {
-        RubanButtonDescription = TranslationsEnum.ActionStartImpression.ToString();
+        RibbonButtonDescription = Translations.ActionStartImpression.ToString();
     }
 
     public void MouseEnterStop()
     {
-        RubanButtonDescription = TranslationsEnum.ActionStopImpression.ToString();
+        RibbonButtonDescription = Translations.ActionStopImpression.ToString();
     }
 
     public void MouseEnterClear()
     {
-        RubanButtonDescription = TranslationsEnum.ActionClearImpression.ToString();
+        RibbonButtonDescription = Translations.ActionClearImpression.ToString();
     }
 
     private void LanguageChanged(object sender, System.EventArgs e)
     {
-        PropertyChanged(this, new PropertyChangedEventArgs("MessageState"));
+        PropertyChanged(this, new PropertyChangedEventArgs(nameof(MessageState)));
         PropertyChanged(this, new PropertyChangedEventArgs("RubanButtonDescription"));
     }
 }

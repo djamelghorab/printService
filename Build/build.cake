@@ -3,24 +3,22 @@
 //////////////////////////////////////////////////////////////////////
 
 var target = Argument("target", "Main");
-var configuration = Argument("configuration", "Release");
-var version = "2.22.0";
+var canton = Argument("canton", ""); // Possible values : SwissPost, BS, GR, TG
+var configuration = "Release";
+var version = "3.0.0";
 var debug = false;
 
-var tempDir = @".\Temp";
 var solutionDir = @"..\Source\";
 var solutionFile = @$"{solutionDir}Impression.sln";
 var impressionUiProject = @$"{solutionDir}Impression.UI\Impression.UI.csproj";
-var publishProfileFile = @$"{solutionDir}Impression.UI\Properties\PublishProfiles\ReleaseCakePoste.pubxml";
-var packageName = $"vcps-{version}";
-
+var publishProfileFile = @$"{solutionDir}Impression.UI\Properties\PublishProfiles\Release{canton}.pubxml";
+var packageName = $"vcps-{version}-{canton.ToLower()}";
+var tempDir = @$".\vcps-{canton.ToLower()}-temp";
 var vcpsExeFileName = "VotingCardPrintService";
-var vcpsConfigFile = @$"{solutionDir}Impression.Config\App.UI.Poste.Prod.config";
-var vcpsLogConfigFile = @$"{solutionDir}Impression.Config\Log4net.Prod.config";
-var businessXmlDir = @$"{solutionDir}Impression.Business\Xml";
-var thirdpartyDir = @"..\3rdparty";
-var fontDir = @"..\Font";
-var imageDir = @"..\Image";
+
+var fopDirectory = "fop-2.10";
+var gsDirectory = "gs10040w64";
+var jreDirectory = "jdk-21.0.5+11-jre";
 
 //////////////////////////////////////////////////////////////////////
 // UTILS
@@ -47,6 +45,20 @@ public static class Helper
 // TASKS
 //////////////////////////////////////////////////////////////////////
 
+Task("ValidateArguments")
+    .Does(() =>
+{
+    var validCantons = new string[] { "SwissPost", "BS", "GR", "TG" };
+
+    if (!validCantons.Contains(canton))
+    {
+        throw new Exception(
+            String.Format("Invalid argument 'canton'. Provided value: {0}. Possible values (case sensitive): [{1}]",
+                canton,
+                String.Join(", ", validCantons)));
+    }
+});
+
 Task("Clean")
     .Does(() =>
 {
@@ -57,7 +69,6 @@ Task("Clean")
         "Impression.Bo",
         "Impression.Business",
         "Impression.Config",
-        "Impression.Encryption",
         "Impression.Engine",
         "Impression.Generated",
         "Impression.Tests",
@@ -66,8 +77,8 @@ Task("Clean")
 
     foreach (var project in projects)
     {
-        DeleteDirectory(@$"{solutionDir}\{project}\bin", new DeleteDirectorySettings { Recursive = true });
-        DeleteDirectory(@$"{solutionDir}\{project}\obj", new DeleteDirectorySettings { Recursive = true });
+        DeleteDirectory(@$"{solutionDir}\{project}\bin", new DeleteDirectorySettings { Recursive = true, Force = true });
+        DeleteDirectory(@$"{solutionDir}\{project}\obj", new DeleteDirectorySettings { Recursive = true, Force = true });
     }
 });
 
@@ -125,41 +136,68 @@ Task("Publish")
 Task("CreatePackage")
     .Does(() =>
 {
+    // Configurations
+    var configDir = @$"{solutionDir}Impression.Config";
     MoveFile(@$"{tempDir}\Impression.UI.exe", @$"{tempDir}\{vcpsExeFileName}.exe");
-    CopyFile(vcpsConfigFile, @$"{tempDir}\{vcpsExeFileName}.dll.config");
-    CopyFile(vcpsLogConfigFile, @$"{tempDir}\Log4net.config");
-    DeleteFile(@$"{tempDir}\Impression.UI.dll.config");
+    CopyFile(@$"{configDir}\App.Release.{canton}.config", @$"{tempDir}\{vcpsExeFileName}.config");
+    CopyFile(@$"{configDir}\App.Release.Doc.config", @$"{tempDir}\{vcpsExeFileName}.Doc.config");
 
-    CreateDirectory(@$"{tempDir}\Configuration\Communes");
-    CopyFiles(@$"{businessXmlDir}\Communes\Communes*", @$"{tempDir}\Configuration\Communes");
+    CreateDirectory(@$"{tempDir}\Configuration");
+    CopyFile(@$"{configDir}\Log4net.Release.config", @$"{tempDir}\Configuration\Log4net.config");
+    MoveFile(@$"{tempDir}\fop.xconf", @$"{tempDir}\Configuration\fop.xconf");
 
-    CreateDirectory(@$"{tempDir}\Configuration\IndexRecord");
-    CopyFiles(@$"{businessXmlDir}\IndexRecord\IndexRecord*", @$"{tempDir}\Configuration\IndexRecord");
+    DeleteFile(@$"{tempDir}\Log4net.config");
+
+    // Fonts
+    CreateDirectory(@$"{tempDir}\Fonts");
+    CopyDirectory(@$"..\Font", @$"{tempDir}\Fonts");
+
+    // Images
+    CreateDirectory(@$"{tempDir}\Images");
+    CopyDirectory(@$"..\Image\{canton}", @$"{tempDir}\Images\{canton}");
+    CopyDirectory(@$"..\Image\Shared", @$"{tempDir}\Images\Shared");
+
+    // Municipalities
+    var businessXmlDir = @$"{solutionDir}Impression.Business\Xml";
+    CreateDirectory(@$"{tempDir}\Municipalities");
+    CopyFile(@$"{businessXmlDir}\Municipalities\Municipalities.xsd", @$"{tempDir}\Municipalities\Municipalities.xsd");
+    CopyFile(@$"{businessXmlDir}\Municipalities\Municipalities{canton}.xml", @$"{tempDir}\Municipalities\Municipalities{canton}.xml");
+
+    // Index record
+    if (FileExists(@$"{businessXmlDir}\IndexRecord\IndexRecord{canton}.xml"))
+    {
+        CreateDirectory(@$"{tempDir}\IndexRecord");
+        CopyFile(@$"{businessXmlDir}\IndexRecord\IndexRecord.xsd", @$"{tempDir}\IndexRecord\IndexRecord.xsd");
+        CopyFile(@$"{businessXmlDir}\IndexRecord\IndexRecord{canton}.xml", @$"{tempDir}\IndexRecord\IndexRecord{canton}.xml");
+    }
+
+    // Layouts
+    var layoutDir = @$"{solutionDir}Impression.Business\XslLayout";
+    CreateDirectory(@$"{tempDir}\Layout");
+    CopyFile(@$"{layoutDir}\{canton}VotingCard.xsl", @$"{tempDir}\Layout\{canton}VotingCard.xsl");
+    CopyFile(@$"{layoutDir}\{canton}VotingCardFo.xsl", @$"{tempDir}\Layout\{canton}VotingCardFo.xsl");
+    CopyFile(@$"{layoutDir}\DeliveryNote.xsl", @$"{tempDir}\Layout\DeliveryNote.xsl");
+    CopyFile(@$"{layoutDir}\DeliveryNoteFo.xsl", @$"{tempDir}\Layout\DeliveryNoteFo.xsl");
+    CopyFile(@$"{layoutDir}\PrintedCardList.xsl", @$"{tempDir}\Layout\PrintedCardList.xsl");
+    CopyFile(@$"{layoutDir}\PrintedCardListFo.xsl", @$"{tempDir}\Layout\PrintedCardListFo.xsl");
 });
 
-Task("DeployData")
+Task("IncludeDependencies")
     .Does(() =>
 {
-    CreateDirectory(@$"{tempDir}\3rdparty\AxCrypt-1.7.3180.0-x64-en-US");
-    CopyDirectory(@$"{thirdpartyDir}\AxCrypt-1.7.3180.0-x64-en-US", @$"{tempDir}\3rdparty\AxCrypt-1.7.3180.0-x64-en-US");
+    var thirdPartyDir = @"..\3rdparty";
 
-    CreateDirectory(@$"{tempDir}\3rdparty\fop-2.9");
-    CopyDirectory(@$"{thirdpartyDir}\fop-2.9", @$"{tempDir}\3rdparty\fop-2.9");
+    CreateDirectory(@$"{tempDir}\3rdparty\{fopDirectory}");
+    CopyDirectory(@$"{thirdPartyDir}\{fopDirectory}", @$"{tempDir}\3rdparty\{fopDirectory}");
 
-    CreateDirectory(@$"{tempDir}\3rdparty\gs10031w64");
-    CopyDirectory(@$"{thirdpartyDir}\gs10031w64", @$"{tempDir}\3rdparty\gs10031w64");
+    CreateDirectory(@$"{tempDir}\3rdparty\{gsDirectory}");
+    CopyDirectory(@$"{thirdPartyDir}\{gsDirectory}", @$"{tempDir}\3rdparty\{gsDirectory}");
 
-    CreateDirectory(@$"{tempDir}\3rdparty\jdk-21.0.3+9-jre");
-    CopyDirectory(@$"{thirdpartyDir}\jdk-21.0.3+9-jre", @$"{tempDir}\3rdparty\jdk-21.0.3+9-jre");
-
-    CreateDirectory(@$"{tempDir}\Font");
-    CopyDirectory(@$"{fontDir}", @$"{tempDir}\Font");
-
-    CreateDirectory(@$"{tempDir}\Image");
-    CopyDirectory(@$"{imageDir}", @$"{tempDir}\Image");
+    CreateDirectory(@$"{tempDir}\3rdparty\{jreDirectory}");
+    CopyDirectory(@$"{thirdPartyDir}\{jreDirectory}", @$"{tempDir}\3rdparty\{jreDirectory}");
 });
 
-Task("HashExe")
+Task("ComputeHashes")
     .Does(() =>
 {
     var hashAlgorithms = new HashAlgorithm[]
@@ -169,15 +207,17 @@ Task("HashExe")
         HashAlgorithm.SHA512
     };
 
+    CreateDirectory(@$"{tempDir}\Hashes");
+
     foreach (var hashAlgorithm in hashAlgorithms)
     {
         var hash = CalculateFileHash(@$"{tempDir}\{vcpsExeFileName}.exe", hashAlgorithm).ToHex();
         Information($"{vcpsExeFileName}.exe {hashAlgorithm.ToString()} hash: {hash}");
-        Helper.WriteTextToFile(@$"{tempDir}\{vcpsExeFileName}.exe.{hashAlgorithm.ToString().ToLower()}", hash);
+        Helper.WriteTextToFile(@$"{tempDir}\Hashes\{vcpsExeFileName}.exe.{hashAlgorithm.ToString().ToLower()}", hash);
     }
 });
 
-Task("Zip")
+Task("ZipPackage")
     .Does(() =>
 {
     var package = @$".\{packageName}.zip";
@@ -193,6 +233,8 @@ Task("Zip")
 Task("Main")
     .Does(() =>
 {
+    RunTarget("ValidateArguments");
+
     if (!debug)
     {
         RunTarget("Restore");
@@ -204,12 +246,12 @@ Task("Main")
     RunTarget("CleanTempDir");
     RunTarget("Publish");
     RunTarget("CreatePackage");
-    RunTarget("DeployData");
-    RunTarget("HashExe");
+    RunTarget("IncludeDependencies");
+    RunTarget("ComputeHashes");
 
     if (!debug)
     {
-        RunTarget("Zip");
+        RunTarget("ZipPackage");
         RunTarget("CleanTempDir");
     }
 });
@@ -219,3 +261,4 @@ Task("Main")
 //////////////////////////////////////////////////////////////////////
 
 RunTarget(target);
+

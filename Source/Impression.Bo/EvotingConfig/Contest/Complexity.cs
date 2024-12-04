@@ -3,7 +3,7 @@
     public enum Complexity
     {
         Simple,
-        Complexe,
+        Complex,
     }
 
 }

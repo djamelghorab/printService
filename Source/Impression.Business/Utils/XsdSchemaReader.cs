@@ -9,15 +9,16 @@ public class XsdSchemaReader
 
     public XmlSchema Read(string embeddedResourceName)
     {
-        XmlSchema schema;
+        XmlSchema xmlSchema;
 
         using (var xsdBallot = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(embeddedResourceName))
         {
-            schema = XmlSchema.Read(xsdBallot, (_, _) =>
+            xmlSchema = XmlSchema.Read(xsdBallot, (_, _) =>
             {
-                Logger.Error(ErrorEnum.XsdSchemaReaderCtorInvalidXsd);
+                Logger.Error(Error.XsdSchemaReaderCtorInvalidXsd);
             });
         }
-        return schema;
+
+        return xmlSchema;
     }
 }

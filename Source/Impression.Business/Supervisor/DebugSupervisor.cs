@@ -3,92 +3,93 @@ using System.Threading;
 
 namespace Impression.Business.Supervisor;
 
-public class DebugSupervisor : ISupervisor
+public class DebugSupervisor : IStateSupervisor
 {
     public string ReportIdentifier => "Report";
 
-    private event OnAllFinishedHandler _onAllFinished = delegate { };
+    private event OnAllFinishedHandler AllFinished = delegate { };
 
-    public event OnAllFinishedHandler AllElecteurDatFileFinished
+    public event OnAllFinishedHandler OnAllFinished
     {
-        add => _onAllFinished += value;
-        remove => _onAllFinished -= value;
+        add => AllFinished += value;
+        remove => AllFinished -= value;
     }
 
-    private event ProgressEvent _progress = delegate { };
+    private event ProgressEvent Progress = delegate { };
 
     public event ProgressEvent OnProgress
     {
-        add => _progress += value;
-        remove => _progress -= value;
+        add => Progress += value;
+        remove => Progress -= value;
     }
 
-    public ChangeStateEnum CryptPs(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult EncryptPs(string identifier, CancellationToken cancellationToken = default)
     {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.PsCrypted);
-        return ChangeStateEnum.Ok;
+        Progress(identifier, InputFileIdentifierState.PsEncrypted);
+        return StateChangeResult.Ok;
     }
 
-    public ChangeStateEnum CryptPdf(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult EncryptPdf(string identifier, CancellationToken cancellationToken = default)
     {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.PdfCrypted);
-        return ChangeStateEnum.Ok;
+        Progress(identifier, InputFileIdentifierState.PdfEncrypted);
+        return StateChangeResult.Ok;
     }
 
-    public ChangeStateEnum Empty(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult Empty(string identifier, CancellationToken cancellationToken = default)
     {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.Empty);
-        return ChangeStateEnum.Ok;
+        Progress(identifier, InputFileIdentifierState.Empty);
+        return StateChangeResult.Ok;
     }
 
-    private bool _allfinished;
-    public ChangeStateEnum Finish(string identifier, CancellationToken? cancellationToken)
-    {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.Finished);
+    private bool _isAllFinished;
 
-        if (!_allfinished)
+    public StateChangeResult Finish(string identifier, CancellationToken cancellationToken = default)
+    {
+        Progress(identifier, InputFileIdentifierState.Finished);
+
+        if (!_isAllFinished)
         {
-            _onAllFinished();
+            AllFinished();
         }
 
-        _allfinished = identifier == ReportIdentifier;
+        _isAllFinished = identifier == ReportIdentifier;
 
-        return ChangeStateEnum.Ok;
+        return StateChangeResult.Ok;
     }
 
-    public ElecteurDatIdentifierStateEnum GetState(string identifier)
+    public InputFileIdentifierState GetState(string identifier)
     {
-        return ElecteurDatIdentifierStateEnum.Empty;
+        return InputFileIdentifierState.Empty;
     }
 
-    public ChangeStateEnum PdfRender(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult RenderPdf(string identifier, CancellationToken cancellationToken = default)
     {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.PdfRendered);
-        return ChangeStateEnum.Ok;
+        Progress(identifier, InputFileIdentifierState.PdfRendered);
+        return StateChangeResult.Ok;
     }
 
-    public ChangeStateEnum Read(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult Read(string identifier, CancellationToken cancellationToken = default)
     {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.Read);
-        return ChangeStateEnum.Ok;
+        Progress(identifier, InputFileIdentifierState.Read);
+        return StateChangeResult.Ok;
     }
 
-    public ChangeStateEnum Render(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult Render(string identifier, CancellationToken cancellationToken = default)
     {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.Rendered);
-        return ChangeStateEnum.Ok;
+        Progress(identifier, InputFileIdentifierState.Rendered);
+        return StateChangeResult.Ok;
     }
 
-    public ChangeStateEnum SignPs(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult SignPs(string identifier, CancellationToken cancellationToken = default)
     {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.PsSigned);
-        return ChangeStateEnum.Ok;
+        Progress(identifier, InputFileIdentifierState.PsSigned);
+        return StateChangeResult.Ok;
     }
 
-    public ChangeStateEnum SignPdf(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult SignPdf(string identifier, CancellationToken cancellationToken = default)
     {
-        _progress(identifier, ElecteurDatIdentifierStateEnum.PdfSigned);
-        return ChangeStateEnum.Ok;
+        Progress(identifier, InputFileIdentifierState.PdfSigned);
+        return StateChangeResult.Ok;
     }
 
     public void Start(IEnumerable<string> identifiers)
@@ -101,33 +102,23 @@ public class DebugSupervisor : ISupervisor
         // Method intentionally left empty.
     }
 
-    public void StartFileCameFromSplit(IEnumerable<string> identifiers)
-    {
-        // Method intentionally left empty.
-    }
-
-    public void StartFileCameFromSplit(string identifier)
-    {
-        // Method intentionally left empty.
-    }
-
     public void Stop()
     {
         // Method intentionally left empty.
     }
 
-    public ChangeStateEnum Transform(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult Transform(string identifier, CancellationToken cancellationToken = default)
     {
-        return ChangeStateEnum.Ok;
+        return StateChangeResult.Ok;
     }
 
-    public ChangeStateEnum ZipPs(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult ZipPs(string identifier, CancellationToken cancellationToken = default)
     {
-        return ChangeStateEnum.Ok;
+        return StateChangeResult.Ok;
     }
 
-    public ChangeStateEnum ZipPdf(string identifier, CancellationToken? cancellationToken)
+    public StateChangeResult ZipPdf(string identifier, CancellationToken cancellationToken = default)
     {
-        return ChangeStateEnum.Ok;
+        return StateChangeResult.Ok;
     }
 }

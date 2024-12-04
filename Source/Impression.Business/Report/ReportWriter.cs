@@ -1,26 +1,24 @@
-﻿using System.IO;
+﻿using Impression.Bo.Report;
+using System.IO;
 using System.Xml.Serialization;
 
 namespace Impression.Business.Report;
 
 public class ReportWriter
 {
-
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ReportWriter));
 
-    public void WriteDeliveryNote(Stream file, Bo.Report.Report report)
+    public void WriteDeliveryNote(Stream fileStream, ReportLayout report)
     {
-        Logger.Debug("WriteDeliveryNote [Filename: {0}]", report.DeliveryNote.Titre);
-
-        var writer = new XmlSerializer(typeof(Bo.Report.DeliveryNote));
-        writer.Serialize(file, report.DeliveryNote);
+        Logger.Debug("WriteDeliveryNote [FileName: {0}]", report.DeliveryNote.Title);
+        var xmlSerializer = new XmlSerializer(typeof(DeliveryNote));
+        xmlSerializer.Serialize(fileStream, report.DeliveryNote);
     }
 
-    public void WritePrintedCardList(Stream file, Bo.Report.Report report)
+    public void WritePrintedCardList(Stream fileStream, ReportLayout report)
     {
-        Logger.Debug("WritePrintedCardList [Filename: {0}]", report.DeliveryNote.Titre);
-
-        var writer = new XmlSerializer(typeof(Bo.Report.PrintedCardList));
-        writer.Serialize(file, report.PrintedCardList);
+        Logger.Debug("WritePrintedCardList [FileName: {0}]", report.DeliveryNote.Title);
+        var xmlSerializer = new XmlSerializer(typeof(PrintedCardList));
+        xmlSerializer.Serialize(fileStream, report.PrintedCardList);
     }
 }

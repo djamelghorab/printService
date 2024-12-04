@@ -3,8 +3,8 @@
     public class AnswerBo
     {
         public string CodeIdentifierKey { get; set; }
-        public AnswerType Reponse { get; set; }
-        public LabelLanguageValueBo[] AnswerInfo { get; set; }
+        public AnswerType StandardAnswerType { get; set; }
+        public LabelLanguageValueBo[] AnswerLabel { get; set; }
     }
 
 }

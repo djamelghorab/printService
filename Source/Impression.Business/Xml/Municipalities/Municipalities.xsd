@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:simpleType name="Area" final="restriction">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Switzerland"/>
+			<xs:enumeration value="Europe"/>
+			<xs:enumeration value="Oversea"/>
+			<xs:enumeration value="Other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PriorityType" final="restriction">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="A"/>
+			<xs:enumeration value="B"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="FrankingArea" final="restriction">
+		<xs:sequence>
+			<xs:element name="PriorityType" type="PriorityType"/>
+			<xs:element name="Area" type="Area" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="OutgoingMail" final="restriction">
+		<xs:choice>
+			<xs:element name="PriorityType" type="PriorityType" />
+			<xs:element name="FrankingArea" type="FrankingArea" maxOccurs="unbounded" />
+		</xs:choice>
+	</xs:complexType>
+	<xs:simpleType name="ReturnMail" final="restriction">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Unknown"/>
+			<xs:enumeration value="NoImage"/>
+			<xs:enumeration value="PleaseApplyPostage"/>
+			<xs:enumeration value="NoPostageA"/>
+			<xs:enumeration value="NoPostageSwissPaidA"/>
+			<xs:enumeration value="NoPostageSwissPaidB"/>
+			<xs:enumeration value="SwissPostECRNoPostage"/>
+			<xs:enumeration value="SwissPostBGASNoPostageBold"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="IndexRecord">
+		<xs:sequence>
+			<xs:element name="SendingMailValue" type="xs:token" minOccurs="0"/>
+			<xs:element name="WaybackMailValue" type="xs:token" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Datamatrix">
+		<xs:sequence>
+			<xs:element name="FileOutgoingMail" type="xs:string" minOccurs="0"/>
+			<xs:element name="FileReturnMail" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TextLines">
+		<xs:sequence>
+			<xs:element name="TextLine" type="xs:string" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="language" type="xs:string" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="SwissAbroad">
+		<xs:sequence>
+			<xs:element name="ZipCodeMunicipalityName" type="xs:string" minOccurs="0"/>
+			<xs:element name="ReturnAddress" type="xs:string" minOccurs="0"/>
+			<xs:element name="OutgoingMail" type="OutgoingMail" minOccurs="0"/>
+			<xs:element name="ReturnMail" type="ReturnMail" minOccurs="0"/>
+			<xs:element name="Datamatrix" type="Datamatrix" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PollingStation">
+		<xs:sequence>
+			<xs:element name="Address" type="xs:string"/>
+			<xs:element name="IsAccessibleToPeopleWithReducedMobility" type="xs:boolean"/>
+			<xs:element name="AdditionalRemark" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PollingStations">
+		<xs:sequence>
+			<xs:element name="PollingStation" type="PollingStation" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PollingStationsOpeningHours">
+		<xs:sequence>
+			<xs:element name="StartDateTimeFormat" type="xs:string" minOccurs="0"/>
+			<xs:element name="EndDateTimeFormat" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Municipality">
+		<xs:sequence>
+			<xs:element name="IsSwissAbroad" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="MunicipalityId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ZipCodeMunicipalityName" type="xs:string"/>
+			<xs:element name="ReturnAddress" type="xs:string"/>
+			<xs:element name="OutgoingMail" type="OutgoingMail"/>
+			<xs:element name="ReturnMail" type="ReturnMail"/>
+			<xs:element name="Datamatrix" type="Datamatrix" minOccurs="0"/>
+			<xs:element name="IndexRecord" type="IndexRecord" minOccurs="0"/>
+			<xs:element name="FreeTextLines" type="TextLines" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="EvotingHelpdeskInfoTextLines" type="TextLines" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="SwissAbroad" type="SwissAbroad" minOccurs="0"/>
+			<xs:element name="PollingStations" type="PollingStations" minOccurs="0"/>
+			<xs:element name="PollingStationsOpeningHours" type="PollingStationsOpeningHours" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Municipalities">
+		<xs:sequence>
+			<xs:element name="Municipality" type="Municipality" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="Municipalities" type="Municipalities"/>
+</xs:schema>

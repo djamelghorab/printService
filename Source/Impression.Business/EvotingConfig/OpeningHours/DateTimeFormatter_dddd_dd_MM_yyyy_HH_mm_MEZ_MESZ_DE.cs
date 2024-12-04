@@ -3,7 +3,9 @@ using System.Globalization;
 
 namespace Impression.Business.EvotingConfig.OpeningHours;
 
+#pragma warning disable CA1707, S101
 public class DateTimeFormatter_dddd_dd_MM_yyyy_HH_mm_MEZ_MESZ_DE : IDateTimeFormatter
+#pragma warning restore CA1707, S101
 {
     /// <summary>
     /// Return string.empty dans tous les cas.

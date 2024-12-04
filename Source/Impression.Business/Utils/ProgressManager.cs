@@ -2,44 +2,43 @@
 using Impression.Enums;
 using System;
 using System.Collections.Concurrent;
+using System.Linq;
 
 namespace Impression.Business.Utils;
 
 public class ProgressManager
 {
-    private readonly ConcurrentDictionary<string, ElecteurDatIdentifierStateEnum> _filesInProgress;
+    private readonly ConcurrentDictionary<string, InputFileIdentifierState> _filesInProgress;
 
-    public event Action<string, FileStateEnum> Progress = delegate { };
-    public event Action<ApplicationStateEnum> Running = delegate { };
+    public event Action<string, FileState> Progress = delegate { };
+    public event Action<ApplicationState> Running = delegate { };
 
     public ProgressManager()
     {
-        _filesInProgress = new ConcurrentDictionary<string, ElecteurDatIdentifierStateEnum>();
+        _filesInProgress = new ConcurrentDictionary<string, InputFileIdentifierState>();
     }
 
-    public void FileProgress(string id, ElecteurDatIdentifierStateEnum state)
+    public void FileProgress(string id, InputFileIdentifierState inputFileIdentifierState)
     {
-        _filesInProgress[id] = state;
+        _filesInProgress[id] = inputFileIdentifierState;
 
-        var fileState = (FileStateEnum)(int)state;
+        var fileState = (FileState)(int)inputFileIdentifierState;
 
         Progress(id, fileState);
 
-        foreach (var file in _filesInProgress)
+        if (_filesInProgress.Any(file => file.Value == InputFileIdentifierState.Stopped))
         {
-            if (file.Value == ElecteurDatIdentifierStateEnum.Stopped)
-            {
-                Running(ApplicationStateEnum.Stopped);
-                return;
-            }
-            if (file.Value != ElecteurDatIdentifierStateEnum.Finished
-                && file.Value != ElecteurDatIdentifierStateEnum.Empty)
-            {
-                Running(ApplicationStateEnum.Running);
-                return;
-            }
+            Running(ApplicationState.Stopped);
+            return;
         }
 
-        Running(ApplicationStateEnum.Finished);
+        if (_filesInProgress.Any(file => file.Value != InputFileIdentifierState.Finished
+                                        && file.Value != InputFileIdentifierState.Empty))
+        {
+            Running(ApplicationState.Running);
+            return;
+        }
+
+        Running(ApplicationState.Finished);
     }
 }

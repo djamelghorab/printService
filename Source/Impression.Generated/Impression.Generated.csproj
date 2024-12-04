@@ -4,4 +4,13 @@
 		<OutputType>Library</OutputType>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
+	<PropertyGroup>
+		<SonarQubeTestProject>false</SonarQubeTestProject>
+	</PropertyGroup>
+	<ItemGroup>
+	  <Folder Include="CantonConfiguration\" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\Impression\Impression.csproj" />
+	</ItemGroup>
 </Project>

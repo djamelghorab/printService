@@ -1,10 +1,9 @@
-﻿using Impression.Business.Configuration;
-using Impression.Business.Supervisor;
+﻿using Impression.Business.Supervisor;
 using Impression.Business.Utils;
+using Impression.CantonConfiguration;
 using Impression.Engine;
 using Impression.Engine.Commands;
 using Impression.Engine.Commands.Utils;
-using Impression.Engine.Data;
 using Impression.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -14,103 +13,79 @@ namespace Impression.App;
 
 public class Engine : IEngine
 {
-    private readonly IServiceProvider _sp;
-    private readonly IConfiguration _config;
-    private readonly ISupervisor _supervisor;
+    private readonly IServiceProvider _serviceProvider;
+    private readonly IConfiguration _configuration;
+    private readonly IStateSupervisor _stateSupervisor;
     private readonly ProgressManager _progressManager;
 
-    private event Action<string, FileStateEnum> _progress;
-    private event Action<ApplicationStateEnum> _running;
+    private event Action<string, FileState> Progress;
+    private event Action<ApplicationState> Running;
     public Engine(
-        IServiceProvider sp,
-        IConfiguration config,
-        ImpressionContextWrapper contextWrapper,
-        ISupervisor supervisor,
+        IServiceProvider serviceProvider,
+        IConfiguration configuration,
+        IStateSupervisor stateSupervisor,
         ProgressManager progressManager,
-        Action<string, FileStateEnum> progress,
-        Action<ApplicationStateEnum> running)
+        Action<string, FileState> progress,
+        Action<ApplicationState> running)
     {
-        _sp = sp;
-        _config = config;
-
-        _supervisor = supervisor;
+        _serviceProvider = serviceProvider;
+        _configuration = configuration;
+        _stateSupervisor = stateSupervisor;
         _progressManager = progressManager;
-
-        _progress = progress;
-        _running = running;
+        Progress = progress;
+        Running = running;
     }
 
-    public Dictionary<ItemTypeEnum, ICommand> GetCommands()
+    public Dictionary<Type, ICommand> GetCommands()
     {
-        _supervisor.OnProgress += (id, state) =>
+        _stateSupervisor.OnProgress += (id, inputFileIdentifierState) =>
         {
-            _progressManager.FileProgress(id, state);
+            _progressManager.FileProgress(id, inputFileIdentifierState);
         };
 
-        _progressManager.Progress += (name, value) =>
+        _progressManager.Progress += (name, fileState) =>
         {
-            _progress(name, value);
-        };
-        _progressManager.Running += (value) =>
-        {
-            _running((ApplicationStateEnum)(int)value);
+            Progress(name, fileState);
         };
 
-        bool debug = _config.Debug;
-        var xslFoWatcherType = debug ? typeof(XslfoWatcherCommand) : typeof(EmptyCommand);
-
-        var commandsType = new Dictionary<ItemTypeEnum, Type>
+        _progressManager.Running += (applicationState) =>
         {
-            { ItemTypeEnum.Init, typeof(InitGravityCommand) },
-            { ItemTypeEnum.FileWatcher,  xslFoWatcherType},
-            { ItemTypeEnum.Notify, typeof(SupervisorNotifierCommand) },
-
-            { ItemTypeEnum.ConfigurationGravityDir, typeof(VerifySignatureEvotingConfigCommand<Generated.EvotingConfig.V60.configuration>) },
-
-
-
-            { ItemTypeEnum.EvotingContestVerified, typeof(ProcessInputContestCommand<Generated.EvotingConfig.V60.configuration>) },
-
-            { ItemTypeEnum.ProcessInputConfiguration, typeof(ProcessInputConfigurationCommand) },
-
-            { ItemTypeEnum.EvotingPrintSigned, typeof(VerifySignatureEvotingPrintCommand) },
-            { ItemTypeEnum.EvotingPrintVerified, typeof(ProcessInputEvotingPrintCommand) },
-
-            { ItemTypeEnum.InputEvotingPrintProcessed, typeof(EnsureProcessedInputDataCommand) },
-            { ItemTypeEnum.EvotingConfigVerified, typeof(EnsureProcessedInputDataCommand) },
-            { ItemTypeEnum.InputContestProcessed, typeof(EnsureProcessedInputDataCommand) },
-            { ItemTypeEnum.InputConfigurationProcessed, typeof(EnsureProcessedInputDataCommand) },
-
-            { ItemTypeEnum.ProcessInputVoter, typeof(ProcessInputVoterCommand<Generated.EvotingConfig.V60.configuration>) },
-            { ItemTypeEnum.InputVoterProcessed, typeof(TransformDataCommand) },
-            { ItemTypeEnum.DataTransformed, typeof(ProcessLayoutCommand) },
-            { ItemTypeEnum.LayoutProcessed, typeof(ProcessOutputFilesCommand) },
-            { ItemTypeEnum.OutputFilesProcessed, typeof(EmptyCommand) },
-
-            { ItemTypeEnum.AllInputVoterProcessed, typeof(ProcessReportCommand) },
-
-            { ItemTypeEnum.ReportFinished, typeof(DirectoryOpenerCommand) },
+            Running((ApplicationState)(int)applicationState);
         };
 
-        var commands = new Dictionary<ItemTypeEnum, ICommand>();
+        var commands = new Dictionary<Type, ICommand>();
 
-        foreach (var c in commandsType)
+        void AddCommand<TCommand>() where TCommand : ICommand
         {
-            var command = (ICommand)_sp.GetRequiredService(c.Value);
-
-            commands.Add(c.Key, command);
+            commands.Add(typeof(TCommand), _serviceProvider.GetRequiredService<TCommand>());
         }
+
+        AddCommand<InitCommand>();
+        AddCommand<MonitorXslFileChangesCommand>();
+        AddCommand<WaitToStartReportCommand>();
+        AddCommand<VerifySignatureEvotingConfigCommand>();
+        AddCommand<ReadInputEvotingConfigCommand>();
+        AddCommand<ReadInputConfigurationCommand>();
+        AddCommand<VerifySignatureEvotingPrintCommand>();
+        AddCommand<ReadInputEvotingPrintCommand>();
+        AddCommand<SynchroniseContextCommand>();
+        AddCommand<ReadInputVotersCommand>();
+        AddCommand<ProcessDataCommand>();
+        AddCommand<GenerateVotingCardCommand>();
+        AddCommand<PackageOutputFilesCommand>();
+        AddCommand<GenerateReportCommand>();
+        AddCommand<OpenDirectoryCommand>();
 
         return commands;
     }
 
-    public string ElecteurDir()
+    public string GetContestDir()
     {
-        return _config.ScrutinDir;
+        return _configuration.ContestDir;
     }
 
-    public ISupervisor GetSupervisor()
+    public IStateSupervisor GetStateSupervisor()
     {
-        return _supervisor;
+        return _stateSupervisor;
     }
 }

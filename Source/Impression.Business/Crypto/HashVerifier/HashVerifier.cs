@@ -3,7 +3,6 @@ using Impression.Generated.HashVerifierInput;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
@@ -32,8 +31,8 @@ public class HashVerifier
         var assembly = executingAssembly ?? Assembly.GetExecutingAssembly();
         var embeddedRessourceStream = assembly.GetManifestResourceStream(embeddedRessource);
 
-        var serializer = new XmlSerializer(typeof(HashVerifierInput));
-        return (HashVerifierInput)serializer.Deserialize(embeddedRessourceStream);
+        var xmlSerializer = new XmlSerializer(typeof(HashVerifierInput));
+        return (HashVerifierInput)xmlSerializer.Deserialize(embeddedRessourceStream);
     }
 
     public bool VerifyDependencyHashes(HashVerifierInput hashVerifierInput)
@@ -42,13 +41,13 @@ public class HashVerifier
 
         foreach (var hashFile in hashVerifierInput.HashFile)
         {
-            var result = VerifyHash(hashFile);
+            bool result = VerifyHash(hashFile);
             results.Add(result);
 
             if (!result)
             {
                 Logger.Error(
-                    ErrorEnum.HashVerifierDependencyHasNotBeenVerified,
+                    Error.HashVerifierDependencyHasNotBeenVerified,
                     "The integrity of dependency [{0}] could not be verified. The dependency does not match the {1} value [{2}].",
                     hashFile.RelativeFilePath,
                     hashFile.HashAlgorithm.ToString(),
@@ -57,7 +56,7 @@ public class HashVerifier
             }
         }
 
-        var success = !results.Any(x => !x);
+        bool success = !results.Exists(x => !x);
         Logger.Info("VerifyDependencyHashes - Success [{0}]", success);
 
         return success;
@@ -65,15 +64,15 @@ public class HashVerifier
 
     private bool VerifyHash(HashFile hashFile)
     {
-        var absoluteFilePath = GetAbsoluteFilePath(hashFile);
+        string absoluteFilePath = GetAbsoluteFilePath(hashFile);
 
         using var hashAlgorithm = GetHashAlgorithm(hashFile);
         using var stream = File.Open(absoluteFilePath, FileMode.Open, FileAccess.Read);
 
         stream.Position = 0;
 
-        var hashBytes = hashAlgorithm.ComputeHash(stream);
-        var hashHex = ToHex(hashBytes);
+        byte[] hashBytes = hashAlgorithm.ComputeHash(stream);
+        string hashHex = ToHex(hashBytes);
 
         return StringComparer.OrdinalIgnoreCase.Compare(hashFile.ExpectedHash, hashHex) == 0;
     }

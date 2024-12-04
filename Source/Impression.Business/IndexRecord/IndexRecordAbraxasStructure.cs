@@ -19,10 +19,10 @@ public class IndexRecordAbraxasStructure
     public string PpValue { get; set; }
     public string TypeMailLabel { get; set; }
     public string TypeMailValue { get; set; }
-    public string SendingMailLabel { get; set; }
-    public string SendingMailValue { get; set; }
-    public string WaybackMailLabel { get; set; }
-    public string WaybackMailValue { get; set; }
+    public string OutgoingMailLabel { get; set; }
+    public string OutgoingMailValue { get; set; }
+    public string ReturnMailLabel { get; set; }
+    public string ReturnMailValue { get; set; }
     public string AnnexesLabel { get; set; }
     public string AnnexesValue { get; set; }
     public string AdditionalInformationLabel { get; set; }

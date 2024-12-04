@@ -2,25 +2,26 @@
 
 public static class CodeIndexKey
 {
+    private static readonly string EmptyKey = "EMPTY";
     private static readonly string _template = "{0}::{1}::{2}::{3}";
 
-    public static string Create(
+    public static string CreateAnswerCodeIdentifierKey(
         string contestIdentification,
-        string electionOrVoteIdentification,
-        string listOrQuestionIdentification,
-        string optionIdentification)
+        string voteIdentification,
+        string questionIdentification,
+        string answerIdentification)
     {
         string key = string.Format(
             _template,
             contestIdentification,
-            electionOrVoteIdentification,
-            string.IsNullOrEmpty(listOrQuestionIdentification) ? "EMPTY" : listOrQuestionIdentification,
-            optionIdentification);
+            voteIdentification,
+            string.IsNullOrEmpty(questionIdentification) ? EmptyKey : questionIdentification,
+            answerIdentification);
 
         return key;
     }
 
-    public static string CreateList(
+    public static string CreateListCodeIdentifierKey(
         string contestIdentification,
         string electionIdentification,
         string listIdentification)
@@ -29,22 +30,22 @@ public static class CodeIndexKey
             _template,
             contestIdentification,
             electionIdentification,
-            "EMPTY",
+            EmptyKey,
             listIdentification);
 
         return key;
     }
 
-    public static string CreateCandidateList(
+    public static string CreateCandidateCodeIdentifierKey(
         string contestIdentification,
         string electionIdentification,
         string listIdentification,
         string candidateListIdentification,
-        int iChoiceCode)
+        int choiceReturnCodeIndex)
     {
         string optionIdentification = string.Format("{0}::option{1}",
             candidateListIdentification,
-            iChoiceCode);
+            choiceReturnCodeIndex);
 
         string key = string.Format(
             _template,
@@ -56,27 +57,42 @@ public static class CodeIndexKey
         return key;
     }
 
-    public static string CreateCandidateCentered(
+    public static string CreateCandidateCenteredCodeIdentifierKey(
         string contestIdentification,
         string electionIdentification,
         string candidateIdentification,
-        int iChoiceCode)
+        int choiceReturnCode)
     {
         string optionIdentification = string.Format("{0}::option{1}",
             candidateIdentification,
-            iChoiceCode);
+            choiceReturnCode);
 
         string key = string.Format(
             _template,
             contestIdentification,
             electionIdentification,
-            "EMPTY",
+            EmptyKey,
             optionIdentification);
 
         return key;
     }
 
-    public static string CreatePartialCandidateList(
+    public static string CreateCandidateCenteredCodeIdentifierKey(
+        string contestIdentification,
+        string electionIdentification,
+        string candidateIdentification)
+    {
+        string key = string.Format(
+            _template,
+            contestIdentification,
+            electionIdentification,
+            EmptyKey,
+            candidateIdentification);
+
+        return key;
+    }
+
+    public static string CreatePartyCenteredCodeIdentifierKey(
         string contestIdentification,
         string electionIdentification,
         string listIdentification,
@@ -92,22 +108,7 @@ public static class CodeIndexKey
         return key;
     }
 
-    public static string CreatePartialCandidateCentered(
-        string contestIdentification,
-        string electionIdentification,
-        string candidateIdentification)
-    {
-        string key = string.Format(
-            _template,
-            contestIdentification,
-            electionIdentification,
-            "EMPTY",
-            candidateIdentification);
-
-        return key;
-    }
-
-    public static string CreatePartialCandidateBlancCentered(
+    public static string CreateBlankCandidateCandidateCenteredCodeIdentifierKey(
         string contestIdentification,
         string electionIdentification,
         string listIdentification,
@@ -123,18 +124,18 @@ public static class CodeIndexKey
         return key;
     }
 
-    public static string CreateCandidate(
-        string partialKey,
-        int iChoiceCode)
+    public static string CreateCandidateCodeOptionId(
+        string codeIdentifierKey,
+        int codeIdentifierKeyNumber)
     {
         string key = string.Format("{0}::option{1}",
-            partialKey,
-            iChoiceCode);
+            codeIdentifierKey,
+            codeIdentifierKeyNumber);
 
         return key;
     }
 
-    public static string CreateWriteIns(
+    public static string CreateWriteInsCodeIdentifierKey(
         string contestIdentification,
         string electionIdentification,
         string writeInCandidateIdentification)

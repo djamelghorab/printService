@@ -6,7 +6,6 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
 using System.Windows;
 
 namespace Impression.UI.Model;
@@ -14,21 +13,22 @@ namespace Impression.UI.Model;
 public class ModelImpression
 {
     private readonly ViewMain _viewMain;
-    private readonly IImpressionApp _applicationImpression;
+    private readonly IVcpsApp _vcpsApp;
     public string PdfDir { get; set; }
-    public string Title => _applicationImpression.Title;
-    public CultureInfo Language => _applicationImpression.Language;
+    public string Title => _vcpsApp.Title;
+    public CultureInfo Language => _vcpsApp.Language;
 
     public ModelImpression(ViewMain view)
     {
         _viewMain = view;
 
-        _applicationImpression = DependencyInjection.App.Services.GetRequiredService<IImpressionApp>();
+        var host = DependencyInjection.CreateHost();
+        _vcpsApp = host.Services.GetRequiredService<IVcpsApp>();
 
-        var impressionAttacherEvent = DependencyInjection.App.Services.GetRequiredService<ImpressionAttacherEvent>();
-        impressionAttacherEvent.AttachEvent(_applicationImpression);
+        var attacherEvent = host.Services.GetRequiredService<VcpsAttacherEvent>();
+        attacherEvent.AttachEvent(_vcpsApp);
 
-        PdfDir = _applicationImpression.PdfDir;
+        PdfDir = _vcpsApp.PdfDir;
 
         Subscribe();
 
@@ -53,24 +53,24 @@ public class ModelImpression
 
         _viewMain.Run = true;
 
-        _viewMain.MessageState = TranslationsEnum.MessageWaiting.ToString();
+        _viewMain.MessageState = Translations.MessageWaiting.ToString();
 
-        _viewMain.VisibilityInitBar = "Visible";
-        _viewMain.VisibilityProgressBar = "Hidden";
-        _viewMain.VisibilityFinishBar = "Hidden";
+        _viewMain.VisibilityInitBar = Visibility.Visible.ToString();
+        _viewMain.VisibilityProgressBar = Visibility.Hidden.ToString();
+        _viewMain.VisibilityFinishBar = Visibility.Hidden.ToString();
 
-        _applicationImpression.Stop();
-        _applicationImpression.ListElecteurFiles();
+        _vcpsApp.Stop();
+        _vcpsApp.ListEvotingConfigFiles();
     }
 
     private void Subscribe()
     {
-        _applicationImpression.QueueEvent += QueueChanged;
-        _applicationImpression.Progress += FileStateChanged;
-        _applicationImpression.Running += ApplicationStateChanged;
-        _applicationImpression.ErrorEvent += Error;
-        _applicationImpression.WarningEvent += Warning;
-        _applicationImpression.IntegrityValidationEvent += IntegrityValidation;
+        _vcpsApp.QueueEvent += QueueChanged;
+        _vcpsApp.Progress += FileStateChanged;
+        _vcpsApp.Running += ApplicationStateChanged;
+        _vcpsApp.ErrorEvent += Error;
+        _vcpsApp.WarningEvent += Warning;
+        _vcpsApp.IntegrityValidationEvent += IntegrityValidation;
     }
 
     public void Start()
@@ -79,7 +79,7 @@ public class ModelImpression
         _viewMain.StopButtonVisibility = Visibility.Visible;
         _viewMain.ClearButtonVisibility = Visibility.Hidden;
 
-        _applicationImpression.Start();
+        _vcpsApp.Start();
     }
 
     public void Stop()
@@ -90,13 +90,13 @@ public class ModelImpression
 
         _viewMain.Run = false;
 
-        _viewMain.MessageState = TranslationsEnum.MessageImpressionStopped.ToString();
+        _viewMain.MessageState = Translations.MessageImpressionStopped.ToString();
 
-        _viewMain.VisibilityInitBar = "Visible";
-        _viewMain.VisibilityProgressBar = "Hidden";
-        _viewMain.VisibilityFinishBar = "Hidden";
+        _viewMain.VisibilityInitBar = Visibility.Visible.ToString();
+        _viewMain.VisibilityProgressBar = Visibility.Hidden.ToString();
+        _viewMain.VisibilityFinishBar = Visibility.Hidden.ToString();
 
-        _applicationImpression.Stop();
+        _vcpsApp.Stop();
     }
 
     public void Clear()
@@ -109,7 +109,7 @@ public class ModelImpression
         _viewMain.Queue = value;
     }
 
-    public void FileStateChanged(string fileIdWithPath, FileStateEnum state)
+    public void FileStateChanged(string fileIdWithPath, FileState state)
     {
         string fileId = Path.GetFileNameWithoutExtension(fileIdWithPath);
 
@@ -122,7 +122,7 @@ public class ModelImpression
                 SetStatusViewFile(file, state);
                 SetBackgroundViewFile(file, state);
 
-                if (state == FileStateEnum.Finished)
+                if (state == FileState.Finished)
                 {
                     file.Run = state.ToString();
                     return;
@@ -134,25 +134,25 @@ public class ModelImpression
         InitViewFile(fileId, state);
     }
 
-    public void ApplicationStateChanged(ApplicationStateEnum state)
+    public void ApplicationStateChanged(ApplicationState applicationState)
     {
-        switch (state)
+        switch (applicationState)
         {
-            case ApplicationStateEnum.Running:
+            case ApplicationState.Running:
                 ImpressionIsRunning();
                 break;
-            case ApplicationStateEnum.Finished:
+            case ApplicationState.Finished:
                 ImpressionFinished();
                 break;
-            case ApplicationStateEnum.Stopped:
+            case ApplicationState.Stopped:
                 ImpressionStopped();
                 break;
         }
     }
 
-    private void Error(ErrorEnum errorEnum, string message, string description, string detail)
+    private void Error(Error error, string message, string description, string detail)
     {
-        string errorEnumToString = errorEnum.ToString();
+        string errorEnumToString = error.ToString();
 
         var newViewError = new ViewError(errorEnumToString, message, description, detail);
 
@@ -160,9 +160,9 @@ public class ModelImpression
         {
             int newCounter = 1;
 
-            if (IndexToRemoveIfExists(errorEnum, out int index))
+            if (IndexToRemoveIfExists(error, out int index))
             {
-                var oldViewError = _viewMain.Errors.ElementAt(index);
+                var oldViewError = _viewMain.Errors[index];
 
                 int oldCounter = oldViewError.Counter;
                 newCounter = oldCounter + 1;
@@ -177,19 +177,19 @@ public class ModelImpression
         _viewMain.NbErrors++;
     }
 
-    private void Warning(WarningEnum warningEnum, string message, string description, string detail)
+    private void Warning(Warning warning, string message, string description, string detail)
     {
-        string warningEnumToString = warningEnum.ToString();
+        string sWarning = warning.ToString();
 
-        var newViewWarning = new ViewWarning(warningEnumToString, message, description, detail);
+        var newViewWarning = new ViewWarning(sWarning, message, description, detail);
 
         Application.Current.Dispatcher.Invoke(delegate
         {
             int newCounter = 1;
 
-            if (IndexToRemoveIfExists(warningEnum, out int index))
+            if (IndexToRemoveIfExists(warning, out int index))
             {
-                var oldViewWarning = _viewMain.Warnings.ElementAt(index);
+                var oldViewWarning = _viewMain.Warnings[index];
 
                 int oldCounter = oldViewWarning.Counter;
                 newCounter = oldCounter + 1;
@@ -210,23 +210,23 @@ public class ModelImpression
         {
             if (integrityVerified)
             {
-                _viewMain.MessageState = TranslationsEnum.MessageIntegrityVerified.ToString();
+                _viewMain.MessageState = Translations.MessageIntegrityVerified.ToString();
             }
             else
             {
-                _viewMain.MessageState = TranslationsEnum.MessageIntegrityNotVerified.ToString();
+                _viewMain.MessageState = Translations.MessageIntegrityNotVerified.ToString();
             }
         });
     }
 
-    private bool IndexToRemoveIfExists(ErrorEnum errorEnumToSearch, out int firstOccurence)
+    private bool IndexToRemoveIfExists(Error errorToSearch, out int firstOccurence)
     {
         int i = 0;
         firstOccurence = i;
 
         foreach (var error in _viewMain.Errors)
         {
-            if (error.ErrorEnum == errorEnumToSearch.ToString())
+            if (error.ErrorEnum == errorToSearch.ToString())
             {
                 firstOccurence = i;
                 return true;
@@ -238,14 +238,14 @@ public class ModelImpression
         return false;
     }
 
-    private bool IndexToRemoveIfExists(WarningEnum warningEnumToSearch, out int firstOccurence)
+    private bool IndexToRemoveIfExists(Warning warningToSearch, out int firstOccurence)
     {
         int i = 0;
         firstOccurence = i;
 
         foreach (var warning in _viewMain.Warnings)
         {
-            if (warning.WarningEnum == warningEnumToSearch.ToString())
+            if (warning.WarningEnum == warningToSearch.ToString())
             {
                 firstOccurence = i;
                 return true;
@@ -264,12 +264,12 @@ public class ModelImpression
         _viewMain.ClearButtonVisibility = Visibility.Hidden;
 
         _viewMain.Run = true;
-        _viewMain.Debug = string.Format("Application : {0}", ApplicationStateEnum.Running);
-        _viewMain.MessageState = TranslationsEnum.MessageImpressionRunning.ToString();
+        _viewMain.Debug = string.Format("Application : {0}", ApplicationState.Running);
+        _viewMain.MessageState = Translations.MessageImpressionRunning.ToString();
 
-        _viewMain.VisibilityInitBar = "Hidden";
-        _viewMain.VisibilityProgressBar = "Visible";
-        _viewMain.VisibilityFinishBar = "Hidden";
+        _viewMain.VisibilityInitBar = Visibility.Hidden.ToString();
+        _viewMain.VisibilityProgressBar = Visibility.Visible.ToString();
+        _viewMain.VisibilityFinishBar = Visibility.Hidden.ToString();
     }
 
     private void ImpressionFinished()
@@ -280,12 +280,12 @@ public class ModelImpression
         _viewMain.ClearButtonVisibility = Visibility.Visible;
 
         _viewMain.Run = false;
-        _viewMain.Debug = string.Format("Application : {0}", ApplicationStateEnum.Finished);
-        _viewMain.MessageState = TranslationsEnum.MessageImpressionFinished.ToString();
+        _viewMain.Debug = string.Format("Application : {0}", ApplicationState.Finished);
+        _viewMain.MessageState = Translations.MessageImpressionFinished.ToString();
 
-        _viewMain.VisibilityInitBar = "Hidden";
-        _viewMain.VisibilityProgressBar = "Hidden";
-        _viewMain.VisibilityFinishBar = "Visible";
+        _viewMain.VisibilityInitBar = Visibility.Hidden.ToString();
+        _viewMain.VisibilityProgressBar = Visibility.Hidden.ToString();
+        _viewMain.VisibilityFinishBar = Visibility.Visible.ToString();
     }
 
     private void ImpressionStopped()
@@ -295,80 +295,83 @@ public class ModelImpression
         _viewMain.ClearButtonVisibility = Visibility.Visible;
 
         _viewMain.Run = false;
-        _viewMain.Debug = string.Format("Application : {0}", ApplicationStateEnum.Stopped);
-        _viewMain.MessageState = TranslationsEnum.MessageImpressionStopped.ToString();
+        _viewMain.Debug = string.Format("Application : {0}", ApplicationState.Stopped);
+        _viewMain.MessageState = Translations.MessageImpressionStopped.ToString();
 
-        _viewMain.VisibilityInitBar = "Visible";
-        _viewMain.VisibilityProgressBar = "Hidden";
-        _viewMain.VisibilityFinishBar = "Hidden";
+        _viewMain.VisibilityInitBar = Visibility.Visible.ToString();
+        _viewMain.VisibilityProgressBar = Visibility.Hidden.ToString();
+        _viewMain.VisibilityFinishBar = Visibility.Hidden.ToString();
     }
 
-    private void InitViewFile(string fileId, FileStateEnum state)
+    private void InitViewFile(string fileId, FileState fileState)
     {
-        var viewFile = new ViewFile(this, fileId, state.ToString());
-        SetStatusViewFile(viewFile, state);
-        SetBackgroundViewFile(viewFile, state);
+        var viewFile = new ViewFile(this, fileId, fileState.ToString());
+        SetStatusViewFile(viewFile, fileState);
+        SetBackgroundViewFile(viewFile, fileState);
         Application.Current.Dispatcher.Invoke(delegate
         {
             _viewMain.Files.Add(viewFile);
         });
     }
 
-    private void SetStatusViewFile(ViewFile viewFile, FileStateEnum state)
+    private void SetStatusViewFile(ViewFile viewFile, FileState fileState)
     {
-        string defaultStatus = TranslationsEnum.StatusWaiting.ToString();
-        var status = new Dictionary<FileStateEnum, string> {
-            { FileStateEnum.Waiting, TranslationsEnum.StatusWaiting.ToString() },
-            { FileStateEnum.Started, TranslationsEnum.StatusStarted.ToString() },
-            { FileStateEnum.Stopped, TranslationsEnum.StatusStopped.ToString() },
-            { FileStateEnum.Read, TranslationsEnum.StatusRead.ToString() },
-            { FileStateEnum.Transformed, TranslationsEnum.StatusTransformed.ToString() },
-            { FileStateEnum.Rendered, TranslationsEnum.StatusRendered.ToString() },
-            { FileStateEnum.PdfRendered, TranslationsEnum.StatusPdfRendered.ToString() },
-            { FileStateEnum.PsSigned, TranslationsEnum.StatusPsSigned.ToString() },
-            { FileStateEnum.PdfSigned, TranslationsEnum.StatusPdfSigned.ToString() },
-            { FileStateEnum.PsZipped, TranslationsEnum.StatusPsZipped.ToString() },
-            { FileStateEnum.PdfZipped, TranslationsEnum.StatusPdfZipped.ToString() },
-            { FileStateEnum.PsCrypted, TranslationsEnum.StatusPsCrypted.ToString() },
-            { FileStateEnum.PdfCrypted, TranslationsEnum.StatusPdfCrypted.ToString() },
-            { FileStateEnum.Finished, TranslationsEnum.StatusFinished.ToString() },
-            { FileStateEnum.Empty, TranslationsEnum.StatusEmpty.ToString() },
+        string defaultStatus = Translations.StatusWaiting.ToString();
+        var statusDic = new Dictionary<FileState, string> {
+            { FileState.Waiting, Translations.StatusWaiting.ToString() },
+            { FileState.Started, Translations.StatusStarted.ToString() },
+            { FileState.Stopped, Translations.StatusStopped.ToString() },
+            { FileState.Read, Translations.StatusRead.ToString() },
+            { FileState.Transformed, Translations.StatusTransformed.ToString() },
+            { FileState.Rendered, Translations.StatusRendered.ToString() },
+            { FileState.PdfRendered, Translations.StatusPdfRendered.ToString() },
+            { FileState.PsSigned, Translations.StatusPsSigned.ToString() },
+            { FileState.PdfSigned, Translations.StatusPdfSigned.ToString() },
+            { FileState.PsZipped, Translations.StatusPsZipped.ToString() },
+            { FileState.PdfZipped, Translations.StatusPdfZipped.ToString() },
+            { FileState.PsCrypted, Translations.StatusPsCrypted.ToString() },
+            { FileState.PdfCrypted, Translations.StatusPdfCrypted.ToString() },
+            { FileState.Finished, Translations.StatusFinished.ToString() },
+            { FileState.Empty, Translations.StatusEmpty.ToString() },
         };
 
-        string theStatus = defaultStatus;
-        if (status.ContainsKey(state))
+        string status = defaultStatus;
+        if (statusDic.TryGetValue(fileState, out string value))
         {
-            theStatus = status[state];
+            status = value;
         }
 
-        viewFile.Status = theStatus;
+        viewFile.Status = status;
     }
 
-    private void SetBackgroundViewFile(ViewFile viewFile, FileStateEnum state)
+    private void SetBackgroundViewFile(ViewFile viewFile, FileState fileState)
     {
-        string defaultColor = "#99D9EA";
-        var colors = new Dictionary<FileStateEnum, string> {
-            { FileStateEnum.Waiting, "LightGray" },
-            { FileStateEnum.Started, "#FFC59D" },
-            { FileStateEnum.Stopped, "LightGray" },
-            { FileStateEnum.Read, "#FFC59D" },
-            { FileStateEnum.Transformed, "#FFC59D" },
-            { FileStateEnum.Rendered, "#FFC59D" },
-            { FileStateEnum.PdfRendered, "#FFC59D" },
-            { FileStateEnum.PsSigned, "#FFC59D" },
-            { FileStateEnum.PdfSigned, "#FFC59D" },
-            { FileStateEnum.PsZipped, "#FFC59D" },
-            { FileStateEnum.PdfZipped, "#FFC59D" },
-            { FileStateEnum.PsCrypted, "#FFC59D" },
-            { FileStateEnum.PdfCrypted, "#FFC59D" },
-            { FileStateEnum.Finished, "#99D9EA" },
-            { FileStateEnum.Empty, "#99D9EA" },
+        string paleBlueColor = "#99D9EA";
+        string paleOrangeColor = "#FFC59D";
+        string lightGrayColor = "LightGray";
+
+        var colors = new Dictionary<FileState, string> {
+            { FileState.Waiting, lightGrayColor },
+            { FileState.Started, paleOrangeColor },
+            { FileState.Stopped, lightGrayColor },
+            { FileState.Read, paleOrangeColor },
+            { FileState.Transformed, paleOrangeColor },
+            { FileState.Rendered, paleOrangeColor },
+            { FileState.PdfRendered, paleOrangeColor },
+            { FileState.PsSigned, paleOrangeColor },
+            { FileState.PdfSigned, paleOrangeColor },
+            { FileState.PsZipped, paleOrangeColor },
+            { FileState.PdfZipped, paleOrangeColor },
+            { FileState.PsCrypted, paleOrangeColor },
+            { FileState.PdfCrypted, paleOrangeColor },
+            { FileState.Finished, paleBlueColor },
+            { FileState.Empty, paleBlueColor },
         };
 
-        string color = defaultColor;
-        if (colors.ContainsKey(state))
+        string color = paleBlueColor;
+        if (colors.TryGetValue(fileState, out string value))
         {
-            color = colors[state];
+            color = value;
         }
 
         viewFile.Background = color;
@@ -379,7 +382,7 @@ public class ModelImpression
         _viewMain.WidthTabItem = widthTabItem;
     }
 
-    public void ResizeFileItems(int widthSpaceWrapPanelWithMargin, int windowSizeWidth, int windowSizeHeight, int scrollBarWidth)
+    public void ResizeFileItems(int widthSpaceWrapPanelWithMargin, int windowSizeWidth, int scrollBarWidth)
     {
         //-70 pour enlever les marges
         int widthSpaceWrapPanel = widthSpaceWrapPanelWithMargin - scrollBarWidth - 60;

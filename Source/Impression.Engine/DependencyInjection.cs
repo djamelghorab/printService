@@ -1,7 +1,4 @@
-using Impression.Business;
-using Impression.Business.Communes;
-using Impression.Business.Configuration;
-using Impression.Business.Configuration.Interfaces;
+using Impression.Business.CoverPages;
 using Impression.Business.Crypto.Encryption;
 using Impression.Business.Crypto.Signature;
 using Impression.Business.EvotingConfig;
@@ -10,11 +7,14 @@ using Impression.Business.EvotingConfig.Register;
 using Impression.Business.EvotingPrint;
 using Impression.Business.Image;
 using Impression.Business.IndexRecord;
+using Impression.Business.Municipalities;
 using Impression.Business.Render;
 using Impression.Business.Report;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;
 using Impression.Business.VotingCard;
+using Impression.CantonConfiguration;
+using Impression.CantonConfiguration.Interfaces;
 using Impression.Engine.Commands;
 using Impression.Engine.Commands.Utils;
 using Impression.Engine.Data;
@@ -28,140 +28,132 @@ public static class DependencyInjection
     public static IServiceCollection AddEngine(this IServiceCollection services, IConfiguration config)
     {
         return services
-            .AddBusiness(config)
-            .AddSingleton<ImpressionContextWrapper>()
-            .AddTransient<ImpressionContext>(sp =>
+            .AddSingleton<VcpsContextWrapper>()
+            .AddTransient<VcpsContext>(serviceProvider =>
             {
-                return sp.GetRequiredService<ImpressionContextWrapper>().Instance;
+                return serviceProvider.GetRequiredService<VcpsContextWrapper>().Instance;
             })
-            .AddTransient<VerifySignatureEvotingConfigCommand<Generated.EvotingConfig.V60.configuration>>(sp =>
+            .AddTransient<VerifySignatureEvotingConfigCommand>(serviceProvider =>
             {
-                return new VerifySignatureEvotingConfigCommand<Generated.EvotingConfig.V60.configuration>(
-                    sp.GetRequiredService<ImpressionContext>(),
-                    sp.GetRequiredService<DisFileFinder>(),
-                    sp.GetRequiredService<ISupervisor>(),
+                return new VerifySignatureEvotingConfigCommand(
+                    serviceProvider.GetRequiredService<VcpsContext>(),
+                    serviceProvider.GetRequiredService<DisFileFinder>(),
+                    serviceProvider.GetRequiredService<IStateSupervisor>(),
                     config.SignatureEnabled,
-                    sp.GetRequiredService<SignatureVerifier>(),
-                    config.ScrutinDir);
+                    serviceProvider.GetRequiredService<SignatureVerifier>(),
+                    config.ContestDir);
             })
-            .AddTransient<InitGravityCommand>()
-            .AddTransient<EmptyCommand>()
-            .AddTransient<XslfoWatcherCommand>(_ =>
+            .AddTransient<InitCommand>()
+            .AddTransient<MonitorXslFileChangesCommand>()
+            .AddTransient<WaitToStartReportCommand>()
+            .AddTransient<ProcessDataCommand>(serviceProvider =>
             {
-                return new XslfoWatcherCommand(
-                        config.EngineWatchDir,
-                        config.ScrutinDir);
-            })
-            .AddTransient<SupervisorNotifierCommand>()
-            .AddTransient<TransformDataCommand>(sp =>
-            {
-                return new TransformDataCommand(
-                    sp.GetRequiredService<VotersMerger>(),
-                    sp.GetRequiredService<ContestMerger>(),
-                    sp.GetRequiredService<CommuneMerger>(),
-                    sp.GetRequiredService<IImageMerger>(),
-                    sp.GetRequiredService<CarteVoteConfigMerger>(),
-                    sp.GetRequiredService<ContestValidator>(),
-                    sp.GetRequiredService<CodeMerger>(),
+                return new ProcessDataCommand(
+                    serviceProvider.GetRequiredService<VotersMerger>(),
+                    serviceProvider.GetRequiredService<ContestMerger>(),
+                    serviceProvider.GetRequiredService<MunicipalityMerger>(),
+                    serviceProvider.GetRequiredService<IImageMerger>(),
+                    serviceProvider.GetRequiredService<VotingCardConfigMerger>(),
+                    serviceProvider.GetRequiredService<ContestValidator>(),
+                    serviceProvider.GetRequiredService<CodeMerger>(),
                     config.IndexRecordUsed,
-                    sp.GetRequiredService<IndexRecordMerger>(),
-                    sp.GetRequiredService<CarteVoteXmlWriter>(),
-                    sp.GetRequiredService<XmlWriterSettings>(),
-                    config.CarteXmlTempDir,
-                    sp.GetRequiredService<ISupervisor>(),
-                    sp.GetRequiredService<ImpressionContext>());
+                    serviceProvider.GetRequiredService<IndexRecordMerger>(),
+                    serviceProvider.GetRequiredService<VotingCardXmlWriter>(),
+                    serviceProvider.GetRequiredService<XmlWriterSettings>(),
+                    config.CardXmlTempDir,
+                    serviceProvider.GetRequiredService<IStateSupervisor>(),
+                    serviceProvider.GetRequiredService<VcpsContext>(),
+                    serviceProvider.GetRequiredService<CoverPageBusiness>());
             })
-            .AddTransient<VerifySignatureEvotingPrintCommand>(sp =>
+            .AddTransient<VerifySignatureEvotingPrintCommand>(serviceProvider =>
             {
                 return new VerifySignatureEvotingPrintCommand(
                     config.SignatureEnabled,
-                    sp.GetRequiredService<SignatureVerifier>(),
-                    sp.GetRequiredService<DisFileFinder>(),
-                    config.ScrutinDir);
+                    serviceProvider.GetRequiredService<SignatureVerifier>(),
+                    serviceProvider.GetRequiredService<DisFileFinder>(),
+                    config.ContestDir);
             })
-            .AddTransient<ProcessInputEvotingPrintCommand>()
-            .AddTransient<ProcessInputContestCommand<Generated.EvotingConfig.V60.configuration>>()
-            .AddTransient<ProcessInputVoterCommand<Generated.EvotingConfig.V60.configuration>>(sp =>
+            .AddTransient<ReadInputEvotingPrintCommand>()
+            .AddTransient<ReadInputEvotingConfigCommand>()
+            .AddTransient<ReadInputVotersCommand>(serviceProvider =>
             {
-                return new ProcessInputVoterCommand<Generated.EvotingConfig.V60.configuration>(
-                    sp.GetRequiredService<EvotingConfigReader<Generated.EvotingConfig.V60.configuration>>(),
-                    sp.GetRequiredService<VotersTransformer>(),
-                    sp.GetRequiredService<ImpressionContext>(),
-                    sp.GetRequiredService<ISupervisor>());
+                return new ReadInputVotersCommand(
+                    serviceProvider.GetRequiredService<EvotingConfigReader<Generated.EvotingConfig.V60.configuration>>(),
+                    serviceProvider.GetRequiredService<VotersTransformer>(),
+                    serviceProvider.GetRequiredService<VcpsContext>(),
+                    serviceProvider.GetRequiredService<IStateSupervisor>());
             })
-            .AddTransient<ProcessInputConfigurationCommand>(sp =>
+            .AddTransient<ReadInputConfigurationCommand>(serviceProvider =>
             {
-                return new ProcessInputConfigurationCommand(
-                    sp.GetRequiredService<CommunesFileReader>(),
-                    config.CommunesXml,
-                    sp.GetRequiredService<ImpressionContext>(),
+                return new ReadInputConfigurationCommand(
+                    serviceProvider.GetRequiredService<MunicipalityFileReader>(),
+                    config.MunicipalitiesXml,
+                    serviceProvider.GetRequiredService<VcpsContext>(),
                     config.IndexRecordUsed,
-                    sp.GetRequiredService<IndexRecordFileReader>(),
+                    serviceProvider.GetRequiredService<IndexRecordFileReader>(),
                     config.IndexRecordXml,
-                    sp.GetRequiredService<CarteVoteConfigReader>(),
-                    sp.GetRequiredService<ICarteVoteConfig>());
+                    serviceProvider.GetRequiredService<VotingCardConfigReader>(),
+                    serviceProvider.GetRequiredService<IVotingCardConfig>());
             })
-            .AddTransient<EnsureProcessedInputDataCommand>()
-            .AddTransient<ProcessLayoutCommand>(sp =>
+            .AddTransient<SynchroniseContextCommand>()
+            .AddTransient<GenerateVotingCardCommand>(serviceProvider =>
             {
-                return new ProcessLayoutCommand(
-                    sp.GetRequiredService<XslTransformer>(),
+                return new GenerateVotingCardCommand(
+                    serviceProvider.GetRequiredService<XslTransformer>(),
                     config.XslXmlTempDir,
                     config.XslXml,
                     config.XslFoTempDir,
                     config.XslFo,
-                    config.CantonPassword,
                     config.XslXmlEncoding,
                     config.GsGeneratePdf,
                     config.Debug,
                     config.FopPdfReader,
-                    sp.GetRequiredService<FopRenderer>(),
+                    serviceProvider.GetRequiredService<FopRenderer>(),
                     config.PrePsTempDir,
-                    sp.GetRequiredService<PsPostProcessor>(),
+                    serviceProvider.GetRequiredService<PostScriptProcessor>(),
                     config.PsOutputDir,
-                    sp.GetRequiredService<ISupervisor>(),
-                    sp.GetRequiredService<GsConverter>(),
+                    serviceProvider.GetRequiredService<IStateSupervisor>(),
+                    serviceProvider.GetRequiredService<GhostScriptConverter>(),
                     config.PdfOutputDir);
             })
-            .AddTransient<ProcessOutputFilesCommand>(sp =>
+            .AddTransient<PackageOutputFilesCommand>(serviceProvider =>
             {
-                return new ProcessOutputFilesCommand(
+                return new PackageOutputFilesCommand(
                     config.SignatureEnabled,
-                    sp.GetRequiredService<Signer>(),
-                    sp.GetRequiredService<ISupervisor>(),
-                    sp.GetRequiredService<FileZipper>(),
+                    serviceProvider.GetRequiredService<Signer>(),
+                    serviceProvider.GetRequiredService<IStateSupervisor>(),
+                    serviceProvider.GetRequiredService<FileZipper>(),
                     config.ZipTempDir,
-                    sp.GetRequiredService<ImpressionContext>(),
+                    serviceProvider.GetRequiredService<VcpsContext>(),
                     config.EncryptionPsExecution,
                     config.EncryptionPdfExecution,
-                    sp.GetRequiredService<AxCrypt>(),
-                    config.AxxOutputDir);
+                    serviceProvider.GetRequiredService<FileEncryptor>(),
+                    config.EncryptedOutputDir);
             })
-            .AddTransient<ProcessReportCommand>(sp =>
+            .AddTransient<GenerateReportCommand>(serviceProvider =>
             {
-                return new ProcessReportCommand(
-                    sp.GetRequiredService<ReportMerger>(),
-                    sp.GetRequiredService<ImpressionContext>(),
-                    sp.GetRequiredService<ReportWriter>(),
-                    sp.GetRequiredService<IReportConfig>(),
-                    sp.GetRequiredService<XslTransformer>(),
-                    config.CantonPassword,
-                    sp.GetRequiredService<FopRenderer>(),
+                return new GenerateReportCommand(
+                    serviceProvider.GetRequiredService<ReportMerger>(),
+                    serviceProvider.GetRequiredService<VcpsContext>(),
+                    serviceProvider.GetRequiredService<ReportWriter>(),
+                    serviceProvider.GetRequiredService<IReportConfig>(),
+                    serviceProvider.GetRequiredService<XslTransformer>(),
+                    serviceProvider.GetRequiredService<FopRenderer>(),
                     config.OutputDir,
-                    sp.GetRequiredService<GsConverter>(),
+                    serviceProvider.GetRequiredService<GhostScriptConverter>(),
                     config.SignatureEnabled,
-                    sp.GetRequiredService<Signer>(),
-                    sp.GetRequiredService<FileZipper>(),
+                    serviceProvider.GetRequiredService<Signer>(),
+                    serviceProvider.GetRequiredService<FileZipper>(),
                     config.ZipTempDir,
                     config.EncryptionPsExecution,
                     config.EncryptionPdfExecution,
-                    sp.GetRequiredService<AxCrypt>(),
-                    config.AxxOutputDir,
-                    sp.GetRequiredService<ISupervisor>());
+                    serviceProvider.GetRequiredService<FileEncryptor>(),
+                    config.EncryptedOutputDir,
+                    serviceProvider.GetRequiredService<IStateSupervisor>());
             })
-            .AddTransient<DirectoryOpenerCommand>(_ =>
+            .AddTransient<OpenDirectoryCommand>(_ =>
             {
-                return new DirectoryOpenerCommand(config.OpenDirectory);
+                return new OpenDirectoryCommand(config.OpenDirectory);
             });
     }
 }

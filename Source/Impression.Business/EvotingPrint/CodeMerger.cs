@@ -1,10 +1,10 @@
-﻿using Impression.Bo.CarteVote;
-using Impression.Bo.EvotingPrint;
+﻿using Impression.Bo.EvotingPrint;
+using Impression.Bo.VotingCard;
 using Impression.Business.Utils.Code128;
 using Impression.Enums;
+using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using BoElection = Impression.Bo.CarteVote.Election;
 
 namespace Impression.Business.EvotingPrint;
 
@@ -15,66 +15,66 @@ public class CodeMerger
     private readonly Code128BConverter _code128BConverter;
     private readonly ICodeDisplayFormat _codeDisplayFormat;
 
-    public CodeMerger(Code128BConverter code128BConverter, ICodeDisplayFormat codeDisplayFormat)
+    public CodeMerger(
+        Code128BConverter code128BConverter,
+        ICodeDisplayFormat codeDisplayFormat)
     {
         _code128BConverter = code128BConverter;
         _codeDisplayFormat = codeDisplayFormat;
     }
 
-    public bool Merge(CarteVote c, CodeIndex index)
+    public bool Merge(VotingCardLayout votingCard, CodeIndex codeIndex)
     {
-        Logger.Debug("[CarteVoteId: {0}] Merge e-voting return choice codes", c.VoterIdentification);
+        Logger.Debug("[CarteVoteId: {0}] Merge e-voting return choice codes", votingCard.VoterIdentification);
 
-        string voterid = c.VoterIdentification;
+        string voterId = votingCard.VoterIdentification;
 
-        if (!index.ContainsVoter(voterid))
+        if (!codeIndex.ContainsVotingCard(voterId))
         {
-            Logger.Error(ErrorEnum.CodeMergerMergeVoterIdNotFound, "VoterId not found [VoterId: {0}]", voterid);
+            Logger.Error(Error.CodeMergerMergeVoterIdNotFoundInIndex, "VoterId not found [VoterId: {0}]", voterId);
             return false;
         }
-        var voter = index.Voter(voterid);
+        var voter = codeIndex.VotingCard(voterId);
 
-        c.CodeValidation = _codeDisplayFormat.FormatStartVotingKey(voter.StartVotingKey);
-
-        c.CodeConfirmation = _codeDisplayFormat.FormatBallotCastingKey(voter.BallotCastingKey);
-
-        c.CodeFinalisation = _codeDisplayFormat.FormatVoteCastReturnCode(voter.VoteCastReturnCode);
+        votingCard.StartVotingKey = _codeDisplayFormat.FormatStartVotingKey(voter.StartVotingKey);
+        votingCard.BallotCastingKey = _codeDisplayFormat.FormatBallotCastingKey(voter.BallotCastingKey);
+        votingCard.VoteCastReturnCode = _codeDisplayFormat.FormatVoteCastReturnCode(voter.VoteCastReturnCode);
 
         // 20160426
         // Pour le code barre et la ReferenceElecteurFribourg,
         // il faut utiliser le votingCardId (qui se trouve dans le fichier e-voting print)
-        string votingcardid = voter.VotingCardId;
-        c.VotingCardId = string.IsNullOrEmpty(votingcardid) ? string.Empty : votingcardid;
+        string votingCardId = voter.VotingCardId;
+        votingCard.VotingCardId = string.IsNullOrEmpty(votingCardId) ? string.Empty : votingCardId;
 
-        if (!string.IsNullOrEmpty(votingcardid))
+        if (!string.IsNullOrEmpty(votingCardId))
         {
-            _code128BConverter.TryConvertTo128B(votingcardid, out string code128);
-            c.RefElecteurFribourg = votingcardid;
-            c.CodeBarre = code128;
-            c.RefElecteurPrintStandard = RefElecteurPrintStandard(votingcardid);
+            _code128BConverter.TryConvertTo128B(votingCardId, out string barcode128);
+            votingCard.AdditionalInformationValue = votingCardId;
+            votingCard.Barcode128 = barcode128;
+            votingCard.VotingCardIdFormatted = FormatterVotingCardId(votingCardId);
         }
 
-        MergeVotations(c, index, voter);
-        MergeInitiativeContreProjet(c);
-        MergeElections(c, index, voter);
+        MergeVotes(votingCard, codeIndex, voter);
+        MergeInitiativeCounterProposal(votingCard);
+        MergeElections(votingCard, codeIndex, voter);
 
         return true;
     }
 
-    private const string sRefElecteurStandardRegex = "^([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{2})$";
-    private readonly Regex _refElecteurStandard = new(sRefElecteurStandardRegex, RegexOptions.Compiled);
+    private const string VotingCardIdFormat = "^([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{5})([0-9a-zA-Z]{2})$";
+    private readonly Regex _votingCardIdRegex = new(VotingCardIdFormat, RegexOptions.Compiled, TimeSpan.FromSeconds(1));
 
-    public string RefElecteurPrintStandard(string refElecteurStandard)
+    public string FormatterVotingCardId(string votingCardId)
     {
-        if (string.IsNullOrEmpty(refElecteurStandard))
+        if (string.IsNullOrEmpty(votingCardId))
         {
             return string.Empty;
         }
 
-        var match = _refElecteurStandard.Match(refElecteurStandard);
+        var match = _votingCardIdRegex.Match(votingCardId);
         if (!match.Success)
         {
-            return refElecteurStandard;
+            return votingCardId;
         }
 
         string result = string.Format("{0} {1} {2} {3} {4} {5} {6}",
@@ -90,205 +90,223 @@ public class CodeMerger
         return result;
     }
 
-    private void MergeInitiativeContreProjet(CarteVote c)
+    private void MergeInitiativeCounterProposal(VotingCardLayout votingCard)
     {
-        var groupeVotation = c.GroupeVotation ?? new List<GroupeVotation>();
+        var votes = votingCard.Votes ?? [];
 
-        InitiativeContreProjetFribourg(groupeVotation);
-    }
-
-    private void InitiativeContreProjetFribourg(List<GroupeVotation> groupesVotations)
-    {
-        if (groupesVotations == null)
+        foreach (var vote in votes)
         {
-            return;
-        }
-
-        foreach (var groupeVotations in groupesVotations)
-        {
-            groupeVotations.InitiativeContreProjet = InitiativeContreProjet(groupeVotations.Votation);
+            vote.HasInitiativeOrCounterProposal = IsInitiativeCounterProposal(vote.Questions);
         }
     }
 
-    private bool InitiativeContreProjet(List<Votation> votations)
+    private bool IsInitiativeCounterProposal(List<Question> questions)
     {
-        bool initiativecontreprojet = false;
-        foreach (var v in votations)
+        bool isInitiativeCouterProposal = false;
+
+        foreach (var question in questions)
         {
-            if (!string.IsNullOrEmpty(v.Initiative))
+            if (!string.IsNullOrEmpty(question.Initiative))
             {
-                initiativecontreprojet = true;
+                isInitiativeCouterProposal = true;
                 break;
             }
 
-            if (!string.IsNullOrEmpty(v.ContreProjet))
+            if (!string.IsNullOrEmpty(question.CounterProposal))
             {
-                initiativecontreprojet = true;
+                isInitiativeCouterProposal = true;
                 break;
             }
         }
-        return initiativecontreprojet;
+
+        return isInitiativeCouterProposal;
     }
 
-    private void MergeVotations(CarteVote c, CodeIndex index, VotingCardBo voter)
+    private void MergeVotes(
+        VotingCardLayout votingCardLayout,
+        CodeIndex index,
+        VotingCardCodeBo votingCardCode)
     {
-        var votations = new List<Votation>();
-        var groupeVotation = new List<GroupeVotation>();
+        var questions = new List<Question>();
+        var votes = new List<Vote>();
 
-        groupeVotation.AddRange(c.GroupeVotation ?? new List<GroupeVotation>());
+        votes.AddRange(votingCardLayout.Votes ?? []);
 
         //Afin que le traitement d'après soit effectué également sur les groupes de votations
-        foreach (var v in groupeVotation)
+        foreach (var vote in votes)
         {
-            votations.AddRange(v.Votation);
+            questions.AddRange(vote.Questions);
         }
 
-        foreach (var v in votations)
+        foreach (var question in questions)
         {
-            if (v == null)
+            if (question == null)
             {
                 continue;
             }
 
-            v.Oui = ReturnCode(index, voter, v.OuiOptionId);
-            v.Non = ReturnCode(index, voter, v.NonOptionId);
-            v.Blanc = ReturnCode(index, voter, v.BlancOptionId);
-            v.Initiative = ReturnCode(index, voter, v.InitiativeOptionId);
-            v.ContreProjet = ReturnCode(index, voter, v.ContreProjetOptionId);
+            question.Yes = ReturnCode(index, votingCardCode, question.YesIdentificationCode);
+            question.No = ReturnCode(index, votingCardCode, question.NoIdentificationCode);
+            question.Blank = ReturnCode(index, votingCardCode, question.BlankIdentificationCode);
+            question.Initiative = ReturnCode(index, votingCardCode, question.InitiativeIdentificationCode);
+            question.CounterProposal = ReturnCode(index, votingCardCode, question.CounterProposalIdentificationCode);
 
-            foreach (var answer in v.Answers)
+            foreach (var answer in question.Answers)
             {
-                answer.ChoiceReturnCode = ReturnCode(index, voter, answer.CodeOptionId);
+                answer.ChoiceReturnCode = ReturnCode(index, votingCardCode, answer.CodeOptionId);
             }
         }
     }
 
-    private string ReturnCode(CodeIndex index, VotingCardBo voter, string optionid)
+    private string ReturnCode(
+        CodeIndex index,
+        VotingCardCodeBo votingCardCode,
+        string codeKey)
     {
-        if (string.IsNullOrEmpty(optionid))
+        if (string.IsNullOrEmpty(codeKey))
         {
             return string.Empty;
         }
 
-        if (!index.ContainsOption(voter, optionid))
+        if (!index.ContainsCodeIdentifier(votingCardCode, codeKey))
         {
-            Logger.Error(ErrorEnum.CodeMergerReturnCodeOptionidNotFound, "OptionidNotFound [voterid: {0}, Optionid: {1}]", voter.VoterIdentification, optionid);
+            Logger.Error(Error.CodeMergerReturnCodeOptionidNotFound, "[voterId: {0}, codeKey: {1}]", votingCardCode.VoterIdentification, codeKey);
             return string.Empty;
         }
-        return index.Option(voter, optionid);
+
+        return index.GetCodeIdentifier(votingCardCode, codeKey);
     }
 
-    private void MergeElections(CarteVote c, CodeIndex ix, VotingCardBo voter)
+    private void MergeElections(
+        VotingCardLayout votingCardLayout,
+        CodeIndex index,
+        VotingCardCodeBo votingCardCode)
     {
-        var elections = new List<BoElection>();
+        var elections = new List<Election>();
 
-        if (c.Elections != null)
+        if (votingCardLayout.Elections != null)
         {
-            elections.AddRange(c.Elections);
+            elections.AddRange(votingCardLayout.Elections);
         }
 
-        foreach (var e in elections)
+        foreach (var election in elections)
         {
-            if (e == null)
+            if (election == null)
             {
                 continue;
             }
-            MergeElection(ix, voter, e);
+
+            MergeElection(index, votingCardCode, election);
         }
     }
 
-    private void MergeElection(CodeIndex index, VotingCardBo voter, BoElection e)
+    private void MergeElection(
+        CodeIndex index,
+        VotingCardCodeBo votingCardCode,
+        Election election)
     {
-        if (e.CenteredType == CenteredTypeEnum.CandidateCentered)
+        if (election.CenteredType == CenteredType.CandidateCentered)
         {
-            MergeElectionCandidateCentered(index, voter, e);
+            MergeElectionCandidateCentered(index, votingCardCode, election);
             return;
         }
 
-        MergeElectionPartyCentered(index, voter, e);
+        MergeElectionPartyCentered(index, votingCardCode, election);
     }
 
-    private void MergeElectionPartyCentered(CodeIndex index, VotingCardBo voter, BoElection e)
+    private void MergeElectionPartyCentered(
+        CodeIndex index,
+        VotingCardCodeBo votingCardCode,
+        Election election)
     {
-        foreach (var l in e.Listes)
+        foreach (var list in election.Lists)
         {
-            if (l == null)
+            if (list == null)
             {
                 continue;
             }
 
-            string option1 = string.Empty;
+            string code1 = string.Empty;
 
-            if (!index.ContainsOption(voter, l.Code1OptionId))
+            if (!index.ContainsCodeIdentifier(votingCardCode, list.Code1OptionId))
             {
-                LogCode1OptionIdNotFound(voter, l.Code1OptionId);
+                LogCode1OptionIdentifierNotFound(votingCardCode, list.Code1OptionId);
             }
             else
             {
-                option1 = index.Option(voter, l.Code1OptionId);
+                code1 = index.GetCodeIdentifier(votingCardCode, list.Code1OptionId);
             }
 
-            string option2 = index.ContainsOption(voter, l.Code2OptionId)
-                ? index.Option(voter, l.Code2OptionId)
+            string code2 = index.ContainsCodeIdentifier(votingCardCode, list.Code2OptionId)
+                ? index.GetCodeIdentifier(votingCardCode, list.Code2OptionId)
                 : string.Empty;
 
-            MergeListe(index, voter, l, option1, option2);
+            MergeList(index, votingCardCode, list, code1, code2);
         }
     }
 
-    private void MergeElectionCandidateCentered(CodeIndex index, VotingCardBo voter, BoElection e)
+    private void MergeElectionCandidateCentered(
+        CodeIndex index,
+        VotingCardCodeBo votingCardCode,
+        Election election)
     {
-        foreach (var l in e.Listes)
+        foreach (var list in election.Lists)
         {
-            if (l == null)
+            if (list == null)
             {
                 continue;
             }
 
-            MergeListe(index, voter, l, string.Empty, string.Empty);
+            MergeList(index, votingCardCode, list, string.Empty, string.Empty);
         }
     }
 
-    private void MergeListe(CodeIndex ix,
-        VotingCardBo voter,
-        Liste liste,
-        string option1,
-        string option2)
+    private void MergeList(
+        CodeIndex index,
+        VotingCardCodeBo votingCardCode,
+        ElectoralList list,
+        string code1,
+        string code2)
     {
-        liste.Code1 = option1;
-        liste.Code2 = option2;
+        list.Code1 = code1;
+        list.Code2 = code2;
 
-        MergeCandidat(ix, voter, liste);
+        MergeCandidate(index, votingCardCode, list);
     }
 
-    private void LogCode1OptionIdNotFound(VotingCardBo voter, string code1OptionId)
+    private void LogCode1OptionIdentifierNotFound(
+        VotingCardCodeBo voter,
+        string code1OptionId)
     {
-        Logger.Error(ErrorEnum.CodeMergerMergeListeCode1OptionIdNotFound, "Code1OptionIdNotFound [voterid: {0}, Code1OptionId: {1}]", voter.VoterIdentification, code1OptionId);
+        Logger.Error(Error.CodeMergerMergeListCode1OptionIdNotFound, "Code1OptionIdNotFound [voterid: {0}, Code1OptionId: {1}]", voter.VoterIdentification, code1OptionId);
     }
 
-    private void MergeCandidat(CodeIndex ix, VotingCardBo voter, Liste li)
+    private void MergeCandidate(
+        CodeIndex index,
+        VotingCardCodeBo votingCardCode,
+        ElectoralList list)
     {
-        foreach (var ca in li.Candidats)
+        foreach (var candidate in list.Candidates)
         {
-            if (ca == null)
+            if (candidate == null)
             {
                 continue;
             }
 
-            string option1 = string.Empty;
-            if (!ix.ContainsOption(voter, ca.Code1OptionId))
+            string code1 = string.Empty;
+
+            if (!index.ContainsCodeIdentifier(votingCardCode, candidate.Code1OptionId))
             {
-                Logger.Error(ErrorEnum.CodeMergerMergeCandidatCode1OptionIdNotFound, "Code1OptionIdNotFound [voterid: {0}, Code1OptionId: {1}]", voter.VoterIdentification, ca.Code1OptionId);
+                Logger.Error(Error.CodeMergerMergeCandidateCode1OptionIdNotFound, "Code1OptionIdNotFound [voterid: {0}, Code1OptionId: {1}]", votingCardCode.VoterIdentification, candidate.Code1OptionId);
             }
             else
             {
-                option1 = ix.Option(voter, ca.Code1OptionId);
+                code1 = index.GetCodeIdentifier(votingCardCode, candidate.Code1OptionId);
             }
-            ca.Code1 = option1;
 
-            ca.Code2 = ix.ContainsOption(voter, ca.Code2OptionId) ? ix.Option(voter, ca.Code2OptionId) : string.Empty;
-
-            ca.Code3 = ix.ContainsOption(voter, ca.Code3OptionId) ? ix.Option(voter, ca.Code3OptionId) : string.Empty;
+            candidate.Code1 = code1;
+            candidate.Code2 = index.ContainsCodeIdentifier(votingCardCode, candidate.Code2OptionId) ? index.GetCodeIdentifier(votingCardCode, candidate.Code2OptionId) : string.Empty;
+            candidate.Code3 = index.ContainsCodeIdentifier(votingCardCode, candidate.Code3OptionId) ? index.GetCodeIdentifier(votingCardCode, candidate.Code3OptionId) : string.Empty;
         }
     }
 }

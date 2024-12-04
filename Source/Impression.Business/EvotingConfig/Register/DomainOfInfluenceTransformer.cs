@@ -13,68 +13,80 @@ public class DomainOfInfluenceTransformer
     // Mu (Commune) on veut CO (Commune)
     // Les autres domaines d'influences tel que BZ (Bezirk soit District) et
     // autres ne doivent plus apparaîtres.
-    public string Transform(authorizationType[] authorizations, string voterAuthorization)
+    public string Transform(authorizationType[] authorizationTypes, string voterAuthorization)
     {
-        if (authorizations == null)
+        if (authorizationTypes == null)
         {
             return null;
         }
 
-        var droits = new List<string>();
-        bool droitCH = false;
-        bool droitFR = false;
-        bool droitCO = false;
+        var authorizations = new List<string>();
+        bool authorizationCH = false;
+        bool authorizationFR = false;
+        bool authorizationCO = false;
 
-        foreach (var auth in authorizations)
+        foreach (var authorizationType in authorizationTypes)
         {
-            if (auth != null)
-            {
-                if (voterAuthorization == auth.authorizationIdentification)
-                {
-                    if (HasDroit("CH", auth))
-                    {
-                        droitCH = true;
-                    }
-                    if (HasDroit("CT", auth))
-                    {
-                        droitFR = true;
-                    }
-                    if (HasDroit("MU", auth))
-                    {
-                        droitCO = true;
-                    }
-                }
-            }
+            CheckAuthorizationType(
+                authorizationType,
+                voterAuthorization,
+                ref authorizationCH,
+                ref authorizationFR,
+                ref authorizationCO);
         }
 
-        if (droitCH)
+        if (authorizationCH)
         {
-            droits.Add("CH");
+            authorizations.Add("CH");
         }
-        if (droitFR)
+        if (authorizationFR)
         {
-            droits.Add("FR");
+            authorizations.Add("FR");
         }
-        if (droitCO)
+        if (authorizationCO)
         {
-            droits.Add("CO");
+            authorizations.Add("CO");
         }
 
-        return string.Join(" - ", droits);
+        return string.Join(" - ", authorizations);
     }
 
-    private bool HasDroit(string droit, authorizationType authorization)
+    private void CheckAuthorizationType(
+        authorizationType authorizationType,
+        string voterAuthorization,
+        ref bool authorizationCH,
+        ref bool authorizationFR,
+        ref bool authorizationCO)
     {
-        if (authorization.authorizationObject == null)
+        if (authorizationType != null && voterAuthorization == authorizationType.authorizationIdentification)
+        {
+            if (HasAuthorization("CH", authorizationType))
+            {
+                authorizationCH = true;
+            }
+            if (HasAuthorization("CT", authorizationType))
+            {
+                authorizationFR = true;
+            }
+            if (HasAuthorization("MU", authorizationType))
+            {
+                authorizationCO = true;
+            }
+        }
+    }
+
+    private bool HasAuthorization(string authorization, authorizationType authorizationType)
+    {
+        if (authorizationType.authorizationObject == null)
         {
             return false;
         }
 
-        foreach (var authorizationObject in authorization.authorizationObject)
+        foreach (var authorizationObject in authorizationType.authorizationObject)
         {
             if (authorizationObject != null
                 && authorizationObject.domainOfInfluence != null
-                && authorizationObject.domainOfInfluence.domainOfInfluenceType1.ToString().ToUpper() == droit)
+                && authorizationObject.domainOfInfluence.domainOfInfluenceType1.ToString().Equals(authorization, System.StringComparison.CurrentCultureIgnoreCase))
             {
                 return true;
             }
