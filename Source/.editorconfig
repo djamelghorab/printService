@@ -1,6 +1,16 @@
 # Remove the line below if you want to inherit .editorconfig settings from higher directories
 root = true
 
+
+# XML files
+[*.{xml,xsl,config,xconf}]
+
+indent_size = 2
+indent_style = space
+tab_width = 2
+end_of_line = crlf
+
+
 # C# files
 [*.cs]
 
@@ -224,13 +234,17 @@ dotnet_naming_style.begins_with_i.required_suffix =
 dotnet_naming_style.begins_with_i.word_separator =
 dotnet_naming_style.begins_with_i.capitalization = pascal_case
 
-# Custom rules
+
+# Suppress warnings
 
 # Disable CA1416: Validate platform compatibility
 dotnet_diagnostic.CA1416.severity = none
 
-# Disable CA1711: Identifiers should not have incorrect suffix
-dotnet_diagnostic.CA1711.severity = none
-
 # Disable CA1822: Mark members as static
 dotnet_diagnostic.CA1822.severity = none
+
+# Disable S2325: Make 'xxx' a static method
+dotnet_diagnostic.S2325.severity = none
+
+# Disable IDE0290: Use primary constructor
+dotnet_diagnostic.IDE0290.severity = none

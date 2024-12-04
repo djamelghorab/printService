@@ -1,8 +1,7 @@
-﻿using Impression.Bo.CarteVote;
-using Impression.Bo.EvotingConfig.Register;
-using Impression.Business.Configuration.Interfaces;
+﻿using Impression.Bo.EvotingConfig.Register;
+using Impression.Bo.VotingCard;
 using Impression.Business.Utils.Ext;
-using System;
+using Impression.CantonConfiguration.Interfaces;
 
 namespace Impression.Business.EvotingConfig.Register;
 
@@ -10,165 +9,106 @@ public class VotersMerger
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VotersMerger));
 
-    private readonly IElecteurMergerConfig _config;
-    private readonly ICoverPageConfig _coverpageconfig;
+    private readonly IElectorMergerConfig _electorMergerConfig;
+    private readonly IImageMergerConfig _imageMergerConfig;
+    private readonly IDirectoryConfig _directoryConfig;
 
-    public VotersMerger(IElecteurMergerConfig config,
-        ICoverPageConfig coverpageconfig)
+    public VotersMerger(
+        IElectorMergerConfig electorMergerConfig,
+        IImageMergerConfig imageMergerConfig,
+        IDirectoryConfig directoryConfig)
     {
-        _config = config;
-        _coverpageconfig = coverpageconfig;
+        _electorMergerConfig = electorMergerConfig;
+        _imageMergerConfig = imageMergerConfig;
+        _directoryConfig = directoryConfig;
     }
 
-    public bool Merge(CarteVote c, VoterBo e)
+    public bool MergeVoter(VotingCardLayout votingCardLayout, VoterBo voter)
     {
-        Logger.Debug("Merge [Electeur : {0}]", e.RefElecteur);
+        Logger.Debug("Merge [Voter : {0}]", voter.VoterIdentification);
 
-        c.Position = e.Position;
+        votingCardLayout.VoterPosition = voter.Position;
 
-        c.FirstName = string.IsNullOrEmpty(e.FirstName) ? string.Empty : e.FirstName;
-        c.LastName = string.IsNullOrEmpty(e.LastName) ? string.Empty : e.LastName;
-        c.StreetHouseNumberDwellingNumber = string.IsNullOrEmpty(e.StreetHouseNumberDwellingNumber) ? string.Empty : e.StreetHouseNumberDwellingNumber;
-        c.PostOfficeBox = string.IsNullOrEmpty(e.PostOfficeBox) ? string.Empty : e.PostOfficeBox;
-        c.ZipCode = string.IsNullOrEmpty(e.ZipCode) ? string.Empty : e.ZipCode;
-        c.Town = string.IsNullOrEmpty(e.Town) ? string.Empty : e.Town;
-        c.Country = string.IsNullOrEmpty(e.Country) ? string.Empty : e.Country;
+        votingCardLayout.FirstName = string.IsNullOrEmpty(voter.FirstName) ? string.Empty : voter.FirstName;
+        votingCardLayout.LastName = string.IsNullOrEmpty(voter.LastName) ? string.Empty : voter.LastName;
+        votingCardLayout.StreetHouseNumberDwellingNumber = string.IsNullOrEmpty(voter.StreetHouseNumberDwellingNumber) ? string.Empty : voter.StreetHouseNumberDwellingNumber;
+        votingCardLayout.PostOfficeBox = string.IsNullOrEmpty(voter.PostOfficeBox) ? string.Empty : voter.PostOfficeBox;
+        votingCardLayout.ZipCode = string.IsNullOrEmpty(voter.ZipCode) ? string.Empty : voter.ZipCode;
+        votingCardLayout.Town = string.IsNullOrEmpty(voter.Town) ? string.Empty : voter.Town;
+        votingCardLayout.Country = string.IsNullOrEmpty(voter.Country) ? string.Empty : voter.Country;
 
-        c.Genre = e.Exp1Civilite;
-        c.TypeElecteur = e.TypeElecteur;
-        c.NoOfsCommune = e.NoOfsCommune ?? string.Empty;
-        c.NomPrenom = e.NomPrenom;
-        c.Adresse1 = e.Adresse1;
-        c.Adresse2 = e.Adresse2;
-        c.Adresse3 = e.Adresse3;
-        c.Adresse4 = e.Adresse4;
-        c.Adresse5 = e.Adresse5;
-        c.Adresse6 = e.Adresse6;
-        c.Adresse7 = e.Adresse7;
-        c.FrankingArea = e.FrankingArea;
-        c.CommuneDe = e.Ville2;
-        c.Reference = e.RefElecteur;
-        c.RefElecteurFribourg = e.RefElecteurFribourg;
-        c.VoterIdentification = e.VoterIdentification;
-        c.Droits = e.Droit;
-        c.ScrutinDu = e.ScrutinDu;
+        votingCardLayout.CourtesyTitle = voter.CourtesyTitle;
+        votingCardLayout.VoterType = voter.VoterType;
+        votingCardLayout.MunicipalityId = voter.MunicipalityId ?? string.Empty;
+        votingCardLayout.MunicipalityName = voter.MunicipalityName;
+        votingCardLayout.LastNameFirstName = voter.LastNameFirstName;
+        votingCardLayout.AddressSpace1 = voter.AddressSpace1;
+        votingCardLayout.AddressSpace2 = voter.AddressSpace2;
+        votingCardLayout.AddressSpace3 = voter.AddressSpace3;
+        votingCardLayout.AddressSpace4 = voter.AddressSpace4;
+        votingCardLayout.AddressSpace5 = voter.AddressSpace5;
+        votingCardLayout.AddressSpace6 = voter.AddressSpace6;
+        votingCardLayout.AddressSpace7 = voter.AddressSpace7;
+        votingCardLayout.FrankingArea = voter.FrankingArea;
+        votingCardLayout.AdditionalInformationValue = voter.VoterIdentification;
+        votingCardLayout.VoterIdentification = voter.VoterIdentification;
+        votingCardLayout.Authorizations = voter.Authorizations;
 
-        c.FingerPrint = FingerPrint("" + e.Finger);
-        c.PapierCarteColor = _config.XslFoPapierCarteColor;
-        c.Guichet = e.Vote;
+        votingCardLayout.FingerPrint = voter.FingerPrint.Replace(" ", "  ");
+        votingCardLayout.EvotingWebSite = voter.EvotingWebSite;
 
-        c.DomaineDInfluence = e.DomaineDInfluence;
+        votingCardLayout.DomainsOfInfluence = voter.DomainsOfInfluence;
 
-        c.Coverpage = CoverPage(e);
-
-        if (e.Metadata != null)
+        if (voter.Metadata != null)
         {
-            if (e.Metadata.FI10NomFichier != null)
+            if (voter.Metadata.EvotingConfigFileName != null)
             {
-                c.NomFichier = e.Metadata.FI10NomFichier;
+                votingCardLayout.EvotingConfigFileName = voter.Metadata.EvotingConfigFileName;
             }
-            if (e.Metadata.NoCommune != null)
-            {
-                c.NoCommune = int.Parse(e.Metadata.NoCommune);
-            }
-
-            c.NombreEnveloppe = e.Metadata.NombreEnveloppe;
+            votingCardLayout.NumberOfEnvelope = voter.Metadata.NumberOfEnvelope;
         }
 
-        c.AdresseDeRetour = _config.TextAdresseDeRetour;
-        c.Watermark = _config.TextWatermark;
+        votingCardLayout.ReturnAddress = _electorMergerConfig.TextReturnAddress;
+        votingCardLayout.Watermark = _electorMergerConfig.TextWatermark;
 
-        c.InformationsLegalesDE = _config.TextInformationsLegalesDE;
-        c.InformationsLegalesFR = _config.TextInformationsLegalesFR;
-        c.InformationsLegalesIT = _config.TextInformationsLegalesIT;
-        c.InformationsLegalesRM = _config.TextInformationsLegalesRM;
+        votingCardLayout.TextLegalInformationDE = _electorMergerConfig.TextLegalInformationDE;
+        votingCardLayout.TextLegalInformationFR = _electorMergerConfig.TextLegalInformationFR;
+        votingCardLayout.TextLegalInformationIT = _electorMergerConfig.TextLegalInformationIT;
+        votingCardLayout.TextLegalInformationRM = _electorMergerConfig.TextLegalInformationRM;
 
-        c.TextVerificationCodesDE = _config.TextVerificationCodesDE;
-        c.TextVerificationCodesFR = _config.TextVerificationCodesFR;
-        c.TextVerificationCodesIT = _config.TextVerificationCodesIT;
-        c.TextVerificationCodesRM = _config.TextVerificationCodesRM;
+        votingCardLayout.TextChoiceReturnCodesDE = _electorMergerConfig.TextChoiceReturnCodesDE;
+        votingCardLayout.TextChoiceReturnCodesFR = _electorMergerConfig.TextChoiceReturnCodesFR;
+        votingCardLayout.TextChoiceReturnCodesIT = _electorMergerConfig.TextChoiceReturnCodesIT;
+        votingCardLayout.TextChoiceReturnCodesRM = _electorMergerConfig.TextChoiceReturnCodesRM;
 
-        c.FileImageDir = string.Format("{0}/", _config.ImageDir.FopFilePath());
+        votingCardLayout.FileImageDir = string.Format("{0}/", _directoryConfig.ImageDir.FopFilePath());
 
-        c.ImageCodeDInitialisation = _config.ImageCodeDInitialisation.FopPath();
-        c.ImageCodeDeConfirmation = _config.ImageCodeDeConfirmation.FopPath();
-        c.ImageCodeDeFinalisation = _config.ImageCodeDeFinalisation.FopPath();
-        c.ImageCodeDeVerification = _config.ImageCodeDeVerification.FopPath();
+        votingCardLayout.ImageStartVotingKey = _imageMergerConfig.ImageStartVotingKey.FopPath();
+        votingCardLayout.ImageBallotCastingKey = _imageMergerConfig.ImageBallotCastingKey.FopPath();
+        votingCardLayout.ImageVoteCastReturnCode = _imageMergerConfig.ImageVoteCastReturnCode.FopPath();
+        votingCardLayout.ImageChoiceReturnCode = _imageMergerConfig.ImageChoiceReturnCode.FopPath();
 
-        c.ImageDatamatrixRetour = _config.ImageDatamatrixRetour.FopPath();
+        votingCardLayout.ImageDatamatrixFileReturnMail = _imageMergerConfig.ImageDatamatrixFileReturnMail.FopPath();
 
-        string dateScrutin = "" + e.ScrutinDu;
-        dateScrutin = dateScrutin.Replace("Scrutin du ", "");
-        c.DateScrutin = dateScrutin;
+        votingCardLayout.ContestDate = "";
 
-        c.AnneeDeNaissance = "" + e.AnneeDeNaissance;
+        votingCardLayout.DateOfBirth = "" + voter.DateOfBirth;
 
-        c.ElecteurAuthorization = e.AuthorizationIdentification;
+        votingCardLayout.VoterAuthorization = voter.AuthorizationIdentification;
 
         return true;
     }
 
-    private string FingerPrint(string p)
+    public bool MergeMetadata(VotingCardLayout votingCardLayout, MetadataBo metadata)
     {
-        return p.Replace(" ", "  ");
-    }
+        Logger.Debug("Merge [Metadata : {0}]", metadata.EvotingConfigFileName);
 
-    private CoverPage CoverPage(VoterBo e)
-    {
-        string nomFichier = e.Metadata.FI10NomFichier.Replace(".xml", "");
-        string date = string.Format("{0:dd.MM.yyyy}", DateTime.Now);
-        string heure = string.Format("{0:HH:mm}", DateTime.Now);
+        votingCardLayout.ImageCanton = _imageMergerConfig.ImageCanton.FopPath();
+        votingCardLayout.ImageArrow = _imageMergerConfig.ImageArrow.FopPath();
 
-        // 15012015
-        // On veut le nombre total de pages par électeur
-        // Le code qui suit est temporaire et doit être remplacé par une version 
-        // capable de compter le nombre de page dans le fichier ps/pdf généré
-        string nombreDePages = e.Metadata.NombreEnveloppe.ToString();
-        string nombreDEnveloppe = e.Metadata.NombreEnveloppe.ToString();
-
-        var cover = new CoverPage
+        if (_imageMergerConfig.ImageDatamatrixFileReturnMail != null)
         {
-            // 15012015
-            // Affranchissement A ou B selon le premier électeur,
-            // tous les électeurs dans un même fichier possédant le même.
-            Affranchissement = "A",
-            Application = _coverpageconfig.CoverApplication,
-            ApplicationKern = _coverpageconfig.CoverApplicationKern,
-            BannerDebut1 = _coverpageconfig.CoverBannerDebut1,
-            BannerDebut2 = _coverpageconfig.CoverBannerDebut2,
-            BannerFin = _coverpageconfig.CoverBannerFin,
-            Commentaire = _coverpageconfig.CoverCommentaire,
-            DateDeProduction = date,
-            HeureDeProduction = heure,
-            JourDeLivraison = _coverpageconfig.CoverJourDeLivraison,
-            Media = _coverpageconfig.CoverMedia,
-            MiseSousPli = _coverpageconfig.CoverMiseSousPli,
-            NombreDeCopie = _coverpageconfig.CoverNombreDeCopie,
-            NombreDeCoteParPage = nombreDePages,
-            NomDuFichier = nomFichier,
-            NombreDEnveloppe = nombreDEnveloppe,
-            Traitement = _coverpageconfig.CoverTraitement,
-            TypeDEnveloppe = _coverpageconfig.CoverTypeDEnveloppe,
-            TypeDImpression = _coverpageconfig.CoverTypeDImpression,
-            PapierCarteColor = _coverpageconfig.XslFoPapierCarteColor,
-        };
-
-        return cover;
-    }
-
-    public bool Merge(CarteVote c, MetadataBo m)
-    {
-        Logger.Debug("Merge [Metadata : {0}]", m.FI10NomFichier);
-
-        string imagename = string.Format(_config.ImageCommune, m.NoCommune);
-        c.ImageCommune = imagename.FopPath();
-        c.ImageCanton = _config.ImageCanton.FopPath();
-        c.ImageArrow = _config.ImageArrow.FopPath();
-        c.ImageArrowUp = _config.ImageArrowUp.FopPath();
-
-        if (_config.ImageDatamatrixRetour != null)
-        {
-            c.ImageDatamatrixRetour = _config.ImageDatamatrixRetour.FopPath();
+            votingCardLayout.ImageDatamatrixFileReturnMail = _imageMergerConfig.ImageDatamatrixFileReturnMail.FopPath();
         }
 
         return true;

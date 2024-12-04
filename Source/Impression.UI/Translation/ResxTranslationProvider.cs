@@ -35,14 +35,11 @@ public class ResxTranslationProvider : ITranslationProvider
 
     public object Translate(string key, CultureInfo cultureInfo)
     {
-        switch (cultureInfo.TwoLetterISOLanguageName)
+        return cultureInfo.TwoLetterISOLanguageName switch
         {
-            case French:
-                return _resourceManagerDictionary[French].GetString(key);
-            case German:
-                return _resourceManagerDictionary[German].GetString(key);
-            default:
-                return _resourceManagerDictionary[French].GetString(key);
-        }
+            French => _resourceManagerDictionary[French].GetString(key),
+            German => _resourceManagerDictionary[German].GetString(key),
+            _ => _resourceManagerDictionary[French].GetString(key),
+        };
     }
 }

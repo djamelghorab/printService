@@ -1,0 +1,35 @@
+﻿using Impression.Engine.Data;
+using Impression.Extensions;
+using System;
+using System.Threading;
+
+namespace Impression.Engine.Commands.Utils;
+
+public class OpenDirectoryCommand : ICommand
+{
+    private readonly bool _automaticallyOpenDirectory;
+
+    public OpenDirectoryCommand(bool automaticallyOpenDirectory)
+    {
+        _automaticallyOpenDirectory = automaticallyOpenDirectory;
+    }
+    public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
+    {
+        if (!_automaticallyOpenDirectory)
+        {
+            return;
+        }
+
+        var outputFilePathHolder = (OutputFilePathHolder)inputData.Data;
+        string outputDirectory = outputFilePathHolder.OutputDirPath;
+
+        if (string.IsNullOrEmpty(outputDirectory))
+        {
+            return;
+        }
+
+        Thread.Sleep(1000);
+        var directoryUri = new Uri(outputDirectory);
+        directoryUri.OpenInWindowsExplorer();
+    }
+}

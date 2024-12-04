@@ -11,13 +11,13 @@ public class BallotQuestionFormatter
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(BallotQuestionFormatter));
 
-    private readonly XmlSchema _schema;
+    private readonly XmlSchema _xmlSchema;
 
     private readonly object thisLock = new();
 
-    public BallotQuestionFormatter(XmlSchema schema)
+    public BallotQuestionFormatter(XmlSchema xmlSchema)
     {
-        _schema = schema;
+        _xmlSchema = xmlSchema;
     }
 
     /// <summary>
@@ -26,64 +26,64 @@ public class BallotQuestionFormatter
     /// et <strong></strong> pour permettre la mise en gras au niveau de la
     /// présentation.
     /// </summary>
-    /// <param name="scrutin"></param>
-    public void Transform(ContestBo scrutin)
+    /// <param name="contest"></param>
+    public void Transform(ContestBo contest)
     {
-        if (scrutin == null)
+        if (contest == null)
         {
             return;
         }
 
-        Transform(scrutin.Votations);
+        Transform(contest.Questions);
     }
 
-    private void Transform(VoteBo[] votations)
+    private void Transform(QuestionBo[] questions)
     {
-        if (votations == null)
+        if (questions == null)
         {
             return;
         }
 
-        foreach (var votation in votations)
+        foreach (var question in questions)
         {
-            Transform(votation);
-        }
-    }
-
-    private void Transform(VoteBo votation)
-    {
-        if (votation == null)
-        {
-            return;
-        }
-
-        votation.Libelle = Transform(votation.Libelle);
-
-        Transform(votation.BallotQuestionTitle);
-        Transform(votation.BallotQuestion);
-    }
-
-    private void Transform(LabelLanguageValueBo[] labels)
-    {
-        if (labels == null)
-        {
-            return;
-        }
-
-        foreach (var label in labels)
-        {
-            Transform(label);
+            Transform(question);
         }
     }
 
-    private void Transform(LabelLanguageValueBo label)
+    private void Transform(QuestionBo question)
     {
-        if (label == null)
+        if (question == null)
         {
             return;
         }
 
-        label.Value = Transform(label.Value);
+        question.BallotQuestionFr = Transform(question.BallotQuestionFr);
+
+        Transform(question.BallotQuestionTitle);
+        Transform(question.BallotQuestion);
+    }
+
+    private void Transform(LabelLanguageValueBo[] labelsLanguageValue)
+    {
+        if (labelsLanguageValue == null)
+        {
+            return;
+        }
+
+        foreach (var labelLanguageValue in labelsLanguageValue)
+        {
+            Transform(labelLanguageValue);
+        }
+    }
+
+    private void Transform(LabelLanguageValueBo labelLanguageValue)
+    {
+        if (labelLanguageValue == null)
+        {
+            return;
+        }
+
+        labelLanguageValue.Value = Transform(labelLanguageValue.Value);
     }
 
     public string Transform(string nonFormattedXml)
@@ -136,21 +136,21 @@ public class BallotQuestionFormatter
         {
             using var memoryStream = new MemoryStream();
             using var xmlWriter = XmlWriter.Create(memoryStream);
-            xmlWriter.WriteStartElement("objet");
+            xmlWriter.WriteStartElement("BallotQuestionFormatted");
             xmlWriter.WriteRaw(xml);
             xmlWriter.WriteEndElement();
             xmlWriter.Flush();
 
             var settings = new XmlReaderSettings();
 
-            if (_schema == null)
+            if (_xmlSchema == null)
             {
-                Logger.Debug("[ScrutinXmlEntitiesAndStylingTransformer XmlValid schema is null]");
+                Logger.Debug("[ContestXmlEntitiesAndStylingTransformer XmlValid schema is null]");
             }
 
-            if (_schema != null)
+            if (_xmlSchema != null)
             {
-                settings.Schemas.Add(_schema);
+                settings.Schemas.Add(_xmlSchema);
                 settings.ValidationType = ValidationType.Schema;
             }
 
@@ -163,17 +163,17 @@ public class BallotQuestionFormatter
             {
                 xmlDocument.Load(xmlReader);
             }
-            catch (XmlException e)
+            catch (XmlException xmlException)
             {
-                Logger.Error(ErrorEnum.ScrutinXmlEntitiesAndStylingTransformerXmlValidNotWellFormedException,
+                Logger.Error(Error.ContestXmlEntitiesAndStylingTransformerXmlValidNotWellFormedException,
                     "Exception Message : [{0}], Xml content : [{1}]",
-                    e.Message, xml);
+                    xmlException.Message, xml);
             }
-            catch (XmlSchemaValidationException e)
+            catch (XmlSchemaValidationException xmlSchemaValidationException)
             {
-                Logger.Error(ErrorEnum.ScrutinXmlEntitiesAndStylingTransformerXmlValidXsdValidationFailed,
+                Logger.Error(Error.ContestXmlEntitiesAndStylingTransformerXmlValidXsdValidationFailed,
                     "Exception Message : [{0}], Xml content : [{1}]",
-                    e.Message, xml);
+                    xmlSchemaValidationException.Message, xml);
             }
         }
     }

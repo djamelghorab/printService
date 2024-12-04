@@ -9,18 +9,18 @@ public static class ArgumentListConverter
             return [];
         }
 
-        string[] argumentList = arguments.Split(' ');
+        string[] argumentArray = arguments.Split(' ');
 
         if (parameters == null || parameters.Length == 0)
         {
-            return argumentList;
+            return argumentArray;
         }
 
-        for (int i = 0; i < argumentList.Length; i++)
+        for (int i = 0; i < argumentArray.Length; i++)
         {
-            argumentList[i] = string.Format(argumentList[i], parameters);
+            argumentArray[i] = string.Format(argumentArray[i], parameters);
         }
 
-        return argumentList;
+        return argumentArray;
     }
 }

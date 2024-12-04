@@ -5,25 +5,25 @@ namespace Impression.Business.EvotingConfig.Votes;
 
 public static class SortHelper
 {
-    private static readonly Dictionary<languageType, int> LanguageOrder;
-
-    static SortHelper()
+    private static readonly Dictionary<languageType, int> LanguageOrder = new()
     {
-        LanguageOrder = new Dictionary<languageType, int> {
-            { languageType.fr, 1 },
-            { languageType.de, 2 },
-            { languageType.it, 3 },
-            { languageType.rm, 4 },
-        };
+        { languageType.fr, 1 },
+        { languageType.de, 2 },
+        { languageType.it, 3 },
+        { languageType.rm, 4 },
+    };
+
+    public static int Compare(
+        answerInformationType standard,
+        answerInformationType basis)
+    {
+        return Compare(standard.language, basis.language);
     }
 
-    public static int Compare(answerInformationType x, answerInformationType y)
+    internal static int Compare(
+        languageType standard,
+        languageType basis)
     {
-        return Compare(x.language, y.language);
-    }
-
-    internal static int Compare(languageType x, languageType y)
-    {
-        return LanguageOrder[x].CompareTo(LanguageOrder[y]);
+        return LanguageOrder[standard].CompareTo(LanguageOrder[basis]);
     }
 }

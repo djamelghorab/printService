@@ -1,4 +1,4 @@
-﻿using Impression.Bo.CarteVote;
+﻿using Impression.Bo.VotingCard;
 using Impression.Enums;
 
 
@@ -9,16 +9,16 @@ public class ContestValidator
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ContestValidator));
 
     //Le bool est utile surtout pour les tests unitaires
-    public bool Valid(CarteVote c)
+    public bool Valid(VotingCardLayout votingCardLayout)
     {
-        bool hasElection = c.Elections != null && c.Elections.Count > 0;
+        bool hasElection = votingCardLayout.Elections != null && votingCardLayout.Elections.Count > 0;
 
-        bool hasVotation = c.GroupeVotation != null && c.GroupeVotation.Count > 0;
+        bool hasVote = votingCardLayout.Votes != null && votingCardLayout.Votes.Count > 0;
 
-        if (!hasElection && !hasVotation)
+        if (!hasElection && !hasVote)
         {
-            Logger.Error(ErrorEnum.ScrutinValidatorValidNeitherElectionNorVotation,
-                "Reference : {0}", c.Reference);
+            Logger.Error(Error.ContestValidatorValidNeitherElectionNorVote,
+                "Reference : {0}", votingCardLayout.VoterIdentification);
 
             return false;
         }

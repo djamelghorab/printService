@@ -4,6 +4,6 @@ namespace Impression.Bo.EvotingPrint;
 
 public class EvotingPrintBo
 {
-    public List<VotingCardBo> VotingCards { get; set; }
+    public List<VotingCardCodeBo> VotingCards { get; set; }
 }
 

@@ -3,8 +3,8 @@
     public enum CandidateType
     {
         Unknown,
-        Candidat,
-        CandidatBlanc,
+        Candidate,
+        EmptyCandidate,
         WriteIns,
     }
 

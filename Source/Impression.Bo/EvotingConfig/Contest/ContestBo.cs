@@ -1,11 +1,13 @@
-﻿namespace Impression.Bo.EvotingConfig.Contest
+﻿using System;
+
+namespace Impression.Bo.EvotingConfig.Contest
 {
     public class ContestBo
     {
-        public string Numero { get; set; }
-        public string Date { get; set; }
+        public string ContestIdentification { get; set; }
+        public DateTime Date { get; set; }
         public AuthorizationBo[] Authorizations { get; set; }
-        public VoteBo[] Votations { get; set; }
+        public QuestionBo[] Questions { get; set; }
         public ElectionBo[] Elections { get; set; }
     }
 }

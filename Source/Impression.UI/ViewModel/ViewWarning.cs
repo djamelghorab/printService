@@ -30,7 +30,7 @@ public class ViewWarning : INotifyPropertyChanged
         set
         {
             _warningEnum = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("WarningEnum"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(WarningEnum)));
         }
     }
 
@@ -40,7 +40,7 @@ public class ViewWarning : INotifyPropertyChanged
         set
         {
             _message = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Message"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Message)));
         }
     }
 
@@ -50,7 +50,7 @@ public class ViewWarning : INotifyPropertyChanged
         set
         {
             _description = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Description"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Description)));
         }
     }
 
@@ -60,7 +60,7 @@ public class ViewWarning : INotifyPropertyChanged
         set
         {
             _detail = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Detail"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Detail)));
         }
     }
 
@@ -70,7 +70,7 @@ public class ViewWarning : INotifyPropertyChanged
         set
         {
             _counter = value;
-            PropertyChanged(this, new PropertyChangedEventArgs("Counter"));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(Counter)));
         }
     }
 }

@@ -29,9 +29,9 @@ public class AuthorizationsTransformer
     {
         var authorization = new AuthorizationBo
         {
-            authorizationIdentification = authorizationInformation.authorizationIdentification,
-            authorizationFromDate = authorizationInformation.authorizationFromDate,
-            authorizationToDate = authorizationInformation.authorizationToDate
+            AuthorizationIdentification = authorizationInformation.authorizationIdentification,
+            AuthorizationFromDate = authorizationInformation.authorizationFromDate,
+            AuthorizationToDate = authorizationInformation.authorizationToDate
         };
 
         return authorization;

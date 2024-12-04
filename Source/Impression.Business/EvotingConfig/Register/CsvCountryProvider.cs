@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Text;
 
@@ -10,10 +9,8 @@ namespace Impression.Business.EvotingConfig.Register;
 
 public class CsvCountryProvider : ICsvCountryProvider
 {
-    private readonly Dictionary<string, CountryBo> _countriesById = new();
-    private readonly Dictionary<string, CountryBo> _countriesByIso2 = new();
-
-    public List<string> Iso2 => _countriesByIso2.Keys.ToList();
+    private readonly Dictionary<string, CountryBo> _countriesById = [];
+    private readonly Dictionary<string, CountryBo> _countriesByIso2 = [];
 
     public CsvCountryProvider(string fileName)
     {
@@ -39,21 +36,15 @@ public class CsvCountryProvider : ICsvCountryProvider
         foreach (string line in lines)
         {
             string[] entries = line.Split(";".ToCharArray());
-
             var country = GenerateCountry(entries);
+
             if (country == null)
             {
                 continue;
             }
 
-            if (!_countriesById.ContainsKey(country.Id))
-            {
-                _countriesById.Add(country.Id, country);
-            }
-            if (!_countriesByIso2.ContainsKey(country.Iso2))
-            {
-                _countriesByIso2.Add(country.Iso2, country);
-            }
+            _countriesById.TryAdd(country.Id, country);
+            _countriesByIso2.TryAdd(country.Iso2, country);
         }
     }
 
@@ -65,10 +56,10 @@ public class CsvCountryProvider : ICsvCountryProvider
             Iso2 = entries[1],
             Name = entries[2]
         };
-        string numberStreet = entries[3];
-        country.NumberStreet = !string.IsNullOrEmpty(numberStreet);
+        string streetAfterHouseNumber = entries[3];
+        country.HasStreetAfterHouseNumber = !string.IsNullOrEmpty(streetAfterHouseNumber);
         string zipTown = entries[4];
-        country.ZipTown = string.IsNullOrEmpty(zipTown) ? ZipTown.SameLineZipTown : ZipTown.SameLineTownZip;
+        country.HasTownAfterZip = string.IsNullOrEmpty(zipTown);
 
         return string.IsNullOrEmpty(country.Name) ? null : country;
     }
@@ -86,13 +77,13 @@ public class CsvCountryProvider : ICsvCountryProvider
             return false;
         }
 
-        if (!_countriesById.ContainsKey(id))
+        if (!_countriesById.TryGetValue(id, out var value))
         {
             country = null;
             return false;
         }
 
-        country = _countriesById[id];
+        country = value;
         return true;
     }
 
@@ -109,13 +100,13 @@ public class CsvCountryProvider : ICsvCountryProvider
             return false;
         }
 
-        if (!_countriesByIso2.ContainsKey(iso2))
+        if (!_countriesByIso2.TryGetValue(iso2, out var value))
         {
             country = null;
             return false;
         }
 
-        country = _countriesByIso2[iso2];
+        country = value;
         return true;
     }
 }

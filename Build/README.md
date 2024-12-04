@@ -1,46 +1,52 @@
-# Reproducible Build
+# Building Guide
 
-We provide reproducible builds for the Voting Card Print Service, allowing researchers to verify the path from source code to binaries. Here you'll find the steps to reproduce the build with the Cake (C# Make) build scripts. The scripts are intended to run on Windows.
+## Reproducible Build
 
-# 1. Dependencies
+We provide reproducible builds for the Voting Card Print Service, allowing researchers to verify the path from source code to binaries. Follow these steps to reproduce the build using the Cake (C# Make) build scripts. The scripts are designed to run on Windows.
 
-The software is based on third-party dependencies such as Apache FOP and GhostScript. The **install-build.cake** script downloads these dependencies into the **/3rdparty** folder.
 
-## Install dotnet
+## Prerequisites
 
-Install .NET SDK version **8.0.302** from [Microsoft official website](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). 
+The software relies on third-party dependencies such as Apache FOP and GhostScript. Run the `download-dependencies.bat` script to download these dependencies into the `/3rdparty` folder.
 
-Make sure this version of dotnet is available in your path with the correct version. The local version of dotnet is defined in the [global.json file](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json).
+
+### Install .NET
+
+Install the .NET SDK version **8.0.400** from the [Microsoft official website](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). 
+
+Ensure this version of `dotnet` is available in your system's PATH. The required version is specified in the [global.json](./global.json) file. 
+
+Check your installation with the following command:
 
 ```sh
 dotnet --version
 ```
 
-## Install 7-Zip and configure the environment variables
 
-Install 7-Zip version **24.07** from [7-Zip official website](https://7-zip.org/).
+### Install 7-Zip and Configure Environment Variables
 
-By default, the software is installed at **C:\Program Files\7-Zip**.
+Download and install **7-Zip version 24.08** from the [official 7-Zip website](https://7-zip.org/).
 
-Add this path, or the one in which the software has been installed, to the PATH system variables.
+By default, 7-Zip is installed at `C:\Program Files\7-Zip`.
 
-You can check the installation and the configuration by running this command:
+Add the installation path to your system's `PATH` environment variables.
+
+Verify the installation and configuration by running this command:
 
 ```sh
 7z
 ```
 
-## Launch the script for installing dependencies
+### Install Dependencies
 
-In the current directory run the **install-build.cake.bat** script by double clicking it.
+Run the `download-dependencies.bat` script via command line with `.\dependencies.bat`.
 
+## Build
 
-# 2. Build
+### Prerequisites for Reproducible Build
 
-## Prerequisites for reproducible build
-
-In order to verify the hash, the source code on your machine should be exempt of any modifications.
-You **must** have the parent folder directly at the root of your Windows C drive. Folder hierarchy and naming must strictly follow:
+To verify the hash, ensure the source code on your machine has not been modified.
+The project folder **must** be located directly at the root of your Windows `C:` drive, and the folder hierarchy and naming must follow this structure
 
 ```
 C:
@@ -49,26 +55,29 @@ C:
     +-- Build
         +-- YOU ARE HERE
     +-- Dataset
-    +-- Doc
     +-- Font
     +-- Image
     +-- Source
 ```
 
-## Launch the script for building the application
 
-In the current directory run the **build.bat** script by double clicking it.
+### Build the application
 
-### Output
+Run the `build-swisspost.bat` script by double clicking it in the current directory.
 
-The result is available in the **vcps-x.x.x.zip** file of the current directory.
 
-## Verify the hashes
+#### Output
 
-Unzip the result and get the hash of the executable file with this command:
+The resulting build will be available as a `.zip` in the current directory: `vcps-x.x.x-swisspost.zip`
+
+
+### Verify the hashes
+
+Unzip the resulting files
+Calculate the hash of the executable file by using the following command:
 
 ```sh
 certutil -hashfile VotingCardPrintService.exe SHA256
 ```
 
-Compare the output of this command to the hash provided by Swiss Post.
+Compare the output of this command with the hash provided by Swiss Post.

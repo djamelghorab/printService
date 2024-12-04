@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Xml.Serialization;
 
@@ -15,55 +14,68 @@ public class MessageTranslator
     public const string DefaultWarning = "DefaultWarning";
     public const string DefaultError = "DefaultError";
 
-    private readonly CantonEnum _canton;
-    private readonly Dictionary<LangueEnum, ErrorMessages> _errorDictionary;
+    private readonly Canton _canton;
+    private readonly Dictionary<VoterLanguage, ErrorMessages> _errorDictionary;
 
-    public MessageTranslator(CantonEnum canton)
+    public MessageTranslator(Canton canton)
     {
         _canton = canton;
         _errorDictionary = PopulateErrorDictionary();
     }
 
-    public string TranslateMessage(WarningEnum warningEnum)
+    public string TranslateMessage(Warning warningEnum)
     {
         return TranslateMessage(warningEnum, DefaultWarning);
     }
 
-    public string TranslateDescription(WarningEnum warningEnum)
-    {
-        return TranslateDescription(warningEnum, DefaultWarning);
-    }
-
-    public string TranslateMessage(ErrorEnum errorEnum)
+    public string TranslateMessage(Error errorEnum)
     {
         return TranslateMessage(errorEnum, DefaultError);
     }
 
-    public string TranslateDescription(ErrorEnum errorEnum)
+    internal string TranslateMessage(Enum enumValue, string defaultId)
+    {
+        var errorMessage = FindErrorMessage(enumValue, defaultId);
+        return errorMessage.Message;
+    }
+
+    public string TranslateDescription(Warning warningEnum)
+    {
+        return TranslateDescription(warningEnum, DefaultWarning);
+    }
+
+    public string TranslateDescription(Error errorEnum)
     {
         return TranslateDescription(errorEnum, DefaultError);
     }
 
-    internal string TranslateMessage(Enum enumValue, string defaultId)
-    {
-        var currentDictionary = _errorDictionary[GetCurrentLanguage()];
-        var errorMessage = currentDictionary.ErrorMessage.FirstOrDefault(x => x.Id.ToString() == enumValue.ToString());
-        return errorMessage != null ? errorMessage.Message : currentDictionary.ErrorMessage.FirstOrDefault(x => x.Id.ToString() == defaultId).Message;
-    }
-
     internal string TranslateDescription(Enum enumValue, string defaultId)
     {
-        var currentDictionary = _errorDictionary[GetCurrentLanguage()];
-        var errorMessage = currentDictionary.ErrorMessage.FirstOrDefault(x => x.Id.ToString() == enumValue.ToString());
-        return errorMessage != null ? errorMessage.Description : currentDictionary.ErrorMessage.FirstOrDefault(x => x.Id.ToString() == defaultId).Description;
+        var errorMessage = FindErrorMessage(enumValue, defaultId);
+        return errorMessage.Description;
     }
 
-    internal Dictionary<LangueEnum, ErrorMessages> PopulateErrorDictionary()
+    private ErrorMessage FindErrorMessage(Enum enumValue, string defaultId)
     {
-        var errorDictionary = new Dictionary<LangueEnum, ErrorMessages>
+        var errorMessages = _errorDictionary[GetCurrentLanguage()]?.ErrorMessage;
+
+        var errorMessage = Array.Find(
+            errorMessages,
+            x => x.Id.ToString() == enumValue.ToString());
+
+        errorMessage ??= Array.Find(
+                errorMessages,
+                x => x.Id.ToString() == defaultId);
+
+        return errorMessage;
+    }
+
+    internal Dictionary<VoterLanguage, ErrorMessages> PopulateErrorDictionary()
+    {
+        var errorDictionary = new Dictionary<VoterLanguage, ErrorMessages>
         {
-            [LangueEnum.Francais] = LoadErrorsForLanguage(LangueEnum.Francais),
-            [LangueEnum.Allemand] = LoadErrorsForLanguage(LangueEnum.Allemand)
+            [VoterLanguage.French] = LoadErrorsForLanguage(VoterLanguage.French),
+            [VoterLanguage.German] = LoadErrorsForLanguage(VoterLanguage.German)
         };
 
         foreach (var errors in errorDictionary.Values)
@@ -78,22 +90,14 @@ public class MessageTranslator
         return errorDictionary;
     }
 
-    internal ErrorMessages LoadErrorsForLanguage(LangueEnum langue)
+    internal ErrorMessages LoadErrorsForLanguage(VoterLanguage language)
     {
-        string errorManifestResourceString;
-        switch (langue)
+        string errorManifestResourceString = language switch
         {
-            case LangueEnum.Francais:
-                errorManifestResourceString = "Impression.Business.Messages.ErrorMessage_fr.xml";
-                break;
-            case LangueEnum.Allemand:
-                errorManifestResourceString = "Impression.Business.Messages.ErrorMessage_de.xml";
-                break;
-            default:
-                errorManifestResourceString = "Impression.Business.Messages.ErrorMessage_fr.xml";
-                break;
-        }
-
+            VoterLanguage.French => "Impression.Business.Messages.ErrorMessage_fr.xml",
+            VoterLanguage.German => "Impression.Business.Messages.ErrorMessage_de.xml",
+            _ => "Impression.Business.Messages.ErrorMessage_fr.xml",
+        };
         using var xmlErrorMessage = Assembly.GetExecutingAssembly().GetManifestResourceStream(errorManifestResourceString);
         using var file = new StreamReader(xmlErrorMessage);
         var reader = new XmlSerializer(typeof(ErrorMessages));
@@ -110,17 +114,14 @@ public class MessageTranslator
         return sourceString;
     }
 
-    internal LangueEnum GetCurrentLanguage()
+    internal VoterLanguage GetCurrentLanguage()
     {
         var cultureInfo = CultureInfo.CurrentUICulture;
-        switch (cultureInfo.TwoLetterISOLanguageName)
+        return cultureInfo.TwoLetterISOLanguageName switch
         {
-            case "fr":
-                return LangueEnum.Francais;
-            case "de":
-                return LangueEnum.Allemand;
-            default:
-                return LangueEnum.Francais;
-        }
+            "fr" => VoterLanguage.French,
+            "de" => VoterLanguage.German,
+            _ => VoterLanguage.French,
+        };
     }
 }

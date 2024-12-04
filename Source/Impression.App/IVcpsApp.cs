@@ -1,0 +1,22 @@
+﻿using Impression.Enums;
+using System;
+using System.Globalization;
+
+namespace Impression.App;
+
+public interface IVcpsApp
+{
+    string PdfDir { get; }
+    string Title { get; }
+    CultureInfo Language { get; }
+    event Action<int> QueueEvent;
+    event Action<string, FileState> Progress;
+    event Action<ApplicationState> Running;
+    //ErrorCode, Titre, Explication, Detail
+    event Action<Error, string, string, string> ErrorEvent;
+    event Action<Warning, string, string, string> WarningEvent;
+    event Action<bool> IntegrityValidationEvent;
+    void Start();
+    void Stop();
+    void ListEvotingConfigFiles();
+}

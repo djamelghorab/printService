@@ -8,7 +8,7 @@ public static class StringExt
 {
     // Visual Studio utilise des \r\n à la place des \n trouvés dans
     // les fichiers PostScript générés pas Fop. Ici on répare le problème.
-    public static string FixTestUnit(this string ugly)
+    public static string FixLineEnding(this string ugly)
     {
         return ugly.Replace("\r\n", "\n")
                    .Replace("\n\r", "\n");
@@ -16,16 +16,16 @@ public static class StringExt
 
     public static string HexDump(this string expected)
     {
+        if (expected == null)
+        {
+            return "<null>";
+        }
+
         return expected.ToArray().HexDump();
     }
 
     public static string HexDump(this char[] bytes, int bytesPerLine = 16)
     {
-        if (bytes == null)
-        {
-            return "<null>";
-        }
-
         int bytesLength = bytes.Length;
 
         char[] HexChars = "0123456789ABCDEF".ToCharArray();
@@ -86,6 +86,7 @@ public static class StringExt
             }
             _ = result.Append(line);
         }
+
         return result.ToString();
     }
 

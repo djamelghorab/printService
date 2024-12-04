@@ -4,21 +4,21 @@ namespace Impression.Business.EvotingPrint;
 
 public class CodeDisplayFormat : ICodeDisplayFormat
 {
-    private readonly int _codeValidationSize = 24;
-    private readonly int _codeComfirmationSize = 9;
-    private readonly int _codeFinalisationSize = 8;
+    private readonly int _startVotingKeySize = 24;
+    private readonly int _ballotCastingKeySize = 9;
+    private readonly int _voteCastReturnCodeSize = 8;
 
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(CodeDisplayFormat));
 
     public string FormatStartVotingKey(string startVotingKeyRaw)
     {
-        if (startVotingKeyRaw.Length != _codeValidationSize)
+        if (startVotingKeyRaw.Length != _startVotingKeySize)
         {
-            Logger.Error(ErrorEnum.CodeDisplayFormatInvalidStartVotingKeySize);
+            Logger.Error(Error.CodeDisplayFormatInvalidStartVotingKeySize);
             return startVotingKeyRaw;
         }
 
-        string result = startVotingKeyRaw + new string(' ', _codeValidationSize);
+        string result = startVotingKeyRaw + new string(' ', _startVotingKeySize);
 
         return string.Format("{0}  {1}  {2}  {3}  {4}  {5}",
             result.Substring(0, 4),
@@ -32,13 +32,13 @@ public class CodeDisplayFormat : ICodeDisplayFormat
 
     public string FormatBallotCastingKey(string ballotCastingKeyRaw)
     {
-        if (ballotCastingKeyRaw.Length != _codeComfirmationSize)
+        if (ballotCastingKeyRaw.Length != _ballotCastingKeySize)
         {
-            Logger.Error(ErrorEnum.CodeDisplayFormatInvalidBallotCastingKeySize);
+            Logger.Error(Error.CodeDisplayFormatInvalidBallotCastingKeySize);
             return ballotCastingKeyRaw;
         }
 
-        string result = ballotCastingKeyRaw + new string(' ', _codeComfirmationSize);
+        string result = ballotCastingKeyRaw + new string(' ', _ballotCastingKeySize);
 
         return string.Format("{0}  {1}  {2}",
                 result.Substring(0, 4),
@@ -48,9 +48,9 @@ public class CodeDisplayFormat : ICodeDisplayFormat
 
     public string FormatVoteCastReturnCode(string voteCastReturnCodeRaw)
     {
-        if (voteCastReturnCodeRaw.Length != _codeFinalisationSize)
+        if (voteCastReturnCodeRaw.Length != _voteCastReturnCodeSize)
         {
-            Logger.Error(ErrorEnum.CodeDisplayFormatInvalidVoteCastReturnCodeSize);
+            Logger.Error(Error.CodeDisplayFormatInvalidVoteCastReturnCodeSize);
             return voteCastReturnCodeRaw;
         }
 
