@@ -6,6 +6,7 @@ using Impression.Business.EvotingConfig.OpeningHours;
 using Impression.Business.EvotingPrint;
 using Impression.Contract;
 using Impression.Enums;
+using Impression.Extensions;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -34,8 +35,6 @@ public class ContestMerger
 
     public void Merge(VotingCardLayout votingCardLayout, ContestBo contest)
     {
-        var questions = Questions(contest, votingCardLayout.DomainsOfInfluence);
-
         var elections = new List<ElectionBo>();
 
         if (votingCardLayout.DomainsOfInfluence != null)
@@ -48,7 +47,11 @@ public class ContestMerger
 
         OpeningAndClosingHourBallotBox(votingCardLayout, contest);
 
-        votingCardLayout.Votes = Votes(questions, votingCardLayout.DomainsOfInfluence);
+        var questions = Questions(contest, votingCardLayout.DomainsOfInfluence);
+        votingCardLayout.Votes = Votes(
+            questions,
+            votingCardLayout.DomainsOfInfluence,
+            votingCardLayout.MunicipalityLanguages);
 
         votingCardLayout.Elections = Elections(elections, votingCardLayout.DomainsOfInfluence);
 
@@ -321,8 +324,6 @@ public class ContestMerger
         ElectionBo election,
         CandidateBo[] blankCandidates)
     {
-        Logger.Debug("Merge [Candidates.Length and Accumulation of Election id : {0}]", election.ElectionIdentification);
-
         if (election.CandidateAccumulation != 1
             && election.CandidateAccumulation != 2
             && election.CandidateAccumulation != 3)
@@ -332,7 +333,6 @@ public class ContestMerger
 
         var candidatesToReturn = new ConcurrentDictionary<string, Tuple<int, Candidate>>();
 
-        // 2017.11.08
         // Si la liste des candidats blancs est trop petite, le programme génère une erreur volontairement et s'arrête. 
         if (blankCandidates.Length < candidatesBo.Length
             && election.CenteredType != Bo.EvotingConfig.Contest.CenteredType.CandidateCentered)
@@ -514,8 +514,10 @@ public class ContestMerger
         return questionsList;
     }
 
-    private List<Vote> Votes(IEnumerable<QuestionBo> questions,
-        DomainOfInfluenceBo[] domainsOfInfluence)
+    private List<Vote> Votes(
+        IEnumerable<QuestionBo> questions,
+        DomainOfInfluenceBo[] domainsOfInfluence,
+        VoterLanguage[] municipalityLanguages)
     {
         var dictionary =
             new Dictionary<string, List<QuestionBo>>();
@@ -553,9 +555,46 @@ public class ContestMerger
         foreach (var vote in votes)
         {
             ApplyGroup(vote.Questions);
+            OnlyKeepOfficialMunicipalityLanguages(vote, municipalityLanguages);
         }
 
+
         return votes;
+    }
+
+    /// <summary>
+    /// For municipal votes, only show question in the language(s) of the municipality.
+    /// This is useful when municipalities don't translate ballot question in every languages.
+    /// </summary>
+    /// <param name="vote"></param>
+    /// <param name="municipalityLanguages"></param>
+    internal void OnlyKeepOfficialMunicipalityLanguages(Vote vote, VoterLanguage[] municipalityLanguages)
+    {
+        if (municipalityLanguages == null
+            || municipalityLanguages.Length == 0
+            || vote.DomainOfInfluence == null
+            || vote.DomainOfInfluence.Type == null
+            || !vote.DomainOfInfluence.Type.Equals(DomainOfInfluenceType.Municipality, StringComparison.InvariantCultureIgnoreCase))
+        {
+            return;
+        }
+
+        var languagesToShow = municipalityLanguages.Select(l => l.ToIsoString());
+
+        foreach (var question in vote.Questions)
+        {
+            var ballotQuestionFiltered = question.BallotQuestion.LanguageValuesDictionary
+                .Where(x => languagesToShow.Contains(x.Key))
+                .ToDictionary(y => y.Key, y => y.Value);
+
+            question.BallotQuestion.LanguageValuesDictionary = ballotQuestionFiltered;
+
+            var ballotQuestionTitleFiltered = question.BallotQuestionTitle.LanguageValuesDictionary
+                .Where(x => languagesToShow.Contains(x.Key))
+                .ToDictionary(y => y.Key, y => y.Value);
+
+            question.BallotQuestionTitle.LanguageValuesDictionary = ballotQuestionTitleFiltered;
+        }
     }
 
     private DomainOfInfluenceBo DomainOfInfluence(

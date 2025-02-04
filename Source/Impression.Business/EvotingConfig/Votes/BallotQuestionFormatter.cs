@@ -156,7 +156,7 @@ public class BallotQuestionFormatter
 
             memoryStream.Position = 0;
 
-            var xmlReader = XmlReader.Create(memoryStream, settings);
+            using var xmlReader = XmlReader.Create(memoryStream, settings);
             var xmlDocument = new XmlDocument();
 
             try

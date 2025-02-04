@@ -4,9 +4,11 @@
 		<OutputType>Library</OutputType>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 		<RootNamespace>Impression.Bo</RootNamespace>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 	</PropertyGroup>
 	<PropertyGroup>
 		<SonarQubeTestProject>false</SonarQubeTestProject>
+		<SonarQubeExclude>false</SonarQubeExclude>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
 		<UseVSHostingProcess>true</UseVSHostingProcess>
@@ -16,6 +18,6 @@
 		<ProjectReference Include="..\Impression\Impression.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.1" />
 	</ItemGroup>
 </Project>

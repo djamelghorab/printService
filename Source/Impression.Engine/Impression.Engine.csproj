@@ -3,12 +3,14 @@
 		<TargetFramework>net8.0-windows</TargetFramework>
 		<OutputType>Library</OutputType>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
 		<UseVSHostingProcess>true</UseVSHostingProcess>
 	</PropertyGroup>
 	<PropertyGroup>
 		<SonarQubeTestProject>false</SonarQubeTestProject>
+		<SonarQubeExclude>false</SonarQubeExclude>
 	</PropertyGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Impression.Bo\Impression.Bo.csproj" />
@@ -17,6 +19,6 @@
 		<ProjectReference Include="..\Impression\Impression.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.1" />
 	</ItemGroup>
 </Project>

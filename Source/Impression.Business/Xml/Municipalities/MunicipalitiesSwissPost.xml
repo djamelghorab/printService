@@ -2,59 +2,20 @@
 <Municipalities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Municipalities.xsd">
   <Municipality>
     <IsSwissAbroad>true</IsSwissAbroad>
-    <ZipCodeMunicipalityName>CH-1700 Fribourg</ZipCodeMunicipalityName>
+    <ZipCodeMunicipalityName>CH-3030 Bern</ZipCodeMunicipalityName>
     <ReturnAddress>
-      Bureau électoral de la Commune de Fribourg
-      Wahlbüro der Gemeinde Freiburg
-      Place de l'Hôtel-de-Ville 3
-      1700 Fribourg
+      Die Schweizerische Post AG
+      Wankdorfallee 4
+      3030 Bern
       SWITZERLAND
     </ReturnAddress>
     <OutgoingMail>
       <PriorityType>A</PriorityType>
     </OutgoingMail>
     <ReturnMail>NoPostageSwissPaidA</ReturnMail>
-  </Municipality>
-  <Municipality>
-    <MunicipalityId>2226</MunicipalityId>
-    <ZipCodeMunicipalityName>CH-1733 Treyvaux</ZipCodeMunicipalityName>
-    <ReturnAddress>
-      Administration communale
-      Rte d'Arconciel 3
-      Case postale 23
-      1733 Treyvaux
-    </ReturnAddress>
-    <OutgoingMail>
-      <PriorityType>B</PriorityType>
-    </OutgoingMail>
-    <ReturnMail>PleaseApplyPostage</ReturnMail>
-  </Municipality>
-  <Municipality>
-    <MunicipalityId>2148</MunicipalityId>
-    <ZipCodeMunicipalityName>CH-1632 Riaz</ZipCodeMunicipalityName>
-    <ReturnAddress>
-      Bureau électoral de la commune de Riaz
-      Rue de la Gruyère 60
-      Case postale 45
-      1632 Riaz
-    </ReturnAddress>
-    <OutgoingMail>
-      <PriorityType>B</PriorityType>
-    </OutgoingMail>
-    <ReturnMail>PleaseApplyPostage</ReturnMail>
-  </Municipality>
-  <Municipality>
-    <MunicipalityId>2309</MunicipalityId>
-    <ZipCodeMunicipalityName>CH-3184 Wünnewil</ZipCodeMunicipalityName>
-    <ReturnAddress>
-      Wahlbüro der Gemeinde
-      Wünnewil-Flamatt
-      Dorfstrasse 22
-      3184 Wünnewil
-    </ReturnAddress>
-    <OutgoingMail>
-      <PriorityType>B</PriorityType>
-    </OutgoingMail>
-    <ReturnMail>NoPostageA</ReturnMail>
+    <FreeTextLines language="de">
+      <TextLine>Bei vorzeitiger Stimmabgabe dient dieses Kuvert als Antwortkuvert und muss rechtzeitig der Post übergeben werden, so dass es vor der Schliessung des Urnengangs beim Wahlbüro eintrifft. Es kann auch bis Freitag vor dem Urnengang um 17 Uhr direkt beim Stadthaus abgegeben werden. Ab Freitag 17 Uhr bis spätestens Sonntag um 9 Uhr muss es dann in den Briefkasten des Stadthauses eingeworfen werden.</TextLine>
+      <TextLine>Stimmbüro der Stadt, Wankdorfallee 4 Sonntag : 10 - 12 Uhr</TextLine>
+    </FreeTextLines>
   </Municipality>
 </Municipalities>

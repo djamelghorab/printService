@@ -14,15 +14,15 @@ public class VotingCardConfigReader
             XslFoPageBreakElectionConfig = ReadXslFoPageBreakVoteElectionConfig(votingCardConfig.XslFoPageBreakElection),
             XslFoPageBreakVoteConfig = ReadXslFoPageBreakVoteElectionConfig(votingCardConfig.XslFoPageBreakVote),
             ElectionLabelAccumulationStartZone = votingCardConfig.ElectionLabelAccumulationStartZone,
-            EvotingIndicationFormatTextDe = votingCardConfig.EvotingIndicationFormatTextDE,
-            EvotingIndicationFormatTextFr = votingCardConfig.EvotingIndicationFormatTextFR,
-            EvotingIndicationFormatTextIt = votingCardConfig.EvotingIndicationFormatTextIT,
-            EvotingIndicationFormatTextRm = votingCardConfig.EvotingIndicationFormatTextRM,
+            EvotingInstructionsTextDe = votingCardConfig.EvotingInstructionsTextDe,
+            EvotingInstructionsTextFr = votingCardConfig.EvotingInstructionsTextFr,
+            EvotingInstructionsTextIt = votingCardConfig.EvotingInstructionsTextIt,
+            EvotingInstructionsTextRm = votingCardConfig.EvotingInstructionsTextRm,
             EndDatePostalVoteFormatText = votingCardConfig.EndDatePostalVoteFormatText,
-            EndDateEvoteIndicationFormatTextDe = votingCardConfig.EndDateEvoteIndicationFormatTextDE,
-            EndDateEvoteIndicationFormatTextFr = votingCardConfig.EndDateEvoteIndicationFormatTextFR,
-            EndDateEvoteIndicationFormatTextIt = votingCardConfig.EndDateEvoteIndicationFormatTextIT,
-            EndDateEvoteIndicationFormatTextRm = votingCardConfig.EndDateEvoteIndicationFormatTextRM,
+            EvotingOpeningHoursTextDe = votingCardConfig.EvotingOpeningHoursTextDe,
+            EvotingOpeningHoursTextFr = votingCardConfig.EvotingOpeningHoursTextFr,
+            EvotingOpeningHoursTextIt = votingCardConfig.EvotingOpeningHoursTextIt,
+            EvotingOpeningHoursTextRm = votingCardConfig.EvotingOpeningHoursTextRm,
         };
     }
 

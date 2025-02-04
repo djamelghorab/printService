@@ -35,55 +35,29 @@ public class SignatureVerifier
 
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(SignatureVerifier));
 
-    public bool ValidateConfiguration(
-        string xmlFilePath
-        )
+    public bool ValidateConfiguration(string xmlFilePath)
     {
-        return VerifySignature(
-            xmlFilePath,
-            EvotingConfig,
-            _signatureConfig.SignatureKeyStore,
-            _signatureConfig.SignatureKeyStorePassword,
-            _signatureConfig.SignatureVerifyXmlSignatureTool,
-            _signatureConfig.SignatureSignKeyName,
-            _directoryConfig.JrePath
-        );
+        return VerifySignature(xmlFilePath, EvotingConfig);
     }
 
-    public bool ValidateEvotingPrint(
-        string xmlFilePath
-        )
+    public bool ValidateEvotingPrint(string xmlFilePath)
     {
-        return VerifySignature(
-            xmlFilePath,
-            EvotingPrint,
-            _signatureConfig.SignatureKeyStore,
-            _signatureConfig.SignatureKeyStorePassword,
-            _signatureConfig.SignatureVerifyXmlSignatureTool,
-            _signatureConfig.SignatureSignKeyName,
-            _directoryConfig.JrePath
-        );
+        return VerifySignature(xmlFilePath, EvotingPrint);
     }
 
-    private bool VerifySignature(
-        string xmlFilePath,
-        string disFileType,
-        string keyStorePath,
-        string keyStorePasswordPath,
-        string xmlSignatureTool,
-        string keyName,
-        string jrePath
-        )
+    private bool VerifySignature(string xmlFilePath, string disFileType)
     {
         Logger.Debug("VerifySignature - xmlFilePath [{0}]", xmlFilePath);
         Logger.Debug("VerifySignature - disFileType [{0}]", disFileType);
-        Logger.Debug("VerifySignature - keyStorePath [{0}]", keyStorePath);
-        Logger.Debug("VerifySignature - keyStorePasswordPath [{0}]", keyStorePasswordPath);
-        Logger.Debug("VerifySignature - xmlSignatureTool [{0}]", xmlSignatureTool);
-        Logger.Debug("VerifySignature - keyName [{0}]", keyName);
-        Logger.Debug("VerifySignature - jrePath [{0}]", jrePath);
 
-        string commandExe = $"{jrePath}\\bin\\java.exe";
+        Logger.Debug("VerifySignature - SignatureKeyStore [{0}]", _signatureConfig.SignatureKeyStore);
+        Logger.Debug("VerifySignature - SignatureKeyStorePassword [{0}]", _signatureConfig.SignatureKeyStorePassword);
+        Logger.Debug("VerifySignature - SignatureVerifyXmlSignatureTool [{0}]", _signatureConfig.SignatureVerifyXmlSignatureTool);
+        Logger.Debug("VerifySignature - SignatureSignKeyName [{0}]", _signatureConfig.SignatureSignKeyName);
+        Logger.Debug("VerifySignature - SignatureLogFile [{0}]", _signatureConfig.SignatureLogFile);
+        Logger.Debug("VerifySignature - JrePath [{0}]", _directoryConfig.JrePath);
+
+        string commandExe = $"{_directoryConfig.JrePath}\\bin\\java.exe";
 
         CheckAllFilesExist(
             xmlFilePath,
@@ -93,14 +67,15 @@ public class SignatureVerifier
             commandExe
         );
 
-        string argumentTemplate = "-Ddirect.trust.signingAlias={0} -Ddirect.trust.keystore.location={1} -Ddirect.trust.keystore.password.location={2} -jar {3} {4} VERIFY {5}";
+        string argumentTemplate = "-Ddirect.trust.signingAlias={0} -Ddirect.trust.keystore.location={1} -Ddirect.trust.keystore.password.location={2} -Dlogging.file.name={3} -jar {4} {5} VERIFY {6}";
 
         string[] argumentValues =
         [
-            keyName.ToUpperInvariant(),
-            keyStorePath,
-            keyStorePasswordPath,
-            xmlSignatureTool,
+            _signatureConfig.SignatureSignKeyName.ToUpperInvariant(),
+            _signatureConfig.SignatureKeyStore,
+            _signatureConfig.SignatureKeyStorePassword,
+            _signatureConfig.SignatureLogFile,
+            _signatureConfig.SignatureVerifyXmlSignatureTool,
             disFileType,
             xmlFilePath
         ];

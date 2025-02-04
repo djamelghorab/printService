@@ -6,4 +6,5 @@ public interface ISignatureConfig
     string SignatureKeyStorePassword { get; }
     string SignatureVerifyXmlSignatureTool { get; }
     string SignatureSignKeyName { get; }
+    string SignatureLogFile { get; }
 }

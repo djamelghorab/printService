@@ -5,13 +5,13 @@ public interface IVotingCardConfig
     string XslFoPageBreakElection { get; }
     string XslFoPageBreakVote { get; }
     bool ElectionLabelAccumulationStartZone { get; }
-    string EvotingIndicationFormatTextDE { get; }
-    string EvotingIndicationFormatTextFR { get; }
-    string EvotingIndicationFormatTextIT { get; }
-    string EvotingIndicationFormatTextRM { get; }
+    string EvotingInstructionsTextDe { get; }
+    string EvotingInstructionsTextFr { get; }
+    string EvotingInstructionsTextIt { get; }
+    string EvotingInstructionsTextRm { get; }
     string EndDatePostalVoteFormatText { get; }
-    string EndDateEvoteIndicationFormatTextDE { get; }
-    string EndDateEvoteIndicationFormatTextFR { get; }
-    string EndDateEvoteIndicationFormatTextIT { get; }
-    string EndDateEvoteIndicationFormatTextRM { get; }
+    string EvotingOpeningHoursTextDe { get; }
+    string EvotingOpeningHoursTextFr { get; }
+    string EvotingOpeningHoursTextIt { get; }
+    string EvotingOpeningHoursTextRm { get; }
 }

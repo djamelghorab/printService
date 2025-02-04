@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Impression.CantonConfiguration.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -8,16 +9,13 @@ namespace Impression.Business.Render.ContinuedBack;
 
 public class ContinuedBackPage : IContinuedBackPage
 {
-    private const string ContinuedBackPageRegexString = @"\(Fortsetzung auf der R\\374ckseite\) t";
-    private const string RemovePreviousBackPageRegexString = @"\[\(XXX_REMOVE_PREVIOUS_BACK_P\) 888 \(AGE_XXX\)\] TJ";
-
     private readonly bool _active;
 
     private readonly Regex _continuedBackPageRegex;
     private readonly Regex _removePreviousBackPageRegex;
 
-    private const int NegativeOffset = 0;
-    private const int PositiveOffset = 15;
+    private readonly int _negativeOffset;
+    private readonly int _positiveOffset;
     /// <summary>
     /// 0 :(Fortsetzung auf der R\374ckseite) t
     /// 1 :ET
@@ -37,11 +35,24 @@ public class ContinuedBackPage : IContinuedBackPage
     /// 15:%FOPEndSVG
     /// </summary>
 
-    public ContinuedBackPage(bool active)
+    public ContinuedBackPage(bool active, IPostScriptProcessorConfig postScriptProcessorConfig)
     {
-        _continuedBackPageRegex = new Regex(ContinuedBackPageRegexString, RegexOptions.Compiled, TimeSpan.FromSeconds(1));
-        _removePreviousBackPageRegex = new Regex(RemovePreviousBackPageRegexString, RegexOptions.Compiled, TimeSpan.FromSeconds(1));
+        if (!active)
+        {
+            return;
+        }
+
         _active = active;
+        _continuedBackPageRegex = new Regex(
+            postScriptProcessorConfig.ContinuedBackPageRegex,
+            RegexOptions.Compiled,
+            TimeSpan.FromSeconds(1));
+        _removePreviousBackPageRegex = new Regex(
+            postScriptProcessorConfig.ContinuedBackPageRemoveRegex,
+            RegexOptions.Compiled,
+            TimeSpan.FromSeconds(1));
+        _negativeOffset = postScriptProcessorConfig.ContinuedBackPageRemoveNegativeOffset;
+        _positiveOffset = postScriptProcessorConfig.ContinuedBackPageRemovePositiveOffset;
     }
 
     public ContinuedBackPageAnalysis Analyse(Stream inputStream)
@@ -108,7 +119,7 @@ public class ContinuedBackPage : IContinuedBackPage
                 if (nextType == MatchingLineType.RemovePrevious)
                 {
                     //On ajoute les lignes qui doivent être suprimmées autour de la ligne "Suite au dos"
-                    for (int j = NegativeOffset; j <= PositiveOffset; j++)
+                    for (int j = _negativeOffset; j <= _positiveOffset; j++)
                     {
                         continuedBackPageAnalysis.LinesToRemove.Add(currentLine + j);
                     }

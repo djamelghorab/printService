@@ -5,7 +5,7 @@
 var target = Argument("target", "Main");
 var canton = Argument("canton", ""); // Possible values : SwissPost, BS, GR, TG
 var configuration = "Release";
-var version = "3.0.0";
+var version = "3.1.0";
 var debug = false;
 
 var solutionDir = @"..\Source\";

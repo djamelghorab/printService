@@ -83,6 +83,20 @@
 			<xs:element name="EndDateTimeFormat" type="xs:string" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
+	<xs:simpleType name="Language">
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+			<xs:enumeration value="de"/>
+			<xs:enumeration value="fr"/>
+			<xs:enumeration value="it"/>
+			<xs:enumeration value="rm"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="Languages">
+		<xs:sequence>
+			<xs:element name="Language" type="Language" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
 	<xs:complexType name="Municipality">
 		<xs:sequence>
 			<xs:element name="IsSwissAbroad" type="xs:boolean" minOccurs="0"/>
@@ -98,6 +112,7 @@
 			<xs:element name="SwissAbroad" type="SwissAbroad" minOccurs="0"/>
 			<xs:element name="PollingStations" type="PollingStations" minOccurs="0"/>
 			<xs:element name="PollingStationsOpeningHours" type="PollingStationsOpeningHours" minOccurs="0"/>
+			<xs:element name="Languages" type="Languages" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
 	<xs:complexType name="Municipalities">
