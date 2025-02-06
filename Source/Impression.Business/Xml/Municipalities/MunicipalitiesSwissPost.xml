@@ -3,12 +3,7 @@
   <Municipality>
     <IsSwissAbroad>true</IsSwissAbroad>
     <ZipCodeMunicipalityName>CH-3030 Bern</ZipCodeMunicipalityName>
-    <ReturnAddress>
-      Die Schweizerische Post AG
-      Wankdorfallee 4
-      3030 Bern
-      SWITZERLAND
-    </ReturnAddress>
+    <ReturnAddress>Die Schweizerische Post AG Wankdorfallee 4 3030 Bern SWITZERLAND</ReturnAddress>
     <OutgoingMail>
       <PriorityType>A</PriorityType>
     </OutgoingMail>
