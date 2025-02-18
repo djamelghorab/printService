@@ -533,7 +533,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextDe", "Wahl- und Abstimmungszeitraum: Montag, {0}, {1} bis Samstag, {2} {3} ({4})");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextDe", "Wahl- und Abstimmungszeitraum: Montag, {0}, {1} bis Samstag, {2} {3}");
             }
         }
         
@@ -550,7 +550,7 @@ namespace Impression.Generated.CantonConfiguration
             get
             {
                 return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextIt", "Periodo in cui è possibile esprimere il proprio voto: da lunedì {0}, ore {1} a sa" +
-                        "bato, {2}, ore {3} ({4})");
+                        "bato, {2}, ore {3}");
             }
         }
         
@@ -559,7 +559,7 @@ namespace Impression.Generated.CantonConfiguration
             get
             {
                 return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextRm", "Perioda d\'elecziun e da votaziun: Glindesdi, ils {0}, a las {1}, fin sonda, ils {" +
-                        "2}, a las {3} ({4})");
+                        "2}, a las {3}");
             }
         }
         
