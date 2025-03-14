@@ -254,7 +254,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Signature.SignatureKeyStore", "{3rdpartyDir}\\xml-signature-1.4.3.3\\signing_keystore_printing_component.p12");
+                return _util.DirOrDefault("VCPS.Signature.SignatureKeyStore", "{3rdpartyDir}\\xml-signature-1.4.4.4\\signing_keystore_printing_component.p12");
             }
         }
         
@@ -262,7 +262,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Signature.SignatureKeyStorePassword", "{3rdpartyDir}\\xml-signature-1.4.3.3\\signing_pw_printing_component.txt");
+                return _util.DirOrDefault("VCPS.Signature.SignatureKeyStorePassword", "{3rdpartyDir}\\xml-signature-1.4.4.4\\signing_pw_printing_component.txt");
             }
         }
         
@@ -270,7 +270,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Signature.SignatureVerifyXmlSignatureTool", "{3rdpartyDir}\\xml-signature-1.4.3.3\\xml-signature-1.4.3.3.jar");
+                return _util.DirOrDefault("VCPS.Signature.SignatureVerifyXmlSignatureTool", "{3rdpartyDir}\\xml-signature-1.4.4.4\\xml-signature-1.4.4.4.jar");
             }
         }
         
@@ -279,6 +279,14 @@ namespace Impression.Generated.CantonConfiguration
             get
             {
                 return _util.StringOrDefault("VCPS.Signature.SignatureSignKeyName", "printing_component");
+            }
+        }
+        
+        public string SignatureLogFile
+        {
+            get
+            {
+                return _util.DirOrDefault("VCPS.Signature.SignatureLogFile", "{BinDir}\\Log\\xml-signature.log");
             }
         }
         
@@ -476,35 +484,35 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string EvotingIndicationFormatTextDE
+        public string EvotingInstructionsTextDe
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingIndicationFormatTextDE", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextDe", "");
             }
         }
         
-        public string EvotingIndicationFormatTextFR
+        public string EvotingInstructionsTextFr
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingIndicationFormatTextFR", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextFr", "");
             }
         }
         
-        public string EvotingIndicationFormatTextIT
+        public string EvotingInstructionsTextIt
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingIndicationFormatTextIT", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextIt", "");
             }
         }
         
-        public string EvotingIndicationFormatTextRM
+        public string EvotingInstructionsTextRm
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingIndicationFormatTextRM", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextRm", "");
             }
         }
         
@@ -516,35 +524,35 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string EndDateEvoteIndicationFormatTextDE
+        public string EvotingOpeningHoursTextDe
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDateEvoteIndicationFormatTextDE", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextDe", "");
             }
         }
         
-        public string EndDateEvoteIndicationFormatTextFR
+        public string EvotingOpeningHoursTextFr
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDateEvoteIndicationFormatTextFR", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextFr", "");
             }
         }
         
-        public string EndDateEvoteIndicationFormatTextIT
+        public string EvotingOpeningHoursTextIt
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDateEvoteIndicationFormatTextIT", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextIt", "");
             }
         }
         
-        public string EndDateEvoteIndicationFormatTextRM
+        public string EvotingOpeningHoursTextRm
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDateEvoteIndicationFormatTextRM", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextRm", "");
             }
         }
         
@@ -908,6 +916,38 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
+        public string ContinuedBackPageRegex
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRegex", "");
+            }
+        }
+        
+        public string ContinuedBackPageRemoveRegex
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveRegex", "");
+            }
+        }
+        
+        public int ContinuedBackPageRemoveNegativeOffset
+        {
+            get
+            {
+                return _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveNegativeOffset", 0);
+            }
+        }
+        
+        public int ContinuedBackPageRemovePositiveOffset
+        {
+            get
+            {
+                return _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemovePositiveOffset", 0);
+            }
+        }
+        
         public string PsPageNumberCapture1
         {
             get
@@ -1258,7 +1298,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Encryption.EncryptionPassword", "{3rdpartyDir}\\file-cryptor-1.4.3.3\\encryption_password.txt");
+                return _util.DirOrDefault("VCPS.Encryption.EncryptionPassword", "{3rdpartyDir}\\file-cryptor-1.4.4.4\\encryption_password.txt");
             }
         }
         
@@ -1266,7 +1306,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Encryption.FileCryptorPath", "{3rdpartyDir}\\file-cryptor-1.4.3.3\\file-cryptor-1.4.3.3-runnable.jar");
+                return _util.DirOrDefault("VCPS.Encryption.FileCryptorPath", "{3rdpartyDir}\\file-cryptor-1.4.4.4\\file-cryptor-1.4.4.4-runnable.jar");
             }
         }
         

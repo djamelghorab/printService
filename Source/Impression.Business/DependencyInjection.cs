@@ -197,7 +197,7 @@ public static class DependencyInjection
             })
             .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPage(active: true);
+                return new ContinuedBackPage(active: true, config);
             })
             .AddSingleton<IImageMerger>(serviceProvider =>
             {
@@ -215,9 +215,9 @@ public static class DependencyInjection
             {
                 return new CandidateNameLengthCheckerStandard(active: true, config.ElectionCandidateSurnameFirstNameMaximumLength);
             })
-            .AddSingleton<IEvotingEndDateFormatter>(serviceProvider =>
+            .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
             {
-                return new EvotingEndDateFormatterSummerWinterTime(active: false);
+                return new EvotingOpeningHoursFormatter(active: false);
             });
     }
 
@@ -230,7 +230,7 @@ public static class DependencyInjection
             })
             .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPage(active: true);
+                return new ContinuedBackPage(active: true, config);
             })
             .AddSingleton<IImageMerger>(serviceProvider =>
             {
@@ -246,11 +246,11 @@ public static class DependencyInjection
             })
             .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
             {
-                return new CandidateNameLengthCheckerStandard(active: true, config.ElectionCandidateSurnameFirstNameMaximumLength);
+                return new CandidateNameLengthCheckerStandard(active: false);
             })
-            .AddSingleton<IEvotingEndDateFormatter>(serviceProvider =>
+            .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
             {
-                return new EvotingEndDateFormatterSummerWinterTime(active: true);
+                return new EvotingOpeningHoursFormatter(active: true);
             });
     }
 
@@ -263,7 +263,7 @@ public static class DependencyInjection
             })
             .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPage(active: false);
+                return new ContinuedBackPage(active: false, config);
             })
             .AddSingleton<IImageMerger>(serviceProvider =>
             {
@@ -281,9 +281,9 @@ public static class DependencyInjection
             {
                 return new CandidateNameLengthCheckerStandard(active: false);
             })
-            .AddSingleton<IEvotingEndDateFormatter>(serviceProvider =>
+            .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
             {
-                return new EvotingEndDateFormatterSummerWinterTime(active: false);
+                return new EvotingOpeningHoursFormatter(active: false);
             });
     }
 
@@ -296,7 +296,7 @@ public static class DependencyInjection
             })
             .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPage(active: false);
+                return new ContinuedBackPage(active: false, config);
             })
             .AddSingleton<IImageMerger>(serviceProvider =>
             {
@@ -314,9 +314,9 @@ public static class DependencyInjection
             {
                 return new CandidateNameLengthCheckerStandard(active: false);
             })
-            .AddSingleton<IEvotingEndDateFormatter>(serviceProvider =>
+            .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
             {
-                return new EvotingEndDateFormatterSummerWinterTime(active: false);
+                return new EvotingOpeningHoursFormatter(active: false);
             });
     }
 }

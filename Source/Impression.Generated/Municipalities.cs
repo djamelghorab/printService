@@ -91,6 +91,11 @@ namespace Impression.Generated.MunicipalitiesXml {
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
         public PollingStationsOpeningHours PollingStationsOpeningHours;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        [System.Xml.Serialization.XmlArrayItemAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified, IsNullable=false)]
+        public Language[] Languages;
     }
     
     /// <remarks/>
@@ -296,5 +301,23 @@ namespace Impression.Generated.MunicipalitiesXml {
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified, DataType="token")]
         public string WaybackMailValue;
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("xsd", "4.8.3928.0")]
+    [System.SerializableAttribute()]
+    public enum Language {
+        
+        /// <remarks/>
+        de,
+        
+        /// <remarks/>
+        fr,
+        
+        /// <remarks/>
+        it,
+        
+        /// <remarks/>
+        rm,
     }
 }

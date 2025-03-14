@@ -22,9 +22,11 @@
 		<UseWPF>true</UseWPF>
 		<ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
 		<PlatformTarget>x64</PlatformTarget>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 	</PropertyGroup>
 	<PropertyGroup>
 		<SonarQubeTestProject>false</SonarQubeTestProject>
+		<SonarQubeExclude>false</SonarQubeExclude>
 	</PropertyGroup>
 	<PropertyGroup>
 		<StartupObject>Impression.UI.App</StartupObject>
@@ -53,7 +55,7 @@
 		<ProjectReference Include="..\Impression\Impression.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.1" />
 	</ItemGroup>
 	<Target Name="AfterBuild">
 		<ItemGroup>

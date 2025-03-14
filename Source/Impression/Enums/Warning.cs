@@ -9,7 +9,6 @@ public enum Warning
 
     VotersTransformerUnknownVoterType,
     ElectorDisTransformerVoterIsNull,
-    ElectorDisTransformerLangRomanshHasBeenReplacedByFrench,
     AddressDisTransformerAddressesLessThanMinimum,
     AddressDisTransformerAddressesMoreThanMaximum,
 

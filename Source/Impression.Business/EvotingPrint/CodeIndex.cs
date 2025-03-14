@@ -74,7 +74,7 @@ public class CodeIndex
             /// Nous désactivons cette erreur uniquement dans le cas où la clé 
             /// et la valeur sont strictement identiques.
             /// 
-            /// Cf : Poste_Gravity_Election2019\evoting-print\evoting-print_demo_21.xml
+            /// Cf : SwissPost_Combined_1x100\evoting-print\evoting-print_demo_21.xml
             /// 
             /// <votingCard>
             /// <election>

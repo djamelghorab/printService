@@ -6,10 +6,6 @@ public class VoterBo
 {
     public MetadataBo Metadata { get; set; }
     public int Position { get; set; }
-    /// <summary>
-    /// Utilisé pour Fribourg pour savoir si on a affaire à un
-    /// Suisse résident, Suisse étranger ou étranger.
-    /// </summary>
     public VoterType VoterType { get; set; }
     /// <summary>
     /// Nécessaire uniquement pour lier les données provenant de la
@@ -18,7 +14,6 @@ public class VoterBo
     public string MunicipalityId { get; set; }
     public string MunicipalityName { get; set; }
 
-    // 20190308
     // Dans le cadre du développement de l’Index-Record de Baumer, nous avons
     // besoins de reprendre des informations de l’électeur (nom, prenom et adresse)
     // dans des propriétés bien distinctes.
@@ -91,9 +86,6 @@ public class VoterBo
     // pour La Poste
     public string DateOfBirth { get; set; }
 
-    // Pour la gestion des annexes pour les impressions de Fribourg
-    // il est nécessaire d'avoir la langue de l'électeur afin de
-    // mettre dans l'enveloppe les documents dans sa langue.
     public VoterLanguage LanguageOfCorrespondence { get; set; }
 
     // Pour récupérer la date d'ouverture et fermeture depuis

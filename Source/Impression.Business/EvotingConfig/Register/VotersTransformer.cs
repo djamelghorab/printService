@@ -91,7 +91,7 @@ public class VotersTransformer
                 ? voterType.person.dateOfBirth.ToString("yyyy")
                 : string.Empty;
 
-            voter.LanguageOfCorrespondence = Langue(voterType.person.languageOfCorrespondance, voterType.voterIdentification);
+            voter.LanguageOfCorrespondence = Language(voterType.person.languageOfCorrespondance, voterType.voterIdentification);
 
             if (voterType.person.municipality != null)
             {
@@ -150,26 +150,23 @@ public class VotersTransformer
         return Bo.EvotingConfig.Register.VoterType.Unknown;
     }
 
-    private VoterLanguage Langue(languageType languageOfCorrespondence, string voterIdentification)
+    private VoterLanguage Language(languageType languageOfCorrespondence, string voterIdentification)
     {
-        if (languageOfCorrespondence == languageType.de)
+        switch (languageOfCorrespondence)
         {
-            return VoterLanguage.German;
+            case languageType.de:
+                return VoterLanguage.German;
+            case languageType.fr:
+                return VoterLanguage.French;
+            case languageType.it:
+                return VoterLanguage.Italian;
+            case languageType.rm:
+                return VoterLanguage.Romansh;
+            default:
+                Logger.Error(Error.VotersTransformerLanguageOfCorrespondenceUnknown,
+                    VoterIdLogTemplate, voterIdentification);
+                return VoterLanguage.Unknown;
         }
-
-        if (languageOfCorrespondence == languageType.fr)
-        {
-            return VoterLanguage.French;
-        }
-
-        if (languageOfCorrespondence == languageType.it)
-        {
-            return VoterLanguage.Italian;
-        }
-
-        Logger.Warning(Warning.ElectorDisTransformerLangRomanshHasBeenReplacedByFrench,
-                VoterIdLogTemplate, voterIdentification);
-        return VoterLanguage.French;
     }
 
     private string LastNameFirstName(string voterIdentification,

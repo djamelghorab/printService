@@ -89,7 +89,15 @@ public class ProcessDataCommand : ICommand
         _votersMerger.MergeVoter(votingCardLayout, voter);
         _votersMerger.MergeMetadata(votingCardLayout, voter.Metadata);
 
-        Logger.Info("Merge [Reference: {0}]", votingCardLayout.VoterIdentification);
+        var municipalities = _vcpsContext.Municipalities;
+
+        if (municipalities == null)
+        {
+            Logger.Error(Error.TransformDataCommandNullMunicipalities);
+            return;
+        }
+
+        _municipalityMerger.Merge(municipalities, votingCardLayout);
 
         var contest = _vcpsContext.Contest;
 
@@ -105,16 +113,6 @@ public class ProcessDataCommand : ICommand
         }
 
         _contestMerger.Merge(votingCardLayout, contest);
-
-        var municipalities = _vcpsContext.Municipalities;
-
-        if (municipalities == null)
-        {
-            Logger.Error(Error.TransformDataCommandNullMunicipalities);
-            return;
-        }
-
-        _municipalityMerger.Merge(municipalities, votingCardLayout);
 
         _imageMerger.Merge(votingCardLayout);
 
@@ -166,9 +164,7 @@ public class ProcessDataCommand : ICommand
 
         var lazy = _cards.GetOrAdd(votingCardLayout.EvotingConfigFileName, fileName =>
         {
-            Logger.Info("CreateCoverPage  [VotingCard: {0}]", votingCardLayout);
-            var coverPage = _coverPageBusiness.CreateCoverPage(votingCardLayout);
-            return new Lazy<VotingCardWriter>(() => LazyFactory(fileName, coverPage),
+            return new Lazy<VotingCardWriter>(() => LazyFactory(fileName),
                 LazyThreadSafetyMode.ExecutionAndPublication);
         });
 
@@ -177,6 +173,14 @@ public class ProcessDataCommand : ICommand
             Logger.Info("Write  [VotingCard: {0}]", votingCardLayout.VoterIdentification);
 
             var votingCardWriter = lazy.Value;
+
+            if (votingCardLayout.VoterPosition == 0)
+            {
+                Logger.Info("CreateCoverPage  [VotingCard: {0}]", votingCardLayout);
+                var coverPage = _coverPageBusiness.CreateCoverPage(votingCardLayout);
+                _votingCardXmlWriter.CoverPage(votingCardWriter.XmlWriter, coverPage);
+            }
+
             _votingCardXmlWriter.WriteVotingCard(votingCardWriter.XmlWriter, votingCardLayout);
             votingCardWriter.Count++;
 
@@ -206,7 +210,7 @@ public class ProcessDataCommand : ICommand
         }
     }
 
-    private VotingCardWriter LazyFactory(string fileName, CoverPage cover)
+    private VotingCardWriter LazyFactory(string fileName)
     {
         Directory.CreateDirectory(_destDir);
         string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(fileName);
@@ -225,7 +229,6 @@ public class ProcessDataCommand : ICommand
             Count = 0
         };
         _votingCardXmlWriter.Begin(votingCardWriter.XmlWriter);
-        _votingCardXmlWriter.CoverPage(votingCardWriter.XmlWriter, cover);
         return votingCardWriter;
     }
 }

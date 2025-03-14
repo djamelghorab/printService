@@ -1,4 +1,5 @@
 ﻿using Impression.Bo.EvotingConfig.Register;
+using Impression.Enums;
 using System.Collections.Generic;
 
 namespace Impression.Bo.VotingCard;
@@ -72,12 +73,13 @@ public class VotingCardLayout
     /// </summary>
     public string MunicipalityId { get; set; }
     public string MunicipalityName { get; set; }
+    public VoterLanguage[] MunicipalityLanguages { get; set; }
 
     public string ZipCodeMunicipalityName { get; set; }
 
     public string Authorizations { get; set; }
     // Titre qui sera inscrit sur la première page des certificats
-    // de capacité pour Fribourg et Poste. Le titre change en fonction
+    // de capacité civique. Le titre change en fonction
     // du nombre de votations et d'élections associé à la carte de vote.
     public string ContestOfFrDe { get; set; }
 
@@ -135,20 +137,20 @@ public class VotingCardLayout
     // la visibilité aux objets votation / élections
     public DomainOfInfluenceBo[] DomainsOfInfluence { get; set; }
 
-    public string EvotingIndicationDe { get; set; }
-    public string EvotingIndicationFr { get; set; }
-    public string EvotingIndicationIt { get; set; }
-    public string EvotingIndicationRm { get; set; }
+    public string EvotingInstructionsTextDe { get; set; }
+    public string EvotingInstructionsTextFr { get; set; }
+    public string EvotingInstructionsTextIt { get; set; }
+    public string EvotingInstructionsTextRm { get; set; }
 
     public string ContestDate { get; set; }
 
     public string StartDateEvoteFr { get; set; }
     public string StartDateEvoteDe { get; set; }
 
-    public string EndDateEvotingIndicationDe { get; set; }
-    public string EndDateEvotingIndicationFr { get; set; }
-    public string EndDateEvotingIndicationIt { get; set; }
-    public string EndDateEvotingIndicationRm { get; set; }
+    public string EvotingOpeningHoursTextDe { get; set; }
+    public string EvotingOpeningHoursTextFr { get; set; }
+    public string EvotingOpeningHoursTextIt { get; set; }
+    public string EvotingOpeningHoursTextRm { get; set; }
 
     public string ContestDate_DD_MM_YYYY { get; set; }
     public string ContestDate_DD_MMMM_YYYY_DE { get; set; }
