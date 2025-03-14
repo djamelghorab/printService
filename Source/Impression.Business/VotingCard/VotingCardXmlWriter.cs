@@ -135,15 +135,15 @@ public class VotingCardXmlWriter
         WriteField(xmlWriter, "watermark", votingCard.Watermark);
         WriteField(xmlWriter, "datefinurnevotecorrespondance", votingCard.EndDatePostalVote);
 
-        WriteRawField(xmlWriter, "indicationvoteelectroniqueDE", votingCard.EvotingIndicationDe);
-        WriteRawField(xmlWriter, "indicationvoteelectroniqueFR", votingCard.EvotingIndicationFr);
-        WriteRawField(xmlWriter, "indicationvoteelectroniqueIT", votingCard.EvotingIndicationIt);
-        WriteRawField(xmlWriter, "indicationvoteelectroniqueRM", votingCard.EvotingIndicationRm);
+        WriteRawField(xmlWriter, "evotinginstructionstextde", votingCard.EvotingInstructionsTextDe);
+        WriteRawField(xmlWriter, "evotinginstructionstextfr", votingCard.EvotingInstructionsTextFr);
+        WriteRawField(xmlWriter, "evotinginstructionstextit", votingCard.EvotingInstructionsTextIt);
+        WriteRawField(xmlWriter, "evotinginstructionstextrm", votingCard.EvotingInstructionsTextRm);
 
-        WriteField(xmlWriter, "indicationdatefinurnevoteelectroniqueDE", votingCard.EndDateEvotingIndicationDe);
-        WriteField(xmlWriter, "indicationdatefinurnevoteelectroniqueFR", votingCard.EndDateEvotingIndicationFr);
-        WriteField(xmlWriter, "indicationdatefinurnevoteelectroniqueIT", votingCard.EndDateEvotingIndicationIt);
-        WriteField(xmlWriter, "indicationdatefinurnevoteelectroniqueRM", votingCard.EndDateEvotingIndicationRm);
+        WriteField(xmlWriter, "evotingopeninghourstextde", votingCard.EvotingOpeningHoursTextDe);
+        WriteField(xmlWriter, "evotingopeninghourstextfr", votingCard.EvotingOpeningHoursTextFr);
+        WriteField(xmlWriter, "evotingopeninghourstextit", votingCard.EvotingOpeningHoursTextIt);
+        WriteField(xmlWriter, "evotingopeninghourstextrm", votingCard.EvotingOpeningHoursTextRm);
 
         WriteRawField(xmlWriter, "textLegalInformationDE", votingCard.TextLegalInformationDE);
         WriteRawField(xmlWriter, "textLegalInformationFR", votingCard.TextLegalInformationFR);
@@ -412,6 +412,7 @@ public class VotingCardXmlWriter
             xml.WriteStartElement("candidat");
             WriteField(xml, "sort", candidate.Sort.ToString());
             WriteField(xml, "no", candidate.ReferenceOnPosition);
+            WriteField(xml, "candidatetype", candidate.CandidateType.ToString());
 
             if (candidate.CandidateType == CandidateType.EmptyCandidate)
             {

@@ -39,7 +39,7 @@ public class ElectionsTransformer
 
     private IEnumerable<ElectionBo> ElectionGroupBallot(string contestIdentification, electionGroupBallotType electionGroupBallot)
     {
-        if (electionGroupBallot == null)
+        if (electionGroupBallot.electionInformation == null)
         {
             yield break;
         }
@@ -317,7 +317,7 @@ public class ElectionsTransformer
                 electionInformation.election.electionIdentification,
                 writeInCandidate.writeInCandidateIdentification);
 
-            string writeInsName = string.Format(_writeInsName, i);
+            string writeInsName = _writeInsName.Replace("{0}", i.ToString());
 
             var writeIns = new CandidateBo
             {

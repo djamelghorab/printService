@@ -7,15 +7,15 @@ public class VotingCardConfig
     public XslFoPageBreakVoteElectionConfig XslFoPageBreakElectionConfig { get; set; }
     public XslFoPageBreakVoteElectionConfig XslFoPageBreakVoteConfig { get; set; }
     public bool ElectionLabelAccumulationStartZone { get; set; }
-    public string EvotingIndicationFormatTextDe { get; set; }
-    public string EvotingIndicationFormatTextFr { get; set; }
-    public string EvotingIndicationFormatTextIt { get; set; }
-    public string EvotingIndicationFormatTextRm { get; set; }
+    public string EvotingInstructionsTextDe { get; set; }
+    public string EvotingInstructionsTextFr { get; set; }
+    public string EvotingInstructionsTextIt { get; set; }
+    public string EvotingInstructionsTextRm { get; set; }
     public string EndDatePostalVoteFormatText { get; set; }
-    public string EndDateEvoteIndicationFormatTextDe { get; set; }
-    public string EndDateEvoteIndicationFormatTextFr { get; set; }
-    public string EndDateEvoteIndicationFormatTextIt { get; set; }
-    public string EndDateEvoteIndicationFormatTextRm { get; set; }
+    public string EvotingOpeningHoursTextDe { get; set; }
+    public string EvotingOpeningHoursTextFr { get; set; }
+    public string EvotingOpeningHoursTextIt { get; set; }
+    public string EvotingOpeningHoursTextRm { get; set; }
 }
 
 public class XslFoPageBreakVoteElectionConfig

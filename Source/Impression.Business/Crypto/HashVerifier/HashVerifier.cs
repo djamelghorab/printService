@@ -56,7 +56,7 @@ public class HashVerifier
             }
         }
 
-        bool success = !results.Exists(x => !x);
+        bool success = results.TrueForAll(x => x);
         Logger.Info("VerifyDependencyHashes - Success [{0}]", success);
 
         return success;

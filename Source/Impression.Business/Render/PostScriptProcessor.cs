@@ -177,6 +177,8 @@ public class PostScriptProcessor
         {
             line = _primaryNumberingRegex.Replace(line, m =>
             {
+                //XXX_NUM_XXX 0
+                //------------^ Check this character
                 bool reset = m.Groups["reset"].Value == "0";
                 number = reset ? _numberingReset : number + 1;
                 string format = string.Format("({0,13}) t", number);

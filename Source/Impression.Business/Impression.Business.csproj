@@ -3,12 +3,14 @@
 		<TargetFramework>net8.0-windows</TargetFramework>
 		<OutputType>Library</OutputType>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
 		<UseVSHostingProcess>true</UseVSHostingProcess>
 	</PropertyGroup>
 	<PropertyGroup>
 		<SonarQubeTestProject>false</SonarQubeTestProject>
+		<SonarQubeExclude>false</SonarQubeExclude>
 	</PropertyGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Impression.Bo\Impression.Bo.csproj" />
@@ -33,6 +35,8 @@
 		<EmbeddedResource Include="Messages\ErrorMessage_de.xml" />
 		<EmbeddedResource Include="Messages\ErrorMessage_fr.xml" />
 		<EmbeddedResource Include="XslWidget\AddressBlockFo.xsl" />
+		<EmbeddedResource Include="XslWidget\NewCodeBlocksFo.xsl" />
+		<EmbeddedResource Include="XslWidget\NewCodeBlocks.xsl" />
 		<EmbeddedResource Include="XslWidget\CodeBlockFo.xsl" />
 		<EmbeddedResource Include="XslWidget\AddressBlock.xsl" />
 		<EmbeddedResource Include="XslWidget\VoteTableFo.xsl" />
@@ -51,7 +55,7 @@
 	</ItemGroup>
 	<ItemGroup>
 		<None Update="Crypto\HashVerifier\HashVerifierInput.xsd">
-		  <SubType>Designer</SubType>
+			<SubType>Designer</SubType>
 		</None>
 		<None Update="Xml\Municipalities\Municipalities.xsd">
 			<SubType>Designer</SubType>
@@ -64,11 +68,11 @@
 		</None>
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="BouncyCastle.Cryptography" Version="2.4.0" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.0" />
+		<PackageReference Include="BouncyCastle.Cryptography" Version="2.5.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.1" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="Stateless" Version="5.16.0" />
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
+		<PackageReference Include="Stateless" Version="5.17.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.1" />
 	</ItemGroup>
 </Project>
