@@ -1,4 +1,6 @@
-﻿using Impression.Business.Utils.Process;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Business.Utils.Process;
 using Impression.CantonConfiguration;
 using Impression.CantonConfiguration.Interfaces;
 using Impression.Contract;

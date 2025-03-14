@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using System.Linq;
 using System.Text;
 
 namespace Impression.Business.Utils.Code128;

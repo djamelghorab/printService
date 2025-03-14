@@ -1,4 +1,6 @@
-﻿namespace Impression.Bo.EvotingConfig.Contest
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.Bo.EvotingConfig.Contest
 {
     public class AnswerBo
     {

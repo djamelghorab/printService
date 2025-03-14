@@ -1,4 +1,6 @@
-﻿using Impression.Bo.VotingCard;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.VotingCard;
 using Impression.Business.Municipalities;
 using Impression.Enums;
 using Impression.Generated.IndexRecordXml;

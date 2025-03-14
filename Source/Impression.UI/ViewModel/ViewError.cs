@@ -1,4 +1,6 @@
-﻿using Impression.Extensions;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Extensions;
 using Impression.UI.Wpf;
 using log4net;
 using log4net.Appender;

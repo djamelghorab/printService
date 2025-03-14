@@ -1,4 +1,6 @@
-﻿using Impression.Business.Render;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Business.Render;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils.Process;
 using Impression.Engine.Commands.Utils;
@@ -88,8 +90,6 @@ public class GenerateVotingCardCommand : ICommand
             return;
         }
 
-        AutoClosePdfReaderInDebug();
-
         string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(votingCardFo);
         Directory.CreateDirectory(_destPrePsDir);
         string filePrePs = Path.Combine(_destPrePsDir, fileNameWithoutExtension + ".pre.ps");
@@ -137,6 +137,7 @@ public class GenerateVotingCardCommand : ICommand
         }
 
         _stateSupervisor.Render(inputData.SourceId, cancellationToken);
+        AutoClosePdfReaderInDebug();
 
         var psFileInfo = new FileInfo(filePs);
         Directory.CreateDirectory(_destPdfDir);
@@ -185,6 +186,7 @@ public class GenerateVotingCardCommand : ICommand
             foreach (var process in processes)
             {
                 process.CloseMainWindow();
+                process.Dispose();
                 Thread.Sleep(1000);
             }
         }

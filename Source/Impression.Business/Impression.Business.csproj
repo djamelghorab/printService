@@ -19,35 +19,8 @@
 	</ItemGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="Crypto\HashVerifier\HashVerifierInput.xml" />
-		<Content Include="Xml\IndexRecord\IndexRecordGR.xml" />
-		<Content Include="Xml\IndexRecord\IndexRecordBS.xml" />
-		<Content Include="Xml\IndexRecord\IndexRecordTG.xml" />
-		<Content Include="XslLayout\BSVotingCardFo.xsl" />
-		<Content Include="XslLayout\SwissPostVotingCardFo.xsl" />
-		<Content Include="XslLayout\TGVotingCardFo.xsl" />
-		<Content Include="XslLayout\BSVotingCard.xsl" />
-		<Content Include="XslLayout\SwissPostVotingCard.xsl" />
-		<Content Include="XslLayout\TGVotingCard.xsl" />
-		<Content Include="XslLayout\PrintedCardList.xsl" />
-		<Content Include="XslLayout\DeliveryNoteFo.xsl" />
-		<Content Include="XslLayout\DeliveryNote.xsl" />
-		<Content Include="XslLayout\PrintedCardListFo.xsl" />
 		<EmbeddedResource Include="Messages\ErrorMessage_de.xml" />
 		<EmbeddedResource Include="Messages\ErrorMessage_fr.xml" />
-		<EmbeddedResource Include="XslWidget\AddressBlockFo.xsl" />
-		<EmbeddedResource Include="XslWidget\NewCodeBlocksFo.xsl" />
-		<EmbeddedResource Include="XslWidget\NewCodeBlocks.xsl" />
-		<EmbeddedResource Include="XslWidget\CodeBlockFo.xsl" />
-		<EmbeddedResource Include="XslWidget\AddressBlock.xsl" />
-		<EmbeddedResource Include="XslWidget\VoteTableFo.xsl" />
-		<EmbeddedResource Include="XslWidget\CodeBlock.xsl" />
-		<EmbeddedResource Include="XslWidget\ElectionTableFo.xsl" />
-		<EmbeddedResource Include="XslWidget\CoverPage.xsl" />
-		<EmbeddedResource Include="XslWidget\CoverPageFo.xsl" />
-		<EmbeddedResource Include="XslWidget\ElectionTable.xsl" />
-		<EmbeddedResource Include="XslWidget\VoteTable.xsl" />
-		<EmbeddedResource Include="XslWidget\IndexRecord.xsl" />
-		<EmbeddedResource Include="XslWidget\IndexRecordFo.xsl" />
 		<EmbeddedResource Include="Csv\countries_addresses.csv" />
 		<EmbeddedResource Include="Csv\countries_addresses_doc.csv" />
 		<EmbeddedResource Include="Csv\courtesy_titles.csv" />

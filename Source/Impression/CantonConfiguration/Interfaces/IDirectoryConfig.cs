@@ -1,4 +1,6 @@
-﻿namespace Impression.CantonConfiguration.Interfaces;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.CantonConfiguration.Interfaces;
 
 public interface IDirectoryConfig
 {
@@ -6,6 +8,7 @@ public interface IDirectoryConfig
     string ThirdPartyDir { get; }
     string ImageDir { get; }
     string XslDir { get; }
+    string XslWidgetDir { get; }
     string ContestDir { get; }
     string OutputDir { get; }
     string EncryptedOutputDir { get; }

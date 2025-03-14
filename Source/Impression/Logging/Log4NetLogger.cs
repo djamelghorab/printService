@@ -1,4 +1,6 @@
-﻿using Impression.Contract;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Contract;
 using Impression.Enums;
 using log4net;
 using System;

@@ -1,4 +1,6 @@
-﻿using Impression.CantonConfiguration.Interfaces;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.CantonConfiguration.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.IO;

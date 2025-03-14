@@ -1,4 +1,6 @@
-﻿using Impression.Bo.VotingCard;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.VotingCard;
 using Impression.Generated.IndexRecordXml;
 using System;
 using System.Collections.Generic;

@@ -1,4 +1,6 @@
-﻿namespace Impression.Bo.EvotingPrint;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.Bo.EvotingPrint;
 
 public class CodeIdentifierBo
 {

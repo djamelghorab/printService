@@ -1,4 +1,6 @@
-﻿using Impression.Business.Render.ContinuedBack;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Business.Render.ContinuedBack;
 using Impression.Business.Render.Numbering;
 using Impression.Business.Utils.Ext;
 using Impression.CantonConfiguration.Interfaces;

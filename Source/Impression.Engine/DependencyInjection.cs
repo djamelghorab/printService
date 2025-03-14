@@ -1,3 +1,5 @@
+// (c) Copyright 2025 Swiss Post Ltd.
+
 using Impression.Business.CoverPages;
 using Impression.Business.Crypto.Encryption;
 using Impression.Business.Crypto.Signature;

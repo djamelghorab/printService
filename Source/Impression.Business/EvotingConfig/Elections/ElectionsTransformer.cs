@@ -1,22 +1,26 @@
-﻿using Impression.Bo.EvotingConfig.Contest;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig.Contest;
 using Impression.Business.EvotingPrint;
+using Impression.CantonConfiguration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 using Impression.Generated.EvotingConfig.V60;
 using System.Collections.Generic;
 using System.Linq;
+using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace Impression.Business.EvotingConfig.Elections;
 
 public class ElectionsTransformer
 {
-    private readonly string _writeInsName;
+    private readonly IElectionsConfig _electionsConfig;
 
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ElectionsTransformer));
 
-    public ElectionsTransformer(string writeInsName)
+    public ElectionsTransformer(IElectionsConfig electionsConfig)
     {
-        _writeInsName = writeInsName;
+        _electionsConfig = electionsConfig;
     }
 
     public ElectionBo[] Transform(string contestIdentification, electionGroupBallotType[] electionGroupBallots)
@@ -317,15 +321,51 @@ public class ElectionsTransformer
                 electionInformation.election.electionIdentification,
                 writeInCandidate.writeInCandidateIdentification);
 
-            string writeInsName = _writeInsName.Replace("{0}", i.ToString());
+            var writeInsText = new List<LabelLanguageValueBo>();
 
+            if (_electionsConfig.WriteInsTextDe != null)
+            {
+                writeInsText.Add(new LabelLanguageValueBo
+                {
+                    Language = "de",
+                    Value = _electionsConfig.WriteInsTextDe.Replace("{0}", i.ToString())
+                });
+            }
+
+            if (_electionsConfig.WriteInsTextFr != null)
+            {
+                writeInsText.Add(new LabelLanguageValueBo
+                {
+                    Language = "fr",
+                    Value = _electionsConfig.WriteInsTextFr.Replace("{0}", i.ToString())
+                });
+            }
+
+            if (_electionsConfig.WriteInsTextIt != null)
+            {
+                writeInsText.Add(new LabelLanguageValueBo
+                {
+                    Language = "it",
+                    Value = _electionsConfig.WriteInsTextIt.Replace("{0}", i.ToString())
+                });
+            }
+
+            if (_electionsConfig.WriteInsTextRm != null)
+            {
+                writeInsText.Add(new LabelLanguageValueBo
+                {
+                    Language = "rm",
+                    Value = _electionsConfig.WriteInsTextRm.Replace("{0}", i.ToString())
+                });
+            }
             var writeIns = new CandidateBo
             {
-                FamilyName = writeInsName,
+                FamilyName = string.Empty,
                 CallName = string.Empty,
                 ReferenceOnPosition = string.Empty,
                 CodeIdentifierKey = codeIndexKey,
                 CandidateType = CandidateType.WriteIns,
+                WriteInsText = writeInsText.ToArray(),
             };
 
             emptyListBlankCandidatesWriteIns.Add(writeIns);

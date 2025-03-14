@@ -1,4 +1,6 @@
-﻿using Impression.Bo.EvotingConfig.Contest;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig.Contest;
 using Impression.Bo.VotingCard;
 using Impression.Business.EvotingConfig.OpeningHours;
 using Impression.Enums;
@@ -21,7 +23,6 @@ public class VotingCardConfigMerger
         _germanDayRegex = new(GermanDayRegexString, RegexOptions.IgnoreCase | RegexOptions.Compiled, TimeSpan.FromSeconds(1));
     }
 
-
     public void Merge(
         VotingCardLayout votingCard,
         VotingCardConfig votingCardConfig,
@@ -29,10 +30,7 @@ public class VotingCardConfigMerger
     {
         MergeElectionPageBreak(votingCard, votingCardConfig);
         MergeVotePageBreak(votingCard, votingCardConfig);
-        votingCard.HasElectionLabelAccumulationStartZone = votingCardConfig.ElectionLabelAccumulationStartZone;
-
-        EvotingIndication(votingCard, votingCardConfig);
-
+        votingCard.EvotingInstructionsText = votingCardConfig.EvotingInstructionsText;
         votingCard.EndDatePostalVote = FormatDateForDesiredDay(contest.Date, votingCardConfig.EndDatePostalVoteFormatText);
 
         if (votingCard.PollingStationsOpeningHours != null)
@@ -41,7 +39,7 @@ public class VotingCardConfigMerger
             votingCard.PollingStationsOpeningHours.EndDateTime = FormatDateForDesiredDay(contest.Date, votingCard.PollingStationsOpeningHours.EndDateTimeFormat);
         }
 
-        EndDateEvotingIndication(votingCard, contest.Authorizations, votingCardConfig);
+        MergeEvotingOpeningHoursText(votingCard, contest.Authorizations, votingCardConfig);
     }
 
     private void MergeElectionPageBreak(
@@ -99,7 +97,6 @@ public class VotingCardConfigMerger
             vote.PageBreak = false;
         }
     }
-
 
     internal string FormatDateForDesiredDay(
         DateTime contestDate,
@@ -167,26 +164,11 @@ public class VotingCardConfigMerger
         return format.Replace("%", sDateEnd);
     }
 
-    internal void EvotingIndication(
-        VotingCardLayout votingCard,
-        VotingCardConfig votingCardConfig)
-    {
-        votingCard.EvotingInstructionsTextDe = votingCardConfig.EvotingInstructionsTextDe;
-        votingCard.EvotingInstructionsTextFr = votingCardConfig.EvotingInstructionsTextFr;
-        votingCard.EvotingInstructionsTextIt = votingCardConfig.EvotingInstructionsTextIt;
-        votingCard.EvotingInstructionsTextRm = votingCardConfig.EvotingInstructionsTextRm;
-    }
-
-    internal void EndDateEvotingIndication(
+    internal void MergeEvotingOpeningHoursText(
         VotingCardLayout votingCard,
         AuthorizationBo[] authorizations,
         VotingCardConfig votingCardConfig)
     {
-        votingCard.EvotingOpeningHoursTextDe = string.Empty;
-        votingCard.EvotingOpeningHoursTextFr = string.Empty;
-        votingCard.EvotingOpeningHoursTextIt = string.Empty;
-        votingCard.EvotingOpeningHoursTextRm = string.Empty;
-
         if (votingCard.VoterAuthorization == null || authorizations == null)
         {
             return;
@@ -198,24 +180,19 @@ public class VotingCardConfigMerger
                 votingCard.VoterAuthorization,
                 StringComparison.Ordinal));
 
-        votingCard.EvotingOpeningHoursTextDe = _evotingOpeningHoursFormatter.Format(
-            votingCardConfig.EvotingOpeningHoursTextDe,
-            matchingAuthorization.AuthorizationFromDate,
-            matchingAuthorization.AuthorizationToDate);
+        if (matchingAuthorization == null)
+        {
+            return;
+        }
 
-        votingCard.EvotingOpeningHoursTextFr = _evotingOpeningHoursFormatter.Format(
-            votingCardConfig.EvotingOpeningHoursTextFr,
-            matchingAuthorization.AuthorizationFromDate,
-            matchingAuthorization.AuthorizationToDate);
+        foreach (var entry in votingCardConfig.EvotingOpeningHoursText.LanguageValuesDictionary)
+        {
+            var evotingOpeningHoursText = _evotingOpeningHoursFormatter.Format(
+                entry.Value,
+                matchingAuthorization.AuthorizationFromDate,
+                matchingAuthorization.AuthorizationToDate);
 
-        votingCard.EvotingOpeningHoursTextIt = _evotingOpeningHoursFormatter.Format(
-            votingCardConfig.EvotingOpeningHoursTextIt,
-            matchingAuthorization.AuthorizationFromDate,
-            matchingAuthorization.AuthorizationToDate);
-
-        votingCard.EvotingOpeningHoursTextRm = _evotingOpeningHoursFormatter.Format(
-            votingCardConfig.EvotingOpeningHoursTextRm,
-            matchingAuthorization.AuthorizationFromDate,
-            matchingAuthorization.AuthorizationToDate);
+            votingCard.EvotingOpeningHoursText.LanguageValuesDictionary.Add(entry.Key, evotingOpeningHoursText);
+        }
     }
 }
