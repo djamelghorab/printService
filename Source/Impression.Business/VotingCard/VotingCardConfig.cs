@@ -1,4 +1,7 @@
-﻿using System.Collections.Generic;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.VotingCard;
+using System.Collections.Generic;
 
 namespace Impression.Business.VotingCard;
 
@@ -6,16 +9,9 @@ public class VotingCardConfig
 {
     public XslFoPageBreakVoteElectionConfig XslFoPageBreakElectionConfig { get; set; }
     public XslFoPageBreakVoteElectionConfig XslFoPageBreakVoteConfig { get; set; }
-    public bool ElectionLabelAccumulationStartZone { get; set; }
-    public string EvotingInstructionsTextDe { get; set; }
-    public string EvotingInstructionsTextFr { get; set; }
-    public string EvotingInstructionsTextIt { get; set; }
-    public string EvotingInstructionsTextRm { get; set; }
+    public LanguageLabels EvotingInstructionsText { get; set; }
+    public LanguageLabels EvotingOpeningHoursText { get; set; }
     public string EndDatePostalVoteFormatText { get; set; }
-    public string EvotingOpeningHoursTextDe { get; set; }
-    public string EvotingOpeningHoursTextFr { get; set; }
-    public string EvotingOpeningHoursTextIt { get; set; }
-    public string EvotingOpeningHoursTextRm { get; set; }
 }
 
 public class XslFoPageBreakVoteElectionConfig

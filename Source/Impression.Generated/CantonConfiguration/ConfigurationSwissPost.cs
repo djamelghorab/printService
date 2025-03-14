@@ -66,14 +66,6 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string EngineWatchDir
-        {
-            get
-            {
-                return _util.DirOrDefault("VCPS.Application.EngineWatchDir", "{XslDir}");
-            }
-        }
-        
         public LanguageUi UiLang
         {
             get
@@ -135,6 +127,14 @@ namespace Impression.Generated.CantonConfiguration
             get
             {
                 return _util.DirOrDefault("VCPS.Directory.XslDir", "{XslDir}");
+            }
+        }
+        
+        public string XslWidgetDir
+        {
+            get
+            {
+                return _util.DirOrDefault("VCPS.Directory.XslWidgetDir", "{XslWidgetDir}");
             }
         }
         
@@ -290,11 +290,35 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string ElectionWriteInsName
+        public string WriteInsTextDe
         {
             get
             {
-                return _util.StringOrDefault("VCPS.Elections.ElectionWriteInsName", "Vote manuscrit");
+                return _util.StringOrDefault("VCPS.Elections.WriteInsTextDe", "andere wählbare Person {0}");
+            }
+        }
+        
+        public string WriteInsTextFr
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.Elections.WriteInsTextFr", "Autre personne éligible {0}");
+            }
+        }
+        
+        public string WriteInsTextIt
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.Elections.WriteInsTextIt", "altra persona idonea {0}");
+            }
+        }
+        
+        public string WriteInsTextRm
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.Elections.WriteInsTextRm", "Write-in {0}");
             }
         }
         
@@ -306,19 +330,11 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public bool ElectionLabelAccumulationStartZone
-        {
-            get
-            {
-                return _util.BoolOrDefault("VCPS.VotingCard.ElectionLabelAccumulationStartZone", false);
-            }
-        }
-        
         public string ImageCanton
         {
             get
             {
-                return _util.DirOrDefault("VCPS.ImageMerger.ImageCanton", "file:/{ImageDir}\\SwissPost\\SwissBadge.svg");
+                return _util.DirOrDefault("VCPS.ImageMerger.ImageCanton", "file:/{ImageDir}\\SwissPost\\SwissPostLogo.svg");
             }
         }
         
@@ -326,7 +342,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.ImageMerger.ImageMunicipality", "file:/{ImageDir}\\SwissPost\\Municipalities\\{0:D2}.gif");
+                return _util.DirOrDefault("VCPS.ImageMerger.ImageMunicipality", "");
             }
         }
         
@@ -334,7 +350,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.ImageMerger.ImageMunicipalitySwissAbroad", "file:/{ImageDir}\\SwissPost\\SwissBadge.svg");
+                return _util.DirOrDefault("VCPS.ImageMerger.ImageMunicipalitySwissAbroad", "");
             }
         }
         
@@ -462,8 +478,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ElectorMerger.TextReturnAddress", "Bureau électoral de la\nCommune Démo\nWahlbüro der Gemeinde Demo\nCase Postale / Pos" +
-                        "tfach\n3000 Bern");
+                return _util.StringOrDefault("VCPS.ElectorMerger.TextReturnAddress", "");
             }
         }
         
@@ -471,8 +486,8 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ElectorTransformer.TextFingerPrint", "XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX " +
-                        "XX XX XX XX XX");
+                return _util.StringOrDefault("VCPS.ElectorTransformer.TextFingerPrint", "AC 03 03 58 89 E9 19 18 75 9C 60 6B 0D 42 A0 AD 61 E2 73 F3 81 A9 74 15 E4 62 9D " +
+                        "28 54 DA 69 13");
             }
         }
         
@@ -480,7 +495,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ElectorTransformer.TextUrlWebSite", "https://pit.evoting.ch");
+                return _util.StringOrDefault("VCPS.ElectorTransformer.TextUrlWebSite", "https://demo.evoting.ch");
             }
         }
         
@@ -488,7 +503,9 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextDe", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextDe", "Um Ihre Stimme elektronisch abzugeben, folgen Sie bitte den Schritten auf der bei" +
+                        "gelegten Anleitung. Die Erläuterungen zu den Abstimmungsvorlagen und Wahlen find" +
+                        "en Sie im E-Voting-Portal.");
             }
         }
         
@@ -496,7 +513,9 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextFr", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextFr", "Pour voter par voie électronique, veuillez suivre les étapes indiquées sur le gui" +
+                        "de ci-joint. Vous trouverez les explications relatives aux objets de votation et" +
+                        " aux élections sur le portail de vote électronique.");
             }
         }
         
@@ -504,7 +523,9 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextIt", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextIt", "Per esprimere il voto in forma elettronica segua per favore i passaggi indicati n" +
+                        "ella guida allegata. Le spiegazioni relative agli oggetti in votazione e alle el" +
+                        "ezioni sono disponibili sul portale di voto elettronico.");
             }
         }
         
@@ -512,7 +533,9 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextRm", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextRm", "Per vuschar sin via electronica suandai per plaschair ils pass inditgads sin l\'in" +
+                        "strucziun agiuntada. Las explicaziuns dals projects da votaziun e da las elecziu" +
+                        "ns chattais Vus en il portal dad e-voting.");
             }
         }
         
@@ -528,7 +551,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextDe", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextDe", "Montag, {0}, {1} bis Samstag, {2} {3} ({4})");
             }
         }
         
@@ -536,7 +559,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextFr", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextFr", "Du lundi {0} à {1} au samedi {2} à {3} ({4})");
             }
         }
         
@@ -544,7 +567,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextIt", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextIt", "Da lunedì {0}, ore {1} a sabato, {2}, ore {3} ({4})");
             }
         }
         
@@ -552,7 +575,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextRm", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextRm", "Glindesdi, ils {0}, a las {1}, fin sonda, ils {2}, a las {3} ({4})");
             }
         }
         
@@ -620,11 +643,11 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string TextWatermark
+        public string TextFooter
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ElectorMerger.TextWatermark", "E-VOTING : MUSTERSTIMMRECHTSAUSWEIS POST - MODÈLE DE CARTE DE VOTE POSTE");
+                return _util.StringOrDefault("VCPS.ElectorMerger.TextFooter", "Swiss Post Sample Voting Card");
             }
         }
         
@@ -696,7 +719,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverApplication", "Carte de vote");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverApplication", "Abstimmungscouvert");
             }
         }
         
@@ -712,7 +735,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverBannerBeginning1", "début 1");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverBannerBeginning1", "Anfang 1");
             }
         }
         
@@ -720,7 +743,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverBannerBeginning2", "début 2");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverBannerBeginning2", "Anfang 2");
             }
         }
         
@@ -728,7 +751,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverBannerEnding", "banner fin");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverBannerEnding", "Banner Ende");
             }
         }
         
@@ -744,7 +767,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverDeliveryDay", "Selon calendrier de la chancellerie");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverDeliveryDay", "Gemäss Kalender der Staatskanzlei");
             }
         }
         
@@ -752,7 +775,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverMedia", "Certificat de capacité");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverMedia", "Stimmrechtsausweis");
             }
         }
         
@@ -760,7 +783,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverEnvelopeStuffing", "Par-dessus");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverEnvelopeStuffing", "Von oben");
             }
         }
         
@@ -776,7 +799,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverProcessing", "Poste");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverProcessing", "Post");
             }
         }
         
@@ -784,7 +807,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverEnvelopeType", "Carte de vote");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverEnvelopeType", "Abstimmungscouvert");
             }
         }
         
@@ -792,7 +815,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.CoverPage.CoverPrintingType", "Recto-verso");
+                return _util.StringOrDefault("VCPS.CoverPage.CoverPrintingType", "Beidseitig");
             }
         }
         
@@ -896,7 +919,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.PostScriptProcessor.PrimaryNumberingRegex", "^\\(XXX_NUM_XXX (?<reset>[01])\\) t$");
+                return _util.StringOrDefault("VCPS.PostScriptProcessor.PrimaryNumberingRegex", "^\\(XXX_NUM_XXX(?<reset>[01])\\) t$");
             }
         }
         
@@ -904,7 +927,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.IntOrDefault("VCPS.PostScriptProcessor.NumberingReset", 0);
+                return _util.IntOrDefault("VCPS.PostScriptProcessor.NumberingReset", 1);
             }
         }
         
@@ -920,7 +943,8 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRegex", "");
+                return _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRegex", "\\(Fortsetzung auf n\\\\344chster Seite\\) t|\\(Suite \\\\340 la page suivante\\) t|\\(Cun" +
+                        "tinuaziun sin la proxima pagina\\) t|\\(Continua sulla pagina seguente\\) t");
             }
         }
         
@@ -928,7 +952,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveRegex", "");
+                return _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveRegex", "\\[\\(XXX_REMOVE_PREVIOUS_BACK_P\\) 740 \\(AGE_XXX\\)\\] TJ");
             }
         }
         
@@ -936,7 +960,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveNegativeOffset", 0);
+                return _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveNegativeOffset", -5);
             }
         }
         
@@ -944,7 +968,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemovePositiveOffset", 0);
+                return _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemovePositiveOffset", 15);
             }
         }
         
@@ -952,7 +976,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.PageNumber.PsPageNumberCapture1", "(Nombre de pages:) t");
+                return _util.StringOrDefault("VCPS.PageNumber.PsPageNumberCapture1", "(Anzahl Seiten:) t");
             }
         }
         
@@ -960,7 +984,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.PageNumber.PsPageNumberCapture2", "/Helvetica-Bold 10 F");
+                return _util.StringOrDefault("VCPS.PageNumber.PsPageNumberCapture2", "/Arial-BoldMT 10 F");
             }
         }
         
@@ -968,7 +992,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.PageNumber.PsPageNumberCapture3", "1 0 0 -1 0 8.555 Tm");
+                return _util.StringOrDefault("VCPS.PageNumber.PsPageNumberCapture3", "1 0 0 -1 0 8.59 Tm");
             }
         }
         
@@ -984,7 +1008,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.PageNumber.PsPageNumberCapture5", "1 0 0 -1 33.36 8.555 Tm");
+                return _util.StringOrDefault("VCPS.PageNumber.PsPageNumberCapture5", "1 0 0 -1 33.36 8.59 Tm");
             }
         }
         
@@ -1032,7 +1056,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.FopRenderer.FopPdfReader", "FoxitReader");
+                return _util.StringOrDefault("VCPS.FopRenderer.FopPdfReader", "FoxitPDFReader");
             }
         }
         
@@ -1105,7 +1129,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.ReportMerger.ReportLogo", "file:/{ImageDir}\\SwissPost\\SwissBadge.svg");
+                return _util.DirOrDefault("VCPS.ReportMerger.ReportLogo", "file:/{ImageDir}\\SwissPost\\SwissPostLogo.svg");
             }
         }
         
@@ -1113,7 +1137,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportHeader", "Vote électronique");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportHeader", "Elektronische Stimmabgabe");
             }
         }
         
@@ -1121,7 +1145,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportTitle", "Bulletin de livraison des certificats de capacité civique");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportTitle", "Lieferschein für die Stimmrechtsausweise");
             }
         }
         
@@ -1129,7 +1153,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportSubTitle", "Exemplaire 1/2");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportSubTitle", "");
             }
         }
         
@@ -1137,7 +1161,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportBallotStartText", "Scrutin du {0}");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportBallotStartText", "Urnengang vom {0}");
             }
         }
         
@@ -1145,8 +1169,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportDescription", "{0} certificats de capacités civiques pour les suisses résidents et de l\'étranger" +
-                        " (OFS 0)");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportDescription", "");
             }
         }
         
@@ -1154,7 +1177,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportComplement", "Etabli par le centre d\'impression sur la base du registre électoral du {0}");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportComplement", "Erstellt am {0}");
             }
         }
         
@@ -1162,7 +1185,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportTotalTestElectors", "Nombre de cartes de vote de test et de contrôle");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportTotalTestElectors", "Anzahl Test- und Kontroll-Stimmrechtsausweise");
             }
         }
         
@@ -1170,7 +1193,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportTotalProductionElectors", "Nombre de cartes de vote de production");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportTotalProductionElectors", "Anzahl Produktiver Stimmrechtsausweise");
             }
         }
         
@@ -1178,7 +1201,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportTotalElectors", "Total");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportTotalElectors", "Gesamtsumme");
             }
         }
         
@@ -1186,7 +1209,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportDeliveredGroups", "Groupes fournis (nom du fichier, nombre de certificats):");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportDeliveredGroups", "Gelieferte Gruppen (Dateiname, Anzahl Stimmrechtsausweis):");
             }
         }
         
@@ -1194,7 +1217,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportSignature", "Signature:");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportSignature", "");
             }
         }
         
@@ -1202,7 +1225,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportProcess", "Processus:");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportProcess", "");
             }
         }
         
@@ -1210,7 +1233,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportName", "Nom");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportName", "");
             }
         }
         
@@ -1218,7 +1241,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportDateSignature", "Date/signature");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportDateSignature", "");
             }
         }
         
@@ -1226,7 +1249,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportPrintingCenter", "Sortie centre d\'impression");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportPrintingCenter", "");
             }
         }
         
@@ -1234,7 +1257,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportHeaderList", "Droit de");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportHeaderList", "Stimmberechtigt für");
             }
         }
         
@@ -1242,7 +1265,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportSwissAbroad", "Suisse de l\'étranger");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportSwissAbroad", "Auslandschweizer/-in");
             }
         }
         
@@ -1250,7 +1273,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportPageLocalized", "Page");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportPageLocalized", "Seite");
             }
         }
         
@@ -1258,7 +1281,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportOfLocalized", "de");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportOfLocalized", "von");
             }
         }
         
@@ -1266,7 +1289,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportVoterIdentificationColumn", "Chiffre de contrôle");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportVoterIdentificationColumn", "Kennziffer");
             }
         }
         
@@ -1274,7 +1297,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ReportMerger.ReportElectorColumn", "Votant");
+                return _util.StringOrDefault("VCPS.ReportMerger.ReportElectorColumn", "Stimmberechtigter");
             }
         }
         

@@ -1,4 +1,6 @@
-﻿using Impression.Bo.EvotingConfig.Register;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig.Register;
 using Impression.Enums;
 using System.Collections.Generic;
 
@@ -77,7 +79,6 @@ public class VotingCardLayout
 
     public string ZipCodeMunicipalityName { get; set; }
 
-    public string Authorizations { get; set; }
     // Titre qui sera inscrit sur la première page des certificats
     // de capacité civique. Le titre change en fonction
     // du nombre de votations et d'élections associé à la carte de vote.
@@ -105,7 +106,6 @@ public class VotingCardLayout
     public string ImageVoteCastReturnCode { get; set; }
     public string ImageChoiceReturnCode { get; set; }
 
-    public bool HasElectionLabelAccumulationStartZone { get; set; }
 
     public List<Vote> Votes { get; set; }
     public List<Election> Elections { get; set; }
@@ -116,7 +116,7 @@ public class VotingCardLayout
     // la commune (en courrier A ou B) ou s'il est au frais de l'expéditeur.
     public ReturnMailType ReturnMail { get; set; }
     public string ReturnAddress { get; set; }
-    public string Watermark { get; set; }
+    public string TextFooter { get; set; }
 
     // Propriétée ajoutée pour afficher sur le certificat
     // la date de fin du vote par correspondance. Demande propre de Bâle.
@@ -132,25 +132,18 @@ public class VotingCardLayout
     public string TextChoiceReturnCodesIT { get; set; }
     public string TextChoiceReturnCodesRM { get; set; }
 
-    // Dans le cadre de la gestion des droits Fribourg,
+    // Dans le cadre de la gestion des droits
     // nous utilisons les domaines d'influence pour donner
     // la visibilité aux objets votation / élections
     public DomainOfInfluenceBo[] DomainsOfInfluence { get; set; }
 
-    public string EvotingInstructionsTextDe { get; set; }
-    public string EvotingInstructionsTextFr { get; set; }
-    public string EvotingInstructionsTextIt { get; set; }
-    public string EvotingInstructionsTextRm { get; set; }
+    public LanguageLabels EvotingInstructionsText { get; set; } = new LanguageLabels();
+    public LanguageLabels EvotingOpeningHoursText { get; set; } = new LanguageLabels();
 
     public string ContestDate { get; set; }
 
     public string StartDateEvoteFr { get; set; }
     public string StartDateEvoteDe { get; set; }
-
-    public string EvotingOpeningHoursTextDe { get; set; }
-    public string EvotingOpeningHoursTextFr { get; set; }
-    public string EvotingOpeningHoursTextIt { get; set; }
-    public string EvotingOpeningHoursTextRm { get; set; }
 
     public string ContestDate_DD_MM_YYYY { get; set; }
     public string ContestDate_DD_MMMM_YYYY_DE { get; set; }
@@ -161,6 +154,7 @@ public class VotingCardLayout
     public string VotingCardIdFormatted { get; set; }
 
     public string VoterIdentification { get; set; }
+    public VoterLanguage LanguageOfCorrespondance { get; set; }
 
     public int NumberOfEnvelope { get; set; }
     public string EvotingConfigFileName { get; set; }
@@ -172,11 +166,6 @@ public class VotingCardLayout
 
     public PollingStation[] PollingStations { get; set; }
     public PollingStationsOpeningHours PollingStationsOpeningHours { get; set; }
-
-    // Ajout de la propriété DateOfBirth pour les besoins
-    // des impressions des cartes de vote de démonstration
-    // pour La Poste
-    public string DateOfBirth { get; set; }
 
     // Pour récupérer la date d'ouverture et fermeture depuis
     // l'autorisation accordée à l'électeur.

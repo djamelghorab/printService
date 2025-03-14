@@ -1,4 +1,6 @@
-﻿using Impression.Enums;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Enums;
 using Impression.Generated.EvotingPrint.V13;
 using System.IO;
 using System.Xml.Serialization;

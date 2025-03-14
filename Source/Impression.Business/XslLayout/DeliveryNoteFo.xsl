@@ -1,6 +1,11 @@
-﻿<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:xf="http://www.ecrion.com/xf/1.0" xmlns:ps="http://xmlgraphics.apache.org/fop/postscript">
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- (c) Copyright 2025 Swiss Post Ltd. -->
+
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:xf="http://www.ecrion.com/xf/1.0" xmlns:ps="http://xmlgraphics.apache.org/fop/postscript">
 
   <xsl:variable name="debug" select="/document/@debug"></xsl:variable>
+  <xsl:variable name="show_debug_colors">true</xsl:variable>
+
   <xsl:variable name="heightregionbeforefirstpage">13mm</xsl:variable>
   <xsl:variable name="heightregionbeforeremainingpage">6mm</xsl:variable>
   <xsl:variable name="background-color-region-body">LavenderBlush</xsl:variable>
@@ -180,10 +185,10 @@
               <xsl:apply-templates select="description" />
             </fo:block>
           </fo:table-cell>
-          <fo:table-cell>
+          <fo:table-cell display-align="before">
             <fo:block text-align="right">
               <fo:external-graphic src="{logo}"
-                                   content-height="{$heightregionbeforefirstpage}"
+                                   content-height="10mm"
                                    vertical-align="bottom" />
             </fo:block>
           </fo:table-cell>

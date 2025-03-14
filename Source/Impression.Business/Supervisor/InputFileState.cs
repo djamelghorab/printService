@@ -1,4 +1,6 @@
-﻿using Stateless;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Stateless;
 
 namespace Impression.Business.Supervisor;
 

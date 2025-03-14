@@ -1,4 +1,6 @@
-﻿using Impression.Business.Crypto.HashVerifier;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Business.Crypto.HashVerifier;
 using Impression.Business.Messages;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;

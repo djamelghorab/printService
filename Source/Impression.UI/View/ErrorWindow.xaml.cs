@@ -1,4 +1,6 @@
-﻿using Impression.UI.ViewModel;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.UI.ViewModel;
 using System.Windows;
 
 namespace Impression.UI.View;

@@ -1,9 +1,11 @@
-﻿namespace Impression.CantonConfiguration.Interfaces;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.CantonConfiguration.Interfaces;
 
 public interface IElectorMergerConfig
 {
     string TextReturnAddress { get; }
-    string TextWatermark { get; }
+    string TextFooter { get; }
 
     string TextLegalInformationDE { get; }
     string TextLegalInformationFR { get; }

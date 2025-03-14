@@ -1,4 +1,6 @@
-﻿using Impression.Enums;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Enums;
 
 namespace Impression.Bo.EvotingConfig.Register;
 
@@ -67,7 +69,6 @@ public class VoterBo
     public string AddressSpace6 { get; set; }
     public string AddressSpace7 { get; set; }
     public FrankingArea FrankingArea { get; set; }
-    public string Authorizations { get; set; }
     public string FingerPrint { get; set; }
     public string EvotingWebSite { get; set; }
     // Les domaines d'influence représentent les droits sur
@@ -81,12 +82,7 @@ public class VoterBo
     // sans toucher l'affichage du nom/prenom dans les cartes de Vote
     public string ReportLastNameFirstName { get; set; }
 
-    // Ajout de la propriété AnneeDeNaissance pour les besoins
-    // des impressions des cartes de vote de démonstration
-    // pour La Poste
-    public string DateOfBirth { get; set; }
-
-    public VoterLanguage LanguageOfCorrespondence { get; set; }
+    public VoterLanguage LanguageOfCorrespondance { get; set; }
 
     // Pour récupérer la date d'ouverture et fermeture depuis
     // l'autorisation accordé à l'électeur.

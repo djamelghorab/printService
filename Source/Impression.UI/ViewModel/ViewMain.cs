@@ -1,4 +1,6 @@
-﻿using Impression.Enums;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Enums;
 using Impression.UI.Model;
 using Impression.UI.Resources.Localization;
 using Impression.UI.Translation;

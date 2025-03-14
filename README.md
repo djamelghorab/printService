@@ -32,3 +32,7 @@ We provide [reproducible builds](https://reproducible-builds.org/), allowing res
 ## Run a test
 See this [guide](./Dataset/README.md) for instructions on how to run this application.
 
+## Trusted Build and Deployement
+The Swiss Post Voting System defines a trusted build and a trusted deployment to establish a robust chain of evidence, enabling comprehensive verification of the software's integrity and correctness, as you can read in this [concept](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Trusted-Build/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
+
+The Voting Card Print Service as well as the XML Signature Tool and the File Cryptor Tool, as components of the Swiss Post Voting System, are part of this process. We rely on the [trusted build protocols](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Trusted-Build) to check the XML signature/file cryptor against the hash values of these protocols. 

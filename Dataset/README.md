@@ -12,7 +12,7 @@ Read the voting card print service [Building Guide](../Build/README.md) file to 
 You will also need the file-cryptor.jar and the xml-signature.jar. Those jars are also already provided and can be found in the 
 [package registry](https://gitlab.com/swisspost-evoting-int/e-voting/voting-card-print-service/-/packages).
 A simple Dataset is provided and can be found [here](../Dataset).
-The corresponding keystores can be found in the test repository of the e-voting system [here] (https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev/-/tree/master/testdata?ref_type=heads)
+The corresponding keystores can be found in the test repository of the e-voting system [here](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev/-/tree/master/testdata?ref_type=heads).
 
 ### Input Files Specifications
 

@@ -1,4 +1,6 @@
-﻿using System.IO;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using System.IO;
 
 namespace Impression.Business.Render.ContinuedBack;
 

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- (c) Copyright 2025 Swiss Post Ltd. -->
 <HashVerifierInput xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="HashVerifierInput.xsd">
   <HashFile>
     <RelativeFilePath>fop-2.10\fop\fop.bat</RelativeFilePath>

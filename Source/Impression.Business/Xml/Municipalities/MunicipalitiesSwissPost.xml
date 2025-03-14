@@ -1,16 +1,27 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- (c) Copyright 2025 Swiss Post Ltd. -->
 <Municipalities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Municipalities.xsd">
   <Municipality>
     <IsSwissAbroad>true</IsSwissAbroad>
-    <ZipCodeMunicipalityName>CH-3030 Bern</ZipCodeMunicipalityName>
-    <ReturnAddress>Die Schweizerische Post AG Wankdorfallee 4 3030 Bern SWITZERLAND</ReturnAddress>
+    <ZipCodeMunicipalityName>CH-3030&#xA;Bern</ZipCodeMunicipalityName>
+    <ReturnAddress>
+      Die Schweizerische Post AG
+      Wankdorfallee 4
+      3030 Bern
+      SWITZERLAND
+    </ReturnAddress>
     <OutgoingMail>
       <PriorityType>A</PriorityType>
     </OutgoingMail>
-    <ReturnMail>NoPostageSwissPaidA</ReturnMail>
+    <ReturnMail>NoImage</ReturnMail>
     <FreeTextLines language="de">
-      <TextLine>Bei vorzeitiger Stimmabgabe dient dieses Kuvert als Antwortkuvert und muss rechtzeitig der Post übergeben werden, so dass es vor der Schliessung des Urnengangs beim Wahlbüro eintrifft. Es kann auch bis Freitag vor dem Urnengang um 17 Uhr direkt beim Stadthaus abgegeben werden. Ab Freitag 17 Uhr bis spätestens Sonntag um 9 Uhr muss es dann in den Briefkasten des Stadthauses eingeworfen werden.</TextLine>
-      <TextLine>Stimmbüro der Stadt, Wankdorfallee 4 Sonntag : 10 - 12 Uhr</TextLine>
+      <TextLine>Post AG</TextLine>
+      <TextLine>Wankdorfalle 4</TextLine>
+      <TextLine>3030 Bern​</TextLine>
     </FreeTextLines>
+    <EvotingHelpdeskInfoTextLines language="de">
+      <TextLine>Web: https://demo.evoting.ch</TextLine>
+      <TextLine>E-Mail: evoting@post.ch</TextLine>
+    </EvotingHelpdeskInfoTextLines>
   </Municipality>
 </Municipalities>

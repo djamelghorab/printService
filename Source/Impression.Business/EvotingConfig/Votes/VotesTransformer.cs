@@ -1,4 +1,6 @@
-﻿using Impression.Bo.EvotingConfig.Contest;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig.Contest;
 using Impression.Business.EvotingPrint;
 using Impression.Contract;
 using Impression.Enums;
@@ -234,9 +236,9 @@ public class VotesTransformer
 
     private AnswerType AnswerType(answerInformationType[] translations)
     {
-        if (_canton == Canton.GR)
+        if (_canton == Canton.GR || _canton == Canton.SwissPost)
         {
-            // GR uses Answer tag to display votations labels
+            // GR and SwissPost uses Answer tag to display votations labels
             // Soon this same behavior will be implemented for all cantons
             return Bo.EvotingConfig.Contest.AnswerType.Unknown;
         }

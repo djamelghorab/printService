@@ -1,4 +1,6 @@
-﻿using System;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Specialized;
 using System.IO;
@@ -12,7 +14,8 @@ public class ConfigurationUtil
     private const string BASE_DIR_DEFAULT = @"{BinDir}";
     private const string CONTEST_DIR_DEFAULT = @"{BaseDir}";
     private const string THIRD_PARTY_DIR_DEFAULT = @"{BaseDir}\3rdparty";
-    private const string XSL_DIR_DEFAULT = @"{BaseDir}\Xsl";
+    private const string XSL_DIR_DEFAULT = @"{BaseDir}\XslLayout";
+    private const string XSL_WIDGET_DIR_DEFAULT = @"{BaseDir}\XslWidget";
     private const string IMAGE_DIR_DEFAULT = @"{BaseDir}\Image";
     private const string OUTPUT_DIR_DEFAULT = @"{ContestDir}\Output";
     private const string TEMP_DIR_DEFAULT = @"{OutputDir}\Temp";
@@ -89,25 +92,27 @@ public class ConfigurationUtil
         string contestDir = StringOrDefault("VCPS.Directory.ContestDir", CONTEST_DIR_DEFAULT);
         string thirdpartyDir = StringOrDefault("VCPS.Directory.ThirdPartyDir", THIRD_PARTY_DIR_DEFAULT);
         string xslDir = StringOrDefault("VCPS.Directory.XslDir", XSL_DIR_DEFAULT);
+        string xslWidgetDir = StringOrDefault("VCPS.Directory.XslWidgetDir", XSL_WIDGET_DIR_DEFAULT);
         string imageDir = StringOrDefault("VCPS.Directory.ImageDir", IMAGE_DIR_DEFAULT);
         string outputDir = StringOrDefault("VCPS.Directory.OutputDir", OUTPUT_DIR_DEFAULT);
         string tempDir = StringOrDefault("VCPS.Directory.TempDir", TEMP_DIR_DEFAULT);
 
         string value = StringOrDefault(key, defaultValue);
-        int maxi = 10;
+        int maxIterations = 10;
         do
         {
-            maxi--;
+            maxIterations--;
             value = value.Replace("{BaseDir}", baseDir)
                          .Replace("{ContestDir}", contestDir)
                          .Replace("{3rdpartyDir}", thirdpartyDir)
                          .Replace("{XslDir}", xslDir)
+                         .Replace("{XslWidgetDir}", xslWidgetDir)
                          .Replace("{ImageDir}", imageDir)
                          .Replace("{OutputDir}", outputDir)
                          .Replace("{TempDir}", tempDir)
                          .Replace("{BinDir}", binDir);
         }
-        while (maxi > 0 && value.Contains('{'));
+        while (maxIterations > 0 && value.Contains('{'));
 
         return value;
     }

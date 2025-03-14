@@ -1,4 +1,8 @@
-﻿using Impression.CantonConfiguration.Interfaces;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.VotingCard;
+using Impression.CantonConfiguration;
+using Impression.CantonConfiguration.Interfaces;
 using Impression.Enums;
 
 namespace Impression.Business.VotingCard;
@@ -13,16 +17,27 @@ public class VotingCardConfigReader
         {
             XslFoPageBreakElectionConfig = ReadXslFoPageBreakVoteElectionConfig(votingCardConfig.XslFoPageBreakElection),
             XslFoPageBreakVoteConfig = ReadXslFoPageBreakVoteElectionConfig(votingCardConfig.XslFoPageBreakVote),
-            ElectionLabelAccumulationStartZone = votingCardConfig.ElectionLabelAccumulationStartZone,
-            EvotingInstructionsTextDe = votingCardConfig.EvotingInstructionsTextDe,
-            EvotingInstructionsTextFr = votingCardConfig.EvotingInstructionsTextFr,
-            EvotingInstructionsTextIt = votingCardConfig.EvotingInstructionsTextIt,
-            EvotingInstructionsTextRm = votingCardConfig.EvotingInstructionsTextRm,
+            EvotingInstructionsText = new LanguageLabels()
+            {
+                LanguageValuesDictionary = new()
+                {
+                    { "de", votingCardConfig.EvotingInstructionsTextDe },
+                    { "fr", votingCardConfig.EvotingInstructionsTextFr },
+                    { "it", votingCardConfig.EvotingInstructionsTextIt },
+                    { "rm", votingCardConfig.EvotingInstructionsTextRm }
+                }
+            },
             EndDatePostalVoteFormatText = votingCardConfig.EndDatePostalVoteFormatText,
-            EvotingOpeningHoursTextDe = votingCardConfig.EvotingOpeningHoursTextDe,
-            EvotingOpeningHoursTextFr = votingCardConfig.EvotingOpeningHoursTextFr,
-            EvotingOpeningHoursTextIt = votingCardConfig.EvotingOpeningHoursTextIt,
-            EvotingOpeningHoursTextRm = votingCardConfig.EvotingOpeningHoursTextRm,
+            EvotingOpeningHoursText = new LanguageLabels()
+            {
+                LanguageValuesDictionary = new()
+                {
+                    { "de", votingCardConfig.EvotingOpeningHoursTextDe },
+                    { "fr", votingCardConfig.EvotingOpeningHoursTextFr },
+                    { "it", votingCardConfig.EvotingOpeningHoursTextIt },
+                    { "rm", votingCardConfig.EvotingOpeningHoursTextRm }
+                }
+            },
         };
     }
 

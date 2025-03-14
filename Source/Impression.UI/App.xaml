@@ -1,4 +1,6 @@
-﻿<Application x:Class="Impression.UI.App"
+﻿<!-- (c) Copyright 2025 Swiss Post Ltd. -->
+
+<Application x:Class="Impression.UI.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:converters="clr-namespace:Impression.UI.Converters"
