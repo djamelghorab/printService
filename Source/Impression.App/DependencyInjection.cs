@@ -44,7 +44,7 @@ public static class DependencyInjection
     {
         if (!File.Exists(config.Log4NetConfig))
         {
-            throw new InvalidProgramException($"Invalid logger configuration [VCPS.Application.Canton: {config.Log4NetConfig}]");
+            throw new InvalidProgramException($"Invalid logger configuration [VCPS.Application.Log4NetConfig: {config.Log4NetConfig}]");
         }
 
         var configurationFile = new System.IO.FileInfo(config.Log4NetConfig);

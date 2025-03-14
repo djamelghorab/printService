@@ -254,7 +254,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Signature.SignatureKeyStore", "{3rdpartyDir}\\xml-signature-1.4.3.3\\signing_keystore_printing_component.p12");
+                return _util.DirOrDefault("VCPS.Signature.SignatureKeyStore", "{3rdpartyDir}\\xml-signature-1.4.4.4\\signing_keystore_printing_component.p12");
             }
         }
         
@@ -262,7 +262,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Signature.SignatureKeyStorePassword", "{3rdpartyDir}\\xml-signature-1.4.3.3\\signing_pw_printing_component.txt");
+                return _util.DirOrDefault("VCPS.Signature.SignatureKeyStorePassword", "{3rdpartyDir}\\xml-signature-1.4.4.4\\signing_pw_printing_component.txt");
             }
         }
         
@@ -270,7 +270,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Signature.SignatureVerifyXmlSignatureTool", "{3rdpartyDir}\\xml-signature-1.4.3.3\\xml-signature-1.4.3.3.jar");
+                return _util.DirOrDefault("VCPS.Signature.SignatureVerifyXmlSignatureTool", "{3rdpartyDir}\\xml-signature-1.4.4.4\\xml-signature-1.4.4.4.jar");
             }
         }
         
@@ -279,6 +279,14 @@ namespace Impression.Generated.CantonConfiguration
             get
             {
                 return _util.StringOrDefault("VCPS.Signature.SignatureSignKeyName", "printing_component");
+            }
+        }
+        
+        public string SignatureLogFile
+        {
+            get
+            {
+                return _util.DirOrDefault("VCPS.Signature.SignatureLogFile", "{BinDir}\\Log\\xml-signature.log");
             }
         }
         
@@ -302,7 +310,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.BoolOrDefault("VCPS.VotingCard.ElectionLabelAccumulationStartZone", false);
+                return _util.BoolOrDefault("VCPS.VotingCard.ElectionLabelAccumulationStartZone", true);
             }
         }
         
@@ -475,41 +483,41 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string EvotingIndicationFormatTextDE
+        public string EvotingInstructionsTextDe
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingIndicationFormatTextDE", "Um Ihre Stimme abzugeben und auf die Erläuterungen zu den Abstimmungsvorlagen zug" +
-                        "reifen zu können, öffnen Sie bitte die untenstehende Web-Adresse in Ihrem Browse" +
-                        "r und folgen Sie den Anweisungen im Portal.");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextDe", "Um Ihre Stimme elektronisch abzugeben, folgen Sie bitte den Schritten auf der bei" +
+                        "gelegten Anleitung. Die Erläuterungen zu den Abstimmungsvorlagen und Wahlen find" +
+                        "en Sie im E-Voting-Portal.");
             }
         }
         
-        public string EvotingIndicationFormatTextFR
+        public string EvotingInstructionsTextFr
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingIndicationFormatTextFR", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextFr", "");
             }
         }
         
-        public string EvotingIndicationFormatTextIT
+        public string EvotingInstructionsTextIt
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingIndicationFormatTextIT", "Per esprimere il Suo voto e per poter accedere al materiale elettorale e le istru" +
-                        "zioni di voto La preghiamo di inserire l\'indirizzo web indicato di seguito nel s" +
-                        "uo browser e di seguire le istruzioni fornite sul sito web.");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextIt", "Per esprimere il voto in forma elettronica segua per favore i passaggi indicati n" +
+                        "ella guida allegata. Le spiegazioni relative agli oggetti in votazione e alle el" +
+                        "ezioni sono disponibili sul portale di voto elettronico.");
             }
         }
         
-        public string EvotingIndicationFormatTextRM
+        public string EvotingInstructionsTextRm
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EvotingIndicationFormatTextRM", "Per pudair vuschar e per pudair consultar il material electoral ed las Instrucziu" +
-                        "ns da vusch avri per plaschair l\'adressa d\'internet qua sutvart en Voss browser " +
-                        "e suandai là las instrucziuns da la pagina d\'internet.");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingInstructionsTextRm", "Per vuschar sin via electronica suandai per plaschair ils pass inditgads sin l\'in" +
+                        "strucziun agiuntada. Las explicaziuns dals projects da votaziun e da las elecziu" +
+                        "ns chattais Vus en il portal dad e-voting.");
             }
         }
         
@@ -517,42 +525,41 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDatePostalVoteFormatText", "Samstag, %, 12.00 Uhr,");
+                return _util.StringOrDefault("VCPS.VotingCard.EndDatePostalVoteFormatText", "");
             }
         }
         
-        public string EndDateEvoteIndicationFormatTextDE
+        public string EvotingOpeningHoursTextDe
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDateEvoteIndicationFormatTextDE", "Beachten Sie: Die elektronische Urne schliesst jeweils um {0} Uhr ({1}) am Samsta" +
-                        "g vor dem Abstimmungs- oder Wahlsonntag.");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextDe", "Wahl- und Abstimmungszeitraum: Montag, {0}, {1} bis Samstag, {2} {3}");
             }
         }
         
-        public string EndDateEvoteIndicationFormatTextFR
+        public string EvotingOpeningHoursTextFr
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDateEvoteIndicationFormatTextFR", "");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextFr", "");
             }
         }
         
-        public string EndDateEvoteIndicationFormatTextIT
+        public string EvotingOpeningHoursTextIt
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDateEvoteIndicationFormatTextIT", "Tenga presente che l\'urna per l\'evoting chiude alle ore {0} ({1}) del sabato prec" +
-                        "edente la data della votazione.");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextIt", "Periodo in cui è possibile esprimere il proprio voto: da lunedì {0}, ore {1} a sa" +
+                        "bato, {2}, ore {3}");
             }
         }
         
-        public string EndDateEvoteIndicationFormatTextRM
+        public string EvotingOpeningHoursTextRm
         {
             get
             {
-                return _util.StringOrDefault("VCPS.VotingCard.EndDateEvoteIndicationFormatTextRM", "Resguardai per plaschair che l\'urna dal e-voting serra mintgamai a las {0} ({1}) " +
-                        "ils sadas davant il di da votaziun.");
+                return _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextRm", "Perioda d\'elecziun e da votaziun: Glindesdi, ils {0}, a las {1}, fin sonda, ils {" +
+                        "2}, a las {3}");
             }
         }
         
@@ -560,7 +567,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationDE", @"Zur Überprüfung, ob Sie sich auf dem E-Voting-Portal des Kantons Graubünden befinden, wird empfohlen, das Schlüsselsymbol für eine gesicherte Verbindung zu prüfen und den Fingerprint (SHA-256) abzugleichen.&#13;&#10;&#13;&#10;Die auf Ihrem Bildschirm angezeigten Prüfcodes sowie der Finalisierungscode müssen mit denjenigen auf diesem Stimmrechtsausweis übereinstimmen. Bitte brechen Sie Ihre Stimmabgabe ab und wenden Sie sich an Ihre Gemeinde, wenn falsche Codes angezeigt werden.&#13;&#10;&#13;&#10;Weitere Informationen finden Sie unter https://www.gr.ch/e-voting.&#13;&#10;&#13;&#10;Die Anweisungen auf diesem Stimmrechtsausweis und dem beigelegten Merkblatt gehen allen anderen Informationen vor.");
+                return _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationDE", "");
             }
         }
         
@@ -576,7 +583,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationIT", @"Per verificare se ti trovi sul portale di voto elettronico del Cantone dei Grigioni, si consiglia di controllare il simbolo della chiave per una connessione sicura e confrontare l'impronta digitale (SHA-256).&#13;&#10;&#13;&#10;I codici di verifica e il codice di finalizzazione visualizzati sullo schermo devono corrispondere a quelli riportati su questa tessera elettorale. Si prega di interrompere la procedura di voto e di contattare il tuo comune se vengono visualizzati codici errati.&#13;&#10;&#13;&#10;Ulteriori informazioni sono disponibili su https://www.gr.ch/e-voting.&#13;&#10;&#13;&#10;Le istruzioni riportate su questa tessera elettorale e sulla guida allegata hanno la precedenza su tutte le altre informazioni.");
+                return _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationIT", "");
             }
         }
         
@@ -584,7 +591,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationRM", @"Per controllar s'è sin il portal da votaziun electronica dal Chantun Grischun, vegn recommensà da controllar il simbul da clav per ina connexiun segira e da cumprovar il fingerprint (SHA-256).&#13;&#10;&#13;&#10;Ils cots da verifitgar ed il cots da finalisaziun che sajan mussads sin il monitur duain correspunder a quels che sajan scrits sin questa carta da vusch. Jeu bittan d'interromper il vusch ed avertir vossa vischnanca sch'i cots sajan fals.&#13;&#10;&#13;&#10;Ulteriuras infurmaziuns chattas sut https://www.gr.ch/e-voting.&#13;&#10;&#13;&#10;Las instrucziuns sut questa carta da vusch e la guida annunziada van avant a tut las autras infurmaziuns.");
+                return _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationRM", "");
             }
         }
         
@@ -896,7 +903,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.PostScriptProcessor.PrimaryNumberingRegex", "^\\(XXX_NUM_XXX (?<reset>[01])\\) t$");
+                return _util.StringOrDefault("VCPS.PostScriptProcessor.PrimaryNumberingRegex", "^\\(XXX_NUM_XXX(?<reset>[01])\\) t$");
             }
         }
         
@@ -904,7 +911,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.IntOrDefault("VCPS.PostScriptProcessor.NumberingReset", 0);
+                return _util.IntOrDefault("VCPS.PostScriptProcessor.NumberingReset", 1);
             }
         }
         
@@ -913,6 +920,38 @@ namespace Impression.Generated.CantonConfiguration
             get
             {
                 return _util.StringOrDefault("VCPS.PostScriptProcessor.SecondaryNumberingRegex", "^\\(XXX_NUM2\\) t$");
+            }
+        }
+        
+        public string ContinuedBackPageRegex
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRegex", "\\(Fortsetzung auf n\\\\344chster Seite.*\\) t");
+            }
+        }
+        
+        public string ContinuedBackPageRemoveRegex
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveRegex", "\\[\\(XXX_REMOVE_PREVIOUS_BACK_P\\) 740 \\(AGE_XXX\\)\\] TJ");
+            }
+        }
+        
+        public int ContinuedBackPageRemoveNegativeOffset
+        {
+            get
+            {
+                return _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveNegativeOffset", -5);
+            }
+        }
+        
+        public int ContinuedBackPageRemovePositiveOffset
+        {
+            get
+            {
+                return _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemovePositiveOffset", 15);
             }
         }
         
@@ -1265,7 +1304,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Encryption.EncryptionPassword", "{3rdpartyDir}\\file-cryptor-1.4.3.3\\encryption_password.txt");
+                return _util.DirOrDefault("VCPS.Encryption.EncryptionPassword", "{3rdpartyDir}\\file-cryptor-1.4.4.4\\encryption_password.txt");
             }
         }
         
@@ -1273,7 +1312,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.DirOrDefault("VCPS.Encryption.FileCryptorPath", "{3rdpartyDir}\\file-cryptor-1.4.3.3\\file-cryptor-1.4.3.3-runnable.jar");
+                return _util.DirOrDefault("VCPS.Encryption.FileCryptorPath", "{3rdpartyDir}\\file-cryptor-1.4.4.4\\file-cryptor-1.4.4.4-runnable.jar");
             }
         }
         

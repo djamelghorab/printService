@@ -174,4 +174,5 @@ public enum Error
     ReadInputContestCommandContestIsNull,
     FileEncryptorException,
     UriExtensions_OpenFileExplorer,
+    VotersTransformerLanguageOfCorrespondenceUnknown,
 }

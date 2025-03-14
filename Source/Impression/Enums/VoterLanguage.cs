@@ -2,7 +2,9 @@
 
 public enum VoterLanguage
 {
-    French = 0,
+    Unknown = 0,
+    French,
     German,
     Italian,
+    Romansh
 }

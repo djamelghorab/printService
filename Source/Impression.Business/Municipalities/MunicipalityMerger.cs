@@ -21,6 +21,14 @@ public class MunicipalityMerger
     private readonly string _imageDir;
     private readonly MunicipalitySearcher _municipalitySearcher;
 
+    private readonly Dictionary<Language, VoterLanguage> _languageMap = new()
+    {
+        { Language.de, VoterLanguage.German },
+        { Language.fr, VoterLanguage.French },
+        { Language.it, VoterLanguage.Italian },
+        { Language.rm, VoterLanguage.Romansh }
+    };
+
     public MunicipalityMerger(
         string imageDir,
         MunicipalitySearcher municipalitySearcher)
@@ -79,6 +87,7 @@ public class MunicipalityMerger
 
         MergePollingStations(municipality.PollingStations, votingCard);
         MergePollingStationsOpeningHours(municipality.PollingStationsOpeningHours, votingCard);
+        votingCard.MunicipalityLanguages = MergeLanguages(municipality);
 
         //Si le tag <swissabroad> est renseigné, les données du swissAbroad sont utilisées dans la carte de vote.
         var swissAbroad = municipality.SwissAbroad;
@@ -115,14 +124,22 @@ public class MunicipalityMerger
         }
     }
 
-    internal string TrimText(string input)
+    internal VoterLanguage[] MergeLanguages(Municipality municipality)
     {
-        if (input == null)
+        if (municipality.Languages == null)
         {
-            return null;
+            return [];
         }
 
-        return input.Trim();
+        return municipality.Languages
+            .Select(language => _languageMap[language])
+            .Distinct()
+            .ToArray();
+    }
+
+    internal string TrimText(string input)
+    {
+        return input?.Trim();
     }
 
     internal void MergeFreeTextLines(

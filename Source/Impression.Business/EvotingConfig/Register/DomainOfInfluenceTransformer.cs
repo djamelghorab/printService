@@ -5,7 +5,6 @@ namespace Impression.Business.EvotingConfig.Register;
 
 public class DomainOfInfluenceTransformer
 {
-    // 20160628
     // Selon les nouvelles spécifications, on ne veut citer uniquement les
     // domaines d'influences des niveau fédéral, cantonal et communal.
     // Et plutôt que d'avoir la valeur 

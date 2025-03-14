@@ -277,7 +277,6 @@ public class GenerateVotingCardCommand : ICommand
     /// Cela indique qu'une police n'est pas installée et par conséquent les certificats générés
     /// ne seront pas valides.
     /// Selon la langue de l'ordinateur exécutant le programme, le WARNING peut être différent: WARNUNG en allemand par exemple.
-    /// Nous avons eu ce problème avec Thurgovie.
     /// Cependant certaines polices sans grande importance peuvent être inexistante mais on ne
     /// souhaite pas pour autant générer d'erreur:
     /// //WARNING: Font "Symbol,normal,700" not found. Substituting with "Symbol,normal,400".

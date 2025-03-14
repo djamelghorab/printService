@@ -11,13 +11,13 @@ namespace Impression.Business.VotingCard;
 public class VotingCardConfigMerger
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VotingCardConfigMerger));
-    private readonly IEvotingEndDateFormatter _evotingEndDateFormatter;
+    private readonly IEvotingOpeningHoursFormatter _evotingOpeningHoursFormatter;
     private const string GermanDayRegexString = "(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)";
     private readonly Regex _germanDayRegex;
 
-    public VotingCardConfigMerger(IEvotingEndDateFormatter evotingEndDateFormatter)
+    public VotingCardConfigMerger(IEvotingOpeningHoursFormatter evotingOpeningHoursFormatter)
     {
-        _evotingEndDateFormatter = evotingEndDateFormatter;
+        _evotingOpeningHoursFormatter = evotingOpeningHoursFormatter;
         _germanDayRegex = new(GermanDayRegexString, RegexOptions.IgnoreCase | RegexOptions.Compiled, TimeSpan.FromSeconds(1));
     }
 
@@ -171,10 +171,10 @@ public class VotingCardConfigMerger
         VotingCardLayout votingCard,
         VotingCardConfig votingCardConfig)
     {
-        votingCard.EvotingIndicationDe = votingCardConfig.EvotingIndicationFormatTextDe;
-        votingCard.EvotingIndicationFr = votingCardConfig.EvotingIndicationFormatTextFr;
-        votingCard.EvotingIndicationIt = votingCardConfig.EvotingIndicationFormatTextIt;
-        votingCard.EvotingIndicationRm = votingCardConfig.EvotingIndicationFormatTextRm;
+        votingCard.EvotingInstructionsTextDe = votingCardConfig.EvotingInstructionsTextDe;
+        votingCard.EvotingInstructionsTextFr = votingCardConfig.EvotingInstructionsTextFr;
+        votingCard.EvotingInstructionsTextIt = votingCardConfig.EvotingInstructionsTextIt;
+        votingCard.EvotingInstructionsTextRm = votingCardConfig.EvotingInstructionsTextRm;
     }
 
     internal void EndDateEvotingIndication(
@@ -182,10 +182,10 @@ public class VotingCardConfigMerger
         AuthorizationBo[] authorizations,
         VotingCardConfig votingCardConfig)
     {
-        votingCard.EndDateEvotingIndicationDe = string.Empty;
-        votingCard.EndDateEvotingIndicationFr = string.Empty;
-        votingCard.EndDateEvotingIndicationIt = string.Empty;
-        votingCard.EndDateEvotingIndicationRm = string.Empty;
+        votingCard.EvotingOpeningHoursTextDe = string.Empty;
+        votingCard.EvotingOpeningHoursTextFr = string.Empty;
+        votingCard.EvotingOpeningHoursTextIt = string.Empty;
+        votingCard.EvotingOpeningHoursTextRm = string.Empty;
 
         if (votingCard.VoterAuthorization == null || authorizations == null)
         {
@@ -198,20 +198,24 @@ public class VotingCardConfigMerger
                 votingCard.VoterAuthorization,
                 StringComparison.Ordinal));
 
-        votingCard.EndDateEvotingIndicationDe = _evotingEndDateFormatter.FormatDe(
-            votingCardConfig.EndDateEvoteIndicationFormatTextDe,
+        votingCard.EvotingOpeningHoursTextDe = _evotingOpeningHoursFormatter.Format(
+            votingCardConfig.EvotingOpeningHoursTextDe,
+            matchingAuthorization.AuthorizationFromDate,
             matchingAuthorization.AuthorizationToDate);
 
-        votingCard.EndDateEvotingIndicationFr = _evotingEndDateFormatter.FormatFr(
-            votingCardConfig.EndDateEvoteIndicationFormatTextFr,
+        votingCard.EvotingOpeningHoursTextFr = _evotingOpeningHoursFormatter.Format(
+            votingCardConfig.EvotingOpeningHoursTextFr,
+            matchingAuthorization.AuthorizationFromDate,
             matchingAuthorization.AuthorizationToDate);
 
-        votingCard.EndDateEvotingIndicationIt = _evotingEndDateFormatter.FormatIt(
-            votingCardConfig.EndDateEvoteIndicationFormatTextIt,
+        votingCard.EvotingOpeningHoursTextIt = _evotingOpeningHoursFormatter.Format(
+            votingCardConfig.EvotingOpeningHoursTextIt,
+            matchingAuthorization.AuthorizationFromDate,
             matchingAuthorization.AuthorizationToDate);
 
-        votingCard.EndDateEvotingIndicationRm = _evotingEndDateFormatter.FormatRm(
-            votingCardConfig.EndDateEvoteIndicationFormatTextRm,
+        votingCard.EvotingOpeningHoursTextRm = _evotingOpeningHoursFormatter.Format(
+            votingCardConfig.EvotingOpeningHoursTextRm,
+            matchingAuthorization.AuthorizationFromDate,
             matchingAuthorization.AuthorizationToDate);
     }
 }

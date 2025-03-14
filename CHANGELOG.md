@@ -1,5 +1,19 @@
 # Changelog
 
+## Release 3.1.0
+
+Release 3.1.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+We want to thank the experts for their high-quality, constructive remarks:
+- Philippe Oechslin, Thomas Hofer (Objectif Securité)
+
+Release 3.1.0 incorporates the following improvements:
+- Addressed "update .Net Version" (feedback from Philippe Oechslin and Thomas Hofer, report vcps 3.1)
+- Addressed recommandation from the report #YWH-PGM12823-4
+- The encryption tool for generated files has been changed, replacing the third-party AxCrypt with the file-cryptor tool. This reduces reliance on external software and enhances security by using the AES-256 encryption algorithm
+- The language for folder names, filenames, and all configuration names is now consistently in english 
+- Improvements to VCPS configuration
+- Updated dependencies and third-party libraries
+
 ## Release 3.0.0
 
 Release 3.0.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
