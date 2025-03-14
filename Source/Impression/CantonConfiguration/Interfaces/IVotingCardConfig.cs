@@ -1,10 +1,11 @@
-﻿namespace Impression.CantonConfiguration.Interfaces;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.CantonConfiguration.Interfaces;
 
 public interface IVotingCardConfig
 {
     string XslFoPageBreakElection { get; }
     string XslFoPageBreakVote { get; }
-    bool ElectionLabelAccumulationStartZone { get; }
     string EvotingInstructionsTextDe { get; }
     string EvotingInstructionsTextFr { get; }
     string EvotingInstructionsTextIt { get; }

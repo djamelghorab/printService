@@ -1,3 +1,5 @@
+// (c) Copyright 2025 Swiss Post Ltd.
+
 using Impression.Business.CoverPages;
 using Impression.Business.Crypto.Encryption;
 using Impression.Business.Crypto.HashVerifier;
@@ -58,7 +60,6 @@ public static class DependencyInjection
                 return new CsvCourtesyTitlesProvider(config.CsvCourtesyTitles);
             })
             .AddSingleton<AddressTransformer>()
-            .AddSingleton<DomainOfInfluenceTransformer>()
             .AddSingleton<VotersTransformer>()
             .AddSingleton<DisFileFinder>()
             .AddSingleton<EvotingConfigReader<Generated.EvotingConfig.V60.configuration>>(serviceProvider =>
@@ -70,10 +71,7 @@ public static class DependencyInjection
             {
                 return new VotesTransformer(serviceProvider.GetRequiredService<AnswersProvider>(), config.Canton);
             })
-            .AddSingleton<ElectionsTransformer>(serviceProvider =>
-            {
-                return new ElectionsTransformer(config.ElectionWriteInsName);
-            })
+            .AddSingleton<ElectionsTransformer>()
             .AddSingleton<AuthorizationsTransformer>()
             .AddSingleton<ContestTransformer>()
             .AddSingleton<MunicipalityFileReader>()
@@ -263,7 +261,7 @@ public static class DependencyInjection
             })
             .AddSingleton<IContinuedBackPage>(serviceProvider =>
             {
-                return new ContinuedBackPage(active: false, config);
+                return new ContinuedBackPage(active: true, config);
             })
             .AddSingleton<IImageMerger>(serviceProvider =>
             {
@@ -283,7 +281,7 @@ public static class DependencyInjection
             })
             .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
             {
-                return new EvotingOpeningHoursFormatter(active: false);
+                return new EvotingOpeningHoursFormatter(active: true);
             });
     }
 

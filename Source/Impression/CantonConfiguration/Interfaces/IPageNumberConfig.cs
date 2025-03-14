@@ -1,4 +1,6 @@
-﻿using System.Text.RegularExpressions;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using System.Text.RegularExpressions;
 
 namespace Impression.CantonConfiguration.Interfaces;
 

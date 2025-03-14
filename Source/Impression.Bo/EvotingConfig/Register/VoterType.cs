@@ -1,4 +1,6 @@
-﻿namespace Impression.Bo.EvotingConfig.Register;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.Bo.EvotingConfig.Register;
 
 public enum VoterType
 {

@@ -1,4 +1,6 @@
-﻿using Impression.Bo.EvotingConfig.Contest;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig.Contest;
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Business.EvotingPrint;
 using Impression.Business.VotingCard;

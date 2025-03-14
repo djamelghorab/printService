@@ -1,4 +1,6 @@
-﻿using Impression.Bo.EvotingConfig.Register;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig.Register;
 using Impression.CantonConfiguration.Interfaces;
 using Impression.Enums;
 using Impression.Generated.EvotingConfig.V60;
@@ -30,7 +32,7 @@ public class AddressTransformer
     }
 
     public VoterBo Transform(VoterBo voter,
-        languageType languageOfCorrespondence,
+        languageType languageOfCorrespondance,
         physicalAddressType address,
         string voterIdentification,
         VoterType voterType)
@@ -55,14 +57,14 @@ public class AddressTransformer
         voter.Town = string.IsNullOrEmpty(address.town) ? string.Empty : address.town;
         voter.Country = string.IsNullOrEmpty(address.country) ? string.Empty : address.country;
 
-        voter = ObtainAddresses(voter, voterIdentification, languageOfCorrespondence, address, voterType);
+        voter = ObtainAddresses(voter, voterIdentification, languageOfCorrespondance, address, voterType);
 
         return voter;
     }
 
     internal VoterBo ObtainAddresses(VoterBo voter,
         string voterIdentification,
-        languageType languageOfCorrespondence,
+        languageType languageOfCorrespondance,
         physicalAddressType physicalAddress,
         VoterType voterType)
     {
@@ -70,7 +72,7 @@ public class AddressTransformer
 
         if (physicalAddress != null)
         {
-            addresses = GenerateAddresses(languageOfCorrespondence,
+            addresses = GenerateAddresses(languageOfCorrespondance,
                 physicalAddress,
                 voterIdentification,
                 voterType);
@@ -154,7 +156,7 @@ public class AddressTransformer
         return addresses.ToArray();
     }
 
-    internal string CourtesyTitle(string voterIdentification, string languageOfCorrespondence, mrMrsType mrMrsType, bool mrMrsSpecified)
+    internal string CourtesyTitle(string voterIdentification, string languageOfCorrespondance, mrMrsType mrMrsType, bool mrMrsSpecified)
     {
         string result = string.Empty;
 
@@ -182,7 +184,7 @@ public class AddressTransformer
             return result;
         }
 
-        if (!_csvCourtesyTitlesProvider.TryByLanguageAndMrMrs(languageOfCorrespondence, mrMrs, out result))
+        if (!_csvCourtesyTitlesProvider.TryByLanguageAndMrMrs(languageOfCorrespondance, mrMrs, out result))
         {
             Logger.Warning(Warning.AddressDisTransformerCourtesyTitleNotFound,
                 "Voter id : [{0}]",

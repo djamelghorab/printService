@@ -1,4 +1,6 @@
-﻿using Impression.Bo.EvotingConfig;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig;
 using Impression.Bo.EvotingConfig.Register;
 using Impression.CantonConfiguration.Interfaces;
 using Impression.Contract;
@@ -16,16 +18,13 @@ public class VotersTransformer
 
     private static readonly string VoterIdLogTemplate = "voterIdentification : [{0}]";
     private readonly IElectorTransformerConfig _electorTransformerConfig;
-    private readonly DomainOfInfluenceTransformer _domainOfInfluenceTransformer;
     private readonly AddressTransformer _addressTransformer;
 
     public VotersTransformer(
         IElectorTransformerConfig electorTransformerConfig,
-        DomainOfInfluenceTransformer domainOfInfluenceTransformer,
         AddressTransformer addressTransformer)
     {
         _electorTransformerConfig = electorTransformerConfig;
-        _domainOfInfluenceTransformer = domainOfInfluenceTransformer;
         _addressTransformer = addressTransformer;
     }
 
@@ -81,17 +80,7 @@ public class VotersTransformer
 
         if (voterType.person != null)
         {
-            //20180322
-            //Après avoir repassé sur des tests unitaires, j'ai remarqué que ça ne sert à rien de tester
-            //si voter.person.dateOfBirth est égal ou différent de null car dateOfBirt est de type DateTime
-            //et DateTime ne peux pas être null (Contrairement au type DateTime?).
-            //Donc ici on veut tester que la dateOfBirth a été spécifié et pour ce faire on peut utiliser la
-            //propriété DateTime.MinValue
-            voter.DateOfBirth = voterType.person.dateOfBirth != DateTime.MinValue
-                ? voterType.person.dateOfBirth.ToString("yyyy")
-                : string.Empty;
-
-            voter.LanguageOfCorrespondence = Language(voterType.person.languageOfCorrespondance, voterType.voterIdentification);
+            voter.LanguageOfCorrespondance = Language(voterType.person.languageOfCorrespondance, voterType.voterIdentification);
 
             if (voterType.person.municipality != null)
             {
@@ -115,9 +104,6 @@ public class VotersTransformer
         }
 
         voter.VoterIdentification = voterType.voterIdentification;
-
-        voter.Authorizations = _domainOfInfluenceTransformer.Transform(configuration.authorizations, voterType.authorization);
-
         voter.Position = position;
 
         //20160629
@@ -150,9 +136,9 @@ public class VotersTransformer
         return Bo.EvotingConfig.Register.VoterType.Unknown;
     }
 
-    private VoterLanguage Language(languageType languageOfCorrespondence, string voterIdentification)
+    private VoterLanguage Language(languageType languageOfCorrespondance, string voterIdentification)
     {
-        switch (languageOfCorrespondence)
+        switch (languageOfCorrespondance)
         {
             case languageType.de:
                 return VoterLanguage.German;
@@ -163,7 +149,7 @@ public class VotersTransformer
             case languageType.rm:
                 return VoterLanguage.Romansh;
             default:
-                Logger.Error(Error.VotersTransformerLanguageOfCorrespondenceUnknown,
+                Logger.Error(Error.VotersTransformerLanguageOfCorrespondanceUnknown,
                     VoterIdLogTemplate, voterIdentification);
                 return VoterLanguage.Unknown;
         }
@@ -210,7 +196,7 @@ public class VotersTransformer
 
     private VoterBo PhysicalAddress(VoterBo voter,
         string voterIdentification,
-        languageType languageOfCorrespondence,
+        languageType languageOfCorrespondance,
         physicalAddressType physicalAddress)
     {
         if (physicalAddress == null)
@@ -219,12 +205,12 @@ public class VotersTransformer
         }
 
         voter.CourtesyTitle = _addressTransformer.CourtesyTitle(voterIdentification,
-            languageOfCorrespondence.ToString(),
+            languageOfCorrespondance.ToString(),
             physicalAddress.mrMrs,
             physicalAddress.mrMrsSpecified);
 
         voter = _addressTransformer.Transform(voter,
-                languageOfCorrespondence,
+                languageOfCorrespondance,
                 physicalAddress,
                 voterIdentification,
                 voter.VoterType);

@@ -1,4 +1,6 @@
-﻿namespace Impression.UI.Resources.Localization;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.UI.Resources.Localization;
 
 public enum Translations
 {

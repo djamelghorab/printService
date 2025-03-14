@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 3.1.1
+
+Release 3.1.1 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+
+Release 3.1.1 incorporates the following improvements:
+- Addressed recommandation from the report #YWH-PGM12823-3
+- Addressed recommandation from the report #YWH-PGM12823-7
+- Minor improvements to VCPS configuration
+- Minor improvements to the publication in GitLab
+
 ## Release 3.1.0
 
 Release 3.1.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.

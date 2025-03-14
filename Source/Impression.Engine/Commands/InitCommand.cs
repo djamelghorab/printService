@@ -1,4 +1,6 @@
-﻿using Impression.Engine.Commands.Utils;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Engine.Commands.Utils;
 using Impression.Engine.Data;
 using System.Threading;
 

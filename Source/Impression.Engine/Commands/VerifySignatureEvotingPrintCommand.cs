@@ -1,4 +1,6 @@
-﻿using Impression.Business.Crypto.Signature;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Business.Crypto.Signature;
 using Impression.Business.Utils;
 using Impression.Engine.Data;
 using Impression.Enums;

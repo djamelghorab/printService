@@ -1,3 +1,5 @@
+// (c) Copyright 2025 Swiss Post Ltd.
+
 using Impression.Business.Supervisor;
 using Impression.Engine.Commands;
 using Impression.Engine.Commands.Utils;
