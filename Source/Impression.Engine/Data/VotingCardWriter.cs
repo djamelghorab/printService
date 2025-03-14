@@ -1,4 +1,6 @@
-﻿using System.Xml;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using System.Xml;
 
 namespace Impression.Engine.Data;
 

@@ -1,4 +1,6 @@
-﻿using Impression.UI.Model;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.UI.Model;
 using Impression.UI.Resources.Localization;
 using Impression.UI.Translation;
 using Impression.UI.Wpf;

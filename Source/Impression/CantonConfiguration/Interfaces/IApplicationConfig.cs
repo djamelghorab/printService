@@ -1,4 +1,6 @@
-﻿using Impression.Enums;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Enums;
 
 namespace Impression.CantonConfiguration.Interfaces;
 
@@ -9,7 +11,6 @@ public interface IApplicationConfig
     Canton Canton { get; }
     bool OpenDirectory { get; }
     int EngineNbWorker { get; }
-    string EngineWatchDir { get; }
     LanguageUi UiLang { get; }
     string MunicipalitiesXml { get; }
 }

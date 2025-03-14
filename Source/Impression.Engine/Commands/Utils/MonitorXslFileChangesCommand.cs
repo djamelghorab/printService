@@ -1,4 +1,6 @@
-﻿using Impression.CantonConfiguration.Interfaces;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.CantonConfiguration.Interfaces;
 using Impression.Engine.Data;
 using System;
 using System.IO;
@@ -8,12 +10,18 @@ namespace Impression.Engine.Commands.Utils;
 
 public class MonitorXslFileChangesCommand : ICommand
 {
-    private readonly FileSystemWatcher _fileSystemWatcher = new();
+    private readonly FileSystemWatcher _xslLayoutWatcher;
+    private readonly FileSystemWatcher _xslWidgetWatcher;
     private readonly IApplicationConfig _applicationConfig;
     private readonly VcpsContext _vcpsContext;
     private readonly string _contestDir;
+    private DateTime _lastChange;
+    private readonly int _minimumTimeBetweenChanges = 5;
 
-    public MonitorXslFileChangesCommand(IApplicationConfig applicationConfig, IDirectoryConfig directoryConfig, VcpsContext vcpsContext)
+    public MonitorXslFileChangesCommand(
+        IApplicationConfig applicationConfig,
+        IDirectoryConfig directoryConfig,
+        VcpsContext vcpsContext)
     {
         _applicationConfig = applicationConfig;
 
@@ -24,9 +32,15 @@ public class MonitorXslFileChangesCommand : ICommand
 
         _vcpsContext = vcpsContext;
         _contestDir = directoryConfig.ContestDir;
-        _fileSystemWatcher = new FileSystemWatcher
+        _xslLayoutWatcher = new FileSystemWatcher
         {
-            Path = applicationConfig.EngineWatchDir,
+            Path = directoryConfig.XslDir,
+            Filter = "*.*",
+            NotifyFilter = NotifyFilters.LastWrite
+        };
+        _xslWidgetWatcher = new FileSystemWatcher
+        {
+            Path = directoryConfig.XslWidgetDir,
             Filter = "*.*",
             NotifyFilter = NotifyFilters.LastWrite
         };
@@ -39,24 +53,35 @@ public class MonitorXslFileChangesCommand : ICommand
             return;
         }
 
-        var lastChanged = DateTime.UtcNow;
+        _lastChange = DateTime.UtcNow;
 
-        _fileSystemWatcher.Changed += (s, e) =>
+        _xslLayoutWatcher.Changed += (s, e) =>
         {
-            if (DateTime.UtcNow - lastChanged > TimeSpan.FromSeconds(5))
-            {
-                lastChanged = DateTime.UtcNow;
-
-                foreach (var entry in _vcpsContext.EvotingConfigFilesReadyToProcess)
-                {
-                    _vcpsContext.EvotingConfigFilesReadyToProcess.TryUpdate(entry.Key, false, true);
-                }
-
-                var outputData = new ProducedData(inputData.SourceId, _contestDir);
-                producer.Produce<VerifySignatureEvotingConfigCommand>(outputData);
-            }
+            AutomaticallyRelaunchDataset(inputData, producer);
         };
 
-        _fileSystemWatcher.EnableRaisingEvents = true;
+        _xslWidgetWatcher.Changed += (s, e) =>
+        {
+            AutomaticallyRelaunchDataset(inputData, producer);
+        };
+
+        _xslLayoutWatcher.EnableRaisingEvents = true;
+        _xslWidgetWatcher.EnableRaisingEvents = true;
+    }
+
+    private void AutomaticallyRelaunchDataset(ProducedData inputData, IProducer producer)
+    {
+        if (DateTime.UtcNow - _lastChange > TimeSpan.FromSeconds(_minimumTimeBetweenChanges))
+        {
+            _lastChange = DateTime.UtcNow;
+
+            foreach (var entry in _vcpsContext.EvotingConfigFilesReadyToProcess)
+            {
+                _vcpsContext.EvotingConfigFilesReadyToProcess.TryUpdate(entry.Key, false, true);
+            }
+
+            var outputData = new ProducedData(inputData.SourceId, _contestDir);
+            producer.Produce<VerifySignatureEvotingConfigCommand>(outputData);
+        }
     }
 }

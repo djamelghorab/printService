@@ -1,4 +1,6 @@
-﻿using System;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using System;
 using System.Windows;
 
 namespace Impression.UI.Translation;

@@ -1,15 +1,18 @@
-﻿<xsl:stylesheet version="2.0"
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- (c) Copyright 2025 Swiss Post Ltd. -->
+
+<xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:fo="http://www.w3.org/1999/XSL/Format">
 
-  <xsl:template match="newcodeblocks">
+  <xsl:template match="codeblocks">
     <xsl:param name="font_family" select="'Arial'" />
     <xsl:param name="font_size" select="'12pt'" />
 
     <fo:table>
       <fo:table-column column-width="31mm" />
       <fo:table-column column-width="auto" />
-      
+
       <fo:table-body>
         <xsl:call-template name="codeblockline">
           <xsl:with-param name="label" select="initialisationcode/label" />

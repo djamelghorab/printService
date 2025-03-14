@@ -1,4 +1,6 @@
-﻿using System.IO;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using System.IO;
 using System.Xml.Serialization;
 
 namespace Impression.Business.IndexRecord;

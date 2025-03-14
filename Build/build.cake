@@ -5,7 +5,7 @@
 var target = Argument("target", "Main");
 var canton = Argument("canton", ""); // Possible values : SwissPost, BS, GR, TG
 var configuration = "Release";
-var version = "3.1.0";
+var version = "3.1.1";
 var debug = false;
 
 var solutionDir = @"..\Source\";
@@ -171,9 +171,10 @@ Task("CreatePackage")
         CopyFile(@$"{businessXmlDir}\IndexRecord\IndexRecord{canton}.xml", @$"{tempDir}\IndexRecord\IndexRecord{canton}.xml");
     }
 
-    // Layouts
-    var layoutDir = @$"{solutionDir}Impression.Business\XslLayout";
+    // Layouts and widgets
     CreateDirectory(@$"{tempDir}\Layout");
+    CopyDirectory(@$"{solutionDir}Impression.Business\XslWidget", @$"{tempDir}\Layout");
+    var layoutDir = @$"{solutionDir}Impression.Business\XslLayout";
     CopyFile(@$"{layoutDir}\{canton}VotingCard.xsl", @$"{tempDir}\Layout\{canton}VotingCard.xsl");
     CopyFile(@$"{layoutDir}\{canton}VotingCardFo.xsl", @$"{tempDir}\Layout\{canton}VotingCardFo.xsl");
     CopyFile(@$"{layoutDir}\DeliveryNote.xsl", @$"{tempDir}\Layout\DeliveryNote.xsl");

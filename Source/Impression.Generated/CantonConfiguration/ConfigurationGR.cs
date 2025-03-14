@@ -66,14 +66,6 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string EngineWatchDir
-        {
-            get
-            {
-                return _util.DirOrDefault("VCPS.Application.EngineWatchDir", "{XslDir}");
-            }
-        }
-        
         public LanguageUi UiLang
         {
             get
@@ -135,6 +127,14 @@ namespace Impression.Generated.CantonConfiguration
             get
             {
                 return _util.DirOrDefault("VCPS.Directory.XslDir", "{XslDir}");
+            }
+        }
+        
+        public string XslWidgetDir
+        {
+            get
+            {
+                return _util.DirOrDefault("VCPS.Directory.XslWidgetDir", "{XslWidgetDir}");
             }
         }
         
@@ -290,11 +290,35 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string ElectionWriteInsName
+        public string WriteInsTextDe
         {
             get
             {
-                return _util.StringOrDefault("VCPS.Elections.ElectionWriteInsName", "andere wählbare Person {0}");
+                return _util.StringOrDefault("VCPS.Elections.WriteInsTextDe", "andere wählbare Person {0}");
+            }
+        }
+        
+        public string WriteInsTextFr
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.Elections.WriteInsTextFr", "Autre personne éligible {0}");
+            }
+        }
+        
+        public string WriteInsTextIt
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.Elections.WriteInsTextIt", "altra persona idonea {0}");
+            }
+        }
+        
+        public string WriteInsTextRm
+        {
+            get
+            {
+                return _util.StringOrDefault("VCPS.Elections.WriteInsTextRm", "Write-in {0}");
             }
         }
         
@@ -302,15 +326,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.IntOrDefault("VCPS.ContestMerger.ElectionCandidateSurnameFirstNameMaximumLength", 28);
-            }
-        }
-        
-        public bool ElectionLabelAccumulationStartZone
-        {
-            get
-            {
-                return _util.BoolOrDefault("VCPS.VotingCard.ElectionLabelAccumulationStartZone", true);
+                throw new System.NotImplementedException();
             }
         }
         
@@ -627,11 +643,11 @@ namespace Impression.Generated.CantonConfiguration
             }
         }
         
-        public string TextWatermark
+        public string TextFooter
         {
             get
             {
-                return _util.StringOrDefault("VCPS.ElectorMerger.TextWatermark", "");
+                return _util.StringOrDefault("VCPS.ElectorMerger.TextFooter", "");
             }
         }
         
@@ -1039,7 +1055,7 @@ namespace Impression.Generated.CantonConfiguration
         {
             get
             {
-                return _util.StringOrDefault("VCPS.FopRenderer.FopPdfReader", "FoxitReader");
+                return _util.StringOrDefault("VCPS.FopRenderer.FopPdfReader", "FoxitPDFReader");
             }
         }
         

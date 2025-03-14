@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- (c) Copyright 2025 Swiss Post Ltd. -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 	<xs:simpleType name="HashAlgorithm" final="restriction">
 		<xs:restriction base="xs:string">

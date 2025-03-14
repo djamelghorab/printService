@@ -1,4 +1,6 @@
-﻿namespace Impression.Business.EvotingPrint;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.Business.EvotingPrint;
 
 public interface ICodeDisplayFormat
 {

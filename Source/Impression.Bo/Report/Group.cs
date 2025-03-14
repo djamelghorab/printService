@@ -1,4 +1,6 @@
-﻿namespace Impression.Bo.Report;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+namespace Impression.Bo.Report;
 
 public class Group
 {

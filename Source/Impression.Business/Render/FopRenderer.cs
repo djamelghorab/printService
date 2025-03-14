@@ -1,4 +1,6 @@
-﻿using Impression.Business.Utils.Process;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Business.Utils.Process;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;

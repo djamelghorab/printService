@@ -1,4 +1,6 @@
-﻿using Impression.Bo.EvotingConfig.Contest;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig.Contest;
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.VotingCard;
 using Impression.Business.EvotingConfig.NameLengthChecker;
@@ -50,10 +52,11 @@ public class ContestMerger
         var questions = Questions(contest, votingCardLayout.DomainsOfInfluence);
         votingCardLayout.Votes = Votes(
             questions,
-            votingCardLayout.DomainsOfInfluence,
-            votingCardLayout.MunicipalityLanguages);
+            votingCardLayout.DomainsOfInfluence);
 
         votingCardLayout.Elections = Elections(elections, votingCardLayout.DomainsOfInfluence);
+
+        OnlyKeepOfficialMunicipalityLanguages(votingCardLayout);
 
         votingCardLayout.ContestOfFrDe = ContestOfFrDe(votingCardLayout.Votes, votingCardLayout.Elections);
     }
@@ -370,7 +373,7 @@ public class ContestMerger
             }
 
             string familyNameCallName = FamilyNameCallName(candidateBo);
-            var candidateType = CandidateType(candidateBo);
+            var candidateType = GetCandidateType(candidateBo);
 
             candidatesToReturn.AddOrUpdate(key,
                 (_) => new Tuple<int, Candidate>(
@@ -381,6 +384,7 @@ public class ContestMerger
                         ReferenceOnPosition = referenceOnPosition,
                         FamilyNameCallName = familyNameCallName,
                         CandidateText = LanguageLabels(candidateBo.CandidateText),
+                        WriteInsText = LanguageLabels(candidateBo.WriteInsText),
                         Code1OptionId = code1Key,
                         Code2OptionId = code2Key,
                         Code3OptionId = code3Key,
@@ -421,9 +425,6 @@ public class ContestMerger
     {
         string result = string.Empty;
 
-        //20181123
-        //Les candidats sont gérés au niveau de la XSL, ici on return string.empty.
-        //Ils prennent la valeur multilingue du CandidatText.
         if (candidate.CandidateType == Bo.EvotingConfig.Contest.CandidateType.EmptyCandidate)
         {
             return result;
@@ -431,7 +432,6 @@ public class ContestMerger
 
         if (candidate.CandidateType == Bo.EvotingConfig.Contest.CandidateType.WriteIns)
         {
-            result = candidate.FamilyName;
             return result;
         }
 
@@ -441,7 +441,7 @@ public class ContestMerger
         return result;
     }
 
-    internal CandidateType CandidateType(CandidateBo candidate)
+    internal CandidateType GetCandidateType(CandidateBo candidate)
     {
         if (candidate.CandidateType == Bo.EvotingConfig.Contest.CandidateType.Unknown)
         {
@@ -516,8 +516,7 @@ public class ContestMerger
 
     private List<Vote> Votes(
         IEnumerable<QuestionBo> questions,
-        DomainOfInfluenceBo[] domainsOfInfluence,
-        VoterLanguage[] municipalityLanguages)
+        DomainOfInfluenceBo[] domainsOfInfluence)
     {
         var dictionary =
             new Dictionary<string, List<QuestionBo>>();
@@ -555,46 +554,9 @@ public class ContestMerger
         foreach (var vote in votes)
         {
             ApplyGroup(vote.Questions);
-            OnlyKeepOfficialMunicipalityLanguages(vote, municipalityLanguages);
         }
-
 
         return votes;
-    }
-
-    /// <summary>
-    /// For municipal votes, only show question in the language(s) of the municipality.
-    /// This is useful when municipalities don't translate ballot question in every languages.
-    /// </summary>
-    /// <param name="vote"></param>
-    /// <param name="municipalityLanguages"></param>
-    internal void OnlyKeepOfficialMunicipalityLanguages(Vote vote, VoterLanguage[] municipalityLanguages)
-    {
-        if (municipalityLanguages == null
-            || municipalityLanguages.Length == 0
-            || vote.DomainOfInfluence == null
-            || vote.DomainOfInfluence.Type == null
-            || !vote.DomainOfInfluence.Type.Equals(DomainOfInfluenceType.Municipality, StringComparison.InvariantCultureIgnoreCase))
-        {
-            return;
-        }
-
-        var languagesToShow = municipalityLanguages.Select(l => l.ToIsoString());
-
-        foreach (var question in vote.Questions)
-        {
-            var ballotQuestionFiltered = question.BallotQuestion.LanguageValuesDictionary
-                .Where(x => languagesToShow.Contains(x.Key))
-                .ToDictionary(y => y.Key, y => y.Value);
-
-            question.BallotQuestion.LanguageValuesDictionary = ballotQuestionFiltered;
-
-            var ballotQuestionTitleFiltered = question.BallotQuestionTitle.LanguageValuesDictionary
-                .Where(x => languagesToShow.Contains(x.Key))
-                .ToDictionary(y => y.Key, y => y.Value);
-
-            question.BallotQuestionTitle.LanguageValuesDictionary = ballotQuestionTitleFiltered;
-        }
     }
 
     private DomainOfInfluenceBo DomainOfInfluence(
@@ -689,5 +651,104 @@ public class ContestMerger
         result.LanguageValuesDictionary = labelLanguageValues.ToDictionary(label => label.Language.ToLower(),
                                                        label => label.Value);
         return result;
+    }
+
+    /// <summary>
+    /// For municipal votes and elections, only show labels (questions, description, ...)
+    /// in the official language(s) of the municipality.
+    /// This is useful when municipalities don't translate labels in every languages.
+    /// </summary>
+    internal void OnlyKeepOfficialMunicipalityLanguages(VotingCardLayout votingCardLayout)
+    {
+        if (votingCardLayout.MunicipalityLanguages == null
+            || votingCardLayout.MunicipalityLanguages.Length == 0)
+        {
+            return;
+        }
+
+        var languagesToShow = votingCardLayout.MunicipalityLanguages.Select(l => l.ToIsoString());
+
+        FilterLanguagesInVotes(votingCardLayout, languagesToShow);
+        FilterLanguagesInElections(votingCardLayout, languagesToShow);
+    }
+
+    private void FilterLanguagesInVotes(VotingCardLayout votingCardLayout, IEnumerable<string> languagesToShow)
+    {
+        foreach (var vote in votingCardLayout.Votes)
+        {
+            if (vote.DomainOfInfluence == null
+                || vote.DomainOfInfluence.Type == null
+                || !vote.DomainOfInfluence.Type.Equals(DomainOfInfluenceType.Municipality, StringComparison.InvariantCultureIgnoreCase))
+            {
+                continue;
+            }
+
+            FilterLanguageInLanguageLabels(vote.Description, languagesToShow);
+
+            foreach (var question in vote.Questions)
+            {
+                FilterLanguageInLanguageLabels(question.BallotQuestion, languagesToShow);
+                FilterLanguageInLanguageLabels(question.BallotQuestionTitle, languagesToShow);
+
+                foreach (var answer in question.Answers)
+                {
+                    FilterLanguageInLanguageLabels(answer.AnswerLabel, languagesToShow);
+                }
+            }
+        }
+    }
+
+    private void FilterLanguagesInElections(VotingCardLayout votingCardLayout, IEnumerable<string> languagesToShow)
+    {
+        foreach (var election in votingCardLayout.Elections)
+        {
+            if (election.DomainOfInfluence == null
+                || election.DomainOfInfluence.Type == null
+                || !election.DomainOfInfluence.Type.Equals(DomainOfInfluenceType.Municipality, StringComparison.InvariantCultureIgnoreCase))
+            {
+                continue;
+            }
+
+            FilterLanguageInLanguageLabels(election.ElectionDescription, languagesToShow);
+            FilterLanguageInLanguageLabels(election.ElectionDescriptionShort, languagesToShow);
+
+            FilterLanguagesInLists(languagesToShow, election);
+        }
+    }
+
+    private void FilterLanguagesInLists(IEnumerable<string> languagesToShow, Election election)
+    {
+        foreach (var list in election.Lists)
+        {
+            FilterLanguageInLanguageLabels(list.ListDescription, languagesToShow);
+            FilterLanguageInLanguageLabels(list.ListDescriptionShort, languagesToShow);
+
+            foreach (var candidate in list.Candidates)
+            {
+                if (candidate.CandidateType == CandidateType.EmptyCandidate)
+                {
+                    FilterLanguageInLanguageLabels(candidate.CandidateText, languagesToShow);
+                }
+
+                if (candidate.CandidateType == CandidateType.WriteIns)
+                {
+                    FilterLanguageInLanguageLabels(candidate.WriteInsText, languagesToShow);
+                }
+            }
+        }
+    }
+
+    private void FilterLanguageInLanguageLabels(LanguageLabels languageLabels, IEnumerable<string> languagesToShow)
+    {
+        if (languageLabels == null)
+        {
+            return;
+        }
+
+        var filterd = languageLabels.LanguageValuesDictionary
+                .Where(x => languagesToShow.Contains(x.Key))
+                .ToDictionary(y => y.Key, y => y.Value);
+
+        languageLabels.LanguageValuesDictionary = filterd;
     }
 }

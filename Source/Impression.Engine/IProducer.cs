@@ -1,4 +1,6 @@
-﻿using Impression.Engine.Data;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Engine.Data;
 
 namespace Impression.Engine
 {

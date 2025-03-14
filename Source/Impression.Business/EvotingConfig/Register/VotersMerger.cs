@@ -1,4 +1,6 @@
-﻿using Impression.Bo.EvotingConfig.Register;
+﻿// (c) Copyright 2025 Swiss Post Ltd.
+
+using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.VotingCard;
 using Impression.Business.Utils.Ext;
 using Impression.CantonConfiguration.Interfaces;
@@ -52,8 +54,7 @@ public class VotersMerger
         votingCardLayout.FrankingArea = voter.FrankingArea;
         votingCardLayout.AdditionalInformationValue = voter.VoterIdentification;
         votingCardLayout.VoterIdentification = voter.VoterIdentification;
-        votingCardLayout.Authorizations = voter.Authorizations;
-
+        votingCardLayout.LanguageOfCorrespondance = voter.LanguageOfCorrespondance;
         votingCardLayout.FingerPrint = voter.FingerPrint.Replace(" ", "  ");
         votingCardLayout.EvotingWebSite = voter.EvotingWebSite;
 
@@ -69,7 +70,7 @@ public class VotersMerger
         }
 
         votingCardLayout.ReturnAddress = _electorMergerConfig.TextReturnAddress;
-        votingCardLayout.Watermark = _electorMergerConfig.TextWatermark;
+        votingCardLayout.TextFooter = _electorMergerConfig.TextFooter;
 
         votingCardLayout.TextLegalInformationDE = _electorMergerConfig.TextLegalInformationDE;
         votingCardLayout.TextLegalInformationFR = _electorMergerConfig.TextLegalInformationFR;
@@ -91,8 +92,6 @@ public class VotersMerger
         votingCardLayout.ImageDatamatrixFileReturnMail = _imageMergerConfig.ImageDatamatrixFileReturnMail.FopPath();
 
         votingCardLayout.ContestDate = "";
-
-        votingCardLayout.DateOfBirth = "" + voter.DateOfBirth;
 
         votingCardLayout.VoterAuthorization = voter.AuthorizationIdentification;
 
