@@ -32,7 +32,7 @@ The corresponding keystores can be found in the test repository of the e-voting 
 |File system| NTFS|
 |CPU| Intel Core i7 8 cores|
 |RAM| 32 GB RAM ECC|
-|.NET| .NET Desktop Runtime 8.0.400 64-bit|
+
 
 ## Configuration
 
