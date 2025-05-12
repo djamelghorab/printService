@@ -17,12 +17,14 @@ The corresponding keystores can be found in the test repository of the e-voting 
 ### Input Files Specifications
 
 - configurations files
-  - Must contain “configuration” in filename
+  - Must start with “configuration” in filename
   - All configuration files must be at the same level
   - Test sets must contain “test_control” in filename 
+  - ends with .xml
 - evoting-print.xml
-  - Must contain “evoting-print” in filename
+  - Must start with “evoting-print_” in filename
   - There can be only one evoting-print
+- allowed characters are [a-z][A-Z] and .-_
 
 ### Technical Specifications
 
@@ -36,12 +38,12 @@ The corresponding keystores can be found in the test repository of the e-voting 
 
 ## Configuration
 
-Create a new directory, for example 'work,' on the same level of the VotingCardPrintService.exe. In this folder copy the
+Create a new directory, for example 'Work,' on the same level of the VotingCardPrintService.exe. In this folder copy the
 input files. You can also use the files provided in the Dataset directory.
 Open the file VotingCardPrintService.config in order to:
 - set the name of the new directory containing the input files in the `VCPS.Directory.ContestDir` key.
 - set the path for the file-cryptor in the `VCPS.Encryption.FileCryptorPath` key.
-  - file-cryptor takes a password as a parameter, we suggest to create a text file containing this passwort.
+  - file-cryptor takes a password as a parameter, we suggest to create a text file containing this password.
     The path for this file is then linked with the `VCPS.Encryption.EncryptionPassword` key.
     Password requirements are:
       - the size of the password is equal to or greater than 24
@@ -75,7 +77,7 @@ The central and bottom part are also color coded:
 - grey: initial standby
 - orange : configuration file is being elaborated
 - light blue: configuration file has been successfully processed
-- green (progess-bar): process is successfully finished
+- green (progress-bar): process is successfully finished
 
 ### Logs
 

@@ -43,24 +43,6 @@ Run the `download-dependencies.bat` script via command line with `.\dependencies
 
 ## Build
 
-### Prerequisites for Reproducible Build
-
-To verify the hash, ensure the source code on your machine has not been modified.
-The project folder **must** be located directly at the root of your Windows `C:` drive, and the folder hierarchy and naming must follow this structure
-
-```
-C:
-+-- vcps-source-code-x.x.x
-    +-- 3rdparty
-    +-- Build
-        +-- YOU ARE HERE
-    +-- Dataset
-    +-- Font
-    +-- Image
-    +-- Source
-```
-
-
 ### Build the application
 
 Run the `build-swisspost.bat` script by double clicking it in the current directory.
