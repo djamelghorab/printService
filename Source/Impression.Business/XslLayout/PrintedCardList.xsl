@@ -12,18 +12,10 @@
 
       <remainingpage>
         <headerremainingpage>
-          <description>
-            <xsl:value-of select="ListHeaderLabel"/>
-          </description>
-          <swissabroad>
-            <xsl:value-of select="SwissAbroadLabel"/>
-          </swissabroad>
-          <page>
-            <xsl:value-of select="PageLabel"/>
-          </page>
-          <pageon>
-            <xsl:value-of select="OfLabel"/>
-          </pageon>
+          <description>Stimmberechtigt für</description>
+          <swissabroad>Auslandschweizer/-in</swissabroad>
+          <page>Seite</page>
+          <pageon>von</pageon>
         </headerremainingpage>
 
         <xsl:apply-templates select="Electors"/>
@@ -35,12 +27,8 @@
 
   <xsl:template match="Electors">
     <electors>
-      <id>
-        <xsl:value-of select="../IdentifierNumberLabel"/>
-      </id>
-      <description>
-        <xsl:value-of select="../ElectorLabel"/>
-      </description>
+      <id>Kennziffer</id>
+      <description>Stimmberechtigter</description>
 
       <xsl:apply-templates select="Elector">
         <xsl:sort select="lastNameFirstName"/>

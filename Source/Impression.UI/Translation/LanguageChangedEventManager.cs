@@ -7,9 +7,6 @@ namespace Impression.UI.Translation;
 
 public class LanguageChangedEventManager : WeakEventManager
 {
-    /// <summary>
-    /// https://www.wpftutorial.net/LocalizeMarkupExtension.html
-    /// </summary>
     private static LanguageChangedEventManager CurrentManager
     {
         get

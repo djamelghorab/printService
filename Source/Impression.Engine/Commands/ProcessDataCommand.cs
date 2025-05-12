@@ -2,7 +2,6 @@
 
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.VotingCard;
-using Impression.Business.CoverPages;
 using Impression.Business.EvotingConfig.Contest;
 using Impression.Business.EvotingConfig.Register;
 using Impression.Business.EvotingPrint;
@@ -22,6 +21,9 @@ using System.Xml;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that processes voter data, generates voting card XML files, and manages their completion.
+/// </summary>
 public class ProcessDataCommand : ICommand
 {
     private static Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ProcessDataCommand));
@@ -41,8 +43,10 @@ public class ProcessDataCommand : ICommand
     private readonly string _destDir;
     private readonly IStateSupervisor _stateSupervisor;
     private readonly VcpsContext _vcpsContext;
-    private readonly CoverPageBusiness _coverPageBusiness;
 
+    /// <summary>
+    /// Initializes a new instance of the ProcessDataCommand class.
+    /// </summary>
     public ProcessDataCommand(
         VotersMerger votersMerger,
         ContestMerger contestMerger,
@@ -57,8 +61,7 @@ public class ProcessDataCommand : ICommand
         XmlWriterSettings xmlWriterSettings,
         string destDir,
         IStateSupervisor stateSupervisor,
-        VcpsContext vcpsContext,
-        CoverPageBusiness coverPageBusiness)
+        VcpsContext vcpsContext)
     {
         _votersMerger = votersMerger;
         _contestMerger = contestMerger;
@@ -79,9 +82,12 @@ public class ProcessDataCommand : ICommand
         _destDir = destDir;
         _stateSupervisor = stateSupervisor;
         _vcpsContext = vcpsContext;
-        _coverPageBusiness = coverPageBusiness;
     }
 
+    /// <summary>
+    /// Merges voter data into a voting card layout, writes the voting card to an XML file,
+    /// and produces a GenerateVotingCardCommand once all voting cards for a file are completed.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         var voter = (VoterBo)inputData.Data;
@@ -176,13 +182,6 @@ public class ProcessDataCommand : ICommand
 
             var votingCardWriter = lazy.Value;
 
-            if (votingCardLayout.VoterPosition == 0)
-            {
-                Logger.Info("CreateCoverPage  [VotingCard: {0}]", votingCardLayout);
-                var coverPage = _coverPageBusiness.CreateCoverPage(votingCardLayout);
-                _votingCardXmlWriter.CoverPage(votingCardWriter.XmlWriter, coverPage);
-            }
-
             _votingCardXmlWriter.WriteVotingCard(votingCardWriter.XmlWriter, votingCardLayout);
             votingCardWriter.Count++;
 
@@ -212,6 +211,9 @@ public class ProcessDataCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Lazily creates a new XML writer and starts writing the voting card XML file.
+    /// </summary>
     private VotingCardWriter LazyFactory(string fileName)
     {
         Directory.CreateDirectory(_destDir);

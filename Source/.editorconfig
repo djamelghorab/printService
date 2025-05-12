@@ -252,3 +252,6 @@ dotnet_diagnostic.S2325.severity = none
 
 # Disable IDE0290: Use primary constructor
 dotnet_diagnostic.IDE0290.severity = none
+
+# Disable S107: Constructor has x parameters, which is greater than the 7 authorized.
+dotnet_diagnostic.S107.severity = none

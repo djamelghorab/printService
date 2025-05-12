@@ -1,7 +1,7 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Bo.EvotingConfig.Register;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using Impression.Enums;
 using Impression.Generated.EvotingConfig.V60;
 using System;
@@ -236,7 +236,7 @@ public class AddressTransformer
                 "Voter ID : [{0}]", voterIdentification);
         }
 
-        //Par défaut le numéro de rue se met après la rue
+        // By default, the street number is placed after the street name
         bool streetAfterHouseNumber = false;
         string dwellingNumber = null;
 
@@ -269,10 +269,9 @@ public class AddressTransformer
         bool postOfficeBoxNumberSpecified,
         uint postOfficeBoxNumber)
     {
-        //20171310
-        //la propriété postOfficeBoxNumber est de type uint, par conséquent même non renseignée,
-        //la valeur est de zéro. Il faut d'abord s'assurer que cette valeur est renseignée via
-        //la propriété postOfficeBoxNumberSpecified.
+        // The property postOfficeBoxNumber is of type uint, so even if not provided,
+        // its value is zero. It is necessary to first ensure that this value is specified
+        // using the postOfficeBoxNumberSpecified property.
         string sPostOfficeBoxNumber = null;
 
         if (postOfficeBoxNumberSpecified)

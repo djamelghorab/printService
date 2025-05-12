@@ -45,10 +45,9 @@ public class MunicipalityMerger
     {
         Logger.Info("Merge [Reference: {0}]", votingCard.VoterIdentification);
 
-        //20170612
-        //il faut supprimer le nom de la municipality qui se trouve au centre de la
-        //première page du CCC uniquement pour les Suisses résidents.
-        //Comme on souhaite disposer d'un seul template, on met le label à string.Empty
+        // The name of the municipality that appears in the center of the
+        // first page of the voting card must be removed only for resident Swiss citizens.
+        // Since we want to use a single template, we set the label to string.Empty
         if (votingCard.VoterType == VoterType.SwissResident)
         {
             votingCard.MunicipalityName = string.Empty;
@@ -66,7 +65,7 @@ public class MunicipalityMerger
             votingCard.ZipCodeMunicipalityName = string.Empty;
             votingCard.ReturnAddress = string.Empty;
             votingCard.OutgoingMailPriorityType = PriorityType.Unknown;
-            votingCard.ReturnMail = ReturnMailType.Unknown;
+            votingCard.ReturnMail = string.Empty;
             return;
         }
 
@@ -81,7 +80,10 @@ public class MunicipalityMerger
         votingCard.ReturnAddress = TrimText(municipality.ReturnAddress);
 
         votingCard.OutgoingMailPriorityType = MergeOutgoingMail(municipality.OutgoingMail, votingCard);
-        votingCard.ReturnMail = Convert(municipality.ReturnMail);
+        if (!string.IsNullOrEmpty(municipality.ReturnMail))
+        {
+            votingCard.ReturnMail = string.Format("{0}/{1}", _imageDir, municipality.ReturnMail).FopFilePath();
+        }
 
         MergeDatamatrix(municipality.Datamatrix, votingCard);
         MergeFreeTextLines(municipality.FreeTextLines, votingCard);
@@ -91,7 +93,7 @@ public class MunicipalityMerger
         MergePollingStationsOpeningHours(municipality.PollingStationsOpeningHours, votingCard);
         votingCard.MunicipalityLanguages = MergeLanguages(municipality);
 
-        //Si le tag <swissabroad> est renseigné, les données du swissAbroad sont utilisées dans la carte de vote.
+        // If the <swissabroad> tag is provided, the swissAbroad data is used in the voting card.
         var swissAbroad = municipality.SwissAbroad;
 
         if (votingCard.VoterType != VoterType.SwissAbroad
@@ -115,9 +117,9 @@ public class MunicipalityMerger
             votingCard.OutgoingMailPriorityType = MergeOutgoingMail(swissAbroad.OutgoingMail, votingCard);
         }
 
-        if (swissAbroad.ReturnMail != ReturnMail.Unknown)
+        if (!string.IsNullOrEmpty(swissAbroad.ReturnMail))
         {
-            votingCard.ReturnMail = Convert(swissAbroad.ReturnMail);
+            votingCard.ReturnMail = string.Format("{0}/{1}", _imageDir, swissAbroad.ReturnMail).FopFilePath();
         }
 
         if (swissAbroad.Datamatrix != null)
@@ -351,16 +353,4 @@ public class MunicipalityMerger
         return result;
     }
 
-    internal ReturnMailType Convert(Generated.MunicipalitiesXml.ReturnMail returnPriority)
-    {
-        bool success = Enum.TryParse(returnPriority.ToString(), true, out ReturnMailType result);
-
-        if (!success)
-        {
-            Logger.Warning(Warning.MunicipalityMergerConvertPriorityFailed,
-                "PriorityType Retour : [{0}]", returnPriority.ToString());
-        }
-
-        return result;
-    }
 }

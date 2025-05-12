@@ -12,14 +12,14 @@ public class ReportWriter
 
     public void WriteDeliveryNote(Stream fileStream, ReportLayout report)
     {
-        Logger.Debug("WriteDeliveryNote [FileName: {0}]", report.DeliveryNote.Title);
+        Logger.Debug("WriteDeliveryNote [FileName: {0}]", report.DeliveryNote.Header);
         var xmlSerializer = new XmlSerializer(typeof(DeliveryNote));
         xmlSerializer.Serialize(fileStream, report.DeliveryNote);
     }
 
     public void WritePrintedCardList(Stream fileStream, ReportLayout report)
     {
-        Logger.Debug("WritePrintedCardList [FileName: {0}]", report.DeliveryNote.Title);
+        Logger.Debug("WritePrintedCardList [FileName: {0}]", report.DeliveryNote.Header);
         var xmlSerializer = new XmlSerializer(typeof(PrintedCardList));
         xmlSerializer.Serialize(fileStream, report.PrintedCardList);
     }

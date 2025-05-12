@@ -12,9 +12,11 @@ The software relies on third-party dependencies such as Apache FOP and GhostScri
 
 ### Install .NET
 
-Install the .NET SDK version from the [Microsoft official website](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). 
+Install the .NET SDK version from the [Microsoft official website](https://dotnet.microsoft.com/en-us/download/dotnet). 
 
-Ensure this version of `dotnet` is available in your system's PATH. The required version is specified in the [global.json](./global.json) file. 
+The required version is specified in the [global.json](./global.json) file.
+
+Ensure that `dotnet` is available in your system's PATH. 
 
 Check your installation with the following command:
 

@@ -7,9 +7,6 @@ using System.Resources;
 
 namespace Impression.UI.Translation;
 
-/// <summary>
-/// https://www.wpftutorial.net/LocalizeMarkupExtension.html
-/// </summary>
 public class ResxTranslationProvider : ITranslationProvider
 {
     private const string French = "fr";

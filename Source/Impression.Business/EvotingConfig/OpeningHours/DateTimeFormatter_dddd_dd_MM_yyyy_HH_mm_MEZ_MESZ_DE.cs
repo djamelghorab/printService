@@ -10,7 +10,7 @@ public class DateTimeFormatter_dddd_dd_MM_yyyy_HH_mm_MEZ_MESZ_DE : IDateTimeForm
 #pragma warning restore CA1707, S101
 {
     /// <summary>
-    /// Return string.empty dans tous les cas.
+    /// Always returns string.Empty.
     /// </summary>
     public string FormatFr(DateTime dateFrom, DateTime dateTo)
     {
@@ -18,11 +18,10 @@ public class DateTimeFormatter_dddd_dd_MM_yyyy_HH_mm_MEZ_MESZ_DE : IDateTimeForm
     }
 
     /// <summary>
-    /// Cette classe format une date de début et une date de fin dans le format "dddd, dd.MM.yyyy, HH:mm", culture de-DE, séparé par un tiret et un saut de ligne.
+    /// This class formats a start date and an end date in the format "dddd, dd.MM.yyyy, HH:mm", using the de-DE culture, 
+    /// separated by a dash and a line break.
     /// var dateFrom = DateTime.Parse("01/09/2018 10:00 AM");
     /// var dateTo = DateTime.Parse("23/09/2018 12:00 PM");
-    /// string expected = "Samstag, 01.09.2018, 10:00 (MESZ) - \nSonntag, 23.09.2018, 12:00 (MESZ)";
-    /// </summary>
     public string FormatDe(DateTime dateFrom, DateTime dateTo)
     {
         var germanCulture = new CultureInfo("de-DE");
@@ -45,13 +44,13 @@ public class DateTimeFormatter_dddd_dd_MM_yyyy_HH_mm_MEZ_MESZ_DE : IDateTimeForm
 
     private string TimeZone(DateTime date)
     {
-        //https://msdn.microsoft.com/en-us/library/gg154758.aspx
-        //W.Europe Standard Time = (UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna
+        // https://msdn.microsoft.com/en-us/library/gg154758.aspx
+        // W.Europe Standard Time = (UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna
         var westEuropeTimeZone = TimeZoneInfo.FindSystemTimeZoneById("W. Europe Standard Time");
 
         bool isDayLight = westEuropeTimeZone.IsDaylightSavingTime(date);
-        string timeZone = isDayLight ? "MESZ" //Mitteleuropäische Sommerzeit
-                            : "MEZ"; //Mitteleuropäische Zeit
+        string timeZone = isDayLight ? "MESZ" // Mitteleuropäische Sommerzeit
+                            : "MEZ"; // Mitteleuropäische Zeit
 
         return timeZone;
     }

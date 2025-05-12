@@ -5,9 +5,6 @@ using System.Windows;
 
 namespace Impression.UI.View;
 
-/// <summary>
-/// Interaction logic for ErrorWindow.xaml
-/// </summary>
 public partial class ErrorWindow : Window
 {
     private readonly ViewMain _viewMain;

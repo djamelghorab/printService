@@ -6,13 +6,14 @@
                 xmlns:fo="http://www.w3.org/1999/XSL/Format">
 
   <!--
-    Permet l'affichage des Index-Record d'Abraxas et de Baumer.
-    
-    Le paramètre "display-remaining-pages-index-record-abraxas" est utile car l'Index-Record
-    d'Abraxas doit apparaître uniquement sur le recto de la première page et le recto de
-    la seconde page (mais sur les autres éventuelles suivantes pages).
-    Tandis que celui de Baumer doit apparaître sur tous les rectos de toutes les pages.
-    -->
+  Allows the display of the Abraxas and Baumer Index-Records.
+  
+  The parameter "display-remaining-pages-index-record-abraxas" is useful because 
+  the Abraxas Index-Record must appear only on the front of the first page 
+  and the front of the second page (but not on any subsequent pages).
+  While the Baumer Index-Record must appear on the front of all pages.
+  -->
+
 
   <xsl:template match="indexrecord">
     <xsl:param name="display-remaining-pages-index-record-abraxas" />

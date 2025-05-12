@@ -8,6 +8,9 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that verifies (if enabled) the signature of the e-voting print file and produces the command to read its content.
+/// </summary>
 public class VerifySignatureEvotingPrintCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VerifySignatureEvotingPrintCommand));
@@ -17,6 +20,9 @@ public class VerifySignatureEvotingPrintCommand : ICommand
     private readonly DisFileFinder _disFileFinder;
     private readonly string _evotingFilesDirectory;
 
+    /// <summary>
+    /// Initializes a new instance of the VerifySignatureEvotingPrintCommand class.
+    /// </summary>
     public VerifySignatureEvotingPrintCommand(
         bool verificationEnabled,
         SignatureVerifier signatureVerifier,
@@ -29,6 +35,9 @@ public class VerifySignatureEvotingPrintCommand : ICommand
         _evotingFilesDirectory = evotingFilesDirectory;
     }
 
+    /// <summary>
+    /// Verifies the signature of the e-voting print file if enabled, and produces a ReadInputEvotingPrintCommand.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         string evotingPrintFile = _disFileFinder.FindEvotingPrint(_evotingFilesDirectory);

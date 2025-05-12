@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- (c) Copyright 2025 Swiss Post Ltd. -->
+<configuration>
+  <appSettings>
+    <add key="VCPS.Application.Canton" value="SwissPost" />
+    <add key="VCPS.Application.MunicipalitiesXml" value="{BaseDir}\Municipalities\MunicipalitiesSwissPost.xml" />
+
+    <add key="VCPS.ImageMerger.ImageCanton" value="file:/{ImageDir}\SwissPost\SwissPostLogo.svg" />
+
+    <add key="VCPS.ElectorTransformer.TextFingerPrint" value="AC 03 03 58 89 E9 19 18 75 9C 60 6B 0D 42 A0 AD 61 E2 73 F3 81 A9 74 15 E4 62 9D 28 54 DA 69 13" />
+    <add key="VCPS.ElectorTransformer.TextUrlWebSite" value="https://demo.evoting.ch" />
+
+    <add key="VCPS.VotingCard.EvotingOpeningHoursTextDe" value="Montag, {0}, {1} bis Samstag, {2} {3} ({4})" />
+    <add key="VCPS.VotingCard.EvotingOpeningHoursTextFr" value="Du lundi {0} à {1} au samedi {2} à {3} ({4})" />
+    <add key="VCPS.VotingCard.EvotingOpeningHoursTextIt" value="Da lunedì {0}, ore {1} a sabato, {2}, ore {3} ({4})" />
+    <add key="VCPS.VotingCard.EvotingOpeningHoursTextRm" value="Glindesdi, ils {0}, a las {1}, fin sonda, ils {2}, a las {3} ({4})" />
+
+    <add key="VCPS.ElectorMerger.TextFooter" value="Swiss Post Sample Voting Card" />
+
+    <add key="VCPS.AddressTransformer.AddressHasSirMme" value="true" />
+    <add key="VCPS.AddressTransformer.AddressHasSameLineSirMmeLastNameFirstName" value="true" />
+    <add key="VCPS.AddressTransformer.AddressHasTitle" value="true" />
+
+    <add key="VCPS.XslTransformer.XslXml" value="{XslDir}\SwissPostVotingCard.xsl" />
+    <add key="VCPS.XslTransformer.XslFo" value="{XslDir}\SwissPostVotingCardFo.xsl" />
+
+    <add key="VCPS.PostScriptProcessor.PrimaryNumberingRegex" value="^\(XXX_NUM_XXX(?&lt;reset&gt;[01])\) t$" />
+    <add key="VCPS.PostScriptProcessor.NumberingReset" value="1" />
+    <add key="VCPS.PostScriptProcessor.SecondaryNumberingRegex" value="^\(XXX_NUM2\) t$" />
+    <add key="VCPS.PostScriptProcessor.ContinuedBackPageRegex" value="\(Fortsetzung auf n\\344chster Seite\) t|\(Suite \\340 la page suivante\) t|\(Cuntinuaziun sin la proxima pagina\) t|\(Continua sulla pagina seguente\) t" />
+    <add key="VCPS.PostScriptProcessor.ContinuedBackPageRemoveRegex" value="\[\(XXX_REMOVE_PREVIOUS_BACK_P\) 740 \(AGE_XXX\)\] TJ" />
+    <add key="VCPS.PostScriptProcessor.ContinuedBackPageRemoveNegativeOffset" value="-5" />
+    <add key="VCPS.PostScriptProcessor.ContinuedBackPageRemovePositiveOffset" value="15" />
+  </appSettings>
+</configuration>

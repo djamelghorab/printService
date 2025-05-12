@@ -53,7 +53,8 @@
 
             <fo:table-cell>
               <fo:block-container xsl:use-attribute-sets="debug.color.purple">
-                <fo:block text-align="right">
+                <fo:block text-align="right"
+                          margin-top="-0.4mm">
                   <fo:external-graphic src="{outgoingpriorityimage}"
                                        content-height="9mm" />
                 </fo:block>

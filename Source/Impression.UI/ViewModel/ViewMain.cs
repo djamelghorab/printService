@@ -234,8 +234,8 @@ public class ViewMain : INotifyPropertyChanged
             ComputedVerticalScrollBarVisibility;
         if (visibility == Visibility.Visible)
         {
-            //On récupère la largeur de la ScrollBar uniquement si elle est visible
-            //Si la ScrollBar n'est pas visible, sa largeur n'est pas à zéro!
+            // We retrieve the width of the ScrollBar only if it is visible
+            // If the ScrollBar is not visible, its width is not zero!
             scrollBarWidth = (int)SystemParameters.ScrollWidth;
         }
 

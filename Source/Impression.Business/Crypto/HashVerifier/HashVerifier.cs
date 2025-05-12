@@ -13,8 +13,8 @@ using System.Xml.Serialization;
 namespace Impression.Business.Crypto.HashVerifier;
 
 /// <summary>
-/// Le programme vérifie les valeurs de hachage des third parties (GhostScript, Apache FOP, ...)
-/// utilisées lors de la génération des cartes de votes.
+/// The program verifies the hash values of third-party tools (GhostScript, Apache FOP, ...)
+/// used during the generation of the voting cards.
 /// </summary>
 public class HashVerifier
 {

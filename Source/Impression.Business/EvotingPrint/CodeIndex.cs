@@ -72,11 +72,9 @@ public class CodeIndex
 
         if (_codeIdentifierIndex.TryGetValue(key, out var value))
         {
-            /// il est possible d'avoir des codes à double dans le fichier de Print
-            /// Nous désactivons cette erreur uniquement dans le cas où la clé 
-            /// et la valeur sont strictement identiques.
-            /// 
-            /// Cf : SwissPost_Combined_1x100\evoting-print\evoting-print_demo_21.xml
+            /// It is possible to have duplicate codes in the evoting-print file.
+            /// We disable this error only when the key and the value are strictly identical.
+            /// For example:
             /// 
             /// <votingCard>
             /// <election>

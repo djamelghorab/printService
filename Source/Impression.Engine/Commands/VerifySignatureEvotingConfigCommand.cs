@@ -10,6 +10,9 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that verifies the signatures of e-voting configuration files and initiates their processing.
+/// </summary>
 public class VerifySignatureEvotingConfigCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VerifySignatureEvotingConfigCommand));
@@ -23,6 +26,9 @@ public class VerifySignatureEvotingConfigCommand : ICommand
 
     private bool _firstContest;
 
+    /// <summary>
+    /// Initializes a new instance of the VerifySignatureEvotingConfigCommand class.
+    /// </summary>
     public VerifySignatureEvotingConfigCommand(
         VcpsContext vcpsContext,
         DisFileFinder disFileFinder,
@@ -40,6 +46,11 @@ public class VerifySignatureEvotingConfigCommand : ICommand
         _firstContest = true;
     }
 
+    /// <summary>
+    /// Verifies the signatures of e-voting configuration files.
+    /// For the first valid file, produces a ReadInputEvotingConfigCommand to read input data.
+    /// For each processed file, produces a SynchroniseContextCommand to synchronize the application state.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         Logger.Info("List [configurationDir: {0}]", _evotingFilesDirectory);
@@ -74,9 +85,8 @@ public class VerifySignatureEvotingConfigCommand : ICommand
             if (_firstContest)
             {
                 _firstContest = false;
-                //20171010
-                //On envoi une seule fois le scrutin car il est renseigné de manière
-                //identique sur tous les fichiers de configuration
+                // We send the contest data only once because it is provided in the same way
+                // across all configuration files. Only the voters are different between files.
                 producer.Produce<ReadInputEvotingConfigCommand>(outputData);
             }
 
@@ -86,6 +96,9 @@ public class VerifySignatureEvotingConfigCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Verifies the digital signature of a single e-voting configuration file.
+    /// </summary>
     private void VerifySignature(string file)
     {
         if (!_verificationEnabled)

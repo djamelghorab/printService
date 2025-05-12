@@ -16,7 +16,7 @@ public class DisFileFinder
     {
         Logger.Debug("ListConfiguration [{0}]", directory);
 
-        string pattern = "*configuration*.xml";
+        string pattern = "configuration*.xml";
 
         var files = ListFiles(directory, pattern);
 
@@ -27,23 +27,23 @@ public class DisFileFinder
     {
         Logger.Debug("FindEvotingPrint [{0}]", directory);
 
-        string pattern = "*evoting-print*.xml";
+        string pattern = "evoting-print_*.xml";
 
         var files = ListFiles(directory, pattern);
 
         if (files.Count == 0)
         {
-            Logger.Error(Error.DisFileFinderFileNotFound, "[File : Directory {0} has no file with pattern 'evoting-print']", directory);
+            Logger.Error(Error.DisFileFinderFileNotFound, "[File : Directory {0} has no file starting with pattern 'evoting-print_']", directory);
         }
         else if (files.Count > 1)
         {
-            Logger.Error(Error.DisFileFinderIncorrectFilesQuantity, "[File : Directory {0} has too many files with pattern 'evoting-print']", directory);
+            Logger.Error(Error.DisFileFinderIncorrectFilesQuantity, "[File : Directory {0} has too many files starting with pattern 'evoting-print_']", directory);
         }
 
         return files.FirstOrDefault();
     }
 
-    public virtual List<string> ListFiles(string directory, string pattern)
+    public List<string> ListFiles(string directory, string pattern)
     {
         Logger.Debug("List [{0}]", directory);
 
@@ -51,13 +51,56 @@ public class DisFileFinder
 
         try
         {
-            files = Directory.EnumerateFiles(directory, pattern).ToList();
+            files = EnumerateFiles(directory, pattern);
         }
         catch (Exception exception)
         {
             Logger.Error(Error.DisFileFinderDirectoryNotFound, "[Directory : {0} was not found] [Technical message : {1}]", directory, exception.Message);
         }
 
-        return files;
+        return SanitizeFileNames(files);
+    }
+
+    public virtual List<string> EnumerateFiles(string directory, string pattern)
+    {
+        return Directory.EnumerateFiles(directory, pattern).ToList();
+    }
+
+    private List<string> SanitizeFileNames(List<string> files)
+    {
+        var sanitizedFiles = new List<string>();
+
+        foreach (string file in files)
+        {
+            string fileName = Path.GetFileNameWithoutExtension(file);
+            bool isValid = true;
+            foreach (char c in fileName)
+            {
+                if (!IsSafeCharacter(c))
+                {
+                    isValid = false;
+                    break;
+                }
+            }
+
+            if (isValid)
+            {
+                sanitizedFiles.Add(file);
+            }
+            else
+            {
+                Logger.Error(Error.DisFileFinderIncorrectFileName, "[File : {0} has characters not accepted by sanitization]", file);
+            }
+        }
+        return sanitizedFiles;
+    }
+
+    private static bool IsSafeCharacter(char c)
+    {
+        return
+            (c >= 'a' && c <= 'z') ||
+            (c >= 'A' && c <= 'Z') ||
+            (c >= '0' && c <= '9') ||
+            c == '.' || c == '-' || c == '_';
     }
 }

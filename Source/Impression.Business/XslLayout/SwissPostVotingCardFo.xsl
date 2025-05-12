@@ -11,7 +11,6 @@
   <xsl:import href="res://BlankPageFo.xsl" />
   <xsl:import href="res://CodeBlocksFo.xsl" />
   <xsl:import href="res://ContactInfoFo.xsl" />
-  <xsl:import href="res://CoverPageFo.xsl" />
   <xsl:import href="res://DebugColorsFo.xsl" />
   <xsl:import href="res://ElectionsFo.xsl" />
   <xsl:import href="res://IndexRecordFo.xsl" />
@@ -59,16 +58,6 @@
     <fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format"
              xsl:use-attribute-sets="global.page.style">
       <fo:layout-master-set>
-
-        <fo:simple-page-master xsl:use-attribute-sets="page.format"
-                               master-name="coverpage"
-                               margin-left="17mm"
-                               margin-right="17mm"
-                               margin-top="0mm"
-                               margin-bottom="0mm">
-          <xsl:call-template name="pssetpagedevice" />
-          <fo:region-body />
-        </fo:simple-page-master>
 
         <fo:simple-page-master xsl:use-attribute-sets="page.format"
                                master-name="firstpage">
@@ -202,38 +191,6 @@
           <xsl:call-template name="pssetpagedevice" />
 
           <fo:region-body xsl:use-attribute-sets="debug.color.pink"
-                          margin-top="30mm">
-            <xsl:attribute name="margin-left">
-              <xsl:value-of select="$global_margin_left"/>
-            </xsl:attribute>
-            <xsl:attribute name="margin-right">
-              <xsl:value-of select="$global_margin_right"/>
-            </xsl:attribute>
-            <xsl:attribute name="margin-bottom">
-              <xsl:value-of select="'12mm'"/>
-            </xsl:attribute>
-          </fo:region-body>
-
-          <fo:region-before xsl:use-attribute-sets="debug.color.blue"
-                            region-name="region-before-remaining-even"
-                            extent="30mm" />
-
-          <fo:region-after xsl:use-attribute-sets="debug.color.blue"
-                           region-name="region-after-remaining-even">
-            <xsl:attribute name="extent">
-              <xsl:value-of select="'12mm'"/>
-            </xsl:attribute>
-            <xsl:attribute name="background-color">
-              <xsl:value-of select="$color_yellow"/>
-            </xsl:attribute>
-          </fo:region-after>
-        </fo:simple-page-master>
-
-        <fo:simple-page-master xsl:use-attribute-sets="page.format"
-                               master-name="remainingpageodd">
-          <xsl:call-template name="pssetpagedevice" />
-
-          <fo:region-body xsl:use-attribute-sets="debug.color.pink"
                           margin-top="19mm">
             <xsl:attribute name="margin-left">
               <xsl:value-of select="$global_margin_left"/>
@@ -247,14 +204,46 @@
           </fo:region-body>
 
           <fo:region-before xsl:use-attribute-sets="debug.color.blue"
+                            region-name="region-before-remaining-even"
+                            extent="19mm" />
+
+          <fo:region-after xsl:use-attribute-sets="debug.color.blue"
+                           region-name="region-after-remaining-even">
+            <xsl:attribute name="extent">
+              <xsl:value-of select="$global_margin_bottom"/>
+            </xsl:attribute>
+            <xsl:attribute name="background-color">
+              <xsl:value-of select="$color_yellow"/>
+            </xsl:attribute>
+          </fo:region-after>
+        </fo:simple-page-master>
+
+        <fo:simple-page-master xsl:use-attribute-sets="page.format"
+                               master-name="remainingpageodd">
+          <xsl:call-template name="pssetpagedevice" />
+
+          <fo:region-body xsl:use-attribute-sets="debug.color.pink"
+                          margin-top="30mm">
+            <xsl:attribute name="margin-left">
+              <xsl:value-of select="$global_margin_left"/>
+            </xsl:attribute>
+            <xsl:attribute name="margin-right">
+              <xsl:value-of select="$global_margin_right"/>
+            </xsl:attribute>
+            <xsl:attribute name="margin-bottom">
+              <xsl:value-of select="'12mm'"/>
+            </xsl:attribute>
+          </fo:region-body>
+
+          <fo:region-before xsl:use-attribute-sets="debug.color.blue"
                             region-name="region-before-remaining-odd"
-                            extent="19mm"/>
+                            extent="30mm"/>
 
           <fo:region-after xsl:use-attribute-sets="debug.color.blue"
                            region-name="region-after-remaining-odd"
                            display-align="before">
             <xsl:attribute name="extent">
-              <xsl:value-of select="$global_margin_bottom"/>
+              <xsl:value-of select="'12mm'"/>
             </xsl:attribute>
             <xsl:attribute name="background-color">
               <xsl:value-of select="$color_yellow"/>
@@ -282,28 +271,7 @@
         </fo:simple-page-master>
       </fo:layout-master-set>
 
-      <xsl:apply-templates select="coverpage">
-        <xsl:with-param name="firstpage">true</xsl:with-param>
-        <xsl:with-param name="lastpage">false</xsl:with-param>
-        <xsl:with-param name="breakbefore">false</xsl:with-param>
-        <xsl:with-param name="bannerdebut">un</xsl:with-param>
-      </xsl:apply-templates>
-
-      <xsl:apply-templates select="coverpage">
-        <xsl:with-param name="firstpage">false</xsl:with-param>
-        <xsl:with-param name="lastpage">false</xsl:with-param>
-        <xsl:with-param name="breakbefore">false</xsl:with-param>
-        <xsl:with-param name="bannerdebut">deux</xsl:with-param>
-      </xsl:apply-templates>
-
       <xsl:apply-templates select="document"/>
-
-      <xsl:apply-templates select="coverpage">
-        <xsl:with-param name="firstpage">false</xsl:with-param>
-        <xsl:with-param name="lastpage">true</xsl:with-param>
-        <xsl:with-param name="breakbefore">true</xsl:with-param>
-        <xsl:with-param name="bannerdebut">fin</xsl:with-param>
-      </xsl:apply-templates>
 
     </fo:root>
 
@@ -322,8 +290,8 @@
     </fo:page-sequence>
 
     <!--
-    Le nombre de pages d'un certificat de capacité doit être pair.
-    Ici on spécifie impair car il y a la firstpage qui est ajouté.
+    The number of pages of a certificate of capacity must be even.
+    Here we specify odd because the first page is added.
     -->
     <fo:page-sequence master-reference="remainingpage"
                       force-page-count="odd">
@@ -381,9 +349,9 @@
 
   <xsl:template name="sendingmask">
     <!--
-    Permet d'insérer une bordure tout autour des adresses
-    qui correspond à la place à disposition visible à travers
-    l'enveloppe.
+    Allows inserting a border around the addresses
+    that corresponds to the visible space through
+    the envelope.
     -->
     <xsl:if test="$debug='true' and $show_debug_colors='true'">
       <fo:block-container position="absolute"
@@ -608,7 +576,7 @@
       <xsl:apply-templates select="remainingpageheader">
         <xsl:with-param name="display_index_record" select="'false'"/>
         <xsl:with-param name="display_abraxas_index_record" select="'false'"/>
-        <xsl:with-param name="display_barcode_header" select="'false'"/>
+        <xsl:with-param name="display_barcode_header" select="'true'"/>
       </xsl:apply-templates>
     </fo:static-content>
 
@@ -616,7 +584,7 @@
       <xsl:apply-templates select="remainingpageheader">
         <xsl:with-param name="display_index_record" select="'false'"/>
         <xsl:with-param name="display_abraxas_index_record" select="'false'"/>
-        <xsl:with-param name="display_barcode_header" select="'true'"/>
+        <xsl:with-param name="display_barcode_header" select="'false'"/>
       </xsl:apply-templates>
     </fo:static-content>
 
@@ -642,14 +610,14 @@
     <fo:static-content flow-name="region-after-remaining-odd">
       <xsl:apply-templates select="footer">
         <xsl:with-param name="is_first_page" select="'false'"/>
-        <xsl:with-param name="display_continued_on_back_page" select="'false'"/>
+        <xsl:with-param name="display_continued_on_back_page" select="'true'"/>
       </xsl:apply-templates>
     </fo:static-content>
 
     <fo:static-content flow-name="region-after-remaining-even">
       <xsl:apply-templates select="footer">
         <xsl:with-param name="is_first_page" select="'false'"/>
-        <xsl:with-param name="display_continued_on_back_page" select="'true'"/>
+        <xsl:with-param name="display_continued_on_back_page" select="'false'"/>
       </xsl:apply-templates>
     </fo:static-content>
 

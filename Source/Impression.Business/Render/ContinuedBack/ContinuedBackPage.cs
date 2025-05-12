@@ -1,6 +1,6 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -64,8 +64,8 @@ public class ContinuedBackPage : IContinuedBackPage
             return new ContinuedBackPageAnalysis();
         }
 
-        //Liste contenant des tuples sous la forme :
-        //<numéro de ligne, type de ligne ("suite au dos" ou "XXX_REMOVE...")>
+        // List containing tuples in the form:
+        // <line number, line type ("see back" or "XXX_REMOVE...")>
         var linesMatchingRegex = new List<Tuple<long, MatchingLineType>>();
         long linesReadCounter = 0;
 
@@ -111,16 +111,16 @@ public class ContinuedBackPage : IContinuedBackPage
             long currentLine = currentTuple.Item1;
             var currentType = currentTuple.Item2;
 
-            //Est-ce que c'est la ligne contenant "Suite au dos" ?
+            // Is this the line containing "See back"?
             if (currentType == MatchingLineType.Continued)
             {
                 var nextTuple = linesMatchingRegex[i + 1];
                 var nextType = nextTuple.Item2;
 
-                //Est-ce que l'on retrouve un "XXX_REMOVE_PREVIOUS_XXX" juste après ?
+                // Is there a "XXX_REMOVE_PREVIOUS_XXX" immediately after?
                 if (nextType == MatchingLineType.RemovePrevious)
                 {
-                    //On ajoute les lignes qui doivent être suprimmées autour de la ligne "Suite au dos"
+                    // Add the lines that need to be removed around the "See back" line
                     for (int j = _negativeOffset; j <= _positiveOffset; j++)
                     {
                         continuedBackPageAnalysis.LinesToRemove.Add(currentLine + j);

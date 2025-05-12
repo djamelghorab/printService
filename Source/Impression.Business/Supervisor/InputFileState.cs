@@ -32,7 +32,6 @@ public class InputFileState
 
     private void ConfigureStateMachine()
     {
-        //Dans la documentation se trouve un diagramme permettant d'expliquer graphiquement ce code
         StateMachine = new StateMachine<InputFileIdentifierState, InputFileIdentifierTrigger>(
             () => InputFileIdentifierState,
             inputFileIdentifierState => InputFileIdentifierState = inputFileIdentifierState);

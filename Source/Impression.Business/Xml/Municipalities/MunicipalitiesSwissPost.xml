@@ -13,7 +13,7 @@
     <OutgoingMail>
       <PriorityType>A</PriorityType>
     </OutgoingMail>
-    <ReturnMail>NoImage</ReturnMail>
+    <ReturnMail>Shared/Postage/NoImage.tif</ReturnMail>
     <FreeTextLines language="de">
       <TextLine>Post AG</TextLine>
       <TextLine>Wankdorfalle 4</TextLine>

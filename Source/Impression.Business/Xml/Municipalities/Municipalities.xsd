@@ -27,17 +27,8 @@
 			<xs:element name="FrankingArea" type="FrankingArea" maxOccurs="unbounded" />
 		</xs:choice>
 	</xs:complexType>
-	<xs:simpleType name="ReturnMail" final="restriction">
-		<xs:restriction base="xs:string">
-			<xs:enumeration value="Unknown"/>
-			<xs:enumeration value="NoImage"/>
-			<xs:enumeration value="PleaseApplyPostage"/>
-			<xs:enumeration value="NoPostageA"/>
-			<xs:enumeration value="NoPostageSwissPaidA"/>
-			<xs:enumeration value="NoPostageSwissPaidB"/>
-			<xs:enumeration value="SwissPostECRNoPostage"/>
-			<xs:enumeration value="SwissPostBGASNoPostageBold"/>
-		</xs:restriction>
+	<xs:simpleType name="ReturnMail">
+		<xs:restriction base="xs:string"/>
 	</xs:simpleType>
 	<xs:complexType name="IndexRecord">
 		<xs:sequence>

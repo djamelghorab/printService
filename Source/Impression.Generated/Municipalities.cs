@@ -61,7 +61,7 @@ namespace Impression.Generated.MunicipalitiesXml {
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ReturnMail ReturnMail;
+        public string ReturnMail;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
@@ -214,45 +214,11 @@ namespace Impression.Generated.MunicipalitiesXml {
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ReturnMail ReturnMail;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool ReturnMailSpecified;
+        public string ReturnMail;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
         public Datamatrix Datamatrix;
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("xsd", "4.8.3928.0")]
-    [System.SerializableAttribute()]
-    public enum ReturnMail {
-        
-        /// <remarks/>
-        Unknown,
-        
-        /// <remarks/>
-        NoImage,
-        
-        /// <remarks/>
-        PleaseApplyPostage,
-        
-        /// <remarks/>
-        NoPostageA,
-        
-        /// <remarks/>
-        NoPostageSwissPaidA,
-        
-        /// <remarks/>
-        NoPostageSwissPaidB,
-        
-        /// <remarks/>
-        SwissPostECRNoPostage,
-        
-        /// <remarks/>
-        SwissPostBGASNoPostageBold,
     }
     
     /// <remarks/>

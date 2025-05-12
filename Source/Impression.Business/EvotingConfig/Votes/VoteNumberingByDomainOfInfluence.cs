@@ -26,7 +26,7 @@ public class VoteNumberingByDomainOfInfluence : IVoteNumbering
             return;
         }
 
-        //Le GroupBy de Linq ne modifie pas l'ordre de la collection, ce que l'on souhaite justement éviter.
+        // Linq's GroupBy does not change the order of the collection, which is exactly what we want to preserve.
         var questionsByDomainOfInfluence = questions.GroupBy(votation => votation.DomainOfInfluence);
 
         foreach (var questionByDomainOfInfluence in questionsByDomainOfInfluence)
