@@ -71,7 +71,6 @@ Task("Clean")
         "Impression.Config",
         "Impression.Engine",
         "Impression.Generated",
-        "Impression.Tests",
         "Impression.UI",
     };
 
