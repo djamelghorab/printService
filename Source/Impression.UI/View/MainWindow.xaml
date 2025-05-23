@@ -21,7 +21,7 @@
             <ColumnDefinition Width="1*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- LOGO -->
+        <!-- Logo -->
         <Grid Grid.Row="0" Grid.Column="0"
               Background="#ffcc00">
 
@@ -32,33 +32,33 @@
                    Margin="15, 0, 0, 0"/>
         </Grid>
 
-        <!-- FOND NOIR -->
+        <!-- Black background -->
         <Grid Grid.Row="1"
               Grid.Column="0"
               Grid.RowSpan="2"
               Background="#272727" />
 
-        <!-- RUBAN -->
+        <!-- Ribbon -->
         <Grid Grid.Row="0" Grid.Column="1"
               Background="#3f2f1a"
               x:Name="_ruban">
 
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <!-- La première colonne fait office de marge -->
+                    <!-- The first column acts as a margin -->
                     <ColumnDefinition Width="35" />
                     <ColumnDefinition Width="Auto"/>
-                    <!-- La troisième colonne fait office de marge -->
+                    <!-- The third column acts as a margin -->
                     <ColumnDefinition Width="35" />
                     <ColumnDefinition Width="Auto" />
-                    <!-- La cinquième colonne fait office de marge -->
+                    <!-- The fifth column acts as a margin -->
                     <ColumnDefinition Width="35" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="250" />
                     <ColumnDefinition Width="35" />
                 </Grid.ColumnDefinitions>
 
-                <!-- BUTTON PLAY -->
+                <!-- Play button -->
                 <Button x:Name="startButton"
                         Grid.Column="1" Grid.Row="0"
                         Style="{StaticResource MyRubanButton}"
@@ -67,7 +67,7 @@
                         MouseEnter="MouseEnterStart"
                         Visibility="{Binding StartButtonVisibility}" />
 
-                <!-- BUTTON STOP -->
+                <!-- Stop button -->
                 <Button x:Name="stopButton"
                         Grid.Column="1" Grid.Row="0"
                         Style="{StaticResource MyRubanButton}"
@@ -76,7 +76,7 @@
                         MouseEnter="MouseEnterStop"
                         Visibility="{Binding StopButtonVisibility}"/>
 
-                <!-- BUTTON CLEAR -->
+                <!-- Clear button -->
                 <Button x:Name="clearButton"
                         Grid.Column="3" Grid.Row="0"
                         Style="{StaticResource MyRubanButton}"
@@ -85,7 +85,7 @@
                         MouseEnter="MouseEnterClear"
                         Visibility="{Binding ClearButtonVisibility}" />
 
-                <!-- LABEL BUTTON DESCRIPTION -->
+                <!-- Button description label -->
                 <Label x:Name="action_label"
         			   Grid.Column="5" Grid.Row="0"
         			   Style="{StaticResource MyRubanLabel}"
@@ -134,7 +134,7 @@
                     </StackPanel>
                 </TabItem.Header>
 
-                <!-- DETAIL -->
+                <!-- Detail -->
                 <ScrollViewer x:Name="_detailFilesScrollViewer"
                               VerticalScrollBarVisibility="Auto"
                               Width="{Binding WidthTabItem}" Margin="0,5,0,0">
@@ -188,7 +188,7 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- Erreur -->
+            <!-- Error -->
             <TabItem Style="{StaticResource MyMenuTabItem}">
                 <TabItem.Header>
                     <StackPanel Style="{StaticResource MyMenuStackPanel}">
@@ -201,7 +201,7 @@
                     </StackPanel>
                 </TabItem.Header>
 
-                <!-- DETAIL -->
+                <!-- Detail -->
                 <ScrollViewer x:Name="_detailErrorsScrollViewer"
                               VerticalScrollBarVisibility="Auto"
                               Width="{Binding WidthTabItem}" Margin="0,5,0,0">
@@ -254,7 +254,7 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
-            <!-- Erreur -->
+            <!-- Error -->
 
             <!-- Warning -->
             <TabItem Style="{StaticResource MyMenuTabItem}">
@@ -269,7 +269,7 @@
                     </StackPanel>
                 </TabItem.Header>
 
-                <!-- DETAIL -->
+                <!-- Detail -->
                 <ScrollViewer x:Name="_detailWarningsScrollViewer"
                               VerticalScrollBarVisibility="Auto"
                               Width="{Binding WidthTabItem}" Margin="0,5,0,0">
@@ -322,14 +322,14 @@
 
         </TabControl>
 
-        <!-- STATE BAR -->
+        <!-- State bar -->
         <Grid Grid.Row="2" Grid.Column="1"
               Background="Gray">
             <Grid.ColumnDefinitions>
-                <!-- La première colonne fait office de marge -->
+                <!-- The first column acts as a margin -->
                 <ColumnDefinition Width="35" />
                 <ColumnDefinition Width="1*" />
-                <!-- La dernière colonne fait office de marge -->
+                <!-- The last column acts as a margin -->
                 <ColumnDefinition Width="35" />
             </Grid.ColumnDefinitions>
 

@@ -2,7 +2,7 @@
 
 using Impression.Bo.VotingCard;
 using Impression.Business.Utils.Ext;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 
@@ -21,12 +21,10 @@ public class ImageMergerSwissPost : IImageMerger
 
         Ensure.IsNotNull(_imageMergerConfig.ImageCanton, Error.ImageMergerSwissPostCtorImageCantonNull);
         Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityA, Error.ImageMergerSwissPostCtorImageOutgoingMailPriorityANull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageReturnNoPostageSwissPaidA, Error.ImageMergerSwissPostCtorImageReturnNoPostageSwissPaidANull);
 
         Logger.Info("ImageMergerPoste config");
         Logger.Info("ImageCanton                    : [{0}]", _imageMergerConfig.ImageCanton);
         Logger.Info("ImageOutgoingMailPriorityA     : [{0}]", _imageMergerConfig.ImageOutgoingMailPriorityA);
-        Logger.Info("ImageReturnNoPostageSwissPaidA : [{0}]", _imageMergerConfig.ImageReturnNoPostageSwissPaidA);
     }
 
     public void Merge(VotingCardLayout votingCard)
@@ -35,6 +33,5 @@ public class ImageMergerSwissPost : IImageMerger
 
         votingCard.ImageCanton = _imageMergerConfig.ImageCanton.FopPath();
         votingCard.ImageOutgoingMailPriority = _imageMergerConfig.ImageOutgoingMailPriorityA.FopPath();
-        votingCard.ImageReturnMailPriority = _imageMergerConfig.ImageReturnNoPostageSwissPaidA.FopPath();
     }
 }

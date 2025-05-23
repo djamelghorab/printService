@@ -10,14 +10,10 @@
   <xsl:template match="addresslines">
     <xsl:param name="width" />
     <xsl:param name="dmc_width" select="'10mm'" />
-    <!-- 
-    Certains canton spécifie les largeurs des lignes d'adresse plus grande que
-    la place à disposition dans les encarts des enveloppes.
-    Cela a été fait pour éviter que les éventuelles longues lignes soient
-    sur plusieurs lignes.
-    Cependant le DMC doit être visible.
-    Si besoins, la largeur du DMC peut être adaptée.
-    -->
+
+    <!-- Some cantons specify address line widths larger than the available space in the envelope sections. -->
+    <!-- This was done to prevent long lines from spanning multiple lines. -->
+    <!-- However, the DMC must be visible. If needed, the width of the DMC can be adjusted. -->
     <xsl:param name="left_dmc_width" select="$width" />
     <xsl:param name="dmc_bellow_last_line" select="'false'"  />
 

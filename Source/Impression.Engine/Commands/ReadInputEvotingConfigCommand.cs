@@ -11,6 +11,10 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that reads an e-voting configuration file, processes its contents, 
+/// and updates the application context.
+/// </summary>
 public class ReadInputEvotingConfigCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ReadInputEvotingConfigCommand));
@@ -21,6 +25,9 @@ public class ReadInputEvotingConfigCommand : ICommand
     private readonly BallotQuestionFormatter _ballotQuestionFormatter;
     private readonly VcpsContext _vcpsContext;
 
+    /// <summary>
+    /// Initializes a new instance of the ReadInputEvotingConfigCommand class.
+    /// </summary>
     public ReadInputEvotingConfigCommand(
         EvotingConfigReader<configuration> evotingConfigReader,
         ContestTransformer contestTransformer,
@@ -35,6 +42,10 @@ public class ReadInputEvotingConfigCommand : ICommand
         _vcpsContext = vcpsContext;
     }
 
+    /// <summary>
+    /// Reads an e-voting configuration file, transforms it into a contest model, applies numbering and formatting and
+    /// updates the application context with the contest data.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         string file = inputData.SourceId;

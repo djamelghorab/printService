@@ -1,7 +1,6 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Bo.VotingCard;
-using Impression.CantonConfiguration.Interfaces;
 using Impression.Enums;
 using Impression.Extensions;
 using System;
@@ -14,19 +13,13 @@ public class VotingCardXmlWriter
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VotingCardXmlWriter));
 
-    private readonly int _pageNumberStartAt;
-    private readonly int _pagesBannerStart;
-    private readonly int _pagesBannerEnd;
     private readonly bool _isDebug;
 
     private static readonly string TrueKey = "true";
     private static readonly string FalseKey = "false";
 
-    public VotingCardXmlWriter(IVotingCardXmlWriterConfig votingCardXmlWriterConfig, bool isDebug)
+    public VotingCardXmlWriter(bool isDebug)
     {
-        _pageNumberStartAt = votingCardXmlWriterConfig.XslFoPageNumberStartAt;
-        _pagesBannerStart = votingCardXmlWriterConfig.XslFoPagesBannerStart;
-        _pagesBannerEnd = votingCardXmlWriterConfig.XslFoPagesBannerEnd;
         _isDebug = isDebug;
     }
 
@@ -35,45 +28,6 @@ public class VotingCardXmlWriter
         xmlWriter.WriteStartDocument();
         xmlWriter.WriteStartElement("scrutin");
         WriteField(xmlWriter, "debug", _isDebug ? TrueKey : FalseKey);
-    }
-
-    public void CoverPage(XmlWriter xmlWriter, CoverPage coverPage)
-    {
-        if (coverPage == null)
-        {
-            return;
-        }
-
-        xmlWriter.WriteStartElement("coverpage");
-        WriteField(xmlWriter, "bannerdebut1", coverPage.BannerBeginning1);
-        WriteField(xmlWriter, "bannerdebut2", coverPage.BannerBeginning2);
-        WriteField(xmlWriter, "bannerfin", coverPage.BannerEnding);
-        WriteField(xmlWriter, "nomdufichier", coverPage.EvotingConfigFileName);
-        WriteField(xmlWriter, "nombredenveloppe", coverPage.NumberOfEnvelope);
-        WriteField(xmlWriter, "application", coverPage.Application);
-        WriteField(xmlWriter, "datedeproduction", coverPage.ProductionDate);
-        WriteField(xmlWriter, "heuredeproduction", coverPage.ProductionHour);
-        WriteField(xmlWriter, "media", coverPage.Media);
-        WriteField(xmlWriter, "nombredecopie", coverPage.NumberOfCopies);
-        WriteField(xmlWriter, "nombredecoteparpage", coverPage.NumberOfPages);
-        WriteField(xmlWriter, "typedimpression", coverPage.PrintingType);
-        WriteField(xmlWriter, "affranchissement", coverPage.Postage);
-        WriteField(xmlWriter, "misesouspli", coverPage.EnvelopeStuffing);
-        WriteField(xmlWriter, "commentaire", coverPage.Comment);
-        WriteField(xmlWriter, "applicationkern", coverPage.ApplicationKern);
-        WriteField(xmlWriter, "typedenveloppe", coverPage.EnvelopeType);
-        WriteField(xmlWriter, "traitement", coverPage.Processing);
-        WriteField(xmlWriter, "jourdelivraison", coverPage.DeliveryDay);
-
-        // 1 page d'entete recto-verso = 2 pages
-        int startAt = _pageNumberStartAt - _pagesBannerStart;
-        string evenOrOdd = startAt % 2 == 0 ? "auto-even" : "auto-odd";
-        WriteField(xmlWriter, "pagenumberstartat", startAt.ToString());
-        WriteField(xmlWriter, "pagenumberstartevenorodd", evenOrOdd);
-        WriteField(xmlWriter, "pagenumberbannerstart", _pagesBannerStart.ToString());
-        WriteField(xmlWriter, "pagenumberbannerend", _pagesBannerEnd.ToString());
-
-        xmlWriter.WriteEndElement();
     }
 
     public void End(XmlWriter xmlWriter)
@@ -119,7 +73,6 @@ public class VotingCardXmlWriter
         WriteField(xmlWriter, "imageretourpriority", votingCard.ImageReturnMailPriority);
         WriteField(xmlWriter, "imageDatamatrixFileOutgoingMail", votingCard.ImageDatamatrixFileOutgoingMail);
         WriteField(xmlWriter, "imageDatamatrixFileReturnMail", votingCard.ImageDatamatrixFileReturnMail);
-        WriteField(xmlWriter, "imagearrow", votingCard.ImageArrow);
 
         WriteField(xmlWriter, "imagecodedinitialisation", votingCard.ImageStartVotingKey);
         WriteField(xmlWriter, "imagecodedeconfirmation", votingCard.ImageBallotCastingKey);
@@ -435,7 +388,7 @@ public class VotingCardXmlWriter
     }
 
     /// <summary>
-    /// Ici on écrit un booléen pour dire s'il y a overflow ( = dans le cas de bâle-ville, on affiche les votations en page annexe).
+    /// Here we write a boolean to indicate if there is an overflow (i.e., in the case of BS, we display the votes on a separate page).
     /// </summary>
     private void WriteVotesOverflow(
         XmlWriter xmlWriter,
@@ -500,8 +453,8 @@ public class VotingCardXmlWriter
             WriteField(xmlWriter, "grouped", question.IsGrouped ? TrueKey : FalseKey);
             WriteField(xmlWriter, "istiebreakquestion", question.IsTieBreakQuestion ? TrueKey : FalseKey);
 
-            //Seul les objets des votations peuvent contenir des tag <b> pour styliser le texte
-            //Il faut par conséquent préserver les balises afin qu'elles ne soient pas échapées
+            // Only the voting objects can contain <b> tags to style the text
+            // Therefore, we need to preserve the tags so that they are not escaped.
             WriteRawField(xmlWriter, "objet", question.BallotQuestionFr);
             WriteRawFieldLanguageLabels(xmlWriter, "ballotquestion", question.BallotQuestion);
             WriteRawFieldLanguageLabels(xmlWriter, "ballotquestiontitle", question.BallotQuestionTitle);
@@ -591,21 +544,21 @@ public class VotingCardXmlWriter
         LogNotWellFormedXmlContent(value);
 
         xmlWriter.WriteStartElement(fieldName);
-        //Permet de garder le contenu tel quel comme les balises <b> notamment
+        // Allows keeping the content as is, including <b> tags, for example.
         xmlWriter.WriteRaw(value);
         xmlWriter.WriteEndElement();
     }
 
+    /// <summary>
+    /// This method is not intended to replace incorrect values
+    /// but only to check if what we are going to write is valid
+    /// in order to have a more accurate trace in the logs in case of an error.
+    ///
+    /// In principle, we should not encounter errors because the bold styling
+    /// (via the <b></b> tags) is handled upstream.
+    /// </summary>
     private void LogNotWellFormedXmlContent(string value)
     {
-        ///20190221
-        ///Cette méthode n'a pas pour but de remplacer des valeurs incorrectes
-        ///mais uniquement de contrôler si ce que l'on va écrire est invalide
-        ///afin d'avoir une trace plus précise dans les logs en cas d'erreur.
-        ///
-        ///En principe nous devrions pas obtenir des erreurs car le traitement
-        ///du styling en gras (via les balises <b></b>) est traité en amont.
-
         if (string.IsNullOrEmpty(value))
         {
             return;

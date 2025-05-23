@@ -42,9 +42,6 @@ public class CodeMerger
         votingCard.BallotCastingKey = _codeDisplayFormat.FormatBallotCastingKey(voter.BallotCastingKey);
         votingCard.VoteCastReturnCode = _codeDisplayFormat.FormatVoteCastReturnCode(voter.VoteCastReturnCode);
 
-        // 20160426
-        // Pour le code barre et la ReferenceElecteurFribourg,
-        // il faut utiliser le votingCardId (qui se trouve dans le fichier e-voting print)
         string votingCardId = voter.VotingCardId;
         votingCard.VotingCardId = string.IsNullOrEmpty(votingCardId) ? string.Empty : votingCardId;
 
@@ -134,7 +131,7 @@ public class CodeMerger
 
         votes.AddRange(votingCardLayout.Votes ?? []);
 
-        //Afin que le traitement d'après soit effectué également sur les groupes de votations
+        // So that the subsequent processing is also performed on the voting groups
         foreach (var vote in votes)
         {
             questions.AddRange(vote.Questions);

@@ -14,7 +14,7 @@ public class DateTimeFormatter_dddd_dd_MMMM_yyyy_HH_mm_DE : IDateTimeFormatter
         var culture = CultureInfo.CreateSpecificCulture("de-DE");
         //\u000A = Line feed
         //\u000D = Carriage return
-        //\u00A0 = Nbsp
+        //\u00A0 = Non-breaking space
         string from = string.Format("{0},\u000D\u000A{1}\u00A0Uhr", dateFrom.ToString("dddd, d. MMMM yyyy", culture), dateFrom.ToString("HH.mm", culture));
         string to = string.Format("{0}\u00A0Uhr", dateTo.ToString("dddd, d. MMMM yyyy, HH.mm", culture));
         string result = string.Format("{0} bis {1}", from, to);

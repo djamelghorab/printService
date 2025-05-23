@@ -5,14 +5,16 @@
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<DebugType>none</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<Deterministic>true</Deterministic>
+	</PropertyGroup>
 	<PropertyGroup>
 		<SonarQubeTestProject>false</SonarQubeTestProject>
 		<SonarQubeExclude>true</SonarQubeExclude>
 	</PropertyGroup>
 	<ItemGroup>
-	  <Folder Include="CantonConfiguration\" />
-	</ItemGroup>
-	<ItemGroup>
-	  <ProjectReference Include="..\Impression\Impression.csproj" />
+		<ProjectReference Include="..\Impression\Impression.csproj" />
 	</ItemGroup>
 </Project>

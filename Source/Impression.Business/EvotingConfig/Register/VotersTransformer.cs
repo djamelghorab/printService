@@ -2,7 +2,7 @@
 
 using Impression.Bo.EvotingConfig;
 using Impression.Bo.EvotingConfig.Register;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 using Impression.Generated.EvotingConfig.V60;
@@ -105,10 +105,6 @@ public class VotersTransformer
 
         voter.VoterIdentification = voterType.voterIdentification;
         voter.Position = position;
-
-        //20160629
-        //URL du site de votation et Empreinte numérique modifiés selon
-        //les dernières spécifications
         voter.FingerPrint = _electorTransformerConfig.TextFingerPrint;
         voter.EvotingWebSite = _electorTransformerConfig.TextUrlWebSite;
 
@@ -260,7 +256,7 @@ public class VotersTransformer
     ///         |
     ///         | 1
     /// 
-    ///  Authorization (droits)
+    ///  Authorization
     ///     AuthoritationID     (1)
     ///     AuthorizationObject (N)
     ///        DomainInfluence  (1) 
@@ -269,7 +265,7 @@ public class VotersTransformer
     ///         |
     ///         | N
     /// 
-    ///  Vote (votation / election)
+    ///  Vote (vote / election)
     ///     DomainInfluence (1)
     /// </summary>
     private DomainOfInfluenceBo[] DomainOfInfluence(authorizationType[] authorizationTypes, string voterAuthorization)

@@ -1,6 +1,5 @@
 // (c) Copyright 2025 Swiss Post Ltd.
 
-using Impression.Business.CoverPages;
 using Impression.Business.Crypto.Encryption;
 using Impression.Business.Crypto.Signature;
 using Impression.Business.EvotingConfig;
@@ -15,8 +14,8 @@ using Impression.Business.Report;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;
 using Impression.Business.VotingCard;
-using Impression.CantonConfiguration;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration;
+using Impression.Configuration.Interfaces;
 using Impression.Engine.Commands;
 using Impression.Engine.Commands.Utils;
 using Impression.Engine.Data;
@@ -64,8 +63,7 @@ public static class DependencyInjection
                     serviceProvider.GetRequiredService<XmlWriterSettings>(),
                     config.CardXmlTempDir,
                     serviceProvider.GetRequiredService<IStateSupervisor>(),
-                    serviceProvider.GetRequiredService<VcpsContext>(),
-                    serviceProvider.GetRequiredService<CoverPageBusiness>());
+                    serviceProvider.GetRequiredService<VcpsContext>());
             })
             .AddTransient<VerifySignatureEvotingPrintCommand>(serviceProvider =>
             {

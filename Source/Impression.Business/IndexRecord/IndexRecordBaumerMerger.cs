@@ -111,8 +111,8 @@ public partial class IndexRecordBaumerMerger
         result += $"{indexRecordStructure.Header}{indexRecordStructure.Separator}";
         result += $"{indexRecordStructure.PrintingIsDuplex}{indexRecordStructure.Separator}";
         result += $"{indexRecordStructure.VoterIdentification}{indexRecordStructure.Separator}{indexRecordStructure.Separator}";
-        //Deux séparateur à la suite car OUTPUT_RUN_ID ne doit pas être affiché
-        //Se référer à la spécification si besoins
+        // Two separators in a row because OUTPUT_RUN_ID must not be displayed
+        // Refer to the specification if needed
         result += $"{indexRecordStructure.Grammage}{indexRecordStructure.Separator}";
         result += $"{indexRecordStructure.TypeMail}{indexRecordStructure.Separator}";
         result += $"{indexRecordStructure.FirstName}{indexRecordStructure.Separator}";
@@ -122,7 +122,7 @@ public partial class IndexRecordBaumerMerger
         result += $"{indexRecordStructure.Country}{indexRecordStructure.Separator}";
         result += $"{indexRecordStructure.ZipCode}{indexRecordStructure.Separator}";
         result += $"{indexRecordStructure.Town}{indexRecordStructure.Separator}{indexRecordStructure.Separator}{indexRecordStructure.Separator}";
-        //Trois séparateurs à la suite (car POST_ITEM_ID et BTR_PERSID ne doivent pas être affichés)
+        // Three separators in a row (because POST_ITEM_ID and BTR_PERSID must not be displayed)
         result += $"{indexRecordStructure.Annexes}{indexRecordStructure.Separator}";
         result += $"{indexRecordStructure.VotingCardId}{indexRecordStructure.Separator}";
         result += $"{indexRecordStructure.Footer}";

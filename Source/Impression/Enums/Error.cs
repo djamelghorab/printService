@@ -5,9 +5,9 @@ namespace Impression.Enums;
 public enum Error
 {
     /// <summary>
-    ///  Les Error sont utilisées aussi comme ExitCode dans la console.
-    ///  Pour la console : 0 = success, 1+ = error
-    ///  Nous commencons donc la numérotation à 1
+    ///  The errors are also used as ExitCode in the console.
+    ///  For the console: 0 = success, 1+ = error
+    ///  Therefore, we start numbering at 1
     /// </summary>
     ErrorsOnlyForDesign = 1,
 
@@ -172,6 +172,7 @@ public enum Error
     DisFileFinderDirectoryNotFound,
     DisFileFinderFileNotFound,
     DisFileFinderIncorrectFilesQuantity,
+    DisFileFinderIncorrectFileName,
     StateSupervisorChangeStateError,
     ReadInputContestCommandContestIsNull,
     FileEncryptorException,

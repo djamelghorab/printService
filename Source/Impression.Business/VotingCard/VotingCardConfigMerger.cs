@@ -187,7 +187,7 @@ public class VotingCardConfigMerger
 
         foreach (var entry in votingCardConfig.EvotingOpeningHoursText.LanguageValuesDictionary)
         {
-            var evotingOpeningHoursText = _evotingOpeningHoursFormatter.Format(
+            string evotingOpeningHoursText = _evotingOpeningHoursFormatter.Format(
                 entry.Value,
                 matchingAuthorization.AuthorizationFromDate,
                 matchingAuthorization.AuthorizationToDate);

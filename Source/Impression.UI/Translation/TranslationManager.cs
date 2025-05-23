@@ -6,9 +6,6 @@ using System.Globalization;
 
 namespace Impression.UI.Translation;
 
-/// <summary>
-/// https://www.wpftutorial.net/LocalizeMarkupExtension.html
-/// </summary>
 public class TranslationManager
 {
     private static TranslationManager _translationManager;

@@ -2,7 +2,7 @@
 
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;
-using Impression.CantonConfiguration;
+using Impression.Configuration;
 using Impression.Engine;
 using Impression.Engine.Commands;
 using Impression.Engine.Commands.Utils;

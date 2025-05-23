@@ -13,6 +13,9 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that packages output files by signing, zipping, encrypting them, and finalizing the processing.
+/// </summary>
 public class PackageOutputFilesCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(PackageOutputFilesCommand));
@@ -31,6 +34,10 @@ public class PackageOutputFilesCommand : ICommand
     private readonly object _syncRoot = new();
     private int _counter;
 
+
+    /// <summary>
+    /// Initializes a new instance of the PackageOutputFilesCommand class.
+    /// </summary>
     public PackageOutputFilesCommand(
         bool signatureEnabled,
         Signer signer,
@@ -55,6 +62,9 @@ public class PackageOutputFilesCommand : ICommand
         _encryptedDir = encryptedDir;
     }
 
+    /// <summary>
+    /// Signs, zips, and encrypts the generated PS and PDF files if configured, and finalizes the processing state.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         var outputFilePathHolder = (OutputFilePathHolder)inputData.Data;
@@ -94,6 +104,9 @@ public class PackageOutputFilesCommand : ICommand
         // This command is the last of the pipeline so there's nothing to produce
     }
 
+    /// <summary>
+    /// Signs the generated PostScript (PS) file.
+    /// </summary>
     private void SignPs(OutputFilePathHolder outputFilePathHolder, CancellationToken cancellationToken)
     {
         if (cancellationToken.IsCancellationRequested)
@@ -109,6 +122,9 @@ public class PackageOutputFilesCommand : ICommand
         outputFilePathHolder.PsSignedPath = signedPsFilePath;
     }
 
+    /// <summary>
+    /// Signs the generated PDF file.
+    /// </summary>
     private void SignPdf(OutputFilePathHolder outputFilePathHolder, CancellationToken cancellationToken)
     {
         if (cancellationToken.IsCancellationRequested)
@@ -124,6 +140,9 @@ public class PackageOutputFilesCommand : ICommand
         outputFilePathHolder.PdfSignedPath = signedPdfFilePath;
     }
 
+    /// <summary>
+    /// Compresses the PostScript (PS) files into a ZIP archive.
+    /// </summary>
     private void ZipPs(OutputFilePathHolder outputFilePathHolder, CancellationToken cancellationToken)
     {
         if (cancellationToken.IsCancellationRequested)
@@ -148,9 +167,9 @@ public class PackageOutputFilesCommand : ICommand
             filesToAdd.Add(outputFilePathHolder.PsSignedPath);
         }
 
-        //Si la signature est activée, le fichier reçu porte l'extension .ps.p7s
-        //Sinon, le fichier reçu porte l'extension .ps
-        //Peu importe le cas, on souhaite tout enlever
+        // If the signature is enabled, the received file has the .ps.p7s extension
+        // Otherwise, the received file has the .ps extension
+        // Regardless of the case, we want to remove everything.
         string fileWithoutExtension = Path.GetFileName(filesToAdd[0]);
 
         string zipFullPath = Path.Combine(_zipDir, fileWithoutExtension + ".zip");
@@ -170,11 +189,6 @@ public class PackageOutputFilesCommand : ICommand
 
             var fileInfo = new FileInfo(zipFullPath);
             Directory.CreateDirectory(fileInfo.Directory.FullName);
-            //20160208
-            //Les dossiers zippés sont enregistrés dans le dossier Impression.Zip.Dir
-            //de l'App.config.
-            //On ne supprime pas l'ensemble du contenu du dossier Zip mais
-            //Uniquement les zip qui ont le même nom que ceux qui vont être créés.
             File.Delete(fileInfo.FullName);
 
             _fileZipper.Add(zipFullPath, filesToAdd);
@@ -183,6 +197,9 @@ public class PackageOutputFilesCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Compresses the PDF files into a ZIP archive.
+    /// </summary>
     private void ZipPdf(OutputFilePathHolder outputFilePathHolder, CancellationToken cancellationToken)
     {
         if (cancellationToken.IsCancellationRequested)
@@ -207,9 +224,9 @@ public class PackageOutputFilesCommand : ICommand
             filesToAdd.Add(outputFilePathHolder.PdfSignedPath);
         }
 
-        //Si la signature est activée, le fichier reçu porte l'extension .ps.p7s
-        //Sinon, le fichier reçu porte l'extension .ps
-        //Peu importe le cas, on souhaite tout enlever
+        // If the signature is enabled, the received file has the .ps.p7s extension
+        // Otherwise, the received file has the .ps extension
+        // Regardless of the case, we want to remove everything.
         string fileWithoutExtension = Path.GetFileName(filesToAdd[0]);
 
         string zipFullPath = Path.Combine(_zipDir, fileWithoutExtension + ".zip");
@@ -229,11 +246,6 @@ public class PackageOutputFilesCommand : ICommand
 
             var fileInfo = new FileInfo(zipFullPath);
             Directory.CreateDirectory(fileInfo.Directory.FullName);
-            //20160208
-            //Les dossiers zippés sont enregistrés dans le dossier Impression.Zip.Dir
-            //de l'App.config.
-            //On ne supprime pas l'ensemble du contenu du dossier Zip mais
-            //Uniquement les zip qui ont le même nom que ceux qui vont être créés.
             File.Delete(fileInfo.FullName);
 
             _fileZipper.Add(zipFullPath, filesToAdd);
@@ -242,6 +254,9 @@ public class PackageOutputFilesCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Encrypts a ZIP file containing either PS or PDF data if encryption is enabled.
+    /// </summary>
     private void Encrypt(
         string file,
         OutputFilePathHolder outputFilePathHolder,
@@ -273,10 +288,9 @@ public class PackageOutputFilesCommand : ICommand
 
         var result = _fileEncryptor.Encrypt(zipFullPath);
 
-        // Lorsque l'on crypte un fichier avec File Cryptor, celui-ci laisse libre choix au nommage du fichier de sortie.
-        // Par convention, nous avons rajouté .aes au fichier
-        // p. ex. C:\test.txt -> C:\test.txt.aes
-
+        // When encrypting a file with File Cryptor, it allows freedom in naming the output file.
+        // By convention, we have added .aes to the file
+        // e.g., C:\test.txt -> C:\test.txt.aes
         string zipCryptedFullPath = Path.Combine(
             Path.GetDirectoryName(zipFullPath),
             Path.GetFileName(zipFullPath) + ".aes");
@@ -311,6 +325,9 @@ public class PackageOutputFilesCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Creates the directory where encrypted files are stored if it does not exist.
+    /// </summary>
     private void CreateDirectoryEncrypted()
     {
         if (!Directory.Exists(_encryptedDir))
@@ -320,6 +337,9 @@ public class PackageOutputFilesCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Moves a file to the encrypted directory, replacing any existing file with the same name.
+    /// </summary>
     private void MoveFile(string sourceFile, string destinationFile, CancellationToken cancellationToken)
     {
         if (cancellationToken.IsCancellationRequested)
