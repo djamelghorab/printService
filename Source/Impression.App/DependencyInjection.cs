@@ -1,7 +1,7 @@
 // (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Business;
-using Impression.CantonConfiguration;
+using Impression.Configuration;
 using Impression.Engine;
 using Impression.Logging;
 using log4net.Config;
@@ -9,8 +9,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
-using System.Collections.Specialized;
-using System.Configuration;
 using System.IO;
 
 namespace Impression.App;
@@ -42,7 +40,7 @@ public static class DependencyInjection
         }
     }
 
-    private static void ConfigureLog4Net(CantonConfiguration.IConfiguration config)
+    private static void ConfigureLog4Net(DefaultConfiguration config)
     {
         if (!File.Exists(config.Log4NetConfig))
         {
@@ -54,7 +52,7 @@ public static class DependencyInjection
         Logger.GetInstance(typeof(DependencyInjection)).Info($"Logger initialized with config file: {configurationFile.FullName}");
     }
 
-    private static void AddApp(this IServiceCollection services, CantonConfiguration.IConfiguration config)
+    private static void AddApp(this IServiceCollection services, Configuration.IConfiguration config)
     {
         services
             .AddConfiguration(config)
@@ -64,30 +62,13 @@ public static class DependencyInjection
             .AddSingleton<IVcpsApp, VcpsApp>();
     }
 
-    private static CantonConfiguration.IConfiguration GetConfiguration()
+    private static DefaultConfiguration GetConfiguration()
     {
         string exeDirectory = Path.GetDirectoryName(AppContext.BaseDirectory);
-        string customExeConfigFilename = Path.Combine(exeDirectory, ConfigFileName);
+        string configurationFilePath = Path.Combine(exeDirectory, ConfigFileName);
+        var configurationOverride = ConfigurationUtil.GetDictionaryFromConfigurationFile(configurationFilePath);
 
-        if (!File.Exists(customExeConfigFilename))
-        {
-            throw new InvalidProgramException($"{ConfigFileName} file not found [Expected location: {customExeConfigFilename}]");
-        }
-
-        var exeConfigurationFileMap = new ExeConfigurationFileMap
-        {
-            ExeConfigFilename = customExeConfigFilename
-        };
-        var configuration = System.Configuration.ConfigurationManager.OpenMappedExeConfiguration(exeConfigurationFileMap, ConfigurationUserLevel.None);
-
-        var nameValueCollection = new NameValueCollection();
-        foreach (string key in configuration.AppSettings.Settings.AllKeys)
-        {
-            nameValueCollection.Add(key, configuration.AppSettings.Settings[key].Value);
-        }
-
-        var configurationUtil = new ConfigurationUtil(nameValueCollection);
-        var configurationProvider = new Business.CantonConfiguration.ConfigurationProvider(configurationUtil);
-        return configurationProvider.GetCantonConfiguration();
+        var configurationUtil = new ConfigurationUtil(configurationOverride);
+        return new DefaultConfiguration(configurationUtil);
     }
 }

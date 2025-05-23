@@ -21,7 +21,7 @@
                Grid.Row="0" Grid.Column="0"
                Content="Oops, des erreurs sont survenues :"/>
 
-        <!-- DETAIL -->
+        <!-- Detail -->
         <ScrollViewer x:Name="_detailScrollViewer"
                       Grid.Row="1" Grid.Column="0"
                       VerticalScrollBarVisibility="Auto">

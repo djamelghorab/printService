@@ -136,7 +136,17 @@
             </xsl:attribute>
           </xsl:if>
           <fo:block>
-            <xsl:apply-templates select="signature" />
+            <fo:table>
+              <fo:table-column column-width="100%"/>
+              <fo:table-body>
+                <fo:table-row background-color="LightGrey"
+                              height="11mm">
+                  <fo:table-cell display-align="center">
+                    <fo:block></fo:block>
+                  </fo:table-cell>
+                </fo:table-row>
+              </fo:table-body>
+            </fo:table>
           </fo:block>
         </fo:block-container>
 
@@ -214,8 +224,6 @@
           <xsl:copy-of select="$border-block" />
         </xsl:attribute>
       </xsl:if>
-
-      <xsl:apply-templates select="subtitle" />
     </fo:block>
     <fo:block margin-top="3mm"
               margin-bottom="3mm"
@@ -239,8 +247,6 @@
           <xsl:copy-of select="$border-block" />
         </xsl:attribute>
       </xsl:if>
-
-      <xsl:apply-templates select="description" />
     </fo:block>
 
     <fo:block margin-top="3mm">
@@ -354,61 +360,6 @@
         </fo:block>
       </fo:table-cell>
     </fo:table-row>
-  </xsl:template>
-
-  <xsl:template match="signature">
-    <fo:table>
-      <fo:table-column column-width="50%">
-        <xsl:if test="$debug='true'">
-          <xsl:attribute name="border">
-            <xsl:copy-of select="$border-table" />
-          </xsl:attribute>
-        </xsl:if>
-      </fo:table-column>
-      <fo:table-column column-width="50%">
-        <xsl:if test="$debug='true'">
-          <xsl:attribute name="border">
-            <xsl:copy-of select="$border-table" />
-          </xsl:attribute>
-        </xsl:if>
-      </fo:table-column>
-      <fo:table-body>
-        <fo:table-row>
-          <xsl:if test="$debug='true'">
-            <xsl:attribute name="border">
-              <xsl:copy-of select="$border-table" />
-            </xsl:attribute>
-          </xsl:if>
-          <fo:table-cell number-columns-spanned="2">
-            <fo:block padding-bottom="1mm">
-              <xsl:apply-templates select="title" />
-            </fo:block>
-          </fo:table-cell>
-        </fo:table-row>
-        <fo:table-row background-color="LightGrey"
-                      height="11mm">
-          <xsl:if test="$debug='true'">
-            <xsl:attribute name="border">
-              <xsl:copy-of select="$border-table" />
-            </xsl:attribute>
-          </xsl:if>
-          <fo:table-cell display-align="center">
-            <fo:block font-size="8pt"
-                      margin-left="2mm">
-              <xsl:apply-templates select="process" />
-            </fo:block>
-          </fo:table-cell>
-          <fo:table-cell display-align="center">
-            <fo:block font-size="8pt">
-              <xsl:apply-templates select="name" />
-            </fo:block>
-            <fo:block font-size="8pt">
-              <xsl:apply-templates select="datesignature" />
-            </fo:block>
-          </fo:table-cell>
-        </fo:table-row>
-      </fo:table-body>
-    </fo:table>
   </xsl:template>
 
   <xsl:template name="block-espacement">

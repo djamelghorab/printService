@@ -1,8 +1,7 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Bo.VotingCard;
-using Impression.CantonConfiguration;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using Impression.Enums;
 
 namespace Impression.Business.VotingCard;

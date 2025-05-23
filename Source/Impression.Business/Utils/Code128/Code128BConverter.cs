@@ -6,8 +6,10 @@ using System.Text;
 namespace Impression.Business.Utils.Code128;
 
 /// <summary>
-/// Références: https://fr.wikipedia.org/wiki/Code_128 , https://grandzebu.net/informatique/codbar/code128.htm#Version et https://github.com/mak3e/Barcode128 . 
-/// Utiliser le tableau wikipedia pour les conversions.
+/// References: 
+/// https://fr.wikipedia.org/wiki/Code_128, 
+/// https://grandzebu.net/informatique/codbar/code128.htm#Version 
+/// Use the Wikipedia table for conversions.
 /// </summary>
 public class Code128BConverter
 {

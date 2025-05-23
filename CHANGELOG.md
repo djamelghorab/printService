@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 3.2.0
+
+Release 3.2.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+
+Release 3.2.0 incorporates the following improvements:
+- Addressed "Missing documentation" (feedback from Philippe Oechslin and Thomas Hofer, report vcps 3.1)
+- Addressed "Configuration overengineering" (feedback from Philippe Oechslin and Thomas Hofer, report vcps 3.1)
+- Addressed recommandation from the report #YWH-PGM12823-11
+- Addressed recommandation from the report #YWH-PGM12823-2
+- Minor improvements to VCPS configuration
+- Minor improvements to the publication in GitLab
+
 ## Release 3.1.1
 
 Release 3.1.1 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.

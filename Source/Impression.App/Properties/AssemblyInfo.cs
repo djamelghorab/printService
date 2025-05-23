@@ -10,6 +10,6 @@ using System.Reflection;
 [assembly: AssemblyCopyright("(c) Copyright 2025 Swiss Post Ltd.")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
-// IMPORTANT : LE NUMÉRO DE VERSION DOIT ÊTRE LE MÊME DANS LES DIFFÉRENTES ASSEMBLIES.
-[assembly: AssemblyVersion("3.1.1.0")]
-[assembly: AssemblyFileVersion("3.1.1.0")]
+// IMPORTANT: THE VERSION NUMBER MUST BE THE SAME ACROSS ALL ASSEMBLIES.
+[assembly: AssemblyVersion("3.2.0.0")]
+[assembly: AssemblyFileVersion("3.2.0.0")]

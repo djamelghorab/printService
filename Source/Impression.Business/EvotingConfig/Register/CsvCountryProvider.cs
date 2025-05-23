@@ -67,10 +67,10 @@ public class CsvCountryProvider : ICsvCountryProvider
     }
 
     /// <summary>
-    /// Find a country by its id.
-    /// False in case no country correspond, alors send back country as null.
+    /// Finds a country by its ID.
+    /// Returns false if no matching country is found, and sets the country to null.
     /// </summary>
-    /// <param name="id">example : 8100</param>
+    /// <param name="id">Example: 8100</param>
     public bool TryById(string id, out CountryBo country)
     {
         if (string.IsNullOrEmpty(id))
@@ -90,10 +90,10 @@ public class CsvCountryProvider : ICsvCountryProvider
     }
 
     /// <summary>
-    /// Find a country by its iso2 code.
-    /// False in case no country correspond, alors send back country as null.
+    /// Finds a country by its ISO2 code.
+    /// Returns false if no matching country is found, and sets the country to null.
     /// </summary>
-    /// <param name="iso2">example : CH</param>
+    /// <param name="iso2">Example: CH</param>
     public bool TryByIso2(string iso2, out CountryBo country)
     {
         if (string.IsNullOrEmpty(iso2))

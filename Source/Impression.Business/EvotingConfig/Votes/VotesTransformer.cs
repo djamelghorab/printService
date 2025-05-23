@@ -266,20 +266,19 @@ public class VotesTransformer
     }
 
     /// <summary>
-    /// Définition:
-    /// Le type de réponse définit les réponses à une question soumise à la votation qui sont autorisées.
-    /// Soit l’une des valeurs prédéfinies (1 – 4) soit un champ de texte avec les valeurs autorisées
-    /// dans langue pertinente sont livrées.
-    /// 1 = oui / non
-    /// 2 = oui / non / vide
-    /// 3 = coché / vide
-    /// 4 = Initiative / contre-projet
-    /// 5 = Initiative / contre-proposition
-    /// 6 = Objet / proposition populaire
-    /// 7 = Objet principal / proposition subsidiaire
+    /// Definition:
+    /// The response type defines the allowed answers to a question submitted to the vote.
+    /// Either one of the predefined values (1 – 4) or a text field with the allowed values
+    /// in the relevant language is provided.
+    /// 1 = yes / no
+    /// 2 = yes / no / blank
+    /// 3 = checked / blank
+    /// 4 = Initiative / counter-proposal
+    /// 5 = Initiative / counter-suggestion
+    /// 6 = Object / popular proposal
+    /// 7 = Main item / subsidiary proposal
     /// 
-    /// 20160414
-    /// On ne se préocupe que du type 2 et 4
+    /// Only types 2 and 4 are considered
     /// </summary>
     private Complexity Complexity(standardBallotTypeAnswerType standardBallotTypeAnswerType)
     {
@@ -288,22 +287,6 @@ public class VotesTransformer
             : Bo.EvotingConfig.Contest.Complexity.Simple;
     }
 
-    /// <summary>
-    /// Définition:
-    /// Le type de réponse définit les réponses à une question soumise à la votation qui sont autorisées.
-    /// Soit l’une des valeurs prédéfinies (1 – 4) soit un champ de texte avec les valeurs autorisées
-    /// dans langue pertinente sont livrées.
-    /// 1 = oui / non
-    /// 2 = oui / non / vide
-    /// 3 = coché / vide
-    /// 4 = Initiative / contre-projet
-    /// 5 = Initiative / contre-proposition
-    /// 6 = Objet / proposition populaire
-    /// 7 = Objet principal / proposition subsidiaire
-    /// 
-    /// 20160414
-    /// On ne se préocupe que du type 2 et 4
-    /// </summary>
     private Complexity Complexity(standardQuestionTypeAnswerType standardQuestionTypeAnswerType)
     {
         return standardQuestionTypeAnswerType == standardQuestionTypeAnswerType.Item4
@@ -311,22 +294,6 @@ public class VotesTransformer
             : Bo.EvotingConfig.Contest.Complexity.Simple;
     }
 
-    /// <summary>
-    /// Définition:
-    /// Le type de réponse définit les réponses à une question soumise à la votation qui sont autorisées.
-    /// Soit l’une des valeurs prédéfinies (1 – 4) soit un champ de texte avec les valeurs autorisées
-    /// dans langue pertinente sont livrées.
-    /// 1 = oui / non
-    /// 2 = oui / non / vide
-    /// 3 = coché / vide
-    /// 4 = Initiative / contre-projet
-    /// 5 = Initiative / contre-proposition
-    /// 6 = Objet / proposition populaire
-    /// 7 = Objet principal / proposition subsidiaire
-    /// 
-    /// 20160414
-    /// On ne se préocupe que du type 2 et 4
-    /// </summary>
     private Complexity Complexity(tieBreakQuestionTypeAnswerType tiebreakQuestionTypeAnswerType)
     {
         return tiebreakQuestionTypeAnswerType == tieBreakQuestionTypeAnswerType.Item4
@@ -437,10 +404,10 @@ public class VotesTransformer
         return labelsLanguageValue.ToArray();
     }
 
-    /// Les VariantBallot contiennent une structure standardisée :
-    /// 1a question simple
-    /// 1b question simple
-    /// 1c question complexe
+    /// VariantBallots contain a standardized structure:
+    /// 1a simple question
+    /// 1b simple question
+    /// 1c complex question
     private QuestionBo[] VariantBallot(
         string contestIdentification,
         string voteIdentification,

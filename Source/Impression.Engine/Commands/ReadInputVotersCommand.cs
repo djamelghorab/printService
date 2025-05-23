@@ -9,6 +9,9 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that reads a voters configuration file, processes voter entries, and updates the application context.
+/// </summary>
 public class ReadInputVotersCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ReadInputVotersCommand));
@@ -19,6 +22,9 @@ public class ReadInputVotersCommand : ICommand
     private readonly IStateSupervisor _stateSupervisor;
     private readonly object _lock = new();
 
+    /// <summary>
+    /// Initializes a new instance of the ReadInputVotersCommand class.
+    /// </summary>
     public ReadInputVotersCommand(
         EvotingConfigReader<configuration> evotingConfigReader,
         VotersTransformer votersTransformer,
@@ -31,6 +37,10 @@ public class ReadInputVotersCommand : ICommand
         _stateSupervisor = stateSupervisor;
     }
 
+    /// <summary>
+    /// Reads an e-voting configuration file, transforms it into voter entries, updates the application context,
+    /// and produces a ProcessDataCommand for each voter.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         string file = inputData.SourceId;

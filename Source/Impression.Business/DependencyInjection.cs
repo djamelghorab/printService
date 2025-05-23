@@ -1,6 +1,5 @@
 // (c) Copyright 2025 Swiss Post Ltd.
 
-using Impression.Business.CoverPages;
 using Impression.Business.Crypto.Encryption;
 using Impression.Business.Crypto.HashVerifier;
 using Impression.Business.Crypto.Signature;
@@ -26,7 +25,7 @@ using Impression.Business.Utils;
 using Impression.Business.Utils.Code128;
 using Impression.Business.Utils.Process;
 using Impression.Business.VotingCard;
-using Impression.CantonConfiguration;
+using Impression.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Text;
 using System.Xml;
@@ -44,7 +43,6 @@ public static class DependencyInjection
                 return new Language(config.UiLang);
             })
             .AddSingleton<Code128BConverter>()
-            .AddSingleton<CoverPageBusiness>()
             .AddSingleton<ICodeDisplayFormat, CodeDisplayFormat>()
             .AddSingleton<MessageTranslator>(serviceProvider =>
             {
@@ -105,6 +103,7 @@ public static class DependencyInjection
             {
                 return new ReportMerger(
                     config,
+                    config,
                     config.Debug);
             })
             .AddSingleton<ReportWriter>(serviceProvider =>
@@ -114,9 +113,7 @@ public static class DependencyInjection
             .AddSingleton<ProgressManager>()
             .AddSingleton<VotingCardXmlWriter>(serviceProvider =>
             {
-                return new VotingCardXmlWriter(
-                    config,
-                    config.Debug);
+                return new VotingCardXmlWriter(config.Debug);
             })
             .AddSingleton<ProcessManager>()
             .AddSingleton<XmlWriterSettings>(serviceProvider =>

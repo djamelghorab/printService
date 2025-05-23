@@ -6,7 +6,7 @@ using System.Windows;
 namespace Impression.UI;
 
 /// <summary>
-/// Interaction logic for App.xaml
+/// Main entry point of the software
 /// </summary>
 public partial class App : Application
 {

@@ -5,9 +5,6 @@ using System.Windows;
 
 namespace Impression.UI.View;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
 public partial class MainWindow : Window
 {
     private readonly ViewMain _viewMain;

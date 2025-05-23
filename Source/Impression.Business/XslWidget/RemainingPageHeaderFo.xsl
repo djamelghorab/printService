@@ -96,13 +96,14 @@
               <fo:block text-align="right"
                         margin-right="8mm">
                 <!--
-                Les codes barres 128 ont des zones de silence (blanc) en début et en fin.
-                Afin de donner l'impression que le code barre est aligné à droite avec le
-                reste du contenu, on ajouter un margin-right négatif.
+                Barcode 128 has silent zones (white) at the beginning and end.
+                To give the impression that the barcode is aligned to the right with the
+                rest of the content, we add a negative margin-right.
 
-                La margin-top négative permet de donner l'illusion d'avoir un alignement
-                entre le haut du texte sur la gauche et le haut du code barre OG -1.4.
+                The negative margin-top creates the illusion of alignment
+                between the top of the text on the left and the top of the OG barcode -1.4.
                 -->
+
                 <fo:block font-family="Code 128"
                           font-size="20pt"
                           margin-right="-9.4mm"

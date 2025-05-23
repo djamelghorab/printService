@@ -12,48 +12,23 @@
 
       <firstpage>
         <headerfirstpage>
-          <description>
-            <xsl:value-of select="Header"/>
-          </description>
+          <description>Elektronische Stimmabgabe</description>
           <logo>
             <xsl:value-of select="LogoPath"/>
           </logo>
         </headerfirstpage>
 
         <printinformations>
-          <title>
-            <xsl:value-of select="Title"/>
-          </title>
-          <subtitle>
-            <xsl:value-of select="SubTitle"/>
-          </subtitle>
+          <title>Lieferschein für die Stimmrechtsausweise</title>
           <ballotof>
             <xsl:value-of select="BallotStartText"/>
           </ballotof>
-          <description>
-            <xsl:value-of select="Description"/>
-          </description>
           <complement>
             <xsl:value-of select="Complement"/>
           </complement>
         </printinformations>
 
         <xsl:apply-templates select="Groups"/>
-
-        <signature>
-          <title>
-            <xsl:value-of select="Signature"/>
-          </title>
-          <process>
-            <xsl:value-of select="Process"/>
-          </process>
-          <name>
-            <xsl:value-of select="Name"/>
-          </name>
-          <datesignature>
-            <xsl:value-of select="DateSignature"/>
-          </datesignature>
-        </signature>
 
         <printcenter>
           <xsl:value-of select="PrintingCenter"/>
@@ -64,30 +39,22 @@
 
   <xsl:template match="Groups">
     <groups>
-      <title>
-        <xsl:value-of select="../DeliveredGroups"/>
-      </title>
+      <title>Gelieferte Gruppen (Dateiname, Anzahl Stimmrechtsausweis):</title>
       <xsl:apply-templates select="Group">
         <xsl:sort select="EvotingConfigFileName"/>
       </xsl:apply-templates>
 
-      <totaltestelectorslabel>
-        <xsl:value-of select="../TotalTestElectorsLabel"/>
-      </totaltestelectorslabel>
+      <totaltestelectorslabel>Anzahl Test- und Kontroll-Stimmrechtsausweise</totaltestelectorslabel>
       <totaltestelectors>
         <xsl:value-of select="../TotalTestElectors"/>
       </totaltestelectors>
 
-      <totalproductionelectorslabel>
-        <xsl:value-of select="../TotalProductionElectorsLabel"/>
-      </totalproductionelectorslabel>
+      <totalproductionelectorslabel>Anzahl Produktiver Stimmrechtsausweise</totalproductionelectorslabel>
       <totalproductionelectors>
         <xsl:value-of select="../TotalProductionElectors"/>
       </totalproductionelectors>
 
-      <totalelectorslabel>
-        <xsl:value-of select="../TotalElectorsLabel"/>
-      </totalelectorslabel>
+      <totalelectorslabel>Gesamtsumme</totalelectorslabel>
       <totalelectors>
         <xsl:value-of select="../TotalElectors"/>
       </totalelectors>

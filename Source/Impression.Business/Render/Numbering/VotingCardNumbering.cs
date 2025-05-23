@@ -109,7 +109,7 @@ public class VotingCardNumbering
     private bool IsFirstPage(string line)
     {
         //(XXX_NUM_CER_XXX0) t
-        //----------------^--- On verifie la valeur de ce caractère
+        //----------------^--- We check the value of this character
         return line[16].Equals('0');
     }
 

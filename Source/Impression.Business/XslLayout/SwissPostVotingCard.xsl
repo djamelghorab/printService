@@ -11,7 +11,6 @@
   <xsl:import href="res://BlankPage.xsl" />
   <xsl:import href="res://CodeBlocks.xsl" />
   <xsl:import href="res://ContactInfo.xsl" />
-  <xsl:import href="res://CoverPage.xsl" />
   <xsl:import href="res://Elections.xsl" />
   <xsl:import href="res://RemainingPageHeader.xsl" />
   <xsl:import href="res://Votes.xsl" />
@@ -22,9 +21,6 @@
       <xsl:attribute name="debug">
         <xsl:value-of select="debug"/>
       </xsl:attribute>
-      <xsl:apply-templates select="coverpage">
-        <xsl:with-param name="language" select="'de'" />
-      </xsl:apply-templates>
       <xsl:apply-templates select="electeur">
         <xsl:sort select="position"
                   data-type="number"

@@ -13,6 +13,9 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that generates voting card documents by transforming XML files into PostScript and PDF formats.
+/// </summary>
 public class GenerateVotingCardCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(GenerateVotingCardCommand));
@@ -34,6 +37,10 @@ public class GenerateVotingCardCommand : ICommand
     private readonly GhostScriptConverter _ghostScriptConverter;
     private readonly string _destPdfDir;
 
+
+    /// <summary>
+    /// Initializes a new instance of the GenerateVotingCardCommand class.
+    /// </summary>
     public GenerateVotingCardCommand(
         XslTransformer xslTransformer,
         string destDir,
@@ -70,6 +77,10 @@ public class GenerateVotingCardCommand : ICommand
         _destPdfDir = destPdfDir;
     }
 
+    /// <summary>
+    /// Transforms a voting card XML into a PostScript file, converts it to PDF, 
+    /// and produces a PackageOutputFilesCommand with the generated files.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         string votingCardXml = (string)inputData.Data;
@@ -178,6 +189,9 @@ public class GenerateVotingCardCommand : ICommand
         producer.Produce<PackageOutputFilesCommand>(outputData);
     }
 
+    /// <summary>
+    /// Automatically closes the PDF reader application during debug mode if needed.
+    /// </summary>
     private void AutoClosePdfReaderInDebug()
     {
         if (_ghostScriptGeneratePdf && _debug)
@@ -192,6 +206,9 @@ public class GenerateVotingCardCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Automatically opens the generated PDF file during debug mode if needed.
+    /// </summary>
     private void AutoOpenPdfReaderInDebug(string pdfFile)
     {
         if (_ghostScriptGeneratePdf && _debug)
@@ -205,6 +222,9 @@ public class GenerateVotingCardCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Applies an XSL transformation to an XML file and generates a new output file.
+    /// </summary>
     private string TransformXsl(
         string destDir,
         string xmlPathFile,
@@ -220,6 +240,9 @@ public class GenerateVotingCardCommand : ICommand
         return destFileName;
     }
 
+    /// <summary>
+    /// Renders a FO (Formatting Objects) file into a PostScript file using FOP.
+    /// </summary>
     private ProcessRunResult FopPsRenderer(string FoCard, string filePrePs)
     {
         Logger.Info("Render [FoCard : {0}]", FoCard);
@@ -243,8 +266,7 @@ public class GenerateVotingCardCommand : ICommand
                     return;
                 }
 
-                //20181017
-                //Gestion des caractères spéciaux non disponible dans Helvetica
+                // Handling of special characters not available in Helvetica
                 if (_fopRenderer.GlyphNotAvailable.IsMatch(stderr))
                 {
                     Logger.Warning(Warning.FopPsRendererCommandCharacterNotAvailable, "Warning [{0}]", stderr);
@@ -274,19 +296,14 @@ public class GenerateVotingCardCommand : ICommand
     }
 
     /// <summary>
-    /// Nous souhaitons générer une erreur si on obtient un tel message:
-    /// WARNING: Font "Code 128,normal,400" not found. Substituting with "any,normal,400".
-    /// Cela indique qu'une police n'est pas installée et par conséquent les certificats générés
-    /// ne seront pas valides.
-    /// Selon la langue de l'ordinateur exécutant le programme, le WARNING peut être différent: WARNUNG en allemand par exemple.
-    /// Cependant certaines polices sans grande importance peuvent être inexistante mais on ne
-    /// souhaite pas pour autant générer d'erreur:
-    /// //WARNING: Font "Symbol,normal,700" not found. Substituting with "Symbol,normal,400".
-    /// //WARNING: Font "ZapfDingbats,normal,700" not found. Substituting with "ZapfDingbats,normal,400".
-    /// La stratégie consiste donc à spécifier les différentes polices pour lesquels on souhaite
-    /// faire apparaître un message d'erreur.
+    /// Checks whether the given error message indicates a missing important font during document generation.
+    /// 
+    /// Some warnings about missing fonts (e.g., "Code 128") are considered critical and trigger an error,
+    /// while others (e.g., "Symbol" or "ZapfDingbats") are ignored.
+    /// 
+    /// The method also accounts for cases where the missing font warning is related to boldness variations
+    /// rather than the font itself missing entirely.
     /// </summary>
-    /// <param name="stderr"></param>
     private bool HasUnavailableFontError(string stderr)
     {
         if (stderr.Contains("Failed to read font file"))
@@ -299,9 +316,6 @@ public class GenerateVotingCardCommand : ICommand
         {
             bool importantFont = false;
             bool substitutionSameFontDifferentBoldness = false;
-            //Par ailleurs s'il y a une substitution avec la même police mais une graisse différente, on ne veut pas
-            //générer d'erreur :
-            ////WARNING: Font "Code 128,normal,700" not found. Substituting with "Code 128,normal,400".
 
             if (stderr.Contains("Code 128,"))
             {
@@ -323,6 +337,9 @@ public class GenerateVotingCardCommand : ICommand
         return false;
     }
 
+    /// <summary>
+    /// Determines whether the error message indicates a severe problem during rendering.
+    /// </summary>
     private static bool IsSevereError(string stderr)
     {
         bool isSevereError = false;
@@ -340,6 +357,9 @@ public class GenerateVotingCardCommand : ICommand
         return isSevereError;
     }
 
+    /// <summary>
+    /// Logs the number of the rendered page based on the stderr output.
+    /// </summary>
     private void LogPageMatch(string stderr)
     {
         var page = _fopRenderer.PageRendered.Match(stderr);
@@ -350,6 +370,9 @@ public class GenerateVotingCardCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Post-processes a generated PostScript file to finalize it for further use.
+    /// </summary>
     private bool PsPostProcess(string filePrePs, string filePs)
     {
         Logger.Debug("PsPostProcess [Pre.Ps: {0}]", filePrePs);
@@ -375,6 +398,9 @@ public class GenerateVotingCardCommand : ICommand
         return success;
     }
 
+    /// <summary>
+    /// Converts a PostScript file into a PDF file using GhostScript.
+    /// </summary>
     private ProcessRunResult GhostScriptConverter(string filePs, string filePdf)
     {
         Logger.Debug("Convert [Ps : {0}]", filePs);

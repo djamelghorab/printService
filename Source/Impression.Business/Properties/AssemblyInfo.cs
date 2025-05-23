@@ -13,7 +13,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]
-// IMPORTANT : LE NUMÉRO DE VERSION DOIT ÊTRE LE MÊME DANS LES DIFFÉRENTES ASSEMBLIES.
-[assembly: AssemblyVersion("3.1.1.0")]
-[assembly: AssemblyFileVersion("3.1.1.0")]
+// IMPORTANT: THE VERSION NUMBER MUST BE THE SAME ACROSS ALL ASSEMBLIES.
+[assembly: AssemblyVersion("3.2.0.0")]
+[assembly: AssemblyFileVersion("3.2.0.0")]
 [assembly: InternalsVisibleTo("Impression.Tests")]

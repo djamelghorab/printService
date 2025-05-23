@@ -3,7 +3,7 @@
 using Impression.Business.IndexRecord;
 using Impression.Business.Municipalities;
 using Impression.Business.VotingCard;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using Impression.Engine.Commands.Utils;
 using Impression.Engine.Data;
 using Impression.Generated.IndexRecordXml;
@@ -12,6 +12,10 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that reads the initial configuration data including 
+/// municipalities, index records, and voting card settings.
+/// </summary>
 public class ReadInputConfigurationCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ReadInputConfigurationCommand));
@@ -25,6 +29,9 @@ public class ReadInputConfigurationCommand : ICommand
     private readonly VotingCardConfigReader _votingCardConfigReader;
     private readonly IVotingCardConfig _votingCardConfig;
 
+    /// <summary>
+    /// Initializes a new instance of the ReadInputConfigurationCommand class.
+    /// </summary>
     public ReadInputConfigurationCommand(
         MunicipalityFileReader municipalityFileReader,
         string xmlMunicipalitiesResource,
@@ -45,6 +52,9 @@ public class ReadInputConfigurationCommand : ICommand
         _votingCardConfig = votingCardConfig;
     }
 
+    /// <summary>
+    /// Reads the required configuration files and produces a SynchroniseContextCommand.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         ReadMunicipalitiesConfig();
@@ -66,6 +76,10 @@ public class ReadInputConfigurationCommand : ICommand
         producer.Produce<SynchroniseContextCommand>(inputData);
     }
 
+    /// <summary>
+    /// Reads the municipalities configuration from the embedded XML resource 
+    /// and updates the application context.
+    /// </summary>
     private void ReadMunicipalitiesConfig()
     {
         Logger.Info("ReadMunicipalitiesConfig [Embedded ressource :{0}]", _xmlMunicipalitiesResource);
@@ -73,6 +87,10 @@ public class ReadInputConfigurationCommand : ICommand
         _vcpsContext.Municipalities = municipalities;
     }
 
+    /// <summary>
+    /// Reads the index record file if enabled and updates the application context, 
+    /// otherwise initializes an empty index record.
+    /// </summary>
     private void ReadIndexRecordConfig()
     {
         Logger.Info("Used : {0}", _used);
@@ -90,6 +108,9 @@ public class ReadInputConfigurationCommand : ICommand
         _vcpsContext.IndexRecord = indexRecord;
     }
 
+    /// <summary>
+    /// Reads the voting card configuration and updates the application context.
+    /// </summary>
     private void ReadVotingCardConfig()
     {
         var votingCardConfig = _votingCardConfigReader.Read(_votingCardConfig);

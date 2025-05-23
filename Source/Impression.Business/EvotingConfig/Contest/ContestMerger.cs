@@ -85,23 +85,11 @@ public class ContestMerger
             authorizationMatchingVoter.AuthorizationToDate);
     }
 
-    /// <summary>
-    /// Retourne la date au format "dd.MM.yyyy".
-    /// cDate 01/01/2018 12:00 -> 01.01.2018
-    /// </summary>
-    /// <param name="contestDate"></param>
-    /// <returns></returns>
     internal string Date_DD_MMMM_YYYY(DateTime contestDate)
     {
         return contestDate.ToString("dd.MM.yyyy");
     }
 
-    /// <summary>
-    /// Retourne la date au format "d. MMMM yyyy" avec une culture "de-DE".
-    /// cDate 01/01/2018 12:00 -> 1. Januar 2018
-    /// </summary>
-    /// <param name="contestDate"></param>
-    /// <returns></returns>
     internal string Date_DD_MMMM_YYYY_DE(DateTime contestDate)
     {
         var culture = CultureInfo.CreateSpecificCulture("de-DE");
@@ -292,7 +280,6 @@ public class ContestMerger
         {
             OrderOfPrecedence = list.OrderOfPrecedence,
             Code1OptionId = list.CodeIdentifierKey,
-            // Code2OptionId = blankCandidatesEmptyList != null ? blankCandidatesEmptyList.OptionIdentifier : string.Empty,
             IndentureNumber = list.IndentureNumber,
             ListDescription = LanguageLabels(list.ListDescription),
             ListDescriptionShort = LanguageLabels(list.ListDescriptionShort),
@@ -303,11 +290,10 @@ public class ContestMerger
         return result;
     }
 
-    //20181017
-    //Nous avions une propriété Tri de type int dans la classe Candidat.
-    //Cette propriété était utilisé uniquement à cet endroit pour que les données 
-    //de sorties soient dans le même ordre que les données d'entrées.
-    //En effet, le multithreading pouvait modifier cet ordre.
+    // We had a property named Tri of type int in the Candidate class.
+    // This property was used only in this specific place to ensure that the output data
+    // remained in the same order as the input data.
+    // Indeed, multithreading could alter that order.
     private List<Candidate> OrderAndConvert(List<Tuple<int, Candidate>> tuples)
     {
         var result = new List<Candidate>();
@@ -336,7 +322,7 @@ public class ContestMerger
 
         var candidatesToReturn = new ConcurrentDictionary<string, Tuple<int, Candidate>>();
 
-        // Si la liste des candidats blancs est trop petite, le programme génère une erreur volontairement et s'arrête. 
+        // If the list of blank candidates is too small, the program deliberately throws an error and stops.
         if (blankCandidates.Length < candidatesBo.Length
             && election.CenteredType != Bo.EvotingConfig.Contest.CenteredType.CandidateCentered)
         {
@@ -393,9 +379,9 @@ public class ContestMerger
                 ),
                 (_, candidateTuple) =>
                 {
-                    // Dans le cas de 1 candidats présent plusieurs fois dans une liste, il est possible 
-                    // que nous arrivions dans ce cas borderline. Ne rien faire avec ce candidat si il est
-                    // complètement identique
+                    // In the case where a single candidate appears multiple times in a list,
+                    // we may encounter this borderline case. Do nothing with this candidate
+                    // if they are completely identical.
                     var candidate = candidateTuple.Item2;
 
                     if (candidate.CandidateType.ToString() == candidateBo.CandidateType.ToString()
@@ -577,27 +563,26 @@ public class ContestMerger
     }
 
     /// <summary>
-    /// 20160531
-    /// Il convient de supprimer ou alléger les lignes qui séparent les 
-    /// objets d'une même votation complexe 1a, 1b, 1c
-    /// Pour ce faire, nous avons besoin de savoir que les objets appartiennent
-    /// au même groupe et les objets du même groupe doivent se suivre.
+    /// The lines separating the items of the same complex vote 1a, 1b, 1c
+    /// should be removed or simplified.
+    /// To do this, we need to know that the items belong
+    /// to the same group, and the items of the same group must follow one another.
     /// 
-    /// Ainsi :
+    /// So :
     /// 
-    /// votation 1a
-    /// votation 1b
-    /// votation 1c
-    /// votation 2
-    /// votation 3
+    /// question 1a
+    /// question 1b
+    /// question 1c
+    /// question 2
+    /// question 3
     /// 
-    /// Sortira :
+    /// Will output :
     /// 
-    /// votation 1a  |  Grouped 
-    /// votation 1b  |  Grouped 
-    /// votation 1c  |
-    /// votation 2   |
-    /// votation 3   |
+    /// question 1a  |  Grouped 
+    /// question 1b  |  Grouped 
+    /// question 1c  |
+    /// question 2   |
+    /// question 3   |
     /// 
     /// </summary>
     /// <param name="questions"></param>

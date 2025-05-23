@@ -23,5 +23,5 @@
       </fingerprint>
     </websiteinfo>
   </xsl:template>
-  
+
 </xsl:stylesheet>

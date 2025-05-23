@@ -2,13 +2,12 @@
 
 using Impression.Bo.EvotingConfig.Contest;
 using Impression.Business.EvotingPrint;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 using Impression.Generated.EvotingConfig.V60;
 using System.Collections.Generic;
 using System.Linq;
-using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace Impression.Business.EvotingConfig.Elections;
 
@@ -104,16 +103,11 @@ public class ElectionsTransformer
     }
 
     /// <summary>
-    /// 20171016
-    /// Pour savoir, si nous avons à faire avec une élection sans liste, vous pouvez :
-    ///     - Vous baser sur la présence de valeurs sous candidate(referenceOnPosition et position)
-    ///     - Voir qu’une seule liste est à disposition et que celle-ci est « listEmpty=True »
-    ///     
-    /// Seul la deuxième proposition est retenue dans la mesure où la XSD ne permet pas de valider la première proposition
-    /// 
+    /// To determine whether we are dealing with a listless election, you can:
+    ///     - Rely on the presence of values under candidate (referenceOnPosition and position)
+    ///     - Check that only one list is available and that it is marked as "listEmpty=True"
+    /// Only the second approach is used, as the XSD does not allow validation of the first approach
     /// </summary>
-    /// <param name="electionInformation"></param>
-    /// <returns></returns>
     private CenteredType GetCenteredType(electionInformationType electionInformation)
     {
         var result = CenteredType.Unknown;
@@ -299,9 +293,6 @@ public class ElectionsTransformer
             candidateTypes,
             candidatePositionTypes);
 
-        //20171004
-        // Auparavant, dans ECH0157, on devait trouver par nous même si on était face à une liste de candidat blanc.
-        // Désormais, cette donnée est disponible directement.
         list.IsListEmpty = listType.listEmpty;
 
         return list;
@@ -421,8 +412,7 @@ public class ElectionsTransformer
     {
         var candidates = new List<CandidateBo>();
 
-        //Candidats libre
-
+        // Named candidates
         if (electionInformation.candidate != null)
         {
             foreach (var candidateType in electionInformation.candidate)
@@ -436,8 +426,7 @@ public class ElectionsTransformer
             }
         }
 
-        //Candidats blanc
-
+        // Empty candidates
         if (listTypeBlankCandidate != null && listTypeBlankCandidate.listEmpty)
         {
             foreach (var blankCandidate in listTypeBlankCandidate.candidatePosition)
@@ -577,8 +566,7 @@ public class ElectionsTransformer
 
         if (!candidateFind)
         {
-            //Nous avons affaire à un candidat blanc dans ce cas.
-
+            // In this case, we are dealing with a blank candidate.
             candidate.FamilyName = string.Empty;
             candidate.CallName = string.Empty;
             candidate.CandidateText = CandidateText(candidatePositionType.candidateTextOnPosition);

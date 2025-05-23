@@ -9,7 +9,7 @@ using Impression.Business.Report;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;
 using Impression.Business.Utils.Process;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using Impression.Engine.Commands.Utils;
 using Impression.Engine.Data;
 using Impression.Enums;
@@ -21,6 +21,10 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that generates the final report files by merging data, applying 
+/// XSL transformations, rendering documents, signing, zipping, encrypting, and producing the final output.
+/// </summary>
 public class GenerateReportCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(GenerateReportCommand));
@@ -52,6 +56,9 @@ public class GenerateReportCommand : ICommand
 
     private int _counter;
 
+    /// <summary>
+    /// Initializes a new instance of the GenerateReportCommand class.
+    /// </summary>
     public GenerateReportCommand(
         ReportMerger reportMerger,
         VcpsContext vcpsContext,
@@ -90,6 +97,10 @@ public class GenerateReportCommand : ICommand
         _stateSupervisor = stateSupervisor;
     }
 
+    /// <summary>
+    /// Executes the full report generation pipeline: 
+    /// merging, transforming, rendering, signing, encrypting, and producing the final output.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         var reportLayout = ReportMerge(cancellationToken);
@@ -152,6 +163,9 @@ public class GenerateReportCommand : ICommand
         producer.Produce<OpenDirectoryCommand>(outputData);
     }
 
+    /// <summary>
+    /// Merges contest and voter data into a single report layout structure.
+    /// </summary>
     private ReportLayout ReportMerge(CancellationToken cancellationToken)
     {
         if (cancellationToken.IsCancellationRequested)
@@ -162,7 +176,7 @@ public class GenerateReportCommand : ICommand
         var reportLayout = new ReportLayout();
 
         _reportMerger.Merge(reportLayout);
-        Logger.Info("Merge [Report: {0}]", reportLayout.DeliveryNote.Title);
+        Logger.Info("Merge [Report: {0}]", reportLayout.DeliveryNote.Header);
 
         var contest = _vcpsContext.Contest;
         _reportMerger.Merge(reportLayout, contest);
@@ -180,6 +194,9 @@ public class GenerateReportCommand : ICommand
         return reportLayout;
     }
 
+    /// <summary>
+    /// Writes the initial delivery note and printed card list XML files.
+    /// </summary>
     private ReportFilePathHolder WriteDeliveryNote(
         ReportLayout report,
         CancellationToken cancellationToken)
@@ -192,7 +209,7 @@ public class GenerateReportCommand : ICommand
         Directory.CreateDirectory(_reportConfig.ReportOutputDir);
 
         string deliveryNoteXml = Path.Combine(_reportConfig.ReportOutputDir, "DeliveryNote.xml");
-        Logger.Info("Write [DeliveryNote : {0}] on [Path : {1}]", report.DeliveryNote.Title, deliveryNoteXml);
+        Logger.Info("Write [DeliveryNote : {0}] on [Path : {1}]", report.DeliveryNote.Header, deliveryNoteXml);
 
         using (var file = new FileStream(deliveryNoteXml, FileMode.Create, FileAccess.Write, FileShare.Read))
         {
@@ -205,7 +222,7 @@ public class GenerateReportCommand : ICommand
         }
 
         string printedCardListXml = Path.Combine(_reportConfig.ReportOutputDir, "PrintedCardList.xml");
-        Logger.Info("Write [PrintedCardList : {0}] on [Path : {1}]", report.DeliveryNote.Title, printedCardListXml);
+        Logger.Info("Write [PrintedCardList : {0}] on [Path : {1}]", report.DeliveryNote.Header, printedCardListXml);
 
         using (var file = new FileStream(printedCardListXml, FileMode.Create, FileAccess.Write, FileShare.Read))
         {
@@ -221,6 +238,9 @@ public class GenerateReportCommand : ICommand
         return result;
     }
 
+    /// <summary>
+    /// Applies the first XSL transformation to generate intermediate FOXML files.
+    /// </summary>
     private ReportFilePathHolder XslTransform(
         ReportFilePathHolder reportFilePathHolder,
         CancellationToken cancellationToken)
@@ -261,6 +281,9 @@ public class GenerateReportCommand : ICommand
         return result;
     }
 
+    /// <summary>
+    /// Applies the second XSL-FO transformation to generate FO files for rendering.
+    /// </summary>
     private ReportFilePathHolder XslFoTransform(
         ReportFilePathHolder reportFilePathHolder,
         CancellationToken cancellationToken)
@@ -301,6 +324,9 @@ public class GenerateReportCommand : ICommand
         return result;
     }
 
+    /// <summary>
+    /// Renders FO files into PostScript (PS) files using FOP.
+    /// </summary>
     private OutputFilePathHolder FopRender(
         ReportFilePathHolder reportFilePathHolder,
         CancellationToken cancellationToken)
@@ -343,6 +369,9 @@ public class GenerateReportCommand : ICommand
         return outputFilePathHolder;
     }
 
+    /// <summary>
+    /// Converts a FO file into a PS file using FOP.
+    /// </summary>
     private bool ConvertFoToPs(
         string fo,
         string ps,
@@ -395,6 +424,9 @@ public class GenerateReportCommand : ICommand
         return true;
     }
 
+    /// <summary>
+    /// Converts PostScript (PS) files into PDF files using GhostScript.
+    /// </summary>
     private OutputFilePathHolder GhostScriptConverter(
         OutputFilePathHolder outputFilePathHolder,
         CancellationToken cancellationToken)
@@ -432,6 +464,9 @@ public class GenerateReportCommand : ICommand
         return outputFilePathHolder;
     }
 
+    /// <summary>
+    /// Converts a single PS file to a PDF file.
+    /// </summary>
     private bool ConvertPsToPdf(
         string ps,
         string pdf,
@@ -491,6 +526,9 @@ public class GenerateReportCommand : ICommand
         return true;
     }
 
+    /// <summary>
+    /// Signs a specified file based on the report processing step.
+    /// </summary>
     private void Sign(
         ReportProcessStep reportProcessStep,
         OutputFilePathHolder outputFilePathHolder,
@@ -518,6 +556,9 @@ public class GenerateReportCommand : ICommand
         Update(outputFilePathHolder, signedFilePath, reportProcessStep);
     }
 
+    /// <summary>
+    /// Determines which file needs to be signed based on the report processing step.
+    /// </summary>
     private string GetFileToSign(
         ReportProcessStep reportProcessStep,
         OutputFilePathHolder outputFilePathHolder)
@@ -543,6 +584,9 @@ public class GenerateReportCommand : ICommand
         return result;
     }
 
+    /// <summary>
+    /// Compresses files into a ZIP archive based on the report processing step.
+    /// </summary>
     private void Zip(
         OutputFilePathHolder outputFilePathHolder,
         ReportProcessStep reportProcessStep,
@@ -562,9 +606,9 @@ public class GenerateReportCommand : ICommand
 
         var filesToAdd = FilesToAdd(outputFilePathHolder, reportProcessStep, cancellationToken);
 
-        //Si la signature est activée, le fichier reçu porte l'extension .ps.p7s
-        //Sinon, le fichier reçu porte l'extension .ps
-        //Peu importe le cas, on souhaite tout enlever
+        // If the signature is enabled, the received file has the .ps.p7s extension
+        // Otherwise, the received file has the .ps extension
+        // Regardless of the case, we want to remove everything.
         string fileWithoutExtension = Path.GetFileName(filesToAdd[0]);
 
         string zipFullPath = Path.Combine(_zipDir, fileWithoutExtension + ".zip");
@@ -584,11 +628,6 @@ public class GenerateReportCommand : ICommand
 
             var fileInfo = new FileInfo(zipFullPath);
             Directory.CreateDirectory(fileInfo.Directory.FullName);
-            //20160208
-            //Les dossiers zippés sont enregistrés dans le dossier Impression.Zip.Dir
-            //de l'App.config.
-            //On ne supprime pas l'ensemble du contenu du dossier Zip mais
-            //Uniquement les zip qui ont le même nom que ceux qui vont être créés.
             File.Delete(fileInfo.FullName);
             _fileZipper.Add(zipFullPath, filesToAdd);
 
@@ -597,6 +636,9 @@ public class GenerateReportCommand : ICommand
         }
     }
 
+    /// <summary>
+    /// Encrypts a ZIP file if encryption is enabled.
+    /// </summary>
     private void Encrypt(
         bool encryptionEnabled,
         OutputFilePathHolder outputFilePathHolder,
@@ -634,9 +676,9 @@ public class GenerateReportCommand : ICommand
             return;
         }
 
-        // Lorsque l'on crypte un fichier avec File Cryptor, celui-ci laisse libre choix au nommage du fichier de sortie.
-        // Par convention, nous avons rajouté .aes au fichier
-        // p. ex. C:\test.txt -> C:\test.txt.aes
+        // When encrypting a file with file-cryptor, it allows freedom in naming the output file.
+        // By convention, we have added .aes to the file
+        // e.g., C:\test.txt -> C:\test.txt.aes
 
         string encryptedFileFullPath = Path.Combine(
             Path.GetDirectoryName(fileToEncrypt),
@@ -653,6 +695,9 @@ public class GenerateReportCommand : ICommand
         Update(outputFilePathHolder, destinationFile, reportProcessStep);
     }
 
+    /// <summary>
+    /// Determines which files should be added into a ZIP archive based on the report processing step.
+    /// </summary>
     private List<string> FilesToAdd(
         OutputFilePathHolder outputFilePathHolder,
         ReportProcessStep reportProcessStep,
@@ -714,6 +759,9 @@ public class GenerateReportCommand : ICommand
         return filesToAdd;
     }
 
+    /// <summary>
+    /// Determines which file should be encrypted based on the report processing step.
+    /// </summary>
     private string GetFileToEncrypt(
         ReportProcessStep reportProcessStep,
         OutputFilePathHolder outputFilePathHolder)
@@ -739,6 +787,9 @@ public class GenerateReportCommand : ICommand
         return result;
     }
 
+    /// <summary>
+    /// Updates the OutputFilePathHolder with the path for the signed, zipped, or encrypted files.
+    /// </summary>
     private void Update(
         OutputFilePathHolder outputFilePathHolder,
         string path,

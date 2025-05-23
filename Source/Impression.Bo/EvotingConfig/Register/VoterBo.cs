@@ -9,18 +9,8 @@ public class VoterBo
     public MetadataBo Metadata { get; set; }
     public int Position { get; set; }
     public VoterType VoterType { get; set; }
-    /// <summary>
-    /// Nécessaire uniquement pour lier les données provenant de la
-    /// configuration des communes.
-    /// </summary>
     public string MunicipalityId { get; set; }
     public string MunicipalityName { get; set; }
-
-    // Dans le cadre du développement de l’Index-Record de Baumer, nous avons
-    // besoins de reprendre des informations de l’électeur (nom, prenom et adresse)
-    // dans des propriétés bien distinctes.
-    // Puisque ces informations proviennent de DIS, j’ai choisi de m’aligner sur
-    // leur dénomination par souci de compréhension.
 
     /// <summary>
     /// /configuration/register/voter/person/physicalAddress/firstName
@@ -31,12 +21,12 @@ public class VoterBo
     /// </summary>
     public string LastName { get; set; }
     /// <summary>
-    /// Concaténation des informations: 
+    /// Concatanate multiple fields: 
     /// /configuration/register/voter/person/physicalAddress
     ///     /street
     ///     /houseNumber
     ///     /dwellingNumber
-    /// L’ordre des informations sera repris de la même manière que spécifié dans AddressTransformer.
+    /// The order of the information will be the same as specified in AddressTransformer.
     /// </summary>
     public string StreetHouseNumberDwellingNumber { get; set; }
     /// <summary>
@@ -71,20 +61,19 @@ public class VoterBo
     public FrankingArea FrankingArea { get; set; }
     public string FingerPrint { get; set; }
     public string EvotingWebSite { get; set; }
-    // Les domaines d'influence représentent les droits sur
-    // les objets et les élections
+    // The domains of influence represent the rights over objects and elections
     public DomainOfInfluenceBo[] DomainsOfInfluence { get; set; }
 
     public string VoterIdentification { get; set; }
 
-    // Ajout du champ ReportLastNameFirstName
-    // Pour respecter le tri des électeurs dans le rapport d'impression
-    // sans toucher l'affichage du nom/prenom dans les cartes de Vote
+    // Added the field ReportLastNameFirstName
+    // To respect the sorting of voters in the print report
+    // without affecting the display of last/first name on the voting cards
     public string ReportLastNameFirstName { get; set; }
 
     public VoterLanguage LanguageOfCorrespondance { get; set; }
 
-    // Pour récupérer la date d'ouverture et fermeture depuis
-    // l'autorisation accordé à l'électeur.
+    // To retrieve the opening and closing date from
+    // the authorization granted to the voter.
     public string AuthorizationIdentification { get; set; }
 }

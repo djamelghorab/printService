@@ -1,9 +1,8 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using System;
 using System.IO;
-using System.Reflection;
 using System.Xml;
 
 namespace Impression.Business.Utils;
@@ -21,13 +20,13 @@ public class XmlResourceResolver : XmlResolver
     /// <summary>
     /// Retrieve XSL widgets that are included in XSL layouts
     /// </summary>
-    /// <param name="absoluteUri">For example "res://CoverPage.xsl"</param>
+    /// <param name="absoluteUri">For example "res://DeliveryNote.xsl"</param>
     /// <param name="role"></param>
     /// <param name="ofObjectToReturn"></param>
     /// <returns></returns>
     public override object GetEntity(Uri absoluteUri, string role, Type ofObjectToReturn)
     {
-        var widgetPath = GetWidgetPath(absoluteUri);
+        string widgetPath = GetWidgetPath(absoluteUri);
         Logger.Info("Attempting to retrieve: {0}", widgetPath);
 
         if (File.Exists(widgetPath))

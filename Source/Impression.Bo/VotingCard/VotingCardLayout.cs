@@ -9,13 +9,7 @@ namespace Impression.Bo.VotingCard;
 public class VotingCardLayout
 {
     public int VoterPosition { get; set; }
-    public CoverPage CoverPage { get; set; }
     public VoterType VoterType { get; set; }
-
-    // Dans le cadre du développement de l’Index-Record de Baumer, nous avons
-    // besoins de reprendre des informations de l’électeur (nom, prenom et adresse)
-    // dans des propriétés bien distinctes.
-    // Par souci de compréhension, nous nous alignons sur la dénomination depuis DIS.
 
     /// <summary>
     /// /configuration/register/voter/person/physicalAddress/firstName
@@ -26,12 +20,12 @@ public class VotingCardLayout
     /// </summary>
     public string LastName { get; set; }
     /// <summary>
-    /// Concaténation des informations: 
+    /// Concatenation of the information:
     /// /configuration/register/voter/person/physicalAddress
     ///     /street
     ///     /houseNumber
     ///     /dwellingNumber
-    /// L’ordre des informations sera repris de la même manière que spécifié dans AddressTransformer.
+    /// The order of the information will be reproduced in the same way as specified in AddressTransformer.
     /// </summary>
     public string StreetHouseNumberDwellingNumber { get; set; }
     /// <summary>
@@ -57,7 +51,6 @@ public class VotingCardLayout
     /// </summary>
     public string VotingCardId { get; set; }
 
-    // Mr. or Mme for the first line of the outgoing mail address
     public string CourtesyTitle { get; set; }
     public string LastNameFirstName { get; set; }
 
@@ -69,19 +62,17 @@ public class VotingCardLayout
     public string AddressSpace6 { get; set; }
     public string AddressSpace7 { get; set; }
 
-    /// <summary>
-    /// Nécessaire uniquement pour lier les données provenant de la
-    /// configuration des communes.
-    /// </summary>
     public string MunicipalityId { get; set; }
     public string MunicipalityName { get; set; }
     public VoterLanguage[] MunicipalityLanguages { get; set; }
 
     public string ZipCodeMunicipalityName { get; set; }
 
-    // Titre qui sera inscrit sur la première page des certificats
-    // de capacité civique. Le titre change en fonction
-    // du nombre de votations et d'élections associé à la carte de vote.
+    /// <summary>
+    /// Title that will be written on the first page of the civic capacity certificates.
+    /// The title changes depending on the number of votings and elections
+    /// associated with the voting card.
+    /// </summary>
     public string ContestOfFrDe { get; set; }
 
     public string FingerPrint { get; set; }
@@ -99,8 +90,6 @@ public class VotingCardLayout
     public string ImageDatamatrixFileOutgoingMail { get; set; }
     public string ImageDatamatrixFileReturnMail { get; set; }
 
-    public string ImageArrow { get; set; }
-
     public string ImageStartVotingKey { get; set; }
     public string ImageBallotCastingKey { get; set; }
     public string ImageVoteCastReturnCode { get; set; }
@@ -112,14 +101,10 @@ public class VotingCardLayout
 
     public FrankingArea FrankingArea { get; set; }
     public PriorityType OutgoingMailPriorityType { get; set; }
-    // Permet de savoir si le retour du courrier est payé par
-    // la commune (en courrier A ou B) ou s'il est au frais de l'expéditeur.
-    public ReturnMailType ReturnMail { get; set; }
+    public string ReturnMail { get; set; }
     public string ReturnAddress { get; set; }
     public string TextFooter { get; set; }
 
-    // Propriétée ajoutée pour afficher sur le certificat
-    // la date de fin du vote par correspondance. Demande propre de Bâle.
     public string EndDatePostalVote { get; set; }
 
     public string TextLegalInformationDE { get; set; }
@@ -131,10 +116,6 @@ public class VotingCardLayout
     public string TextChoiceReturnCodesFR { get; set; }
     public string TextChoiceReturnCodesIT { get; set; }
     public string TextChoiceReturnCodesRM { get; set; }
-
-    // Dans le cadre de la gestion des droits
-    // nous utilisons les domaines d'influence pour donner
-    // la visibilité aux objets votation / élections
     public DomainOfInfluenceBo[] DomainsOfInfluence { get; set; }
 
     public LanguageLabels EvotingInstructionsText { get; set; } = new LanguageLabels();
@@ -149,8 +130,9 @@ public class VotingCardLayout
     public string ContestDate_DD_MMMM_YYYY_DE { get; set; }
     public string AdditionalInformationValue { get; set; }
 
-    // Il s'agit du AdditionalInformationValue avec des espaces
-    // tous les cinq caractères utilisé pour impressions
+    /// <summary>
+    /// Voting card ID formatted with spaces every five characters.
+    /// </summary>
     public string VotingCardIdFormatted { get; set; }
 
     public string VoterIdentification { get; set; }
@@ -159,16 +141,18 @@ public class VotingCardLayout
     public int NumberOfEnvelope { get; set; }
     public string EvotingConfigFileName { get; set; }
 
-    // Une ou plisieurs lignes de texte libre configurable
-    // par commune et par langue.
+    /// <summary>
+    /// One or more lines of free text configurable by municipality and by language
+    /// </summary>
     public TextLines[] FreeTextLines { get; set; }
     public TextLines[] EvotingHelpdeskInfoTextLines { get; set; }
 
     public PollingStation[] PollingStations { get; set; }
     public PollingStationsOpeningHours PollingStationsOpeningHours { get; set; }
 
-    // Pour récupérer la date d'ouverture et fermeture depuis
-    // l'autorisation accordée à l'électeur.
+    /// <summary>
+    /// Allows retrieving the opening and closing date from the authorization granted to the voter.
+    /// </summary>
     public string VoterAuthorization { get; set; }
 
     public string FirstPageIndexRecordAbraxas { get; set; }

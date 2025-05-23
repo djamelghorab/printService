@@ -1,8 +1,8 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Business.Utils.Process;
-using Impression.CantonConfiguration;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration;
+using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 using System;

@@ -58,8 +58,8 @@ public class EvotingOpeningHoursFormatter : IEvotingOpeningHoursFormatter
     /// <returns>Is summer time ?</returns>
     private bool IsDaylightSavingTime(DateTime date)
     {
-        //https://msdn.microsoft.com/en-us/library/gg154758.aspx
-        //W.Europe Standard Time = (UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna
+        // https://msdn.microsoft.com/en-us/library/gg154758.aspx
+        // W.Europe Standard Time = (UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna
         var westEuropeTimeZone = TimeZoneInfo.FindSystemTimeZoneById("W. Europe Standard Time");
         return westEuropeTimeZone.IsDaylightSavingTime(date);
     }

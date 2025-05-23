@@ -17,7 +17,7 @@
       </xsl:choose>
     </xsl:attribute>
   </xsl:attribute-set>
-  
+
   <xsl:attribute-set name="debug.color.red">
     <xsl:attribute name="background-color">
       <xsl:choose>

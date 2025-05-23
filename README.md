@@ -17,6 +17,30 @@ Voting cards are created using specific configurations and predefined layouts ta
 
 This component operates entirely within the canton's infrastructure on a computer that is not connected to the network.
 
+**High-Level Overview of the Voting Card Print Service**
+
+The Voting Card Print Service software involves several key steps in the voting card printing process, from the XML input files to the files delivered to the printers. Here are the main steps:
+
+1. Reading and Verifying Signatures:
+   - XML files containing voter data and voting codes are checked for integrity and authenticity.
+
+2. .NET Transformation:
+   - Voter data is transformed into temporary XML files containing all the necessary information for printing the voting cards.
+
+3. XSL Transformation:
+   - Temporary XML files are formatted for printing using XSL files specific to each canton.
+
+4. PDF Conversion:
+   - XSL-FO files are converted into PDF or PostScript (PS) files using solutions like Apache FOP and GhostScript.
+
+5. Signing, Compression, and Encryption:
+   - PDF/PS files are signed, compressed, and encrypted to ensure their security before being sent to the printers.
+
+6. Printing:
+   - Encrypted ZIP files containing signed PDF/PS files are sent to printing centers, which handle the decompression and decryption of the files for printing the voting cards.
+
+ 
+
 ## Changelog
 
 An overview of all major changes within the published releases is available [here.](CHANGELOG.md)

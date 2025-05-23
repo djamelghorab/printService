@@ -14,10 +14,10 @@ public interface IVcpsApp
     event Action<int> QueueEvent;
     event Action<string, FileState> Progress;
     event Action<ApplicationState> Running;
-    //ErrorCode, Titre, Explication, Detail
+    // ErrorCode, Title, Explanation, Detail
     event Action<Error, string, string, string> ErrorEvent;
     event Action<Warning, string, string, string> WarningEvent;
-    event Action<bool> IntegrityValidationEvent;
+    event Action<bool, bool> IntegrityValidationEvent;
     void Start();
     void Stop();
     void ListEvotingConfigFiles();
