@@ -4,7 +4,7 @@ using Impression.Business.Crypto.HashVerifier;
 using Impression.Business.Messages;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;
-using Impression.CantonConfiguration;
+using Impression.Configuration;
 using Impression.Engine;
 using Impression.Engine.Data;
 using Impression.Enums;
@@ -50,7 +50,7 @@ public class VcpsApp : IVcpsApp
     public event Action<ApplicationState> Running = delegate { };
     public event Action<Error, string, string, string> ErrorEvent = delegate { };
     public event Action<Warning, string, string, string> WarningEvent = delegate { };
-    public event Action<bool> IntegrityValidationEvent = delegate { };
+    public event Action<bool, bool> IntegrityValidationEvent = delegate { };
 
     public VcpsApp(
         IConfiguration configuration,
@@ -177,11 +177,11 @@ public class VcpsApp : IVcpsApp
             {
                 var input = _hashVerifier.ReadInputFromEmbeddedRessource(HashVerifier.DefaultInputEmbeddedRessource);
                 bool result = _hashVerifier.VerifyDependencyHashes(input);
-                IntegrityValidationEvent(result);
+                IntegrityValidationEvent(result, _configuration.IgnoreDependencyIntegrity);
             }
             catch (Exception e)
             {
-                IntegrityValidationEvent(false);
+                IntegrityValidationEvent(false, _configuration.IgnoreDependencyIntegrity);
                 Logger.Error(Error.VcpsVerifySoftwareIntegrity, e);
             }
         }).Start();

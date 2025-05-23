@@ -2,7 +2,7 @@
 <!-- (c) Copyright 2025 Swiss Post Ltd. -->
 <ErrorMessages xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../Impression.Business/Xsd/ErrorMessage/ErrorMessage.xsd">
 
-  <!-- ERROR -->
+  <!-- Errors -->
   <ErrorMessage Id="DisFileFinderDirectoryNotFound">
     <Message>Überprüfen Sie die Konfiguration</Message>
     <Description>Ein Verzeichnis fehlt oder der Name des Kantons ist falsch.</Description>
@@ -51,9 +51,9 @@
     <Message>Etwas ist schiefgelaufen</Message>
     <Description>Senden Sie die Log-Datei an die Post, die Sie bei der Problemlösung unterstützen wird.</Description>
   </ErrorMessage>
-  <!-- /ERROR -->
+  <!-- /Errors -->
 
-  <!-- WARNING -->
+  <!-- Warnings -->
   <ErrorMessage Id="ContestMergerFamilyNameCallNameTooLong">
     <Message>Der Name des Kandidaten ist zu lang.</Message>
     <Description>Achten Sie darauf, dass der Name des Kandidaten im Layout korrekt angezeigt wird. Andernfalls sollten die Stimmrechtsausweise neu generiert werden, nachdem der Name des Kandidaten in den Eingabedaten angepasst wurde.</Description>
@@ -62,6 +62,6 @@
     <Message>Eine Aktion konnte nicht wie vorgesehen durchgeführt werden und erfordert eine Problembehebung</Message>
     <Description>Bei Unsicherheiten, senden Sie die Log-Datei an die Post, die Sie bei der Problemlösung unterstützen wird.</Description>
   </ErrorMessage>
-  <!-- /WARNING -->
+  <!-- /Warnings -->
 
 </ErrorMessages>

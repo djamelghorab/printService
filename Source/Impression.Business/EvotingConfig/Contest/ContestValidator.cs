@@ -10,7 +10,11 @@ public class ContestValidator
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ContestValidator));
 
-    //Le bool est utile surtout pour les tests unitaires
+    /// <summary>
+    /// Check that contest has at least one vote or election.
+    /// </summary>
+    /// <param name="votingCardLayout"></param>
+    /// <returns>The boolean is mainly useful for unit tests</returns>
     public bool Valid(VotingCardLayout votingCardLayout)
     {
         bool hasElection = votingCardLayout.Elections != null && votingCardLayout.Elections.Count > 0;

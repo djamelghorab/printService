@@ -3,7 +3,7 @@
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.VotingCard;
 using Impression.Business.Utils.Ext;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 
 namespace Impression.Business.EvotingConfig.Register;
 
@@ -103,7 +103,6 @@ public class VotersMerger
         Logger.Debug("Merge [Metadata : {0}]", metadata.EvotingConfigFileName);
 
         votingCardLayout.ImageCanton = _imageMergerConfig.ImageCanton.FopPath();
-        votingCardLayout.ImageArrow = _imageMergerConfig.ImageArrow.FopPath();
 
         if (_imageMergerConfig.ImageDatamatrixFileReturnMail != null)
         {

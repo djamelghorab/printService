@@ -34,10 +34,10 @@ public class ModelImpression
 
         Subscribe();
 
-        InitOrClearViewMain();
+        InitOrClearViewMain(true);
     }
 
-    private void InitOrClearViewMain()
+    private void InitOrClearViewMain(bool init)
     {
         _viewMain.Run = true;
         _viewMain.Files.Clear();
@@ -46,7 +46,7 @@ public class ModelImpression
         _viewMain.Warnings.Clear();
         _viewMain.NbWarnings = 0;
 
-        _viewMain.StartButtonVisibility = Visibility.Visible;
+        _viewMain.StartButtonVisibility = init ? Visibility.Hidden : Visibility.Visible;
         _viewMain.StopButtonVisibility = Visibility.Hidden;
         _viewMain.ClearButtonVisibility = Visibility.Hidden;
 
@@ -103,7 +103,7 @@ public class ModelImpression
 
     public void Clear()
     {
-        InitOrClearViewMain();
+        InitOrClearViewMain(false);
     }
 
     public void QueueChanged(int value)
@@ -206,16 +206,18 @@ public class ModelImpression
         _viewMain.NbWarnings++;
     }
 
-    private void IntegrityValidation(bool integrityVerified)
+    private void IntegrityValidation(bool integrityVerified, bool ignoreDependencyIntegrity)
     {
         Application.Current.Dispatcher.Invoke(delegate
         {
             if (integrityVerified)
             {
+                _viewMain.StartButtonVisibility = Visibility.Visible;
                 _viewMain.MessageState = Translations.MessageIntegrityVerified.ToString();
             }
             else
             {
+                _viewMain.StartButtonVisibility = ignoreDependencyIntegrity ? Visibility.Visible : _viewMain.StartButtonVisibility;
                 _viewMain.MessageState = Translations.MessageIntegrityNotVerified.ToString();
             }
         });
@@ -276,7 +278,6 @@ public class ModelImpression
 
     private void ImpressionFinished()
     {
-        //Pas sur que le start doit être visible
         _viewMain.StartButtonVisibility = Visibility.Visible;
         _viewMain.StopButtonVisibility = Visibility.Hidden;
         _viewMain.ClearButtonVisibility = Visibility.Visible;
@@ -386,24 +387,24 @@ public class ModelImpression
 
     public void ResizeFileItems(int widthSpaceWrapPanelWithMargin, int windowSizeWidth, int scrollBarWidth)
     {
-        //-70 pour enlever les marges
+        // -70 to remove the margins
         int widthSpaceWrapPanel = widthSpaceWrapPanelWithMargin - scrollBarWidth - 60;
 
         if (windowSizeWidth <= 1366)
         {
-            //Small -> une seule colonne
+            // Small -> a single column
             ViewFile.Width = (widthSpaceWrapPanel - 10) / 1;
             ViewFile.Height = 100;
         }
         else if (windowSizeWidth >= 2400)
         {
-            //Large -> trois colonnes
+            // Large -> two columns
             ViewFile.Width = (widthSpaceWrapPanel - 30) / 3;
             ViewFile.Height = 100;
         }
         else
         {
-            //Medium -> deux colonnes
+            // Medium -> two columns
             ViewFile.Width = (widthSpaceWrapPanel - 20) / 2;
             ViewFile.Height = 100;
         }

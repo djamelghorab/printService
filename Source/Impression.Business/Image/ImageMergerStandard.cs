@@ -3,7 +3,7 @@
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.VotingCard;
 using Impression.Business.Utils.Ext;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 
@@ -24,22 +24,12 @@ public class ImageMergerStandard : IImageMerger
         Ensure.IsNotNull(_imageMergerConfig.ImageMunicipality, Error.ImageMergerStandardCtorImageMunicipalityNull);
         Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityA, Error.ImageMergerStandardCtorImageOutgoingMailPriorityANull);
         Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityB, Error.ImageMergerStandardCtorImageOutgoingMailPriorityBNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageReturnPleaseApplyPostage, Error.ImageMergerStandardCtorImageReturnPleaseApplyPostageNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageReturnNoPostageA, Error.ImageMergerStandardCtorImageReturnNoPostageANull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageReturnNoPostageSwissPaidA, Error.ImageMergerStandardCtorImageReturnNoPostageSwissPaidANull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageReturnNoPostageSwissPaidB, Error.ImageMergerStandardCtorImageReturnNoPostageSwissPaidBNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageReturnSwissPostECRNoPostage, Error.ImageMergerStandardCtorImageReturnSwissPostECRNoPostageNull);
 
         Logger.Info("ImageMergerStandard config");
         Logger.Info("ImageCanton                      : [{0}]", _imageMergerConfig.ImageCanton);
         Logger.Info("ImageMunicipality                : [{0}]", _imageMergerConfig.ImageMunicipality);
         Logger.Info("ImageOutgoingMailPriorityA       : [{0}]", _imageMergerConfig.ImageOutgoingMailPriorityA);
         Logger.Info("ImageOutgoingMailPriorityB       : [{0}]", _imageMergerConfig.ImageOutgoingMailPriorityB);
-        Logger.Info("ImageReturnPleaseApplyPostage    : [{0}]", _imageMergerConfig.ImageReturnPleaseApplyPostage);
-        Logger.Info("ImageReturnNoPostageA            : [{0}]", _imageMergerConfig.ImageReturnNoPostageA);
-        Logger.Info("ImageReturnNoPostageSwissPaidA   : [{0}]", _imageMergerConfig.ImageReturnNoPostageSwissPaidA);
-        Logger.Info("ImageReturnNoPostageSwissPaidB   : [{0}]", _imageMergerConfig.ImageReturnNoPostageSwissPaidB);
-        Logger.Info("ImageReturnSwissPostECRNoPostage : [{0}]", _imageMergerConfig.ImageReturnSwissPostECRNoPostage);
     }
 
     public void Merge(VotingCardLayout votingCard)
@@ -53,7 +43,7 @@ public class ImageMergerStandard : IImageMerger
 
         SetImageCantonOrMunicipality(votingCard);
         SetImageOutgoingMailPriority(votingCard);
-        SetImageReturnMailPriority(votingCard);
+        votingCard.ImageReturnMailPriority = votingCard.ReturnMail;
     }
 
     internal void SetImageCantonOrMunicipality(VotingCardLayout votingCard)
@@ -83,26 +73,10 @@ public class ImageMergerStandard : IImageMerger
     {
         string image = votingCard.OutgoingMailPriorityType switch
         {
-            PriorityType.A => _imageMergerConfig.ImageOutgoingMailPriorityA,
-            PriorityType.B => _imageMergerConfig.ImageOutgoingMailPriorityB,
+            Bo.VotingCard.PriorityType.A => _imageMergerConfig.ImageOutgoingMailPriorityA,
+            Bo.VotingCard.PriorityType.B => _imageMergerConfig.ImageOutgoingMailPriorityB,
             _ => _imageMergerConfig.ImageOutgoingMailPriorityB,
         };
         votingCard.ImageOutgoingMailPriority = image.FopPath();
-    }
-
-    private void SetImageReturnMailPriority(VotingCardLayout votingCard)
-    {
-        string image = votingCard.ReturnMail switch
-        {
-            ReturnMailType.NoImage => _imageMergerConfig.ImageReturnEmpty,
-            ReturnMailType.PleaseApplyPostage => _imageMergerConfig.ImageReturnPleaseApplyPostage,
-            ReturnMailType.NoPostageA => _imageMergerConfig.ImageReturnNoPostageA,
-            ReturnMailType.NoPostageSwissPaidA => _imageMergerConfig.ImageReturnNoPostageSwissPaidA,
-            ReturnMailType.NoPostageSwissPaidB => _imageMergerConfig.ImageReturnNoPostageSwissPaidB,
-            ReturnMailType.SwissPostECRNoPostage => _imageMergerConfig.ImageReturnSwissPostECRNoPostage,
-            ReturnMailType.SwissPostBGASNoPostageBold => _imageMergerConfig.ImageReturnSwissPostBGASNoPostageBold,
-            _ => _imageMergerConfig.ImageReturnPleaseApplyPostage,
-        };
-        votingCard.ImageReturnMailPriority = image.FopPath();
     }
 }

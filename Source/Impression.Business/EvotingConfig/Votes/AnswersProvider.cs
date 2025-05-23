@@ -39,8 +39,6 @@ public class AnswersProvider
             { "sì", AnswerType.Yes },
         };
 
-        // les clés DOIVENT être en minuscule, car elles sont comparées en minuscule.
-        // On les ajoue donc en minuscule si ce n'est pas le cas.
         string[] keys = _answers.Keys.ToArray();
 
         foreach (string key in keys)

@@ -24,6 +24,11 @@
 		<PlatformTarget>x64</PlatformTarget>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<DebugType>none</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<Deterministic>true</Deterministic>
+	</PropertyGroup>
 	<PropertyGroup>
 		<SonarQubeTestProject>false</SonarQubeTestProject>
 		<SonarQubeExclude>false</SonarQubeExclude>
@@ -55,7 +60,7 @@
 		<ProjectReference Include="..\Impression\Impression.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.1" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.4" />
 	</ItemGroup>
 	<Target Name="AfterBuild">
 		<ItemGroup>

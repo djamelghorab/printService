@@ -1,8 +1,8 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Business.Utils.Process;
-using Impression.CantonConfiguration;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration;
+using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
 using System;
@@ -12,9 +12,9 @@ using System.Text.Json;
 namespace Impression.Business.Crypto.Signature;
 
 /// <summary>
-/// Classe basé sur l'outil de La Poste JAVA de vérification des signatures.
-/// Validation de la XSD selon les derniers standards DIS.
-/// Vérification de la signature du fichier XML (tag signature).
+/// Class based on Java xml-signature tool for signature verification.
+/// It performs XSD validation according to the latest DIS standards.
+/// It verifies the XML file's signature (present in the signature tag).
 /// </summary>
 public class SignatureVerifier
 {

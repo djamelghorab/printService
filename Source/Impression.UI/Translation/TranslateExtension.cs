@@ -6,9 +6,6 @@ using System.Windows.Markup;
 
 namespace Impression.UI.Translation;
 
-/// <summary>
-/// https://www.wpftutorial.net/LocalizeMarkupExtension.html
-/// </summary>
 public class TranslateExtension : MarkupExtension
 {
     [ConstructorArgument("key")]

@@ -12,9 +12,11 @@ The software relies on third-party dependencies such as Apache FOP and GhostScri
 
 ### Install .NET
 
-Install the .NET SDK version **8.0.400** from the [Microsoft official website](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). 
+Install the .NET SDK version from the [Microsoft official website](https://dotnet.microsoft.com/en-us/download/dotnet). 
 
-Ensure this version of `dotnet` is available in your system's PATH. The required version is specified in the [global.json](./global.json) file. 
+The required version is specified in the [global.json](./global.json) file.
+
+Ensure that `dotnet` is available in your system's PATH. 
 
 Check your installation with the following command:
 
@@ -42,24 +44,6 @@ Verify the installation and configuration by running this command:
 Run the `download-dependencies.bat` script via command line with `.\dependencies.bat`.
 
 ## Build
-
-### Prerequisites for Reproducible Build
-
-To verify the hash, ensure the source code on your machine has not been modified.
-The project folder **must** be located directly at the root of your Windows `C:` drive, and the folder hierarchy and naming must follow this structure
-
-```
-C:
-+-- vcps-source-code-x.x.x
-    +-- 3rdparty
-    +-- Build
-        +-- YOU ARE HERE
-    +-- Dataset
-    +-- Font
-    +-- Image
-    +-- Source
-```
-
 
 ### Build the application
 

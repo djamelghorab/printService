@@ -77,7 +77,7 @@ public class CsvCourtesyTitlesProvider
 
     public bool TryByLanguageAndMrMrs(string language, string mrMrs, out string courtesyTitle)
     {
-        //Selon la convention du tag physicalAddress/mrMrs:
+        // According to the convention of the physicalAddress/mrMrs tag:
         // "1" => Madam
         // "2" => Sir
         // "3" => Miss

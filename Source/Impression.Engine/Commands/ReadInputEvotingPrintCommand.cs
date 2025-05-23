@@ -8,6 +8,10 @@ using System.Threading;
 
 namespace Impression.Engine.Commands;
 
+/// <summary>
+/// Command that reads and transforms an e-voting print file, generates a code index, 
+/// and updates the application context.
+/// </summary>
 public class ReadInputEvotingPrintCommand : ICommand
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ReadInputEvotingPrintCommand));
@@ -16,6 +20,9 @@ public class ReadInputEvotingPrintCommand : ICommand
     private readonly EvotingPrintReader _evotingPrintReader;
     private readonly EvotingPrintTransformer _evotingPrintTransformer;
 
+    /// <summary>
+    /// Initializes a new instance of the ReadInputEvotingPrintCommand class.
+    /// </summary>
     public ReadInputEvotingPrintCommand(
         VcpsContext vcpsContext,
         EvotingPrintReader evotingPrintReader,
@@ -26,6 +33,10 @@ public class ReadInputEvotingPrintCommand : ICommand
         _evotingPrintTransformer = evotingPrintTransformer;
     }
 
+    /// <summary>
+    /// Reads the e-voting print file, transforms it into a domain model, generates a code index,
+    /// updates the application context, and produces a SynchroniseContextCommand.
+    /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
         string evotingPrintFile = (string)inputData.Data;

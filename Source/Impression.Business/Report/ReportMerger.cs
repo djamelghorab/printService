@@ -4,7 +4,7 @@ using Impression.Bo.EvotingConfig.Contest;
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.Report;
 using Impression.Business.Utils.Ext;
-using Impression.CantonConfiguration.Interfaces;
+using Impression.Configuration.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,48 +17,31 @@ public class ReportMerger
 
     private const string TestFileNamingConvention = "test_control";
     private readonly IReportMergerConfig _reportMergerConfig;
+    private readonly IImageMergerConfig _imageMergerConfig;
     private readonly bool _isDebug;
 
-    public ReportMerger(IReportMergerConfig reportMergerConfig, bool isDebug)
+    public ReportMerger(IReportMergerConfig reportMergerConfig, IImageMergerConfig imageMergerConfig, bool isDebug)
     {
         _reportMergerConfig = reportMergerConfig;
+        _imageMergerConfig = imageMergerConfig;
         _isDebug = isDebug;
     }
 
     public void Merge(ReportLayout report)
     {
-        Logger.Debug("Merge [Report with config : {0}]", _reportMergerConfig.ReportTitle);
+        Logger.Debug("Merge report");
 
         report.DeliveryNote.Debug = _isDebug;
         report.PrintedCardList.Debug = _isDebug;
 
-        report.DeliveryNote.LogoPath = _reportMergerConfig.ReportLogo.FopPath();
-        report.DeliveryNote.Header = _reportMergerConfig.ReportHeader;
-        report.DeliveryNote.Title = _reportMergerConfig.ReportTitle;
-        report.DeliveryNote.SubTitle = _reportMergerConfig.ReportSubTitle;
+        report.DeliveryNote.LogoPath = _imageMergerConfig.ImageCanton.FopPath();
         report.DeliveryNote.BallotStartText = _reportMergerConfig.ReportBallotStartText;
-        report.DeliveryNote.Description = _reportMergerConfig.ReportDescription;
         report.DeliveryNote.Complement = _reportMergerConfig.ReportComplement;
-        report.DeliveryNote.TotalTestElectorsLabel = _reportMergerConfig.ReportTotalTestElectors;
-        report.DeliveryNote.TotalProductionElectorsLabel = _reportMergerConfig.ReportTotalProductionElectors;
-        report.DeliveryNote.TotalElectorsLabel = _reportMergerConfig.ReportTotalElectors;
-        report.DeliveryNote.DeliveredGroups = _reportMergerConfig.ReportDeliveredGroups;
-        report.DeliveryNote.Signature = _reportMergerConfig.ReportSignature;
-        report.DeliveryNote.Process = _reportMergerConfig.ReportProcess;
-        report.DeliveryNote.Name = _reportMergerConfig.ReportName;
-        report.DeliveryNote.DateSignature = _reportMergerConfig.ReportDateSignature;
-        report.DeliveryNote.PrintingCenter = _reportMergerConfig.ReportPrintingCenter;
-        report.PrintedCardList.ListHeaderLabel = _reportMergerConfig.ReportHeaderList;
-        report.PrintedCardList.SwissAbroadLabel = _reportMergerConfig.ReportSwissAbroad;
-        report.PrintedCardList.PageLabel = _reportMergerConfig.ReportPageLocalized;
-        report.PrintedCardList.OfLabel = _reportMergerConfig.ReportOfLocalized;
-        report.PrintedCardList.IdentifierNumberLabel = _reportMergerConfig.ReportVoterIdentificationColumn;
-        report.PrintedCardList.ElectorLabel = _reportMergerConfig.ReportElectorColumn;
     }
 
     public void Merge(ReportLayout report, ContestBo contest)
     {
-        Logger.Debug("Merge [Report with ballot : {0}]", _reportMergerConfig.ReportTitle);
+        Logger.Debug("Merge report with contest {0}]", contest.Date);
 
         report.DeliveryNote.BallotStartDateText = contest.Date.ToString("dd.MM.yyyy");
         report.DeliveryNote.BallotStartText = string.Format(report.DeliveryNote.BallotStartText, report.DeliveryNote.BallotStartDateText);
@@ -66,7 +49,7 @@ public class ReportMerger
 
     public void Merge(ReportLayout report, IEnumerable<VoterBo> voters)
     {
-        Logger.Debug("Merge [Report with voters : {0}]", _reportMergerConfig.ReportTitle);
+        Logger.Debug("Merge [Report with {0} voters", voters.Count());
 
         UpdateFileDate(report, voters);
         UpdateComplement(report);
@@ -76,13 +59,11 @@ public class ReportMerger
             AddVoter(report, voter);
             UpdateGroup(report, voter);
         }
-
-        UpdateDescription(report);
     }
 
     private void UpdateFileDate(ReportLayout report, IEnumerable<VoterBo> voters)
     {
-        if (report.DeliveryNote.FileDate != "")
+        if (report.DeliveryNote.FileDate != null)
         {
             return;
         }
@@ -98,11 +79,6 @@ public class ReportMerger
     private void UpdateComplement(ReportLayout report)
     {
         report.DeliveryNote.Complement = string.Format(report.DeliveryNote.Complement, report.DeliveryNote.FileDate);
-    }
-
-    private void UpdateDescription(ReportLayout report)
-    {
-        report.DeliveryNote.Description = string.Format(report.DeliveryNote.Description, report.DeliveryNote.TotalElectors);
     }
 
     private void AddVoter(ReportLayout report, VoterBo voter)
@@ -121,7 +97,7 @@ public class ReportMerger
             return;
         }
 
-        // DIS files containing test_control are test files
+        // Input files containing test_control are test files
         if (inputFileName.Contains(TestFileNamingConvention, StringComparison.InvariantCultureIgnoreCase))
         {
             report.DeliveryNote.TotalTestElectors += 1;
@@ -138,7 +114,7 @@ public class ReportMerger
     {
         var metadata = voter.Metadata;
 
-        string fileName = metadata.EvotingConfigFileName;
+        string fileName = metadata.EvotingConfigFileName.Replace(".xml", ".pdf");
 
         if (!UpdateIfGroupExists(report, fileName))
         {

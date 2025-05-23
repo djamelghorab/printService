@@ -23,10 +23,10 @@ public class BallotQuestionFormatter
     }
 
     /// <summary>
-    /// Permet de transformer les caractères spéciaux XML (" & ' < >) en entité
-    /// (&quot; &amp; &apos; &lt; &gt;) ainsi que de préserver les balises <b></b>
-    /// et <strong></strong> pour permettre la mise en gras au niveau de la
-    /// présentation.
+    /// Converts special XML characters (" & ' < >) into entities
+    /// (&quot; &amp; &apos; &lt; &gt;) and preserves the <b></b>
+    /// and <strong></strong> tags to allow bold formatting
+    /// in the presentation layer.
     /// </summary>
     /// <param name="contest"></param>
     public void Transform(ContestBo contest)
@@ -132,8 +132,7 @@ public class BallotQuestionFormatter
 
     private void XmlValid(string xml)
     {
-        //20170608
-        // Il est indispensable de locker pour éviter des erreurs lié au multithreading
+        // It is essential to lock to avoid errors related to multithreading
         lock (thisLock)
         {
             using var memoryStream = new MemoryStream();

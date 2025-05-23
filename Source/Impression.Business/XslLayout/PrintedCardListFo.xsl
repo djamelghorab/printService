@@ -5,7 +5,7 @@
 
   <xsl:variable name="debug" select="/document/@debug"></xsl:variable>
   <xsl:variable name="show_debug_colors">true</xsl:variable>
-  
+
   <xsl:variable name="heightregionbeforefirstpage">13mm</xsl:variable>
   <xsl:variable name="heightregionbeforeremainingpage">6mm</xsl:variable>
   <xsl:variable name="background-color-region-body">LavenderBlush</xsl:variable>

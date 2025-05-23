@@ -19,26 +19,26 @@ var fopBinDeployDir = @$"{thirdPartyDir}\fop-{fopVersion}";
 var fopBinZipSha512 = "cb79831948bbc8d637a76cefc3e626b8e3b3b2c0eae48c641f3cf55a777d6fc904021b777ac96787c94d30756483a83f152fb6950f0c4b954dd4654b57027baa";
 
 // GhostScript
-var gsVersion = "10040";
+var gsVersion = "10051";
 var gsUrlExe64Download = $"https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs{gsVersion}/gs{gsVersion}w64.exe";
 var gsExe64 = @$"{downloadDir}\gs{gsVersion}w64.exe";
 var gsBin = @$"{downloadDir}\gs{gsVersion}w64";
 var gsBinSrc = @$"{downloadDir}\gs{gsVersion}w64";
 var gsBinDeployDir = @$"{thirdPartyDir}\gs{gsVersion}w64";
 // SHA512 obtained from: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs{gsVersion}/SHA512SUMS
-var gsExe64Sha512 = "1de01b22c1a351ab2ac44ecb639c38b6050e833985b3b73bf3144ba14ee8f3e825d5fec9e4f82da6fea60513e41f3aef6bfb120338e26642348c5193a1e00120";
+var gsExe64Sha512 = "7bbb3eeaf9dc5122d9668de7f52dc88cc70706849df5568d795f886313f7d5ff79b040b36a8d69bca444d90f3b0f1fd3190977528062f38f09630f34f97dcd89";
 
 // Adoptium JRE
 var jreMajorVersion = "21";
-var jreVersion = "21.0.5";
-var jreBuild = "11";
+var jreVersion = "21.0.7";
+var jreBuild = "6";
 var jreBinZipDownload = $"https://github.com/adoptium/temurin{jreMajorVersion}-binaries/releases/download/jdk-{jreVersion}%2B{jreBuild}/OpenJDK21U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}.zip";
 var jreBinZip = @$"{downloadDir}\OpenJDK{jreMajorVersion}U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}.zip";
 var jreBin = @$"{downloadDir}\OpenJDK{jreMajorVersion}U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}";
 var jreBinSrc = @$"{downloadDir}\OpenJDK{jreMajorVersion}U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}\jdk-{jreVersion}+{jreBuild}-jre";
 var jreBinDeployDir = @$"{thirdPartyDir}\jdk-{jreVersion}+{jreBuild}-jre";
 // SHA512 obtained from: https://github.com/adoptium/temurin{jreMajorVersion}-binaries/releases/download/jdk-{jreVersion}%2B{jreBuild}/OpenJDK21U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}.zip.sha256.txt
-var jreZipSha256 = "1749b36cfac273cee11802bf3e90caada5062de6a3fef1a3814c0568b25fd654";
+var jreZipSha256 = "b2850a96293048ed3020f8bfca2d92a785ae9bf80c7d96bbfe3ec4ccf45aef98";
 
 //////////////////////////////////////////////////////////////////////
 // UTILS

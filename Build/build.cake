@@ -5,20 +5,20 @@
 var target = Argument("target", "Main");
 var canton = Argument("canton", ""); // Possible values : SwissPost, BS, GR, TG
 var configuration = "Release";
-var version = "3.1.1";
+var version = "3.2.0";
 var debug = false;
 
-var solutionDir = @"..\Source\";
+var solutionDir = debug ? @"..\solution\" : @"..\Source\";
 var solutionFile = @$"{solutionDir}Impression.sln";
 var impressionUiProject = @$"{solutionDir}Impression.UI\Impression.UI.csproj";
-var publishProfileFile = @$"{solutionDir}Impression.UI\Properties\PublishProfiles\Release{canton}.pubxml";
+var publishProfileFile = @$"{solutionDir}Impression.UI\Properties\PublishProfiles\Release.pubxml";
 var packageName = $"vcps-{version}-{canton.ToLower()}";
-var tempDir = @$".\vcps-{canton.ToLower()}-temp";
+var tempDir = @$".\vcps-temp";
 var vcpsExeFileName = "VotingCardPrintService";
 
 var fopDirectory = "fop-2.10";
-var gsDirectory = "gs10040w64";
-var jreDirectory = "jdk-21.0.5+11-jre";
+var gsDirectory = "gs10051w64";
+var jreDirectory = "jdk-21.0.7+6-jre";
 
 //////////////////////////////////////////////////////////////////////
 // UTILS
@@ -71,7 +71,6 @@ Task("Clean")
         "Impression.Config",
         "Impression.Engine",
         "Impression.Generated",
-        "Impression.Tests",
         "Impression.UI",
     };
 
@@ -136,17 +135,19 @@ Task("Publish")
 Task("CreatePackage")
     .Does(() =>
 {
+    var businessXmlDir = @$"{solutionDir}Impression.Business\Xml";
+
     // Configurations
     var configDir = @$"{solutionDir}Impression.Config";
     MoveFile(@$"{tempDir}\Impression.UI.exe", @$"{tempDir}\{vcpsExeFileName}.exe");
     CopyFile(@$"{configDir}\App.Release.{canton}.config", @$"{tempDir}\{vcpsExeFileName}.config");
-    CopyFile(@$"{configDir}\App.Release.Doc.config", @$"{tempDir}\{vcpsExeFileName}.Doc.config");
 
     CreateDirectory(@$"{tempDir}\Configuration");
+    DeleteFile(@$"{tempDir}\Log4net.config");
     CopyFile(@$"{configDir}\Log4net.Release.config", @$"{tempDir}\Configuration\Log4net.config");
     MoveFile(@$"{tempDir}\fop.xconf", @$"{tempDir}\Configuration\fop.xconf");
-
-    DeleteFile(@$"{tempDir}\Log4net.config");
+    CopyFile(@$"{businessXmlDir}\CantonConfiguration\Configuration{canton}.xml", @$"{tempDir}\Configuration\Configuration{canton}.xml");
+    System.IO.File.WriteAllText(@$"{tempDir}\Configuration\password-encryption.txt", string.Empty);
 
     // Fonts
     CreateDirectory(@$"{tempDir}\Fonts");
@@ -157,12 +158,6 @@ Task("CreatePackage")
     CopyDirectory(@$"..\Image\{canton}", @$"{tempDir}\Images\{canton}");
     CopyDirectory(@$"..\Image\Shared", @$"{tempDir}\Images\Shared");
 
-    // Municipalities
-    var businessXmlDir = @$"{solutionDir}Impression.Business\Xml";
-    CreateDirectory(@$"{tempDir}\Municipalities");
-    CopyFile(@$"{businessXmlDir}\Municipalities\Municipalities.xsd", @$"{tempDir}\Municipalities\Municipalities.xsd");
-    CopyFile(@$"{businessXmlDir}\Municipalities\Municipalities{canton}.xml", @$"{tempDir}\Municipalities\Municipalities{canton}.xml");
-
     // Index record
     if (FileExists(@$"{businessXmlDir}\IndexRecord\IndexRecord{canton}.xml"))
     {
@@ -171,7 +166,7 @@ Task("CreatePackage")
         CopyFile(@$"{businessXmlDir}\IndexRecord\IndexRecord{canton}.xml", @$"{tempDir}\IndexRecord\IndexRecord{canton}.xml");
     }
 
-    // Layouts and widgets
+    // Layout
     CreateDirectory(@$"{tempDir}\Layout");
     CopyDirectory(@$"{solutionDir}Impression.Business\XslWidget", @$"{tempDir}\Layout");
     var layoutDir = @$"{solutionDir}Impression.Business\XslLayout";
@@ -181,6 +176,14 @@ Task("CreatePackage")
     CopyFile(@$"{layoutDir}\DeliveryNoteFo.xsl", @$"{tempDir}\Layout\DeliveryNoteFo.xsl");
     CopyFile(@$"{layoutDir}\PrintedCardList.xsl", @$"{tempDir}\Layout\PrintedCardList.xsl");
     CopyFile(@$"{layoutDir}\PrintedCardListFo.xsl", @$"{tempDir}\Layout\PrintedCardListFo.xsl");
+
+    // Municipalities
+    CreateDirectory(@$"{tempDir}\Municipalities");
+    CopyFile(@$"{businessXmlDir}\Municipalities\Municipalities.xsd", @$"{tempDir}\Municipalities\Municipalities.xsd");
+    CopyFile(@$"{businessXmlDir}\Municipalities\Municipalities{canton}.xml", @$"{tempDir}\Municipalities\Municipalities{canton}.xml");
+
+    // Work
+    CreateDirectory(@$"{tempDir}\Work");
 });
 
 Task("IncludeDependencies")
@@ -262,4 +265,3 @@ Task("Main")
 //////////////////////////////////////////////////////////////////////
 
 RunTarget(target);
-

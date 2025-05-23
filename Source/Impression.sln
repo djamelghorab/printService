@@ -7,8 +7,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Impression", "Impression\Im
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Impression.Business", "Impression.Business\Impression.Business.csproj", "{A4817807-CA9D-477C-A9C4-2C3C1B2D1278}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Impression.Tests", "Impression.Tests\Impression.Tests.csproj", "{EE1E0867-3B4E-4843-AF61-133E1C56F2AA}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Impression.Bo", "Impression.Bo\Impression.Bo.csproj", "{0CDF51FB-558A-429E-85E0-8C996FD57ADE}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Impression.Engine", "Impression.Engine\Impression.Engine.csproj", "{43E6A886-C580-469B-8017-F5F904E43F3F}"
