@@ -12,8 +12,8 @@ Voting cards are created using specific configurations and predefined layouts ta
 
 **Output files:**
 - The application generates voting cards in PostScript and PDF formats, which can be printed and sent to voters by the canton. 
-- The output files are encrypted to ensure that the voting cards cannot be altered before printing and signed to verify their authenticity.
-- The application generates a printout containing the list of the certificates generated and a delivery note 
+- The output files are encrypted and signed. The signature ensures that the voting cards cannot be altered before printing and that their authenticity can be verified.
+- The application generates a printout containing the list of the certificates generated and a delivery note.
 
 This component operates entirely within the canton's infrastructure on a computer that is not connected to the network.
 
@@ -34,7 +34,7 @@ The Voting Card Print Service software involves several key steps in the voting 
    - XSL-FO files are converted into PDF or PostScript (PS) files using solutions like Apache FOP and GhostScript.
 
 5. Signing, Compression, and Encryption:
-   - PDF/PS files are signed, compressed, and encrypted to ensure their security before being sent to the printers.
+   - PDF/PS files are encrypted and signed before being sent to the printers.
 
 6. Printing:
    - Encrypted ZIP files containing signed PDF/PS files are sent to printing centers, which handle the decompression and decryption of the files for printing the voting cards.
