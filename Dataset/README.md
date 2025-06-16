@@ -9,7 +9,7 @@ This guide is a complement of the main README.md.
 ## Pre-requisites
 
 Read the voting card print service [Building Guide](../Build/README.md) file to understand the prerequisites and the folder structure.
-You will also need the file-cryptor-x.x.x.x-runnable.jar and the xml-signature-x.x.x.x.jar. Those jars are also already provided and can be found in the 
+You will also need the file-cryptor-x.x.x.x-runnable.jar and the xml-signature-x.x.x.x-runnable.jar. Those jars are also already provided and can be found in the 
 [package registry](https://gitlab.com/swisspost-evoting/e-voting/voting-card-print-service/-/packages).
 A simple Dataset is provided and can be found [here](../Dataset).
 The corresponding keystores can be found in the test repository of the e-voting system [here](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev/-/tree/master/testdata?ref_type=heads).
