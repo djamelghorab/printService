@@ -7,8 +7,8 @@ The Voting Card Print Service is a standalone application designed to generate v
 Voting cards are created using specific configurations and predefined layouts tailored for each canton. Layouts and text elements can be customized for each voting event through a flexible configuration, ensuring compliance with all voting and election requirements.
 
 **Input files:** 
-- configuration.xml (not anonymized) [(link to evoting-config-6-0.xsd)](<https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries/-/blob/e-voting-libraries-1.4.4/e-voting-libraries-xml/src/main/resources/xsd/evoting-config-6-0.xsd?ref_type=tags>)
-- evoting-print.xml [(link to evoting-print-1-3.xsd)](<https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries/-/blob/e-voting-libraries-1.4.4/e-voting-libraries-xml/src/main/resources/xsd/evoting-print-1-3.xsd?ref_type=tags>)
+- configuration.xml (not anonymized) [(link to evoting-config-7-0.xsd)](<https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries/-/blob/e-voting-libraries-1.5.0/e-voting-libraries-xml/src/main/resources/xsd/evoting-config-7-0.xsd?ref_type=heads>)
+- evoting-print.xml [(link to evoting-print-2-0.xsd)](<https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries/-/blob/e-voting-libraries-1.5.0/e-voting-libraries-xml/src/main/resources/xsd/evoting-print-2-0.xsd?ref_type=heads>)
 
 **Output files:**
 - The application generates voting cards in PostScript and PDF formats, which can be printed and sent to voters by the canton. 

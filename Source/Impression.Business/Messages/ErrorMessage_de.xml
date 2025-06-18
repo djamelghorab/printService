@@ -54,7 +54,7 @@
   <!-- /Errors -->
 
   <!-- Warnings -->
-  <ErrorMessage Id="ContestMergerFamilyNameCallNameTooLong">
+  <ErrorMessage Id="CandidateNameLengthCheckerStandardFamilyNameCallNameTooLong">
     <Message>Der Name des Kandidaten ist zu lang.</Message>
     <Description>Achten Sie darauf, dass der Name des Kandidaten im Layout korrekt angezeigt wird. Andernfalls sollten die Stimmrechtsausweise neu generiert werden, nachdem der Name des Kandidaten in den Eingabedaten angepasst wurde.</Description>
   </ErrorMessage>

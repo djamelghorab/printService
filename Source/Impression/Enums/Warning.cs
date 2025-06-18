@@ -27,7 +27,7 @@ public enum Warning
     AddressDisTransformerStreetIsMissing,
 
     ContestMergerCandidateTypeUnknown,
-    ContestMergerFamilyNameCallNameTooLong,
+    CandidateNameLengthCheckerStandardFamilyNameCallNameTooLong,
 
     FopPsRendererCommandCharacterNotAvailable,
     VotesTransformerIncorrectNumberOfAnswers,

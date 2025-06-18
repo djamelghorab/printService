@@ -4,25 +4,26 @@ The voting card print service must be installed on a Windows machine.
 These instructions will allow you to test the voting card print service in a local development environment.
 In order to facilitate the testing in a local development environment this guide simplifies certain configurations.
 All keys, certificates and passwords provided are pre-generated for the purpose of these tests only.
-This guide is a complement of the main README.md.
+This guide complements the main README.md.
 
 ## Pre-requisites
 
-Read the voting card print service [Building Guide](../Build/README.md) file to understand the prerequisites and the folder structure.
+Read the voting card print service [Building Guide](../Build/README.md) to understand the prerequisites and the folder structure.
 You will also need the file-cryptor-x.x.x.x-runnable.jar and the xml-signature-x.x.x.x-runnable.jar. Those jars are also already provided and can be found in the 
+
 [package registry](https://gitlab.com/swisspost-evoting/e-voting/voting-card-print-service/-/packages).
-A simple Dataset is provided and can be found [here](../Dataset).
-The corresponding keystores can be found in the test repository of the e-voting system [here](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev/-/tree/master/testdata?ref_type=heads).
+A simple Dataset is composed of two files, namely the configuration file: [configuration.xml](https://gitlab.com/swisspost-evoting/e-voting/testdata/-/blob/master/election-events/Post_E2E_DEV/D1/data-integration-service/configuration.xml?ref_type=heads) and the printing file: [evoting-print_NE_20231124_TT05.xml](https://gitlab.com/swisspost-evoting/e-voting/testdata/-/blob/master/election-events/Post_E2E_DEV/D1/secure-data-manager-setup/evoting-print_NE_20231124_TT05.xml?ref_type=heads).
+The corresponding keystores can be found in the test repository of the e-voting system [here](https://gitlab.com/swisspost-evoting/e-voting/testdata/-/tree/master/direct-trust/printing-service?ref_type=heads).
 
 ### Input Files Specifications
 
 - configurations files
-  - Must start with “configuration” in filename
-  - All configuration files must be at the same level
+  - Filenames must start with “configuration”
+  - All configuration files must be in the same directory
   - Test sets must contain “test_control” in filename 
-  - ends with .xml
+  - Files must end with .xml
 - evoting-print.xml
-  - Must start with “evoting-print_” in filename
+  - Filename must start with “evoting-print_”
   - There can be only one evoting-print
 - allowed characters are [a-z][A-Z] and .-_
 
@@ -81,10 +82,10 @@ The central and bottom part are also color coded:
 
 ### Logs
 
-Application logs can be found in the Log directory. This directory is automatically created on the first run.
+Logs are stored in the Log directory, which is created automatically on the first run.
 
 ## Output
 
-Once the process is successfully finished, the output can be found in a subdirectory called output.
-Inside this directory are located the voting card in PDF and PS format.
+After successful execution, output files are saved in the output subdirectory.
+This includes voting cards in PDF and PS formats.
 Please note that every newly generated output will overwrite the existing one.
