@@ -24,4 +24,80 @@
       <TextLine>E-Mail: evoting@post.ch</TextLine>
     </EvotingHelpdeskInfoTextLines>
   </Municipality>
+  <Municipality>
+    <MunicipalityId>1111</MunicipalityId>
+    <ZipCodeMunicipalityName>CH-7013&#13;&#10;Bern​</ZipCodeMunicipalityName>
+    <ReturnAddress></ReturnAddress>
+    <OutgoingMail>
+      <FrankingArea>
+        <PriorityType>B</PriorityType>
+        <Area>Switzerland</Area>
+      </FrankingArea>
+      <FrankingArea>
+        <PriorityType>A</PriorityType>
+        <Area>Europe</Area>
+        <Area>Other</Area>
+        <Area>Oversea</Area>
+      </FrankingArea>
+    </OutgoingMail>
+    <ReturnMail>Shared/Postage/NoImage.tif</ReturnMail>
+    <Datamatrix>
+      <FileOutgoingMail></FileOutgoingMail>
+    </Datamatrix>
+    <FreeTextLines language="de">
+      <TextLine>Post AG</TextLine>
+      <TextLine>Wankdorfalle 4</TextLine>
+      <TextLine>3030 Bern​</TextLine>
+    </FreeTextLines>
+    <EvotingHelpdeskInfoTextLines language="de">
+      <TextLine>Web: https://demo.evoting.ch</TextLine>
+      <TextLine>E-Mail: evoting@post.ch</TextLine>
+    </EvotingHelpdeskInfoTextLines>
+    <SwissAbroad>
+      <Datamatrix>
+        <FileOutgoingMail></FileOutgoingMail>
+      </Datamatrix>
+    </SwissAbroad>
+    <Languages>
+      <Language>de</Language>
+    </Languages>
+  </Municipality>
+  <Municipality>
+    <MunicipalityId>3333</MunicipalityId>
+    <ZipCodeMunicipalityName>CH-7013&#13;&#10;Bern​</ZipCodeMunicipalityName>
+    <ReturnAddress></ReturnAddress>
+    <OutgoingMail>
+      <FrankingArea>
+        <PriorityType>B</PriorityType>
+        <Area>Switzerland</Area>
+      </FrankingArea>
+      <FrankingArea>
+        <PriorityType>A</PriorityType>
+        <Area>Europe</Area>
+        <Area>Other</Area>
+        <Area>Oversea</Area>
+      </FrankingArea>
+    </OutgoingMail>
+    <ReturnMail>Shared/Postage/NoImage.tif</ReturnMail>
+    <Datamatrix>
+      <FileOutgoingMail></FileOutgoingMail>
+    </Datamatrix>
+    <FreeTextLines language="de">
+      <TextLine>Post AG</TextLine>
+      <TextLine>Wankdorfalle 4</TextLine>
+      <TextLine>3030 Bern​</TextLine>
+    </FreeTextLines>
+    <EvotingHelpdeskInfoTextLines language="de">
+      <TextLine>Web: https://demo.evoting.ch</TextLine>
+      <TextLine>E-Mail: evoting@post.ch</TextLine>
+    </EvotingHelpdeskInfoTextLines>
+    <SwissAbroad>
+      <Datamatrix>
+        <FileOutgoingMail></FileOutgoingMail>
+      </Datamatrix>
+    </SwissAbroad>
+    <Languages>
+      <Language>de</Language>
+    </Languages>
+  </Municipality>
 </Municipalities>

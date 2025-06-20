@@ -54,7 +54,7 @@
   <!-- /Errors -->
 
   <!-- Warnings -->
-  <ErrorMessage Id="ContestMergerFamilyNameCallNameTooLong">
+  <ErrorMessage Id="CandidateNameLengthCheckerStandardFamilyNameCallNameTooLong">
     <Message>Le nom du candidat est trop long</Message>
     <Description>Veuillez-vous assurer que le nom du candidat s'affiche bien dans le layout. Dans le cas contraire, il faudrait régénérer les certificats après avoir ajusté le nom du candidat dans les données d’entrées.</Description>
   </ErrorMessage>

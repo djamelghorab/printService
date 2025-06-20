@@ -5,7 +5,7 @@ using Impression.Bo.EvotingConfig.Register;
 using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
-using Impression.Generated.EvotingConfig.V60;
+using Impression.Generated.EvotingConfig.V70;
 using System;
 using System.Collections.Generic;
 using System.IO;
