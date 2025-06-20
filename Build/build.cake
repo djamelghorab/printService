@@ -5,7 +5,7 @@
 var target = Argument("target", "Main");
 var canton = Argument("canton", ""); // Possible values : SwissPost, BS, GR, TG
 var configuration = "Release";
-var version = "3.2.0";
+var version = "3.3.0";
 var debug = false;
 
 var solutionDir = debug ? @"..\solution\" : @"..\Source\";
@@ -15,8 +15,9 @@ var publishProfileFile = @$"{solutionDir}Impression.UI\Properties\PublishProfile
 var packageName = $"vcps-{version}-{canton.ToLower()}";
 var tempDir = @$".\vcps-temp";
 var vcpsExeFileName = "VotingCardPrintService";
+var sampleEncryptionPassword = "VeryVeryLongPassword1234567==$$";
 
-var fopDirectory = "fop-2.10";
+var fopDirectory = "fop-2.11";
 var gsDirectory = "gs10051w64";
 var jreDirectory = "jdk-21.0.7+6-jre";
 
@@ -147,7 +148,7 @@ Task("CreatePackage")
     CopyFile(@$"{configDir}\Log4net.Release.config", @$"{tempDir}\Configuration\Log4net.config");
     MoveFile(@$"{tempDir}\fop.xconf", @$"{tempDir}\Configuration\fop.xconf");
     CopyFile(@$"{businessXmlDir}\CantonConfiguration\Configuration{canton}.xml", @$"{tempDir}\Configuration\Configuration{canton}.xml");
-    System.IO.File.WriteAllText(@$"{tempDir}\Configuration\password-encryption.txt", string.Empty);
+    System.IO.File.WriteAllText(@$"{tempDir}\Configuration\encryption_password.txt", sampleEncryptionPassword);
 
     // Fonts
     CreateDirectory(@$"{tempDir}\Fonts");

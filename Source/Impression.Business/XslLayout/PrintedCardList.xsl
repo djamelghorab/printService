@@ -31,7 +31,7 @@
       <description>Stimmberechtigter</description>
 
       <xsl:apply-templates select="Elector">
-        <xsl:sort select="lastNameFirstName"/>
+        <xsl:sort select="LastNameFirstName"/>
       </xsl:apply-templates>
 
     </electors>
@@ -43,7 +43,7 @@
         <xsl:value-of select="VoterIdentification"/>
       </xsl:attribute>
 
-      <xsl:value-of select="lastNameFirstName"/>
+      <xsl:value-of select="LastNameFirstName"/>
 
       <xsl:if test="AddressSpace2">
         <xsl:text>&#160;</xsl:text>

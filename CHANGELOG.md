@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 3.3.0
+
+Release 3.3.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+
+Release 3.3.0 incorporates the following improvements:
+- Addressed recommandation from the report #YWH-PGM12823-8
+- Support new versions of the input files configuration.xml and evoting-print.xml
+- Minor improvements to VCPS configuration
+- Updated dependencies and third-party libraries
+
 ## Release 3.2.0
 
 Release 3.2.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.

@@ -10,7 +10,7 @@
     <add key="VCPS.ElectorTransformer.TextFingerPrint" value="AC 03 03 58 89 E9 19 18 75 9C 60 6B 0D 42 A0 AD 61 E2 73 F3 81 A9 74 15 E4 62 9D 28 54 DA 69 13" />
     <add key="VCPS.ElectorTransformer.TextUrlWebSite" value="https://demo.evoting.ch" />
 
-    <add key="VCPS.VotingCard.EvotingOpeningHoursTextDe" value="Montag, {0}, {1} bis Samstag, {2} {3} ({4})" />
+    <add key="VCPS.VotingCard.EvotingOpeningHoursTextDe" value="Montag, {0}, {1} bis Samstag, {2}, {3} ({4})" />
     <add key="VCPS.VotingCard.EvotingOpeningHoursTextFr" value="Du lundi {0} à {1} au samedi {2} à {3} ({4})" />
     <add key="VCPS.VotingCard.EvotingOpeningHoursTextIt" value="Da lunedì {0}, ore {1} a sabato, {2}, ore {3} ({4})" />
     <add key="VCPS.VotingCard.EvotingOpeningHoursTextRm" value="Glindesdi, ils {0}, a las {1}, fin sonda, ils {2}, a las {3} ({4})" />
