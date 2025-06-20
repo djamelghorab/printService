@@ -4,45 +4,45 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template name="indexrecord">
+  <xsl:template name="IndexRecord">
     <xsl:param name="firstpage" select="'false'" />
     <xsl:param name="remainingpage" select="'false'" />
 
     <indexrecord>
 
       <xsl:if test="$firstpage = 'true'">
-        <xsl:call-template name="firstpageindexrecord" />
+        <xsl:call-template name="FirstPageIndexRecord" />
       </xsl:if>
 
       <xsl:if test="$remainingpage = 'true'">
-        <xsl:call-template name="remainingpageindexrecord" />
+        <xsl:call-template name="RemainingPageIndexRecord" />
       </xsl:if>
 
     </indexrecord>
   </xsl:template>
 
-  <xsl:template name="firstpageindexrecord">
-    <xsl:if test="firstpageindexrecordabraxas != ''">
+  <xsl:template name="FirstPageIndexRecord">
+    <xsl:if test="FirstPageIndexRecordAbraxas != ''">
       <firstpageindexrecordabraxas>
-        <xsl:value-of select="firstpageindexrecordabraxas"/>
+        <xsl:value-of select="FirstPageIndexRecordAbraxas"/>
       </firstpageindexrecordabraxas>
     </xsl:if>
-    <xsl:if test="firstpageindexrecordbaumer != ''">
+    <xsl:if test="FirstPageIndexRecordBaumer != ''">
       <firstpageindexrecordbaumer>
-        <xsl:value-of select="firstpageindexrecordbaumer"/>
+        <xsl:value-of select="FirstPageIndexRecordBaumer"/>
       </firstpageindexrecordbaumer>
     </xsl:if>
   </xsl:template>
 
-  <xsl:template name="remainingpageindexrecord">
-    <xsl:if test="remainingpagesindexrecordabraxas != ''">
+  <xsl:template name="RemainingPageIndexRecord">
+    <xsl:if test="RemainingPagesIndexRecordAbraxas != ''">
       <remainingpagesindexrecordabraxas>
-        <xsl:value-of select="remainingpagesindexrecordabraxas"/>
+        <xsl:value-of select="RemainingPagesIndexRecordAbraxas"/>
       </remainingpagesindexrecordabraxas>
     </xsl:if>
-    <xsl:if test="remainingpagesindexrecordbaumer != ''">
+    <xsl:if test="RemainingPagesIndexRecordBaumer != ''">
       <remainingpagesindexrecordbaumer>
-        <xsl:value-of select="remainingpagesindexrecordbaumer"/>
+        <xsl:value-of select="RemainingPagesIndexRecordBaumer"/>
       </remainingpagesindexrecordbaumer>
     </xsl:if>
   </xsl:template>

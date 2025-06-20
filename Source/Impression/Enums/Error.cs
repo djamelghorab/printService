@@ -131,7 +131,7 @@ public enum Error
     ElectionDisTransformerListsCenteredTypeUnknown,
     ElectionDisTransformerListElectionIdentificationNull,
     ElectionDisTransformerListListIdentificationNull,
-    ElectionDisTransformerCreateWriteInsEmptyListBlankCandidatesNotExists,
+    ElectionDisTransformerCreateWriteInsEmptyListCandidatesNotExists,
 
     FileEncryptorEncryptRunStdError,
     FileEncryptorCryptExitStdError,
@@ -178,4 +178,5 @@ public enum Error
     FileEncryptorException,
     UriExtensions_OpenFileExplorer,
     VotersTransformerLanguageOfCorrespondanceUnknown,
+    ElectionsTransformerCandidatePartyCentered,
 }

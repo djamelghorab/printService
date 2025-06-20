@@ -6,7 +6,7 @@ using Impression.Business.EvotingConfig.Elections;
 using Impression.Business.EvotingConfig.Votes;
 using Impression.Contract;
 using Impression.Enums;
-using Impression.Generated.EvotingConfig.V60;
+using Impression.Generated.EvotingConfig.V70;
 
 namespace Impression.Business.EvotingConfig.Contest;
 
