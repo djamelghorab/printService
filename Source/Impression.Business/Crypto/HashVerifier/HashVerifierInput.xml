@@ -2,158 +2,153 @@
 <!-- (c) Copyright 2025 Swiss Post Ltd. -->
 <HashVerifierInput xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="HashVerifierInput.xsd">
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\fop.bat</RelativeFilePath>
+    <RelativeFilePath>fop-2.10\fop\fop.bat</RelativeFilePath>
     <ExpectedHash>cfde34f591e06fd16afa5f392927fcb81af7e464277da9197f157dcfd23e3279</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\build\fop-2.11.jar</RelativeFilePath>
-    <ExpectedHash>48808af58397c874b97680d5e49935a995771c1e920892e2c734fe2d2deeac10</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\build\fop-2.10.jar</RelativeFilePath>
+    <ExpectedHash>0f31365cadf3b051b905d8d7f80da6eb9403d4b6702a9f95aea8450515f282c4</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\build\fop-core-2.11.jar</RelativeFilePath>
-    <ExpectedHash>1c762bd631a7b1f4905a664591617ba5627be61b9c5ae1abb4f599992bc83b60</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\build\fop-core-2.10.jar</RelativeFilePath>
+    <ExpectedHash>631f0fda234adf445331d446ddf07897f7ce4d3d666790af40a8017de66a178c</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\build\fop-events-2.11.jar</RelativeFilePath>
-    <ExpectedHash>fd70306df008f21d7fce8ba4bbf9fc17c57ad1e55d51ff86cd3341d09172b57e</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\build\fop-events-2.10.jar</RelativeFilePath>
+    <ExpectedHash>a8639022c421b40aec991cb5bf359f9282ecb17f48e30bb98e4f4b372b29a1ef</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\build\fop-util-2.11.jar</RelativeFilePath>
-    <ExpectedHash>682f46044dd373a4c76ee91dcb3748790270e17815275f39a96ffe08e52f6d57</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\build\fop-util-2.10.jar</RelativeFilePath>
+    <ExpectedHash>d218fa8b77cf56484183fec27e8a441d1d2520d771085441dbc159f07578fe9e</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-anim-1.19.jar</RelativeFilePath>
-    <ExpectedHash>375e717c9e9d46f1b576b35fb05ebc1c603ebff4d90b785272794ef7fcba0eae</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-anim-1.18.jar</RelativeFilePath>
+    <ExpectedHash>d4acb70131ebe795831ab25c210ca4961e022bc80715b20dd5bd1577c6a550ae</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-awt-util-1.19.jar</RelativeFilePath>
-    <ExpectedHash>6c2921ba4de23aae168c2bbba57897c8d2e0dedf2824134f53f2b7185008d951</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-awt-util-1.18.jar</RelativeFilePath>
+    <ExpectedHash>807b9d54e6a1e828772a309d75ef51fe2dd6881d74c8a4d39b2fb7e4e1aaf6be</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-bridge-1.19.jar</RelativeFilePath>
-    <ExpectedHash>47df113214b219296c2d757af270652f73c52aafb828ff19a0d8d782dbe80704</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-bridge-1.18.jar</RelativeFilePath>
+    <ExpectedHash>733eee0123bc7295994d00fd63e28ed764f73f223ecc58095eebb2e83e6f4a50</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-codec-1.19.jar</RelativeFilePath>
-    <ExpectedHash>109be31c82391da12464c1ff0d41667bf12dce4eaedae5ac9dfc794e3e3eafa1</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-codec-1.18.jar</RelativeFilePath>
+    <ExpectedHash>ad53b2bbb8883d64268e42ff43c0620a10be42c657b7197fa94ba28547419935</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-constants-1.19.jar</RelativeFilePath>
-    <ExpectedHash>25babf342da0983872c566407bce1976ba68232ff0fe494242279783bfd89709</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-constants-1.18.jar</RelativeFilePath>
+    <ExpectedHash>ba0d6990bd15cc6dc5c30320abd9dea7d201e79404bab15c482edbc22f958358</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-css-1.19.jar</RelativeFilePath>
-    <ExpectedHash>2a681f596fbe1220c0765e17a6c0fb061d0e14fef16d36117acecaf8e0a59d6f</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-css-1.18.jar</RelativeFilePath>
+    <ExpectedHash>3d62a9b1f492fea44b36e9947367ee22501009da262d818df5a33b1808b1e09f</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-dom-1.19.jar</RelativeFilePath>
-    <ExpectedHash>f80b7364c5b92d0e8f7c4ee9762d2e85e12d7f7b726f8de94692b751b98c8e28</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-dom-1.18.jar</RelativeFilePath>
+    <ExpectedHash>15c017bb3d34226d6f34f4f63df60c2ea9f80a819e6abbda1b49335d5981d983</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-ext-1.19.jar</RelativeFilePath>
-    <ExpectedHash>048105203812f477f782cb26f4dfc5521f663809944736baebeb84bb400b8006</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-ext-1.18.jar</RelativeFilePath>
+    <ExpectedHash>f7b1b415fd0e4e2a0c438b156395c4036e032b4e91d508fd5b216744f3629d0a</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-extension-1.19.jar</RelativeFilePath>
-    <ExpectedHash>695cc0c8c199dddec6bb39d801b8645d18d6408c33b042849ddbb696ac35cf33</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-extension-1.18.jar</RelativeFilePath>
+    <ExpectedHash>f68e35adbbad6101370d1c79a47900f04321badc379c2f6419fb1dd70391d37c</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-gvt-1.19.jar</RelativeFilePath>
-    <ExpectedHash>6c242f3d2b8dd1b8dd3050be710f8629877c61d98df03d592bd83ff313a9764c</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-gvt-1.18.jar</RelativeFilePath>
+    <ExpectedHash>293f4ac23666b4ae41244d4c29f059cac306db4a85b293aa28c38214721900d3</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-i18n-1.19.jar</RelativeFilePath>
-    <ExpectedHash>6a5b9a47d1588b9f14be43ab28b6bf078b1ab37b64b46c215d5a8a275f28bf69</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-i18n-1.18.jar</RelativeFilePath>
+    <ExpectedHash>cc4a2a50380a6e6295f59ef6468d351e6771e3adf68c12d79c6007e4b1cb25cc</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-parser-1.19.jar</RelativeFilePath>
-    <ExpectedHash>1fbea0667b72f1de69343b9844e7a08cac5f55c78930ab2a844823a222ae5c10</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-parser-1.18.jar</RelativeFilePath>
+    <ExpectedHash>c100962d660a0a415d4c2a2bba7bb02c6c62adb30aac706cd185cdf9ed70a72c</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-script-1.19.jar</RelativeFilePath>
-    <ExpectedHash>565547f28a355d6c3f84aed6e6e4cb9dbdab72234f7d2a99a74b95f9b53b06fe</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-script-1.18.jar</RelativeFilePath>
+    <ExpectedHash>89b6c20cc7fe5b41e9cf88fe94d4de3d787cde2d562567b5dba1558c279d5039</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-shared-resources-1.19.jar</RelativeFilePath>
-    <ExpectedHash>110991df9a1ebde1ecd78d7df5db336be96bcb58a614702f70bc1a6039919a3e</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-shared-resources-1.18.jar</RelativeFilePath>
+    <ExpectedHash>48f4753472d6e6805a124307984d063574acb539f88ada923f1fa757a441665e</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-svg-dom-1.19.jar</RelativeFilePath>
-    <ExpectedHash>6fd395691ea08cee9c09f7a66861e6e0cb87ade873ed394ae07b60bea47c8a20</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-svg-dom-1.18.jar</RelativeFilePath>
+    <ExpectedHash>deb9c652da0b66dd61b1d323bfca3c7034dbcad855a5e435e607eddd8aace1cd</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-svggen-1.19.jar</RelativeFilePath>
-    <ExpectedHash>1b234ff9d8296cd6e1931e5bd0baede233fb8108f7cedebe04460d1497a126fe</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-svggen-1.18.jar</RelativeFilePath>
+    <ExpectedHash>3f181a74bcd01e6688d988080d63ec88eadf8e4a51d8b4c5aa3d1952eb4203b3</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-transcoder-1.19.jar</RelativeFilePath>
-    <ExpectedHash>cde779f9e80c1e4772f8149c5f58331f282be07a40d2d07680e3c6951037158d</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-transcoder-1.18.jar</RelativeFilePath>
+    <ExpectedHash>75e8f0c02afc66ca509fc59fcda7fc9de713f01cf8c60c2e4c8c257b58f85c5a</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-util-1.19.jar</RelativeFilePath>
-    <ExpectedHash>a0be5b735ced9c63be863a34f455579670db092e5b9c4d6197ee77d1f3202835</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-util-1.18.jar</RelativeFilePath>
+    <ExpectedHash>0c7e4fdd80be8ba31202eaaf0ebe85ec2cd51f9cb1f21b602d17035aaa84851c</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\batik-xml-1.19.jar</RelativeFilePath>
-    <ExpectedHash>07c0699d6a57e50836574fee845c5472319938805b0e65164edc8eac7a5761b6</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\batik-xml-1.18.jar</RelativeFilePath>
+    <ExpectedHash>3ece795300ad2762f9bcd4e8338657f3aac6ed7d51ff71d050bc4f350ff8653f</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\commons-io-2.17.0.jar</RelativeFilePath>
-    <ExpectedHash>4aa4ca48f3dfd30b78220b7881d8cb93eac4093ec94361b6befa9487998a550b</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\commons-io-2.11.0.jar</RelativeFilePath>
+    <ExpectedHash>961b2f6d87dbacc5d54abf45ab7a6e2495f89b75598962d8c723cea9bc210908</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\commons-logging-1.3.0.jar</RelativeFilePath>
+    <RelativeFilePath>fop-2.10\fop\lib\commons-logging-1.3.0.jar</RelativeFilePath>
     <ExpectedHash>66d3c980470b99b0c511dad3dfc0ae7b265ec1fb144e96bc0253a8a175fd34d9</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\fontbox-3.0.3.jar</RelativeFilePath>
-    <ExpectedHash>65690c3f39b04a14d12c17f4998c15186ce877d3e2ec222c708577e3cc028030</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\fontbox-2.0.27.jar</RelativeFilePath>
+    <ExpectedHash>6d20262ab99b90d81cd9fce33880771878ebc015cdad372020999158a039ce5f</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\pdfbox-io-3.0.3.jar</RelativeFilePath>
-    <ExpectedHash>123ea3187b497c54e661d50c3c867479bf77668ff450e50710c658f2bb4687ba</ExpectedHash>
-    <HashAlgorithm>SHA256</HashAlgorithm>
-  </HashFile>
-  <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\xml-apis-1.4.01.jar</RelativeFilePath>
+    <RelativeFilePath>fop-2.10\fop\lib\xml-apis-1.4.01.jar</RelativeFilePath>
     <ExpectedHash>a840968176645684bb01aed376e067ab39614885f9eee44abe35a5f20ebe7fad</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\xml-apis-ext-1.3.04.jar</RelativeFilePath>
+    <RelativeFilePath>fop-2.10\fop\lib\xml-apis-ext-1.3.04.jar</RelativeFilePath>
     <ExpectedHash>d0b4887dc34d57de49074a58affad439a013d0baffa1a8034f8ef2a5ea191646</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
-    <RelativeFilePath>fop-2.11\fop\lib\xmlgraphics-commons-2.11.jar</RelativeFilePath>
-    <ExpectedHash>1a37948ebfedab0cd292cfc5007e65c2fa16a701b94c206152720d3a738561bc</ExpectedHash>
+    <RelativeFilePath>fop-2.10\fop\lib\xmlgraphics-commons-2.10.jar</RelativeFilePath>
+    <ExpectedHash>aafead916c1aeef564238908ad6beb00ad10190d74dc976a91a4e2b2c1496add</ExpectedHash>
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
   <HashFile>
@@ -687,4 +682,3 @@
     <HashAlgorithm>SHA256</HashAlgorithm>
   </HashFile>
 </HashVerifierInput>
-

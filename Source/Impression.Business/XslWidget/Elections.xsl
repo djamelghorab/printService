@@ -4,7 +4,7 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template match="Elections">
+  <xsl:template match="elections">
     <xsl:param name="language" select="''" />
     <xsl:param name="label_header_no" select="'N°'" />
     <xsl:param name="label_header_name" select="'Nom'" />
@@ -17,7 +17,7 @@
     <xsl:param name="label_accumulation_3" select="'&#171;3x&#187; = inscrit trois fois (cumul)'" />
 
     <elections>
-      <xsl:apply-templates select="Election">
+      <xsl:apply-templates select="electiondis">
         <xsl:with-param name="language" select="$language" />
         <xsl:with-param name="label_header_no" select="$label_header_no" />
         <xsl:with-param name="label_header_name" select="$label_header_name" />
@@ -32,7 +32,7 @@
     </elections>
   </xsl:template>
 
-  <xsl:template match="Election">
+  <xsl:template match="electiondis">
     <xsl:param name="language" />
     <xsl:param name="label_header_no" />
     <xsl:param name="label_header_name" />
@@ -48,23 +48,23 @@
       <electiondescription>
         <xsl:choose>
           <xsl:when test="$language != ''">
-            <xsl:value-of select="ElectionDescription/*[name() = $language]" />
+            <xsl:value-of select="electiondescription/*[name() = $language]" />
           </xsl:when>
           <xsl:otherwise>
-            <xsl:call-template name="MultiLanguage">
-              <xsl:with-param name="data" select="ElectionDescription" />
+            <xsl:call-template name="multilanguage">
+              <xsl:with-param name="data" select="electiondescription" />
             </xsl:call-template>
           </xsl:otherwise>
         </xsl:choose>
       </electiondescription>
 
       <accumulation>
-        <xsl:value-of select="Accumulation"/>
+        <xsl:value-of select="cumul"/>
       </accumulation>
 
       <xsl:variable name="party_centered">
         <xsl:choose>
-          <xsl:when test="CenteredType = 'PartyCentered'">
+          <xsl:when test="centeredtype = 'PartyCentered'">
             <xsl:value-of select="'true'" />
           </xsl:when>
           <xsl:otherwise>
@@ -78,10 +78,10 @@
       </partycentered>
 
       <pagebreak>
-        <xsl:value-of select="PageBreak"/>
+        <xsl:value-of select="pagebreak"/>
       </pagebreak>
 
-      <xsl:if test="Accumulation &gt; 1">
+      <xsl:if test="cumul &gt; 1">
         <accumulationinstructions>
           <title>
             <xsl:value-of select="$label_accumulation_title"/>
@@ -92,7 +92,7 @@
           <label2x>
             <xsl:value-of select="$label_accumulation_2"/>
           </label2x>
-          <xsl:if test="Accumulation &gt; 2">
+          <xsl:if test="cumul &gt; 2">
             <label3x>
               <xsl:value-of select="$label_accumulation_3"/>
             </label3x>
@@ -109,7 +109,7 @@
           <xsl:value-of select="$label_header_name"/>
         </name>
 
-        <xsl:if test="Accumulation &gt; 1 and Accumulation &lt; 3">
+        <xsl:if test="cumul &gt; 1 and cumul &lt; 3">
           <code1>
             <xsl:value-of select="$label_header_code_1x"/>
           </code1>
@@ -118,16 +118,16 @@
           </code2>
         </xsl:if>
 
-        <xsl:if test="Accumulation &gt; 2">
+        <xsl:if test="cumul &gt; 2">
           <code3>
             <xsl:value-of select="$label_header_code_3x"/>
           </code3>
         </xsl:if>
       </tableheader>
 
-      <xsl:apply-templates select="ElectoralList">
-        <xsl:sort select="OrderOfPrecedence" data-type="number" />
-        <xsl:sort select="IndentureNumber" />
+      <xsl:apply-templates select="liste">
+        <xsl:sort select="sort" data-type="number" />
+        <xsl:sort select="no" />
         <xsl:with-param name="language" select="$language" />
         <xsl:with-param name="label_header_name" select="$label_header_name" />
         <xsl:with-param name="label_header_code_1x" select="$label_header_code_1x" />
@@ -138,7 +138,7 @@
     </election>
   </xsl:template>
 
-  <xsl:template match="ElectoralList">
+  <xsl:template match="liste">
     <xsl:param name="language" />
     <xsl:param name="label_header_name" />
     <xsl:param name="label_header_code_1x" />
@@ -148,95 +148,95 @@
 
     <liste>
       <listempty>
-        <xsl:value-of select="IsListEmpty" />
+        <xsl:value-of select="listempty" />
       </listempty>
 
       <xsl:if test="$party_centered = 'true'">
         <listeheader>
           <candidate>
             <no>
-              <xsl:value-of select="IndentureNumber"/>
+              <xsl:value-of select="no"/>
             </no>
 
             <name>
               <xsl:choose>
                 <xsl:when test="$language != ''">
-                  <xsl:value-of select="ListDescription/*[name() = $language]" />
+                  <xsl:value-of select="listdescription/*[name() = $language]" />
                 </xsl:when>
                 <xsl:otherwise>
-                  <xsl:call-template name="MultiLanguage">
-                    <xsl:with-param name="data" select="ListDescription" />
+                  <xsl:call-template name="multilanguage">
+                    <xsl:with-param name="data" select="listdescription" />
                   </xsl:call-template>
                 </xsl:otherwise>
               </xsl:choose>
             </name>
 
-            <xsl:if test="../Accumulation &gt;= 1">
+            <xsl:if test="../cumul &gt;= 1">
               <code1>
-                <xsl:value-of select="Code1"/>
+                <xsl:value-of select="code1"/>
               </code1>
             </xsl:if>
 
-            <xsl:if test="../Accumulation &gt; 1">
+            <xsl:if test="../cumul &gt; 1">
               <code2>
-                <xsl:value-of select="Code2"/>
+                <xsl:value-of select="code2"/>
               </code2>
             </xsl:if>
 
-            <xsl:if test="../Accumulation &gt; 2">
+            <xsl:if test="../cumul &gt; 2">
               <code3>
-                <xsl:value-of select="Code3"/>
+                <xsl:value-of select="code3"/>
               </code3>
             </xsl:if>
           </candidate>
         </listeheader>
       </xsl:if>
 
-      <xsl:apply-templates select="Candidate">
-        <xsl:sort select="Sort" />
-        <xsl:sort select="ReferenceOnPosition" />
+      <xsl:apply-templates select="candidat">
+        <xsl:sort select="sort" />
+        <xsl:sort select="no" />
         <xsl:with-param name="language" select="$language" />
       </xsl:apply-templates>
     </liste>
   </xsl:template>
 
-  <xsl:template match="Candidate">
+  <xsl:template match="candidat">
     <xsl:param name="language" />
 
     <candidate>
       <no>
-        <xsl:value-of select="ReferenceOnPosition"/>
+        <xsl:value-of select="no"/>
       </no>
 
       <candidatetype>
-        <xsl:value-of select="CandidateType"/>
+        <xsl:value-of select="candidatetype"/>
       </candidatetype>
 
       <name>
         <xsl:choose>
-          <xsl:when test="CandidateType = 'Candidate'">
-            <xsl:value-of select="FamilyNameCallName" />
+          <xsl:when test="candidatetype = 'Candidate'">
+            <xsl:value-of select="lastNameFirstName" />
           </xsl:when>
-          <xsl:when test="CandidateType = 'EmptyCandidate'">
+          <xsl:when test="candidatetype = 'EmptyCandidate'">
             <xsl:choose>
               <xsl:when test="$language != ''">
-                <xsl:value-of select="CandidateText/*[name() = $language]" />
+                <xsl:value-of select="candidatetext/*[name() = $language]" />
               </xsl:when>
               <xsl:otherwise>
-                <xsl:call-template name="MultiLanguage">
-                  <xsl:with-param name="data" select="CandidateText" />
+                <xsl:call-template name="multilanguage">
+                  <xsl:with-param name="data" select="candidatetext" />
                 </xsl:call-template>
               </xsl:otherwise>
             </xsl:choose>
           </xsl:when>
-          <xsl:when test="CandidateType = 'WriteIns'">
+          <xsl:when test="candidatetype = 'WriteIns'">
             <xsl:choose>
               <xsl:when test="$language != ''">
-                <xsl:value-of select="WriteInsText/*[name() = $language]" />
+                <xsl:value-of select="writeinstext/*[name() = $language]" />
               </xsl:when>
               <xsl:otherwise>
-                <xsl:call-template name="MultiLanguage">
-                  <xsl:with-param name="data" select="WriteInsText" />
+                <xsl:call-template name="multilanguage">
+                  <xsl:with-param name="data" select="writeinstext" />
                 </xsl:call-template>
               </xsl:otherwise>
             </xsl:choose>
@@ -244,27 +244,27 @@
         </xsl:choose>
       </name>
 
-      <xsl:if test="../../Accumulation &gt;= 1">
+      <xsl:if test="../../cumul &gt;= 1">
         <code1>
-          <xsl:value-of select="Code1"/>
+          <xsl:value-of select="code1"/>
         </code1>
       </xsl:if>
 
-      <xsl:if test="../../Accumulation &gt; 1">
+      <xsl:if test="../../cumul &gt; 1">
         <code2>
-          <xsl:value-of select="Code2"/>
+          <xsl:value-of select="code2"/>
         </code2>
       </xsl:if>
 
-      <xsl:if test="../../Accumulation &gt; 2">
+      <xsl:if test="../../cumul &gt; 2">
         <code3>
-          <xsl:value-of select="Code3"/>
+          <xsl:value-of select="code3"/>
         </code3>
       </xsl:if>
     </candidate>
   </xsl:template>
 
-  <xsl:template name="MultiLanguage">
+  <xsl:template name="multilanguage">
     <xsl:param name="data" />
 
     <xsl:variable name="language_1" select="normalize-space($data/de)" />

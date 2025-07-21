@@ -4,7 +4,7 @@ using Impression.Business.EvotingConfig;
 using Impression.Business.EvotingConfig.Register;
 using Impression.Business.Supervisor;
 using Impression.Engine.Data;
-using Impression.Generated.EvotingConfig.V70;
+using Impression.Generated.EvotingConfig.V60;
 using System.Threading;
 
 namespace Impression.Engine.Commands;

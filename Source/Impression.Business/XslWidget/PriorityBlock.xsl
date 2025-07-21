@@ -4,16 +4,16 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template name="PriorityBlock">
+  <xsl:template name="priorityblock">
     <priorityblock>
       <pp>
         <xsl:text>P.P.</xsl:text>
       </pp>
       <ppnpa>
-        <xsl:value-of select="ZipCodeMunicipalityName" />
+        <xsl:value-of select="ppnpa" />
       </ppnpa>
       <outgoingpriorityimage>
-        <xsl:value-of select="ImageOutgoingMailPriority" />
+        <xsl:value-of select="imageallerpriority" />
       </outgoingpriorityimage>
     </priorityblock>
   </xsl:template>

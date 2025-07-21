@@ -2,8 +2,10 @@
 
 using Impression.Bo.EvotingConfig.Contest;
 using Impression.Business.EvotingPrint;
+using Impression.Configuration.Interfaces;
+using Impression.Contract;
 using Impression.Enums;
-using Impression.Generated.EvotingConfig.V70;
+using Impression.Generated.EvotingConfig.V60;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -11,7 +13,14 @@ namespace Impression.Business.EvotingConfig.Elections;
 
 public class ElectionsTransformer
 {
+    private readonly IElectionsConfig _electionsConfig;
+
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ElectionsTransformer));
+
+    public ElectionsTransformer(IElectionsConfig electionsConfig)
+    {
+        _electionsConfig = electionsConfig;
+    }
 
     public ElectionBo[] Transform(string contestIdentification, electionGroupBallotType[] electionGroupBallots)
     {
@@ -96,12 +105,25 @@ public class ElectionsTransformer
     /// <summary>
     /// To determine whether we are dealing with a listless election, you can:
     ///     - Rely on the presence of values under candidate (referenceOnPosition and position)
-    ///     - Check that the list is empty
+    ///     - Check that only one list is available and that it is marked as "listEmpty=True"
     /// Only the second approach is used, as the XSD does not allow validation of the first approach
     /// </summary>
     private CenteredType GetCenteredType(electionInformationType electionInformation)
     {
-        var result = electionInformation.list == null || electionInformation.list.Length == 0 ? CenteredType.CandidateCentered : CenteredType.PartyCentered;
+        var result = CenteredType.Unknown;
+
+        if (electionInformation.list == null
+            || electionInformation.list.Length == 0)
+        {
+            Logger.Error(Error.ElectionDisTransformerGetCenteredTypeFailed,
+                "Election Id : [{0}]", electionInformation.election.electionIdentification);
+            return result;
+        }
+
+        int electionInformationListLength = electionInformation.list.Length;
+        var firstElectionInformation = electionInformation.list[0];
+
+        result = electionInformationListLength == 1 && firstElectionInformation.listEmpty ? CenteredType.CandidateCentered : CenteredType.PartyCentered;
 
         Logger.Info("Election type of Election Id : [{0}]",
             electionInformation.election.electionIdentification);
@@ -167,6 +189,8 @@ public class ElectionsTransformer
         electionInformationType electionInformation,
         CenteredType centeredType)
     {
+        Ensure.IsTrue(centeredType != CenteredType.Unknown, Error.ElectionDisTransformerListsCenteredTypeUnknown);
+
         var candidatesGroups = new List<ElectoralListBo>();
 
         if (centeredType == CenteredType.CandidateCentered)
@@ -180,13 +204,6 @@ public class ElectionsTransformer
 
         if (centeredType == CenteredType.PartyCentered && electionInformation.list != null)
         {
-            var emptyCandidatesGroupToAdd = CandidatesGroupPartyCenteredEmptyList(contestIdentification, electionInformation, electionInformation.emptyList);
-
-            if (emptyCandidatesGroupToAdd != null)
-            {
-                candidatesGroups.Add(emptyCandidatesGroupToAdd);
-            }
-
             foreach (var listType in electionInformation.list)
             {
                 var candidatesGroupToAdd = CandidatesGroupPartyCentered(contestIdentification, electionInformation, listType);
@@ -220,18 +237,18 @@ public class ElectionsTransformer
 
         if (!candidatesGroups.Exists(l => l.IsListEmpty))
         {
-            var emptyListCandidates = new ElectoralListBo
+            var emptyListBlankCandidates = new ElectoralListBo
             {
                 IsListEmpty = true,
                 Candidates = [],
             };
-            candidatesGroups.Add(emptyListCandidates);
-            Logger.Error(Error.ElectionDisTransformerCreateWriteInsEmptyListCandidatesNotExists,
+            candidatesGroups.Add(emptyListBlankCandidates);
+            Logger.Error(Error.ElectionDisTransformerCreateWriteInsEmptyListBlankCandidatesNotExists,
                 "ElectionId: [{0}]", electionInformation.election.electionIdentification);
         }
 
-        var emptyListsCandidates = candidatesGroups.First(l => l.IsListEmpty);
-        AddWriteInsToList(contestIdentification, electionInformation, emptyListsCandidates);
+        var emptyListsblankCandidates = candidatesGroups.First(l => l.IsListEmpty);
+        AddWriteInsToList(contestIdentification, electionInformation, emptyListsblankCandidates);
     }
 
     private ElectoralListBo CandidatesGroupPartyCentered(string contestIdentification, electionInformationType electionInformation, listType listType)
@@ -276,68 +293,62 @@ public class ElectionsTransformer
             candidateTypes,
             candidatePositionTypes);
 
-        list.IsListEmpty = false;
+        list.IsListEmpty = listType.listEmpty;
 
         return list;
     }
 
-    private ElectoralListBo CandidatesGroupPartyCenteredEmptyList(string contestIdentification, electionInformationType electionInformation, emptyListType emptyListType)
-    {
-        var emptyList = new ElectoralListBo
-        {
-            HasOrderOfPrecedence = true
-        };
-
-        bool success = int.TryParse(emptyListType.listOrderOfPrecedence, out int orderOfPrecedence);
-
-        if (success)
-        {
-            emptyList.OrderOfPrecedence = orderOfPrecedence;
-        }
-        else
-        {
-            emptyList.OrderOfPrecedence = 0;
-            emptyList.HasOrderOfPrecedence = false;
-            Logger.Warning(Warning.ElectionDisTransformerListListOrderOfPrecedenceConversionFailed,
-                "EmptyList Identification : [{0}] Cannot convert to int <listOderOfPrecedence>",
-                emptyListType.listIdentification);
-        }
-
-        emptyList.IndentureNumber = emptyListType.listIndentureNumber;
-
-        emptyList.CodeIdentifierKey = OptionIdentifier(
-            contestIdentification,
-            electionInformation.election.electionIdentification,
-            emptyListType.listIdentification);
-
-        emptyList.ListDescription = ListDescription(emptyListType.listDescription, DescriptionSize.Normal);
-        emptyList.ListDescriptionShort = ListDescription(emptyListType.listDescription, DescriptionSize.Short);
-
-        var emptyPositionTypes = emptyListType.emptyPosition;
-
-        emptyList.Candidates = CandidatesPartyCenteredEmptyList(
-            contestIdentification,
-            electionInformation.election.electionIdentification,
-            emptyListType.listIdentification,
-            emptyPositionTypes);
-
-        emptyList.IsListEmpty = true;
-
-        return emptyList;
-    }
-
     private void AddWriteInsToList(string contestIdentification, electionInformationType electionInformation, ElectoralListBo candidatesGroup)
     {
-        var emptyListCandidatesWriteIns = new List<CandidateBo>();
-        emptyListCandidatesWriteIns.AddRange(candidatesGroup.Candidates);
+        var emptyListBlankCandidatesWriteIns = new List<CandidateBo>();
+        emptyListBlankCandidatesWriteIns.AddRange(candidatesGroup.Candidates);
 
-        foreach (var writeInPosition in electionInformation.writeInPosition)
+        int i = 1;
+
+        foreach (var writeInCandidate in electionInformation.writeInCandidate)
         {
             string codeIndexKey = CodeIndexKey.CreateWriteInsCodeIdentifierKey(
                 contestIdentification,
                 electionInformation.election.electionIdentification,
-                writeInPosition.writeInPositionIdentification);
+                writeInCandidate.writeInCandidateIdentification);
 
+            var writeInsText = new List<LabelLanguageValueBo>();
+
+            if (_electionsConfig.WriteInsTextDe != null)
+            {
+                writeInsText.Add(new LabelLanguageValueBo
+                {
+                    Language = "de",
+                    Value = _electionsConfig.WriteInsTextDe.Replace("{0}", i.ToString())
+                });
+            }
+
+            if (_electionsConfig.WriteInsTextFr != null)
+            {
+                writeInsText.Add(new LabelLanguageValueBo
+                {
+                    Language = "fr",
+                    Value = _electionsConfig.WriteInsTextFr.Replace("{0}", i.ToString())
+                });
+            }
+
+            if (_electionsConfig.WriteInsTextIt != null)
+            {
+                writeInsText.Add(new LabelLanguageValueBo
+                {
+                    Language = "it",
+                    Value = _electionsConfig.WriteInsTextIt.Replace("{0}", i.ToString())
+                });
+            }
+
+            if (_electionsConfig.WriteInsTextRm != null)
+            {
+                writeInsText.Add(new LabelLanguageValueBo
+                {
+                    Language = "rm",
+                    Value = _electionsConfig.WriteInsTextRm.Replace("{0}", i.ToString())
+                });
+            }
             var writeIns = new CandidateBo
             {
                 FamilyName = string.Empty,
@@ -345,25 +356,32 @@ public class ElectionsTransformer
                 ReferenceOnPosition = string.Empty,
                 CodeIdentifierKey = codeIndexKey,
                 CandidateType = CandidateType.WriteIns,
-                WriteInsText = MapPositionText(writeInPosition.returnCodeWriteInDescriptionInfo),
+                WriteInsText = writeInsText.ToArray(),
             };
 
-            emptyListCandidatesWriteIns.Add(writeIns);
+            emptyListBlankCandidatesWriteIns.Add(writeIns);
+
+            i++;
         }
 
-        candidatesGroup.Candidates = emptyListCandidatesWriteIns.ToArray();
+        candidatesGroup.Candidates = emptyListBlankCandidatesWriteIns.ToArray();
     }
 
     private ElectoralListBo CandidatesGroupCandidateCentered(string contestIdentification, electionInformationType electionInformation)
     {
         var candidatesGroup = new ElectoralListBo();
 
-        var emptyListType = electionInformation.emptyList;
+        var listTypeBlankCandidate = electionInformation.list.FirstOrDefault();
 
-        var candidates = CandidatesCandidateCenteredEmptyList(contestIdentification, electionInformation, emptyListType);
+        if (listTypeBlankCandidate == null)
+        {
+            return candidatesGroup;
+        }
+
+        var candidates = CandidatesCandidateCentered(contestIdentification, electionInformation, listTypeBlankCandidate);
 
         candidatesGroup.HasOrderOfPrecedence = true;
-        bool success = int.TryParse(emptyListType.listOrderOfPrecedence, out int orderOfPrecedence);
+        bool success = int.TryParse(listTypeBlankCandidate.listOrderOfPrecedence, out int orderOfPrecedence);
 
         if (success)
         {
@@ -374,23 +392,23 @@ public class ElectionsTransformer
             candidatesGroup.OrderOfPrecedence = 0;
             candidatesGroup.HasOrderOfPrecedence = false;
             Logger.Warning(Warning.ElectionDisTransformerListListOrderOfPrecedenceConversionFailed,
-                "List Identification : [{0}] Cannot convert to int <listOrderOfPrecedence>",
-                emptyListType.listIdentification);
+                "List Identification : [{0}] Cannot convert to int <listOderOfPrecedence>",
+                listTypeBlankCandidate.listIdentification);
         }
 
-        candidatesGroup.IndentureNumber = emptyListType.listIndentureNumber;
+        candidatesGroup.IndentureNumber = listTypeBlankCandidate.listIndentureNumber;
 
         candidatesGroup.CodeIdentifierKey = string.Empty;
 
-        candidatesGroup.ListDescription = ListDescription(emptyListType.listDescription, DescriptionSize.Normal);
-        candidatesGroup.ListDescriptionShort = ListDescription(emptyListType.listDescription, DescriptionSize.Short);
+        candidatesGroup.ListDescription = ListDescription(listTypeBlankCandidate.listDescription, DescriptionSize.Normal);
+        candidatesGroup.ListDescriptionShort = ListDescription(listTypeBlankCandidate.listDescription, DescriptionSize.Short);
 
         candidatesGroup.Candidates = candidates;
 
         return candidatesGroup;
     }
 
-    private CandidateBo[] CandidatesCandidateCenteredEmptyList(string contestIdentification, electionInformationType electionInformation, emptyListType emptyList)
+    private CandidateBo[] CandidatesCandidateCentered(string contestIdentification, electionInformationType electionInformation, listType listTypeBlankCandidate)
     {
         var candidates = new List<CandidateBo>();
 
@@ -409,15 +427,18 @@ public class ElectionsTransformer
         }
 
         // Empty candidates
-        foreach (var emptyPosition in emptyList.emptyPosition)
+        if (listTypeBlankCandidate != null && listTypeBlankCandidate.listEmpty)
         {
-            var candidateToAdd = CandidateCandidateCenteredEmptyList(
-                contestIdentification,
-                electionInformation.election.electionIdentification,
-                emptyList,
-                emptyPosition);
+            foreach (var blankCandidate in listTypeBlankCandidate.candidatePosition)
+            {
+                var candidateToAdd = BlankCandidateCandidateCentered(
+                    contestIdentification,
+                    electionInformation.election.electionIdentification,
+                    listTypeBlankCandidate,
+                    blankCandidate);
 
-            candidates.Add(candidateToAdd);
+                candidates.Add(candidateToAdd);
+            }
         }
 
         return candidates.ToArray();
@@ -508,34 +529,6 @@ public class ElectionsTransformer
         return candidates.ToArray();
     }
 
-    private CandidateBo[] CandidatesPartyCenteredEmptyList(
-                            string contestIdentification,
-                            string electionidentification,
-                            string emptyListIdentification,
-                            emptyPositionType[] emptyPositionTypes)
-    {
-        var candidates = new List<CandidateBo>();
-
-        if (emptyPositionTypes != null)
-        {
-            foreach (var emptyPositionType in emptyPositionTypes)
-            {
-                var candidateToAdd = CandidatePartyCenteredEmptyList(
-                    contestIdentification,
-                    electionidentification,
-                    emptyListIdentification,
-                    emptyPositionType);
-
-                if (candidateToAdd != null)
-                {
-                    candidates.Add(candidateToAdd);
-                }
-            }
-        }
-
-        return candidates.ToArray();
-    }
-
     private CandidateBo CandidatePartyCentered(string contestIdentification,
                               string electionidentification,
                               string listIdentification,
@@ -573,31 +566,12 @@ public class ElectionsTransformer
 
         if (!candidateFind)
         {
-            Logger.Error(Error.ElectionsTransformerCandidatePartyCentered, $"The candidate identification has not been found [candidateIdentification: {candidatePositionType.candidateIdentification}]");
+            // In this case, we are dealing with a blank candidate.
+            candidate.FamilyName = string.Empty;
+            candidate.CallName = string.Empty;
+            candidate.CandidateText = CandidateText(candidatePositionType.candidateTextOnPosition);
+            candidate.CandidateType = CandidateType.EmptyCandidate;
         }
-
-        return candidate;
-    }
-
-    private CandidateBo CandidatePartyCenteredEmptyList(string contestIdentification,
-                          string electionidentification,
-                          string emptyListIdentification,
-                          emptyPositionType emptyPositionType)
-    {
-        var candidate = new CandidateBo();
-
-        string codeIndexKey = CodeIndexKey.CreatePartyCenteredEmptyCodeIdentifierKey(contestIdentification,
-            electionidentification,
-            emptyListIdentification,
-            emptyPositionType.emptyPositionIdentification);
-
-        candidate.CodeIdentifierKey = codeIndexKey;
-
-        candidate.ReferenceOnPosition = string.Empty;
-        candidate.FamilyName = string.Empty;
-        candidate.CallName = string.Empty;
-        candidate.CandidateText = MapPositionText(emptyPositionType.emptyPositionTextInfo);
-        candidate.CandidateType = CandidateType.EmptyCandidate;
 
         return candidate;
     }
@@ -623,47 +597,47 @@ public class ElectionsTransformer
         return candidate;
     }
 
-    private CandidateBo CandidateCandidateCenteredEmptyList(string contestIdentification,
+    private CandidateBo BlankCandidateCandidateCentered(string contestIdentification,
           string electionidentification,
-          emptyListType emptyListType,
-          emptyPositionType emptyPositionType)
+          listType listType,
+          candidatePositionType candidatePositionType)
     {
         var candidate = new CandidateBo
         {
-            ReferenceOnPosition = string.Empty,
+            ReferenceOnPosition = candidatePositionType.candidateReferenceOnPosition,
             FamilyName = string.Empty,
             CallName = string.Empty,
-            CandidateText = MapPositionText(emptyPositionType.emptyPositionTextInfo),
+            CandidateText = CandidateText(candidatePositionType.candidateTextOnPosition),
             CandidateType = CandidateType.EmptyCandidate
         };
 
-        string codeIndexKey = CodeIndexKey.CreateCandidateCandidateCenteredEmptyListCodeIdentifierKey(contestIdentification,
+        string codeIndexKey = CodeIndexKey.CreateBlankCandidateCandidateCenteredCodeIdentifierKey(contestIdentification,
             electionidentification,
-            emptyListType.listIdentification,
-            emptyPositionType.emptyPositionIdentification);
+            listType.listIdentification,
+            candidatePositionType.candidateListIdentification);
 
         candidate.CodeIdentifierKey = codeIndexKey;
 
         return candidate;
     }
 
-    private LabelLanguageValueBo[] MapPositionText(positionTextInfoTypePositionText[] positionTextInfoArray)
+    private LabelLanguageValueBo[] CandidateText(candidateTextInformationTypeCandidateTextInfo[] candidateTextInfoArray)
     {
         var labelsLanguageValue = new List<LabelLanguageValueBo>();
 
-        if (positionTextInfoArray == null)
+        if (candidateTextInfoArray == null)
         {
             return labelsLanguageValue.ToArray();
         }
 
-        foreach (var positionTextInfo in positionTextInfoArray)
+        foreach (var candidateTextInfo in candidateTextInfoArray)
         {
-            if (!string.IsNullOrEmpty(positionTextInfo.positionTextShort))
+            if (!string.IsNullOrEmpty(candidateTextInfo.candidateText))
             {
                 labelsLanguageValue.Add(new LabelLanguageValueBo
                 {
-                    Language = positionTextInfo.language.ToString(),
-                    Value = positionTextInfo.positionTextShort
+                    Language = candidateTextInfo.language.ToString(),
+                    Value = candidateTextInfo.candidateText
                 });
             }
         }

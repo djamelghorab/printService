@@ -96,15 +96,27 @@ public class DefaultConfiguration : IConfiguration
 
     #region ISignatureConfig
 
-    public string SignatureKeyStore => _util.DirOrDefault("VCPS.Signature.SignatureKeyStore", "{3rdpartyDir}\\xml-signature-1.5.0.0\\signing_keystore_printing_component.p12");
+    public string SignatureKeyStore => _util.DirOrDefault("VCPS.Signature.SignatureKeyStore", "{3rdpartyDir}\\xml-signature-1.4.4.4\\signing_keystore_printing_component.p12");
 
-    public string SignatureKeyStorePassword => _util.DirOrDefault("VCPS.Signature.SignatureKeyStorePassword", "{3rdpartyDir}\\xml-signature-1.5.0.0\\signing_pw_printing_component.txt");
+    public string SignatureKeyStorePassword => _util.DirOrDefault("VCPS.Signature.SignatureKeyStorePassword", "{3rdpartyDir}\\xml-signature-1.4.4.4\\signing_pw_printing_component.txt");
 
-    public string SignatureVerifyXmlSignatureTool => _util.DirOrDefault("VCPS.Signature.SignatureVerifyXmlSignatureTool", "{3rdpartyDir}\\xml-signature-1.5.0.0\\xml-signature-1.5.0.0-runnable.jar");
+    public string SignatureVerifyXmlSignatureTool => _util.DirOrDefault("VCPS.Signature.SignatureVerifyXmlSignatureTool", "{3rdpartyDir}\\xml-signature-1.4.4.4\\xml-signature-1.4.4.4.jar");
 
     public string SignatureSignKeyName => _util.StringOrDefault("VCPS.Signature.SignatureSignKeyName", "printing_component");
 
     public string SignatureLogFile => _util.DirOrDefault("VCPS.Signature.SignatureLogFile", "{BinDir}\\Log\\xml-signature.log");
+
+    #endregion
+
+    #region IElectionsConfig
+
+    public string WriteInsTextDe => _util.StringOrDefault("VCPS.Elections.WriteInsTextDe", "andere wählbare Person {0}");
+
+    public string WriteInsTextFr => _util.StringOrDefault("VCPS.Elections.WriteInsTextFr", "Autre personne éligible {0}");
+
+    public string WriteInsTextIt => _util.StringOrDefault("VCPS.Elections.WriteInsTextIt", "altra persona idonea {0}");
+
+    public string WriteInsTextRm => _util.StringOrDefault("VCPS.Elections.WriteInsTextRm", "Write-in {0}");
 
     #endregion
 
@@ -264,7 +276,7 @@ public class DefaultConfiguration : IConfiguration
 
     #region IFopRendererConfig
 
-    public string FopPath => _util.DirOrDefault("VCPS.FopRenderer.FopPath", "{3rdpartyDir}\\fop-2.11\\fop\\fop.bat");
+    public string FopPath => _util.DirOrDefault("VCPS.FopRenderer.FopPath", "{3rdpartyDir}\\fop-2.10\\fop\\fop.bat");
 
     public string FopXconf => _util.DirOrDefault("VCPS.FopRenderer.FopXconf", "{BaseDir}\\Configuration\\fop.xconf");
 
@@ -310,9 +322,9 @@ public class DefaultConfiguration : IConfiguration
 
     #region IEncryptionConfig
 
-    public string EncryptionPassword => _util.DirOrDefault("VCPS.Encryption.EncryptionPassword", "{3rdpartyDir}\\file-cryptor-1.5.0.0\\encryption_password.txt");
+    public string EncryptionPassword => _util.DirOrDefault("VCPS.Encryption.EncryptionPassword", "{3rdpartyDir}\\file-cryptor-1.4.4.4\\encryption_password.txt");
 
-    public string FileCryptorPath => _util.DirOrDefault("VCPS.Encryption.FileCryptorPath", "{3rdpartyDir}\\file-cryptor-1.5.0.0\\file-cryptor-1.5.0.0-runnable.jar");
+    public string FileCryptorPath => _util.DirOrDefault("VCPS.Encryption.FileCryptorPath", "{3rdpartyDir}\\file-cryptor-1.4.4.4\\file-cryptor-1.4.4.4-runnable.jar");
 
     public string FileCryptorJavaOpts => _util.DirOrDefault("VCPS.Encryption.FileCryptorJavaOpts", "5g");
 

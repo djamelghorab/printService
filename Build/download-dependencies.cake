@@ -9,14 +9,14 @@ var downloadDir = @"..\3rdparty\DownloadSources";
 var sevenZip = "7z";
 
 // FOP
-var fopVersion = "2.11";
+var fopVersion = "2.10";
 var fopUrlBinZipDownload = $"https://archive.apache.org/dist/xmlgraphics/fop/binaries/fop-{fopVersion}-bin.zip";
 var fopBinZip = @$"{downloadDir}\fop-{fopVersion}-bin.zip";
 var fopBin = @$"{downloadDir}\fop-{fopVersion}-bin";
 var fopBinSrc = @$"{downloadDir}\fop-{fopVersion}-bin\fop-{fopVersion}";
 var fopBinDeployDir = @$"{thirdPartyDir}\fop-{fopVersion}";
 // SHA512 obtained from: https://archive.apache.org/dist/xmlgraphics/fop/binaries/fop-{fopVersion}-bin.zip.sha512
-var fopBinZipSha512 = "4b2fc0819a63020154332b068dbbe2834c1b298a18d6c6e068b1f778105b94ad0354243ac2e72fc316f7ea670b4754cf61561a2ac8594cb820fc3a512ce20b47";
+var fopBinZipSha512 = "cb79831948bbc8d637a76cefc3e626b8e3b3b2c0eae48c641f3cf55a777d6fc904021b777ac96787c94d30756483a83f152fb6950f0c4b954dd4654b57027baa";
 
 // GhostScript
 var gsVersion = "10051";

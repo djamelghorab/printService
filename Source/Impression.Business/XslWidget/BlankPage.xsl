@@ -4,7 +4,7 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template name="BlankPage">
+  <xsl:template name="blankpage">
     <xsl:param name="text_line_1"  />
     <xsl:param name="text_line_2" />
     <xsl:param name="text_line_3" />

@@ -4,7 +4,7 @@ using Impression.Bo.EvotingConfig.Contest;
 using Impression.Business.EvotingPrint;
 using Impression.Contract;
 using Impression.Enums;
-using Impression.Generated.EvotingConfig.V70;
+using Impression.Generated.EvotingConfig.V60;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -236,10 +236,10 @@ public class VotesTransformer
 
     private AnswerType AnswerType(answerInformationType[] translations)
     {
-        if (_canton == Canton.BS || _canton == Canton.GR || _canton == Canton.SwissPost)
+        if (_canton == Canton.GR || _canton == Canton.SwissPost)
         {
-            // BS, GR and SwissPost uses Answer tag to display votes labels.
-            // For other cantons, this behavior will be implemented once their layouts adopts the standard widgets.
+            // GR and SwissPost uses Answer tag to display votations labels
+            // Soon this same behavior will be implemented for all cantons
             return Bo.EvotingConfig.Contest.AnswerType.Unknown;
         }
 

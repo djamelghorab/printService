@@ -18,8 +18,8 @@
 		<UseVSHostingProcess>true</UseVSHostingProcess>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="log4net" Version="3.1.0" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.6" />
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.6" />
+		<PackageReference Include="log4net" Version="3.0.4" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.4" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.4" />
 	</ItemGroup>
 </Project>

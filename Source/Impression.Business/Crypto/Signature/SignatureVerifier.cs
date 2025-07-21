@@ -69,11 +69,11 @@ public class SignatureVerifier
             commandExe
         );
 
-        string argumentTemplate = "-Ddirect-trust.signingAlias={0} -Ddirect-trust.keystore.location={1} -Ddirect-trust.password.location={2} -Dlogging.file.name={3} -jar {4} {5} VERIFY {6}";
+        string argumentTemplate = "-Ddirect.trust.signingAlias={0} -Ddirect.trust.keystore.location={1} -Ddirect.trust.keystore.password.location={2} -Dlogging.file.name={3} -jar {4} {5} VERIFY {6}";
 
         string[] argumentValues =
         [
-            _signatureConfig.SignatureSignKeyName,
+            _signatureConfig.SignatureSignKeyName.ToUpperInvariant(),
             _signatureConfig.SignatureKeyStore,
             _signatureConfig.SignatureKeyStorePassword,
             _signatureConfig.SignatureLogFile,

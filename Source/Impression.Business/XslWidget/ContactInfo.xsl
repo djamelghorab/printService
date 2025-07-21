@@ -4,7 +4,7 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template name="ContactInfo">
+  <xsl:template name="contactinfo">
     <xsl:param name="support_title" />
     <xsl:param name="address_title" />
 
@@ -14,16 +14,16 @@
           <xsl:value-of select="$support_title"/>
         </title>
         <contactline>
-          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/de/TextLine1"/>
+          <xsl:apply-templates select="evotinghelpdeskinfotextlines/de/textline1"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/de/TextLine2"/>
+          <xsl:apply-templates select="evotinghelpdeskinfotextlines/de/textline2"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/de/TextLine3"/>
+          <xsl:apply-templates select="evotinghelpdeskinfotextlines/de/textline3"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/de/TextLine4"/>
+          <xsl:apply-templates select="evotinghelpdeskinfotextlines/de/textline4"/>
         </contactline>
       </support>
 
@@ -32,16 +32,16 @@
           <xsl:value-of select="$address_title"/>
         </title>
         <contactline>
-          <xsl:apply-templates select="FreeTextLines/de/TextLine1"/>
+          <xsl:apply-templates select="freetextlines/de/textline1"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="FreeTextLines/de/TextLine2"/>
+          <xsl:apply-templates select="freetextlines/de/textline2"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="FreeTextLines/de/TextLine3"/>
+          <xsl:apply-templates select="freetextlines/de/textline3"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="FreeTextLines/de/TextLine4"/>
+          <xsl:apply-templates select="freetextlines/de/textline4"/>
         </contactline>
       </address>
     </contactinfo>

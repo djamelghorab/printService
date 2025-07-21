@@ -78,7 +78,7 @@ public static class DependencyInjection
             .AddTransient<ReadInputVotersCommand>(serviceProvider =>
             {
                 return new ReadInputVotersCommand(
-                    serviceProvider.GetRequiredService<EvotingConfigReader<Generated.EvotingConfig.V70.configuration>>(),
+                    serviceProvider.GetRequiredService<EvotingConfigReader<Generated.EvotingConfig.V60.configuration>>(),
                     serviceProvider.GetRequiredService<VotersTransformer>(),
                     serviceProvider.GetRequiredService<VcpsContext>(),
                     serviceProvider.GetRequiredService<IStateSupervisor>());

@@ -3,7 +3,7 @@
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Configuration.Interfaces;
 using Impression.Enums;
-using Impression.Generated.EvotingConfig.V70;
+using Impression.Generated.EvotingConfig.V60;
 using System;
 using System.Collections.Generic;
 using System.Linq;
