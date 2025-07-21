@@ -21,7 +21,7 @@ public class CandidateNameLengthCheckerStandard : ICandidateNameLengthChecker
     {
         if (_active && familyNameCallName.Length > _length)
         {
-            Logger.Warning(Warning.CandidateNameLengthCheckerStandardFamilyNameCallNameTooLong,
+            Logger.Warning(Warning.ContestMergerFamilyNameCallNameTooLong,
                 "Candidate Id : [{0}]",
                 candidateId);
             return true;

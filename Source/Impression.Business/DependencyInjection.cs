@@ -60,9 +60,9 @@ public static class DependencyInjection
             .AddSingleton<AddressTransformer>()
             .AddSingleton<VotersTransformer>()
             .AddSingleton<DisFileFinder>()
-            .AddSingleton<EvotingConfigReader<Generated.EvotingConfig.V70.configuration>>(serviceProvider =>
+            .AddSingleton<EvotingConfigReader<Generated.EvotingConfig.V60.configuration>>(serviceProvider =>
             {
-                return new EvotingConfigReader<Generated.EvotingConfig.V70.configuration>(Encoding.UTF8);
+                return new EvotingConfigReader<Generated.EvotingConfig.V60.configuration>(Encoding.UTF8);
             })
             .AddSingleton<AnswersProvider>()
             .AddSingleton<VotesTransformer>(serviceProvider =>

@@ -3,7 +3,7 @@
 using Impression.Bo.EvotingPrint;
 using Impression.Contract;
 using Impression.Enums;
-using Impression.Generated.EvotingPrint.V20;
+using Impression.Generated.EvotingPrint.V13;
 using System.Collections.Generic;
 
 namespace Impression.Business.EvotingPrint;
@@ -81,8 +81,8 @@ public class EvotingPrintTransformer
                 var optionElection = CreateOptionElection(contestIdentification, election);
                 optionIdentifiers.AddRange(optionElection);
 
-                if (election.writeInPosition != null
-                    && election.writeInPosition.Length > 0)
+                if (election.writeInCandidate != null
+                    && election.writeInCandidate.Length > 0)
                 {
                     var optionWriteIns = CreateOptionWriteInsElection(contestIdentification, election);
                     optionIdentifiers.AddRange(optionWriteIns);
@@ -108,17 +108,17 @@ public class EvotingPrintTransformer
     {
         var optionIdentifiers = new List<CodeIdentifierBo>();
 
-        foreach (var writeInPosition in election.writeInPosition)
+        foreach (var writeInCandidate in election.writeInCandidate)
         {
             string key = CodeIndexKey.CreateWriteInsCodeIdentifierKey(
                 contestIdentification,
                 election.electionIdentification,
-                writeInPosition.writeInPositionIdentification);
+                writeInCandidate.writeInCandidateIdentification);
 
             var optionIdentifier = new CodeIdentifierBo
             {
                 Key = key,
-                ChoiceReturnCode = writeInPosition.choiceReturnCode,
+                ChoiceReturnCode = writeInCandidate.choiceReturnCode,
             };
 
             optionIdentifiers.Add(optionIdentifier);
@@ -159,18 +159,6 @@ public class EvotingPrintTransformer
                     var optionListCandidate = CreateOptionElectionListCandidate(contestIdentification, election, list, candidate);
                     optionIdentifiers.AddRange(optionListCandidate);
                 }
-            }
-        }
-
-        if (election.emptyList != null)
-        {
-            var optionList = CreateOptionElectionEmptyList(contestIdentification, election);
-            optionIdentifiers.Add(optionList);
-
-            foreach (var emptyPosition in election.emptyList.emptyPosition)
-            {
-                var optionEmptyListEmptyPosition = CreateOptionElectionEmptyListEmptyPosition(contestIdentification, election, emptyPosition);
-                optionIdentifiers.AddRange(optionEmptyListEmptyPosition);
             }
         }
 
@@ -234,22 +222,6 @@ public class EvotingPrintTransformer
         };
     }
 
-    private CodeIdentifierBo CreateOptionElectionEmptyList(
-    string contestIdentification,
-    electionType election)
-    {
-        string key = CodeIndexKey.CreateListCodeIdentifierKey(
-            contestIdentification,
-            election.electionIdentification,
-            election.emptyList.emptyListIdentification);
-
-        return new CodeIdentifierBo()
-        {
-            Key = key,
-            ChoiceReturnCode = election.emptyList.choiceReturnCode,
-        };
-    }
-
     private List<CodeIdentifierBo> CreateOptionElectionListCandidate(
         string contestIdentification,
         electionType election,
@@ -278,31 +250,6 @@ public class EvotingPrintTransformer
 
             result.Add(optionIdentifier);
         }
-
-        return result;
-    }
-
-    private List<CodeIdentifierBo> CreateOptionElectionEmptyListEmptyPosition(
-    string contestIdentification,
-    electionType election,
-    emptyPositionType emptyPosition)
-    {
-        var result = new List<CodeIdentifierBo>();
-
-        string key = CodeIndexKey.CreateCandidateCodeIdentifierKey(
-            contestIdentification,
-            election.electionIdentification,
-            election.emptyList.emptyListIdentification,
-            emptyPosition.emptyPositionIdentification,
-            1);
-
-        var optionIdentifier = new CodeIdentifierBo()
-        {
-            Key = key,
-            ChoiceReturnCode = emptyPosition.choiceReturnCode,
-        };
-
-        result.Add(optionIdentifier);
 
         return result;
     }

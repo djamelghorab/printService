@@ -7,13 +7,13 @@ The Voting Card Print Service is a standalone application designed to generate v
 Voting cards are created using specific configurations and predefined layouts tailored for each canton. Layouts and text elements can be customized for each voting event through a flexible configuration, ensuring compliance with all voting and election requirements.
 
 **Input files:** 
-- configuration.xml (not anonymized) [(link to evoting-config-7-0.xsd)](<https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries/-/blob/e-voting-libraries-1.5.0/e-voting-libraries-xml/src/main/resources/xsd/evoting-config-7-0.xsd>)
-- evoting-print.xml [(link to evoting-print-2-0.xsd)](<https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries/-/blob/e-voting-libraries-1.5.0/e-voting-libraries-xml/src/main/resources/xsd/evoting-print-2-0.xsd>)
+- configuration.xml (not anonymized) [(link to evoting-config-6-0.xsd)](<https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries/-/blob/e-voting-libraries-1.4.4/e-voting-libraries-xml/src/main/resources/xsd/evoting-config-6-0.xsd?ref_type=tags>)
+- evoting-print.xml [(link to evoting-print-1-3.xsd)](<https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries/-/blob/e-voting-libraries-1.4.4/e-voting-libraries-xml/src/main/resources/xsd/evoting-print-1-3.xsd?ref_type=tags>)
 
 **Output files:**
 - The application generates voting cards in PostScript and PDF formats, which can be printed and sent to voters by the canton. 
-- The output files are encrypted and signed. The signature ensures that the voting cards cannot be altered before printing and that their authenticity can be verified.
-- The application generates a printout containing the list of the certificates generated and a delivery note.
+- The output files are encrypted to ensure that the voting cards cannot be altered before printing and signed to verify their authenticity.
+- The application generates a printout containing the list of the certificates generated and a delivery note 
 
 This component operates entirely within the canton's infrastructure on a computer that is not connected to the network.
 
@@ -34,7 +34,7 @@ The Voting Card Print Service software involves several key steps in the voting 
    - XSL-FO files are converted into PDF or PostScript (PS) files using solutions like Apache FOP and GhostScript.
 
 5. Signing, Compression, and Encryption:
-   - PDF/PS files are encrypted and signed before being sent to the printers.
+   - PDF/PS files are signed, compressed, and encrypted to ensure their security before being sent to the printers.
 
 6. Printing:
    - Encrypted ZIP files containing signed PDF/PS files are sent to printing centers, which handle the decompression and decryption of the files for printing the voting cards.

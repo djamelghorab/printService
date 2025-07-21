@@ -4,7 +4,7 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template name="WebsiteInfo">
+  <xsl:template name="websiteinfo">
     <xsl:param name="title" />
     <xsl:param name="fingerprint_label" />
 
@@ -13,13 +13,13 @@
         <xsl:value-of select="$title"/>
       </title>
       <url>
-        <xsl:value-of select="EvotingWebSite"/>
+        <xsl:value-of select="adresseguichet"/>
       </url>
       <fingerprintlabel>
         <xsl:value-of select="$fingerprint_label"/>
       </fingerprintlabel>
       <fingerprint>
-        <xsl:value-of select="FingerPrint"/>
+        <xsl:value-of select="empreinte"/>
       </fingerprint>
     </websiteinfo>
   </xsl:template>

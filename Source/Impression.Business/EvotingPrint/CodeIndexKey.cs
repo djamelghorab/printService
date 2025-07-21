@@ -110,34 +110,18 @@ public static class CodeIndexKey
         return key;
     }
 
-    public static string CreatePartyCenteredEmptyCodeIdentifierKey(
-    string contestIdentification,
-    string electionIdentification,
-    string emptyListIdentification,
-    string emptyPositionIdentification)
-    {
-        string key = string.Format(
-            _template,
-            contestIdentification,
-            electionIdentification,
-            emptyListIdentification,
-            emptyPositionIdentification);
-
-        return key;
-    }
-
-    public static string CreateCandidateCandidateCenteredEmptyListCodeIdentifierKey(
+    public static string CreateBlankCandidateCandidateCenteredCodeIdentifierKey(
         string contestIdentification,
         string electionIdentification,
-        string emptyListIdentification,
-        string emptyPositionIdentification)
+        string listIdentification,
+        string candidateIdentification)
     {
         string key = string.Format(
             _template,
             contestIdentification,
             electionIdentification,
-            emptyListIdentification,
-            emptyPositionIdentification);
+            listIdentification,
+            candidateIdentification);
 
         return key;
     }
@@ -156,13 +140,13 @@ public static class CodeIndexKey
     public static string CreateWriteInsCodeIdentifierKey(
         string contestIdentification,
         string electionIdentification,
-        string writeInPositionIdentification)
+        string writeInCandidateIdentification)
     {
         string key = string.Format("{0}::{1}::{2}::{3}",
             contestIdentification,
             electionIdentification,
             "Write-Ins",
-            writeInPositionIdentification);
+            writeInCandidateIdentification);
 
         return key;
     }

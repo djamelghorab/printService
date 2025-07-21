@@ -4,7 +4,7 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template name="CodeBlocks">
+  <xsl:template name="codeblocks">
     <xsl:param name="initialisation_code_label" />
     <xsl:param name="initialisation_code_image" />
     <xsl:param name="initialisation_code" />

@@ -5,7 +5,7 @@
 var target = Argument("target", "Main");
 var canton = Argument("canton", ""); // Possible values : SwissPost, BS, GR, TG
 var configuration = "Release";
-var version = "3.3.0";
+var version = "3.2.0.1";
 var debug = false;
 
 var solutionDir = debug ? @"..\solution\" : @"..\Source\";
@@ -15,9 +15,8 @@ var publishProfileFile = @$"{solutionDir}Impression.UI\Properties\PublishProfile
 var packageName = $"vcps-{version}-{canton.ToLower()}";
 var tempDir = @$".\vcps-temp";
 var vcpsExeFileName = "VotingCardPrintService";
-var sampleEncryptionPassword = "VeryVeryLongPassword1234567==$$";
 
-var fopDirectory = "fop-2.11";
+var fopDirectory = "fop-2.10";
 var gsDirectory = "gs10051w64";
 var jreDirectory = "jdk-21.0.7+6-jre";
 
@@ -140,7 +139,7 @@ Task("CreatePackage")
 
     // Configurations
     var configDir = @$"{solutionDir}Impression.Config";
-    MoveFile(@$"{tempDir}\Impression.UI.exe", @$"{tempDir}\{vcpsExeFileName}.exe");
+    MoveFile(@$"{tempDir}\Impression.UI.exe", @$"{tempDir}\{vcpsExeFileName}-{version}.exe");
     CopyFile(@$"{configDir}\App.Release.{canton}.config", @$"{tempDir}\{vcpsExeFileName}.config");
 
     CreateDirectory(@$"{tempDir}\Configuration");
@@ -148,7 +147,7 @@ Task("CreatePackage")
     CopyFile(@$"{configDir}\Log4net.Release.config", @$"{tempDir}\Configuration\Log4net.config");
     MoveFile(@$"{tempDir}\fop.xconf", @$"{tempDir}\Configuration\fop.xconf");
     CopyFile(@$"{businessXmlDir}\CantonConfiguration\Configuration{canton}.xml", @$"{tempDir}\Configuration\Configuration{canton}.xml");
-    System.IO.File.WriteAllText(@$"{tempDir}\Configuration\encryption_password.txt", sampleEncryptionPassword);
+    System.IO.File.WriteAllText(@$"{tempDir}\Configuration\encryption_password.txt", @$"VeryVeryLongPassword1234567==$$");
 
     // Fonts
     CreateDirectory(@$"{tempDir}\Fonts");
@@ -216,9 +215,9 @@ Task("ComputeHashes")
 
     foreach (var hashAlgorithm in hashAlgorithms)
     {
-        var hash = CalculateFileHash(@$"{tempDir}\{vcpsExeFileName}.exe", hashAlgorithm).ToHex();
-        Information($"{vcpsExeFileName}.exe {hashAlgorithm.ToString()} hash: {hash}");
-        Helper.WriteTextToFile(@$"{tempDir}\Hashes\{vcpsExeFileName}.exe.{hashAlgorithm.ToString().ToLower()}", hash);
+        var hash = CalculateFileHash(@$"{tempDir}\{vcpsExeFileName}-{version}.exe", hashAlgorithm).ToHex();
+        Information($"{vcpsExeFileName}-{version}.exe {hashAlgorithm.ToString()} hash: {hash}");
+        Helper.WriteTextToFile(@$"{tempDir}\Hashes\{vcpsExeFileName}-{version}.exe.{hashAlgorithm.ToString().ToLower()}", hash);
     }
 });
 

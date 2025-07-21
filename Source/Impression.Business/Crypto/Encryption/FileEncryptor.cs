@@ -50,6 +50,8 @@ public class FileEncryptor
                 fileOrDir
             );
 
+            string password = File.ReadAllText(_encryptionConfig.EncryptionPassword);
+
             string newFileOrDir = fileOrDir + ".aes";
 
             if (File.Exists(newFileOrDir))
@@ -57,16 +59,17 @@ public class FileEncryptor
                 File.Delete(newFileOrDir);
             }
 
-            string argumentTemplate = "-Xmx{0} -XX:-UseGCOverheadLimit -Dmode={1} -Dpassword-file-path={2} -Dsource.file-path={3} -Dtarget.file-path={4} -jar {5}";
+            string argumentTemplate = "-Xmx{0} -XX:-UseGCOverheadLimit -Dmode={1} -Dpassword={2} -Dsource.file-path={3} -Dtarget.file-path={4} -jar {5}";
 
             string[] argumentValues = [
                 _encryptionConfig.FileCryptorJavaOpts,
                 FileEncryptionMode,
-                _encryptionConfig.EncryptionPassword,
+                password,
                 fileOrDir,
                 newFileOrDir,
                 _encryptionConfig.FileCryptorPath
             ];
+
 
             var result = _processManager.Run(
                 (_, dataReceived) =>
