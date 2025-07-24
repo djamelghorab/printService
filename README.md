@@ -54,7 +54,7 @@ The [building guide](./Build/README.md) contains detailed instructions on how to
 We provide [reproducible builds](https://reproducible-builds.org/), allowing researchers to verify the path from source code to binaries. 
 
 ## Run a test
-See this [guide](./Dataset/README.md) for instructions on how to run this application.
+See this [guide](./RUNGUIDE.md) for instructions on how to run this application.
 
 ## Trusted Build and Deployement
 The Swiss Post Voting System defines a trusted build and a trusted deployment to establish a robust chain of evidence, enabling comprehensive verification of the software's integrity and correctness, as you can read in this [concept](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Trusted-Build/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
