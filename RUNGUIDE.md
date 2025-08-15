@@ -37,8 +37,10 @@ The corresponding keystores can be found in the test repository of the e-voting 
 
 ## Configuration
 
+Unzip `vcps-x.x.x-swisspost.zip` and move `VotingCardPrintServce-x.x.x.exe` inside.
+
 Create a new directory, for example 'Work,' on the same level of the VotingCardPrintService.exe. In this folder copy the
-input files. You can also use the files provided in the Dataset directory.
+input files. You can also use the files mentioned in the [pre-requisites](#Pre-requisites).
 Open the file VotingCardPrintService.config in order to:
 - set the name of the new directory containing the input files in the `VCPS.Directory.ContestDir` key.
 - set the path for the file-cryptor in the `VCPS.Encryption.FileCryptorPath` key.
