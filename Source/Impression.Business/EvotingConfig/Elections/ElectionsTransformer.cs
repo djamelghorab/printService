@@ -57,19 +57,12 @@ public class ElectionsTransformer
             TypeOfElection = GetTypeOfElection(electionInformation.election.typeOfElection),
             ElectionIdentification = electionInformation.election.electionIdentification,
             DomainOfInfluence = electionGroupBallot.domainOfInfluence,
-            CandidateAccumulation = GetCandidateAccumulation(electionInformation)
+            CandidateAccumulation = GetCandidateAccumulation(electionInformation),
+            ElectionGroupPosition = GetElectionGroupPosition(electionGroupBallot),
+            NumberOfMandates = GetNumberOfMandates(electionInformation),
+            ElectionDescription = ElectionDescription(electionInformation.election.electionDescription, DescriptionSize.Normal),
+            ElectionDescriptionShort = ElectionDescription(electionInformation.election.electionDescription, DescriptionSize.Short)
         };
-
-        bool numberOfMandatesParsed = int.TryParse(electionInformation.election.numberOfMandates, out int numberOfMandates);
-        if (!numberOfMandatesParsed)
-        {
-            Logger.Warning(Warning.ElectionDisTransformerElectionNumberOfMandateInvalid,
-                "Election Identification : [{0}]", electionInformation.election.electionIdentification);
-        }
-        election.NumberOfMandates = numberOfMandates;
-
-        election.ElectionDescription = ElectionDescription(electionInformation.election.electionDescription, DescriptionSize.Normal);
-        election.ElectionDescriptionShort = ElectionDescription(electionInformation.election.electionDescription, DescriptionSize.Short);
 
         election.Lists = CandidatesGroups(contestIdentification, electionInformation, election.CenteredType);
 
@@ -91,6 +84,32 @@ public class ElectionsTransformer
         }
 
         return result;
+    }
+
+    private int GetNumberOfMandates(electionInformationType electionInformation)
+    {
+        bool numberOfMandatesParsed = int.TryParse(electionInformation.election.numberOfMandates, out int numberOfMandates);
+        if (!numberOfMandatesParsed)
+        {
+            Logger.Warning(Warning.ElectionDisTransformerElectionNumberOfMandateInvalid,
+                "Election Identification : [{0}]", electionInformation.election.electionIdentification);
+        }
+        return numberOfMandates;
+    }
+
+    /// <summary>
+    /// To determine the position of the lection in the layout
+    /// If there is an error, the default value is 0.
+    /// </summary>
+    private int GetElectionGroupPosition(electionGroupBallotType electionGroupe)
+    {
+        bool electionGroupPositionParsed = int.TryParse(electionGroupe.electionGroupPosition, out int electionGroupPosition);
+        if (!electionGroupPositionParsed)
+        {
+            Logger.Warning(Warning.ElectionDisTransformerElectionGroupPositionInvalid,
+                "Election Groupe Position : [{0}]", electionGroupe.electionGroupPosition);
+        }
+        return electionGroupPosition;
     }
 
     /// <summary>

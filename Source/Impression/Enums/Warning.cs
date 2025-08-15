@@ -15,6 +15,7 @@ public enum Warning
     AddressDisTransformerAddressesMoreThanMaximum,
 
     ElectionDisTransformerElectionNumberOfMandateInvalid,
+    ElectionDisTransformerElectionGroupPositionInvalid,
     ElectionDisTransformerListListOrderOfPrecedenceConversionFailed,
 
     ElectorDisTransformerLastNameAndFirstNameAreMissing,
@@ -26,9 +27,14 @@ public enum Warning
     AddressDisTransformerCourtesyTitleNotFound,
     AddressDisTransformerStreetIsMissing,
 
+    VerifySignatureEvotingConfigCommand_Consume,
+
     ContestMergerCandidateTypeUnknown,
-    CandidateNameLengthCheckerStandardFamilyNameCallNameTooLong,
+    CandidateNameLengthCheckerFamilyNameCallNameTooLong,
 
     FopPsRendererCommandCharacterNotAvailable,
     VotesTransformerIncorrectNumberOfAnswers,
+
+    DynamicDataMatrixIncorrectModuleSize,
+    EvotingConfigFileFilter_FilterByVoterType,
 }

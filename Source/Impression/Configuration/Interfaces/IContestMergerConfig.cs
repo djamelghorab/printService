@@ -4,6 +4,5 @@ namespace Impression.Configuration.Interfaces;
 
 public interface IContestMergerConfig
 {
-
     int ElectionCandidateSurnameFirstNameMaximumLength { get; }
 }

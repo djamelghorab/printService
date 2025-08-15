@@ -43,11 +43,11 @@ public class TranslationManager
         LanguageChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public object Translate(string key)
+    public string Translate(string key)
     {
         if (TranslationProvider != null)
         {
-            object translatedValue = TranslationProvider.Translate(key, CurrentLanguage);
+            string translatedValue = TranslationProvider.Translate(key, CurrentLanguage);
             if (translatedValue != null)
             {
                 return translatedValue;

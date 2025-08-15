@@ -130,12 +130,6 @@ public class EvotingPrintTransformer
         string contestIdentification,
         electionType election)
     {
-        if (election.candidate == null && election.list == null)
-        {
-            Logger.Error(Error.EvotingPrintTransformerTransformVotingCardListContestVotingCardElectionListAndCandidateNull,
-                "Election id : {0}", election.electionIdentification);
-        }
-
         var optionIdentifiers = new List<CodeIdentifierBo>();
 
         if (election.candidate != null)

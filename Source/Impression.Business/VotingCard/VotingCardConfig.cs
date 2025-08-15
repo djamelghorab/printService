@@ -11,6 +11,7 @@ public class VotingCardConfig
     public XslFoPageBreakVoteElectionConfig XslFoPageBreakVoteConfig { get; set; }
     public LanguageLabels EvotingInstructionsText { get; set; }
     public LanguageLabels EvotingOpeningHoursText { get; set; }
+    public LanguageLabels EvotingClosingHoursText { get; set; }
     public string EndDatePostalVoteFormatText { get; set; }
 }
 

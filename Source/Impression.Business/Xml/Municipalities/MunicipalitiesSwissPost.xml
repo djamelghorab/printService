@@ -15,8 +15,8 @@
     </OutgoingMail>
     <ReturnMail>Shared/Postage/NoImage.tif</ReturnMail>
     <FreeTextLines language="de">
-      <TextLine>Post AG</TextLine>
-      <TextLine>Wankdorfalle 4</TextLine>
+      <TextLine>Post CH AG</TextLine>
+      <TextLine>Wankdorfallee 4</TextLine>
       <TextLine>3030 Bern​</TextLine>
     </FreeTextLines>
     <EvotingHelpdeskInfoTextLines language="de">
@@ -41,9 +41,6 @@
       </FrankingArea>
     </OutgoingMail>
     <ReturnMail>Shared/Postage/NoImage.tif</ReturnMail>
-    <Datamatrix>
-      <FileOutgoingMail></FileOutgoingMail>
-    </Datamatrix>
     <FreeTextLines language="de">
       <TextLine>Post AG</TextLine>
       <TextLine>Wankdorfalle 4</TextLine>
@@ -53,14 +50,6 @@
       <TextLine>Web: https://demo.evoting.ch</TextLine>
       <TextLine>E-Mail: evoting@post.ch</TextLine>
     </EvotingHelpdeskInfoTextLines>
-    <SwissAbroad>
-      <Datamatrix>
-        <FileOutgoingMail></FileOutgoingMail>
-      </Datamatrix>
-    </SwissAbroad>
-    <Languages>
-      <Language>de</Language>
-    </Languages>
   </Municipality>
   <Municipality>
     <MunicipalityId>3333</MunicipalityId>
@@ -79,9 +68,6 @@
       </FrankingArea>
     </OutgoingMail>
     <ReturnMail>Shared/Postage/NoImage.tif</ReturnMail>
-    <Datamatrix>
-      <FileOutgoingMail></FileOutgoingMail>
-    </Datamatrix>
     <FreeTextLines language="de">
       <TextLine>Post AG</TextLine>
       <TextLine>Wankdorfalle 4</TextLine>
@@ -91,13 +77,5 @@
       <TextLine>Web: https://demo.evoting.ch</TextLine>
       <TextLine>E-Mail: evoting@post.ch</TextLine>
     </EvotingHelpdeskInfoTextLines>
-    <SwissAbroad>
-      <Datamatrix>
-        <FileOutgoingMail></FileOutgoingMail>
-      </Datamatrix>
-    </SwissAbroad>
-    <Languages>
-      <Language>de</Language>
-    </Languages>
   </Municipality>
 </Municipalities>

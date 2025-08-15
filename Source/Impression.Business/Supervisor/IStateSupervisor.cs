@@ -13,7 +13,6 @@ public interface IStateSupervisor
 
     event ProgressEvent OnProgress;
 
-    StateChangeResult EncryptPs(string identifier, CancellationToken cancellationToken = default);
     StateChangeResult EncryptPdf(string identifier, CancellationToken cancellationToken = default);
     StateChangeResult Empty(string identifier, CancellationToken cancellationToken = default);
     StateChangeResult Finish(string identifier, CancellationToken cancellationToken = default);
@@ -21,12 +20,10 @@ public interface IStateSupervisor
     StateChangeResult RenderPdf(string identifier, CancellationToken cancellationToken = default);
     StateChangeResult Read(string identifier, CancellationToken cancellationToken = default);
     StateChangeResult Render(string identifier, CancellationToken cancellationToken = default);
-    StateChangeResult SignPs(string identifier, CancellationToken cancellationToken = default);
     StateChangeResult SignPdf(string identifier, CancellationToken cancellationToken = default);
     void Start(string identifier);
     void Start(IEnumerable<string> identifiers);
     StateChangeResult Transform(string identifier, CancellationToken cancellationToken = default);
-    StateChangeResult ZipPs(string identifier, CancellationToken cancellationToken = default);
     StateChangeResult ZipPdf(string identifier, CancellationToken cancellationToken = default);
     void Stop();
 }

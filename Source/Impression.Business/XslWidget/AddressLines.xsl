@@ -27,9 +27,19 @@
       <line7>
         <xsl:value-of select="AddressSpace7"/>
       </line7>
-      <outgoingdatamatriximage>
-        <xsl:value-of select="ImageDatamatrixFileOutgoingMail"/>
-      </outgoingdatamatriximage>
+      <imagedatamatrixfileoutgoingmail>
+        <xsl:value-of select="ImageDataMatrixFileOutgoingMail"/>
+      </imagedatamatrixfileoutgoingmail>
+      <outgoingdmcwidth>
+        <xsl:choose>
+          <xsl:when test="OutgoingDmcWidth != ''">
+            <xsl:value-of select="OutgoingDmcWidth " />
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:text>0mm</xsl:text>
+          </xsl:otherwise>
+        </xsl:choose>
+      </outgoingdmcwidth>
     </addresslines>
   </xsl:template>
 

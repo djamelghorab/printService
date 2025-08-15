@@ -36,19 +36,22 @@ public class BallotQuestionFormatter
             return;
         }
 
-        Transform(contest.Questions);
+        Transform(contest.Votes);
     }
 
-    private void Transform(QuestionBo[] questions)
+    private void Transform(VoteBo[] voteBos)
     {
-        if (questions == null)
+        if (voteBos == null)
         {
             return;
         }
 
-        foreach (var question in questions)
+        foreach (var vote in voteBos)
         {
-            Transform(question);
+            foreach (var question in vote.Questions)
+            {
+                Transform(question);
+            }
         }
     }
 
@@ -58,8 +61,6 @@ public class BallotQuestionFormatter
         {
             return;
         }
-
-        question.BallotQuestionFr = Transform(question.BallotQuestionFr);
 
         Transform(question.BallotQuestionTitle);
         Transform(question.BallotQuestion);

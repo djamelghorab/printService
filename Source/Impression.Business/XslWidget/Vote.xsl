@@ -4,49 +4,46 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template match="Votes">
+  <xsl:template match="Vote">
     <xsl:param name="language" select="''" />
 
-    <votes>
-      <xsl:apply-templates select="VotesGroups" >
+    <vote>
+      <description>
+        <xsl:choose>
+          <xsl:when test="$language != ''">
+            <xsl:value-of select="Description/*[name() = $language]" />
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:call-template name="MultiLanguage">
+              <xsl:with-param name="data" select="Description" />
+            </xsl:call-template>
+          </xsl:otherwise>
+        </xsl:choose>
+      </description>
+      <xsl:apply-templates select="Questions">
         <xsl:with-param name="language" select="$language" />
       </xsl:apply-templates>
-    </votes>
+      <pagebreak>
+        <xsl:value-of select="PageBreak" />
+      </pagebreak>
+    </vote>
   </xsl:template>
 
-  <xsl:template match="VotesGroups">
+  <xsl:template match="Questions">
     <xsl:param name="language" />
 
-    <votegroups>
-      <xsl:for-each select="VoteGroup">
-        <votegroup>
-          <votedescription>
-            <xsl:choose>
-              <xsl:when test="$language != ''">
-                <xsl:value-of select="Description/*[name() = $language]" />
-              </xsl:when>
-              <xsl:otherwise>
-                <xsl:call-template name="MultiLanguage">
-                  <xsl:with-param name="data" select="Description" />
-                </xsl:call-template>
-              </xsl:otherwise>
-            </xsl:choose>
-          </votedescription>
-          <xsl:apply-templates select="Question">
-            <xsl:with-param name="language" select="$language" />
-          </xsl:apply-templates>
-          <pagebreak>
-            <xsl:value-of select="PageBreak" />
-          </pagebreak>
-        </votegroup>
-      </xsl:for-each>
-    </votegroups>
+    <questions>
+      <xsl:apply-templates select="Question">
+        <xsl:with-param name="language" select="$language" />
+      </xsl:apply-templates>
+    </questions>
+
   </xsl:template>
 
   <xsl:template match="Question">
     <xsl:param name="language" />
 
-    <vote>
+    <question>
       <istiebreakquestion>
         <xsl:value-of select="IsTieBreakQuestion"/>
       </istiebreakquestion>
@@ -72,7 +69,7 @@
       <xsl:apply-templates select="Answers">
         <xsl:with-param name="language" select="$language" />
       </xsl:apply-templates>
-    </vote>
+    </question>
   </xsl:template>
 
   <xsl:template match="Answers">

@@ -41,6 +41,7 @@ public class VotingCardXmlWriter
         xmlWriter.WriteStartElement("VotingCard");
 
         WriteField(xmlWriter, "VoterPosition", votingCard.VoterPosition.ToString());
+        WriteField(xmlWriter, "VoterType", votingCard.VoterType.ToString());
         WriteField(xmlWriter, "FirstPageIndexRecordAbraxas", votingCard.FirstPageIndexRecordAbraxas);
         WriteField(xmlWriter, "RemainingPagesIndexRecordAbraxas", votingCard.RemainingPagesIndexRecordAbraxas);
         WriteField(xmlWriter, "FirstPageIndexRecordBaumer", votingCard.FirstPageIndexRecordBaumer);
@@ -59,20 +60,18 @@ public class VotingCardXmlWriter
         WriteField(xmlWriter, "VotingCardIdFormatted", votingCard.VotingCardIdFormatted);
         WriteField(xmlWriter, "VoterIdentification", votingCard.VoterIdentification);
         WriteField(xmlWriter, "LanguageOfCorrespondance", votingCard.LanguageOfCorrespondance.ToIsoString());
-        WriteField(xmlWriter, "ContestDate", votingCard.ContestDate);
         WriteField(xmlWriter, "ContestDate_DD_MM_YYYY", votingCard.ContestDate_DD_MM_YYYY);
         WriteField(xmlWriter, "ContestDate_DD_MMMM_YYYY_DE", votingCard.ContestDate_DD_MMMM_YYYY_DE);
-        WriteField(xmlWriter, "StartDateEvoteFr", votingCard.StartDateEvoteFr);
-        WriteField(xmlWriter, "StartDateEvoteDe", votingCard.StartDateEvoteDe);
-        WriteField(xmlWriter, "ContestOfFrDe", votingCard.ContestOfFrDe);
+        WriteField(xmlWriter, "ReturnDmcWidth", votingCard.ReturnDmcWidth);
+        WriteField(xmlWriter, "OutgoingDmcWidth", votingCard.OutgoingDmcWidth);
+
         WriteField(xmlWriter, "FileImageDir", votingCard.FileImageDir);
         WriteField(xmlWriter, "ImageMunicipality", votingCard.ImageMunicipality);
         WriteField(xmlWriter, "ImageCanton", votingCard.ImageCanton);
         WriteField(xmlWriter, "ImageOutgoingMailPriority", votingCard.ImageOutgoingMailPriority);
         WriteField(xmlWriter, "ImageReturnMailPriority", votingCard.ImageReturnMailPriority);
-        WriteField(xmlWriter, "ImageDatamatrixFileOutgoingMail", votingCard.ImageDatamatrixFileOutgoingMail);
-        WriteField(xmlWriter, "ImageDatamatrixFileReturnMail", votingCard.ImageDatamatrixFileReturnMail);
-
+        WriteField(xmlWriter, "ImageDataMatrixFileOutgoingMail", votingCard.ImageDataMatrixFileOutgoingMail);
+        WriteField(xmlWriter, "ImageDataMatrixFileReturnMail", votingCard.ImageDataMatrixFileReturnMail);
         WriteField(xmlWriter, "ImageStartVotingKey", votingCard.ImageStartVotingKey);
         WriteField(xmlWriter, "ImageBallotCastingKey", votingCard.ImageBallotCastingKey);
         WriteField(xmlWriter, "ImageVoteCastReturnCode", votingCard.ImageVoteCastReturnCode);
@@ -85,33 +84,19 @@ public class VotingCardXmlWriter
         WriteField(xmlWriter, "VoteCastReturnCode", votingCard.VoteCastReturnCode);
         WriteField(xmlWriter, "FingerPrint", votingCard.FingerPrint);
         WriteField(xmlWriter, "ReturnAddress", votingCard.ReturnAddress);
-        WriteField(xmlWriter, "TextFooter", votingCard.TextFooter);
-        WriteField(xmlWriter, "EndDatePostalVote", votingCard.EndDatePostalVote);
+        WriteFieldLanguageLabels(xmlWriter, "TextFooter", votingCard.TextFooter);
 
+        WriteField(xmlWriter, "EndDatePostalVote", votingCard.EndDatePostalVote);
         WriteFieldLanguageLabels(xmlWriter, "EvotingInstructionsText", votingCard.EvotingInstructionsText);
         WriteFieldLanguageLabels(xmlWriter, "EvotingOpeningHoursText", votingCard.EvotingOpeningHoursText);
-
-        WriteRawField(xmlWriter, "TextLegalInformationDE", votingCard.TextLegalInformationDE);
-        WriteRawField(xmlWriter, "TextLegalInformationFR", votingCard.TextLegalInformationFR);
-        WriteRawField(xmlWriter, "TextLegalInformationIT", votingCard.TextLegalInformationIT);
-        WriteRawField(xmlWriter, "TextLegalInformationRM", votingCard.TextLegalInformationRM);
-
-        WriteRawField(xmlWriter, "TextChoiceReturnCodesDE", votingCard.TextChoiceReturnCodesDE);
-        WriteRawField(xmlWriter, "TextChoiceReturnCodesFR", votingCard.TextChoiceReturnCodesFR);
-        WriteRawField(xmlWriter, "TextChoiceReturnCodesIT", votingCard.TextChoiceReturnCodesIT);
-        WriteRawField(xmlWriter, "TextChoiceReturnCodesRM", votingCard.TextChoiceReturnCodesRM);
+        WriteFieldLanguageLabels(xmlWriter, "EvotingClosingHoursText", votingCard.EvotingClosingHoursText);
 
         WriteFreeTexts(xmlWriter, votingCard);
         WriteEvotingHelpdeskInfoTexts(xmlWriter, votingCard);
         WritePollingStations(xmlWriter, votingCard);
         WritePollingStationsOpeningHours(xmlWriter, votingCard);
 
-        WriteHeader(xmlWriter, votingCard);
-
-        WriteVotes(xmlWriter, votingCard);
-        WriteElections(xmlWriter, votingCard);
-
-        WriteFooter(xmlWriter);
+        WriteVoteElections(xmlWriter, votingCard);
 
         xmlWriter.WriteEndElement();
     }
@@ -164,9 +149,9 @@ public class VotingCardXmlWriter
             xmlWriter.WriteStartElement(textLine.Language.ToLower().Trim());
 
             int i = 1;
-            foreach (string textline in textLine.TextLine)
+            foreach (string line in textLine.TextLine)
             {
-                WriteRawField(xmlWriter, string.Format("TextLine{0}", i), textline);
+                WriteRawField(xmlWriter, string.Format("TextLine{0}", i), line);
                 i++;
             }
 
@@ -246,57 +231,94 @@ public class VotingCardXmlWriter
         xmlWriter.WriteEndElement();
     }
 
-    internal void WriteElections(
-        XmlWriter xmlWriter,
-        VotingCardLayout votingCard)
+    internal void WriteVoteElections(XmlWriter xmlWriter, VotingCardLayout votingCard)
     {
-        bool hasElection = votingCard.Elections.Count > 0;
+        foreach (var voteElection in votingCard.VoteElections)
+        {
+            xmlWriter.WriteStartElement("VoteElection");
 
-        if (!hasElection)
+            switch (voteElection)
+            {
+                case Vote vote:
+                    WriteVote(xmlWriter, vote);
+                    break;
+                case Election election:
+                    WriteElection(xmlWriter, election);
+                    break;
+                default:
+                    Logger.Error(Error.VotingCardXmlWriterWriteVoteElections, "Invalid vote or election");
+                    break;
+            }
+
+            xmlWriter.WriteEndElement();
+        }
+    }
+
+    private void WriteVote(
+        XmlWriter xmlWriter,
+        Vote vote)
+    {
+        bool hasQuestion = vote != null
+            && vote.Questions != null
+            && vote.Questions.Count > 0;
+
+        if (!hasQuestion)
         {
             return;
         }
 
-        xmlWriter.WriteStartElement("Elections");
+        xmlWriter.WriteStartElement("Vote");
 
-        WriteElections(xmlWriter, votingCard.Elections);
+        WriteVotesOverflow(xmlWriter, vote.Questions);
+        WriteField(xmlWriter, "PageBreak", vote.PageBreak ? TrueKey : FalseKey);
+        WriteFieldLanguageLabels(xmlWriter, "Description", vote.Description);
+
+        xmlWriter.WriteStartElement("Questions");
+
+        foreach (var question in vote.Questions)
+        {
+            xmlWriter.WriteStartElement("Question");
+            WriteField(xmlWriter, "Number", question.Number);
+            WriteField(xmlWriter, "IsTieBreakQuestion", question.IsTieBreakQuestion ? TrueKey : FalseKey);
+
+            // Only the voting objects can contain <b> tags to style the text
+            // Therefore, we need to preserve the tags so that they are not escaped.
+            WriteRawFieldLanguageLabels(xmlWriter, "BallotQuestion", question.BallotQuestion);
+            WriteRawFieldLanguageLabels(xmlWriter, "BallotQuestionTitle", question.BallotQuestionTitle);
+
+            if (question.Answers != null)
+            {
+                xmlWriter.WriteStartElement("Answers");
+
+                foreach (var answer in question.Answers)
+                {
+                    xmlWriter.WriteStartElement("Answer");
+                    WriteRawFieldLanguageLabels(xmlWriter, "AnswerLabel", answer.AnswerLabel);
+                    WriteField(xmlWriter, "ChoiceReturnCode", answer.ChoiceReturnCode);
+                    xmlWriter.WriteEndElement();
+                }
+
+                xmlWriter.WriteEndElement();
+            }
+
+            xmlWriter.WriteEndElement();
+        }
+
+        xmlWriter.WriteEndElement();
 
         xmlWriter.WriteEndElement();
     }
 
-    private void WriteHeader(
+    /// <summary>
+    /// Here we write a boolean to indicate if there is an overflow (i.e., in the case of BS, we display the votes on a separate page).
+    /// </summary>
+    private void WriteVotesOverflow(
         XmlWriter xmlWriter,
-        VotingCardLayout votingCard)
+        List<Question> questions)
     {
-        xmlWriter.WriteStartElement("ContestHeader");
-
-        WriteField(xmlWriter, "CourtesyTitle", votingCard.CourtesyTitle);
-        WriteField(xmlWriter, "LastNameFirstName", votingCard.LastNameFirstName);
-        WriteField(xmlWriter, "VoterIdentification", votingCard.VoterIdentification);
-        WriteField(xmlWriter, "Barcode128", votingCard.Barcode128);
-        WriteField(xmlWriter, "VotingCardIdFormatted", votingCard.VotingCardIdFormatted);
-
-        xmlWriter.WriteEndElement();
-    }
-
-    private void WriteFooter(XmlWriter xmlWriter)
-    {
-        xmlWriter.WriteStartElement("ContestFooter");
-        WriteField(xmlWriter, "PageNumber", "XXX");
-        xmlWriter.WriteEndElement();
-    }
-
-    private void WriteElections(XmlWriter xmlWriter, List<Election> elections)
-    {
-        if (elections == null)
-        {
-            return;
-        }
-
-        foreach (var election in elections)
-        {
-            WriteElection(xmlWriter, election);
-        }
+        int total = questions != null ? questions.Count : 0;
+        string votesOverflow = total > 9 ? TrueKey : FalseKey;
+        WriteField(xmlWriter, "VotesOverflow", votesOverflow);
     }
 
     private void WriteElection(XmlWriter xmlWriter, Election election)
@@ -330,6 +352,7 @@ public class VotingCardXmlWriter
     private void WriteElectoralList(XmlWriter xmlWriter, ElectoralList electoralList)
     {
         xmlWriter.WriteStartElement("ElectoralList");
+
         WriteField(xmlWriter, "OrderOfPrecedence", electoralList.OrderOfPrecedence.ToString());
         WriteField(xmlWriter, "IndentureNumber", electoralList.IndentureNumber);
         WriteFieldLanguageLabels(xmlWriter, "ListDescription", electoralList.ListDescription);
@@ -337,17 +360,19 @@ public class VotingCardXmlWriter
         WriteField(xmlWriter, "Code1", electoralList.Code1);
         WriteField(xmlWriter, "Code2", electoralList.Code2);
         WriteField(xmlWriter, "IsListEmpty", electoralList.IsListEmpty ? TrueKey : FalseKey);
+
         WriteCandidates(xmlWriter, electoralList);
+
         xmlWriter.WriteEndElement();
     }
 
     private void WriteCandidates(XmlWriter xml, ElectoralList electoralList)
     {
-        bool hasCandiats = electoralList != null
+        bool hasCandidates = electoralList != null
             && electoralList.Candidates != null
             && electoralList.Candidates.Count > 0;
 
-        if (!hasCandiats)
+        if (!hasCandidates)
         {
             return;
         }
@@ -355,6 +380,7 @@ public class VotingCardXmlWriter
         foreach (var candidate in electoralList.Candidates)
         {
             xml.WriteStartElement("Candidate");
+
             WriteField(xml, "Sort", candidate.Sort.ToString());
             WriteField(xml, "ReferenceOnPosition", candidate.ReferenceOnPosition);
             WriteField(xml, "CandidateType", candidate.CandidateType.ToString());
@@ -364,124 +390,9 @@ public class VotingCardXmlWriter
             WriteField(xml, "Code1", candidate.Code1);
             WriteField(xml, "Code2", candidate.Code2);
             WriteField(xml, "Code3", candidate.Code3);
+
             xml.WriteEndElement();
         }
-    }
-
-    internal void WriteVotes(XmlWriter xmlWriter, VotingCardLayout votingCard)
-    {
-        bool hasVote = votingCard.Votes.Count > 0;
-
-        if (!hasVote)
-        {
-            return;
-        }
-
-        xmlWriter.WriteStartElement("Votes");
-
-        WriteVotesOverflow(xmlWriter, votingCard.Votes);
-
-        WriteVotes(xmlWriter, votingCard.Votes);
-
-        xmlWriter.WriteEndElement();
-    }
-
-    /// <summary>
-    /// Here we write a boolean to indicate if there is an overflow (i.e., in the case of BS, we display the votes on a separate page).
-    /// </summary>
-    private void WriteVotesOverflow(
-        XmlWriter xmlWriter,
-        List<Vote> votes)
-    {
-        int total = 0;
-        if (votes != null)
-        {
-            foreach (var vote in votes)
-            {
-                total += vote != null && vote.Questions != null ? vote.Questions.Count : 0;
-            }
-        }
-
-        string votesOverflow = total > 9 ? TrueKey : FalseKey;
-        WriteField(xmlWriter, "VotesOverflow", votesOverflow);
-    }
-
-    private void WriteVotes(XmlWriter xmlWriter, List<Vote> votes)
-    {
-        bool hasVote = votes != null
-            && votes.Count > 0;
-
-        if (!hasVote)
-        {
-            return;
-        }
-
-        xmlWriter.WriteStartElement("VotesGroups");
-
-        foreach (var vote in votes)
-        {
-            WriteVote(xmlWriter, vote.Questions, vote.HasInitiativeOrCounterProposal, vote);
-        }
-
-        xmlWriter.WriteEndElement();
-    }
-
-    private void WriteVote(
-        XmlWriter xmlWriter,
-        List<Question> questions,
-        bool hasInitiativeAndCounterProject,
-        Vote vote)
-    {
-        bool hasQuestion = questions != null
-            && questions.Count > 0;
-
-        if (!hasQuestion)
-        {
-            return;
-        }
-
-        xmlWriter.WriteStartElement("VoteGroup");
-        WriteField(xmlWriter, "HasInitiativeAndCounterProject", hasInitiativeAndCounterProject ? TrueKey : FalseKey);
-        WriteField(xmlWriter, "PageBreak", vote.PageBreak ? TrueKey : FalseKey);
-        WriteFieldLanguageLabels(xmlWriter, "Description", vote.Description);
-
-        foreach (var question in questions)
-        {
-            xmlWriter.WriteStartElement("Question");
-            WriteField(xmlWriter, "Number", question.Number);
-            WriteField(xmlWriter, "IsGrouped", question.IsGrouped ? TrueKey : FalseKey);
-            WriteField(xmlWriter, "IsTieBreakQuestion", question.IsTieBreakQuestion ? TrueKey : FalseKey);
-
-            // Only the voting objects can contain <b> tags to style the text
-            // Therefore, we need to preserve the tags so that they are not escaped.
-            WriteRawField(xmlWriter, "BallotQuestionFr", question.BallotQuestionFr);
-            WriteRawFieldLanguageLabels(xmlWriter, "BallotQuestion", question.BallotQuestion);
-            WriteRawFieldLanguageLabels(xmlWriter, "BallotQuestionTitle", question.BallotQuestionTitle);
-
-            WriteField(xmlWriter, "Yes", question.Yes);
-            WriteField(xmlWriter, "No", question.No);
-            WriteField(xmlWriter, "Blank", question.Blank);
-            WriteField(xmlWriter, "Initiative", question.Initiative);
-            WriteField(xmlWriter, "CounterProposal", question.CounterProposal);
-
-            if (question.Answers != null)
-            {
-                xmlWriter.WriteStartElement("Answers");
-
-                foreach (var answer in question.Answers)
-                {
-                    xmlWriter.WriteStartElement("Answer");
-                    WriteRawFieldLanguageLabels(xmlWriter, "AnswerLabel", answer.AnswerLabel);
-                    WriteField(xmlWriter, "ChoiceReturnCode", answer.ChoiceReturnCode);
-                    xmlWriter.WriteEndElement();
-                }
-
-                xmlWriter.WriteEndElement();
-            }
-
-            xmlWriter.WriteEndElement();
-        }
-        xmlWriter.WriteEndElement();
     }
 
     private void WriteFieldLanguageLabels(

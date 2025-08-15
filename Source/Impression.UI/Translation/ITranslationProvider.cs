@@ -7,6 +7,6 @@ namespace Impression.UI.Translation;
 
 public interface ITranslationProvider
 {
-    object Translate(string key, CultureInfo cultureInfo);
+    string Translate(string key, CultureInfo cultureInfo);
     IEnumerable<CultureInfo> Languages { get; }
 }

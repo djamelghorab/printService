@@ -7,7 +7,7 @@
 
   <xsl:import href="res://DebugColorsFo.xsl" />
 
-  <xsl:template match="elections">
+  <xsl:template match="election">
     <xsl:param name="font_size" select="'10pt'" />
     <xsl:param name="no_column_width" select="'12mm'" />
     <xsl:param name="code_column_width" select="'11mm'" />
@@ -18,111 +18,100 @@
         <xsl:value-of select="$font_size"/>
       </xsl:attribute>
 
-      <xsl:apply-templates select="election">
-        <xsl:with-param name="no_column_width" select="$no_column_width" />
-        <xsl:with-param name="code_column_width" select="$code_column_width" />
-        <xsl:with-param name="last_code_column_width" select="$last_code_column_width" />
-      </xsl:apply-templates>
-    </fo:block-container>
-  </xsl:template>
-
-  <xsl:template match="election">
-    <xsl:param name="no_column_width" />
-    <xsl:param name="code_column_width" />
-    <xsl:param name="last_code_column_width" />
-
-    <fo:block-container padding-bottom="1.75mm"
-                        keep-with-next.within-page="always">
-      <fo:block-container>
-        <xsl:attribute name="background-color">
-          <xsl:value-of select="$color_light_blue"/>
-        </xsl:attribute>
-        <fo:block xsl:use-attribute-sets="debug.color.green"
-                  font-weight="bold"
-                  text-align="center"
-                  margin="1.75mm">
-          <xsl:value-of select="electiondescription" />
-        </fo:block>
-      </fo:block-container>
-    </fo:block-container>
-
-    <xsl:apply-templates select="accumulationinstructions" />
-
-    <fo:block-container>
-      <fo:block-container margin="0.35mm">
-        <fo:block-container margin="0mm">
-
-          <fo:table>
-            <!-- Spacing -->
-            <fo:table-column column-width="1.5mm"/>
-
-            <fo:table-column column-width="{$no_column_width}"/>
-            <fo:table-column column-width="auto"/>
-
-            <xsl:choose>
-              <xsl:when test="accumulation = 1">
-                <fo:table-column column-width="{$last_code_column_width}"/>
-                <fo:table-column column-width="0mm"/>
-                <fo:table-column column-width="0mm"/>
-              </xsl:when>
-              <xsl:when test="accumulation = 2">
-                <fo:table-column column-width="{$code_column_width}"/>
-                <fo:table-column column-width="{$last_code_column_width}"/>
-                <fo:table-column column-width="0mm"/>
-              </xsl:when>
-              <xsl:when test="accumulation = 3">
-                <fo:table-column column-width="{$code_column_width}"/>
-                <fo:table-column column-width="{$code_column_width}"/>
-                <fo:table-column column-width="{$last_code_column_width}"/>
-              </xsl:when>
-            </xsl:choose>
-
-            <!-- Spacing -->
-            <fo:table-column column-width="1.5mm"/>
-
-            <fo:table-header>
-              <xsl:apply-templates select="tableheader" />
-            </fo:table-header>
-
-            <fo:table-footer>
-              <!-- Spacing -->
-              <fo:table-row height="1mm"
-                            xsl:use-attribute-sets="debug.color.blue">
-                <xsl:call-template name="celluleLigneListe">
-                  <xsl:with-param name="content" select="''" />
-                  <xsl:with-param name="col_span" select="'7'" />
-                  <xsl:with-param name="border_bottom" select="'0.7mm solid black'" />
-                  <xsl:with-param name="border_left" select="'0.7mm solid black'" />
-                  <xsl:with-param name="border_right" select="'0.7mm solid black'" />
-                </xsl:call-template>
-              </fo:table-row>
-            </fo:table-footer>
-
-            <fo:table-body>
-              <xsl:apply-templates select="liste">
-                <xsl:with-param name="no_column_width" select="$no_column_width" />
-                <xsl:with-param name="code_column_width" select="$code_column_width" />
-                <xsl:with-param name="last_code_column_width" select="$last_code_column_width" />
-              </xsl:apply-templates>
-            </fo:table-body>
-          </fo:table>
-
+      <fo:block-container padding-bottom="1.75mm"
+                          keep-with-next.within-page="always">
+        <fo:block-container>
+          <xsl:attribute name="background-color">
+            <xsl:value-of select="$color_light_blue"/>
+          </xsl:attribute>
+          <fo:block xsl:use-attribute-sets="debug.color.green"
+                    font-weight="bold"
+                    text-align="center"
+                    margin="1.75mm">
+            <xsl:value-of select="electiondescription" />
+          </fo:block>
         </fo:block-container>
       </fo:block-container>
-    </fo:block-container>
 
-    <fo:block padding-top="3.5mm">
-      <xsl:if test="pagebreak = 'true'">
-        <xsl:attribute name="page-break-after">always</xsl:attribute>
-      </xsl:if>
-    </fo:block>
+      <xsl:apply-templates select="accumulationinstructions" />
+
+      <fo:block-container>
+        <fo:block-container margin="0.35mm">
+          <fo:block-container margin="0mm">
+
+            <fo:table>
+              <!-- Spacing -->
+              <fo:table-column column-width="1.5mm"/>
+
+              <fo:table-column column-width="{$no_column_width}"/>
+              <fo:table-column column-width="auto"/>
+
+              <xsl:choose>
+                <xsl:when test="accumulation = 1">
+                  <fo:table-column column-width="{$last_code_column_width}"/>
+                  <fo:table-column column-width="0mm"/>
+                  <fo:table-column column-width="0mm"/>
+                </xsl:when>
+                <xsl:when test="accumulation = 2">
+                  <fo:table-column column-width="{$code_column_width}"/>
+                  <fo:table-column column-width="{$last_code_column_width}"/>
+                  <fo:table-column column-width="0mm"/>
+                </xsl:when>
+                <xsl:when test="accumulation = 3">
+                  <fo:table-column column-width="{$code_column_width}"/>
+                  <fo:table-column column-width="{$code_column_width}"/>
+                  <fo:table-column column-width="{$last_code_column_width}"/>
+                </xsl:when>
+              </xsl:choose>
+
+              <!-- Spacing -->
+              <fo:table-column column-width="1.5mm"/>
+
+              <fo:table-header>
+                <xsl:apply-templates select="tableheader" />
+              </fo:table-header>
+
+              <fo:table-footer>
+                <!-- Spacing -->
+                <fo:table-row height="1mm"
+                              xsl:use-attribute-sets="debug.color.blue">
+                  <xsl:call-template name="listcellline">
+                    <xsl:with-param name="content" select="''" />
+                    <xsl:with-param name="col_span" select="'7'" />
+                    <xsl:with-param name="border_bottom" select="'0.7mm solid black'" />
+                    <xsl:with-param name="border_left" select="'0.7mm solid black'" />
+                    <xsl:with-param name="border_right" select="'0.7mm solid black'" />
+                  </xsl:call-template>
+                </fo:table-row>
+              </fo:table-footer>
+
+              <fo:table-body>
+                <xsl:apply-templates select="electorallist">
+                  <xsl:with-param name="no_column_width" select="$no_column_width" />
+                  <xsl:with-param name="code_column_width" select="$code_column_width" />
+                  <xsl:with-param name="last_code_column_width" select="$last_code_column_width" />
+                </xsl:apply-templates>
+              </fo:table-body>
+            </fo:table>
+
+          </fo:block-container>
+        </fo:block-container>
+      </fo:block-container>
+
+      <fo:block padding-top="3.5mm">
+        <xsl:if test="pagebreak = 'true'">
+          <xsl:attribute name="page-break-after">always</xsl:attribute>
+        </xsl:if>
+      </fo:block>
+
+    </fo:block-container>
   </xsl:template>
 
   <xsl:template match="tableheader">
     <!-- Spacing -->
     <fo:table-row keep-with-next.within-page="always"
                   height="1mm">
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="''" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="col_span" select="'7'" />
@@ -134,44 +123,44 @@
 
     <fo:table-row keep-with-next.within-page="always">
       <!-- Spacing -->
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="''" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="border_left" select="'0.7mm solid black'" />
       </xsl:call-template>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="no" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="underline" select="'true'" />
       </xsl:call-template>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="name" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="underline" select="'true'" />
       </xsl:call-template>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="code1" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="underline" select="'true'" />
       </xsl:call-template>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="code2" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="underline" select="'true'" />
       </xsl:call-template>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="code3" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="underline" select="'true'" />
       </xsl:call-template>
 
       <!-- Spacing -->
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="''" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="border_right" select="'0.7mm solid black'" />
@@ -181,7 +170,7 @@
     <!-- Spacing -->
     <fo:table-row keep-with-next.within-page="always"
                   height="1mm">
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="''" />
         <xsl:with-param name="background_color" select="'#C0C0C0'" />
         <xsl:with-param name="col_span" select="'7'" />
@@ -192,24 +181,24 @@
     </fo:table-row>
   </xsl:template>
 
-  <xsl:template match="liste">
+  <xsl:template match="electorallist">
     <xsl:param name="no_column_width" />
     <xsl:param name="code_column_width" />
     <xsl:param name="last_code_column_width" />
 
     <xsl:if test="../partycentered = 'true'">
-      <xsl:apply-templates select="listeheader" />
+      <xsl:apply-templates select="listheader" />
     </xsl:if>
 
     <xsl:apply-templates select="candidate">
-      <xsl:with-param name="is_list_empty" select="listempty" />
+      <xsl:with-param name="is_list_empty" select="islistempty" />
     </xsl:apply-templates>
 
     <xsl:if test="../partycentered = 'true' and position() != last()">
       <!-- Spacing -->
       <fo:table-row height="3mm"
                     xsl:use-attribute-sets="debug.color.purple">
-        <xsl:call-template name="celluleLigneListe">
+        <xsl:call-template name="listcellline">
           <xsl:with-param name="content" select="''" />
           <xsl:with-param name="col_span" select="'7'" />
           <xsl:with-param name="border_left" select="'0.7mm solid black'" />
@@ -219,9 +208,9 @@
     </xsl:if>
   </xsl:template>
 
-  <xsl:template match="listeheader">
+  <xsl:template match="listheader">
     <xsl:apply-templates select="candidate">
-      <xsl:with-param name="is_list_empty" select="../listempty" />
+      <xsl:with-param name="is_list_empty" select="../islistempty" />
       <xsl:with-param name="font_weight" select="'bold'" />
     </xsl:apply-templates>
   </xsl:template>
@@ -239,7 +228,7 @@
         </xsl:attribute>
       </xsl:if>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="''" />
         <xsl:with-param name="col_span" select="'7'" />
         <xsl:with-param name="border_left" select="'0.7mm solid black'" />
@@ -250,7 +239,7 @@
     <fo:table-row keep-with-next.within-page="always">
 
       <!-- Spacing -->
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="''" />
         <xsl:with-param name="border_left" select="'0.7mm solid black'" />
       </xsl:call-template>
@@ -267,7 +256,7 @@
       </xsl:variable>
 
       <xsl:if test="$is_empty_or_write_ins = 'false'">
-        <xsl:call-template name="celluleLigneListe">
+        <xsl:call-template name="listcellline">
           <xsl:with-param name="content" select="no" />
           <xsl:with-param name="underline" select="'true'" />
           <xsl:with-param name="font_weight" select="$font_weight" />
@@ -286,33 +275,33 @@
         </xsl:choose>
       </xsl:variable>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="name" />
         <xsl:with-param name="underline" select="'true'" />
         <xsl:with-param name="col_span" select="$col_span_name_cell" />
         <xsl:with-param name="font_weight" select="$font_weight" />
       </xsl:call-template>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="code1" />
         <xsl:with-param name="font_weight" select="'bold'" />
         <xsl:with-param name="underline" select="'true'" />
       </xsl:call-template>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="code2" />
         <xsl:with-param name="font_weight" select="'bold'" />
         <xsl:with-param name="underline" select="'true'" />
       </xsl:call-template>
 
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="code3" />
         <xsl:with-param name="font_weight" select="'bold'" />
         <xsl:with-param name="underline" select="'true'" />
       </xsl:call-template>
 
       <!-- Spacing -->
-      <xsl:call-template name="celluleLigneListe">
+      <xsl:call-template name="listcellline">
         <xsl:with-param name="content" select="''" />
         <xsl:with-param name="border_right" select="'0.7mm solid black'" />
       </xsl:call-template>
@@ -343,7 +332,7 @@
     </fo:block-container>
   </xsl:template>
 
-  <xsl:template name="celluleLigneListe">
+  <xsl:template name="listcellline">
     <xsl:param name="content" select="''" />
     <xsl:param name="col_span" select="'0'" />
     <xsl:param name="border_top" select="'none'" />

@@ -9,62 +9,54 @@
 
   <xsl:import href="res://DebugColorsFo.xsl" />
 
-  <xsl:template match="votes">
+  <xsl:template match="vote">
     <xsl:param name="first_column_width" />
     <xsl:param name="second_column_width" />
 
     <fo:block-container margin="0" padding="0">
-      <xsl:apply-templates select="votegroups">
-        <xsl:with-param name="first_column_width" select="$first_column_width" />
-        <xsl:with-param name="second_column_width" select="$second_column_width" />
-      </xsl:apply-templates>
-    </fo:block-container>
-  </xsl:template>
 
-  <xsl:template match="votegroups">
-    <xsl:param name="first_column_width" />
-    <xsl:param name="second_column_width" />
+      <fo:block-container keep-with-next.within-page="always">
+        <xsl:attribute name="background-color">
+          <xsl:value-of select="$color_light_blue"/>
+        </xsl:attribute>
+        <fo:block xsl:use-attribute-sets="debug.color.green"
+                  font-size="10pt"
+                  font-weight="bold"
+                  text-align="center"
+                  margin="1.75mm">
+          <xsl:value-of select="description" />
+        </fo:block>
+      </fo:block-container>
 
-    <xsl:apply-templates select="votegroup">
-      <xsl:with-param name="first_column_width" select="$first_column_width" />
-      <xsl:with-param name="second_column_width" select="$second_column_width" />
-    </xsl:apply-templates>
-  </xsl:template>
+      <fo:block-container>
+        <xsl:apply-templates select="questions">
+          <xsl:with-param name="first_column_width" select="$first_column_width" />
+          <xsl:with-param name="second_column_width" select="$second_column_width" />
+        </xsl:apply-templates>
+      </fo:block-container>
 
-  <xsl:template match="votegroup">
-    <xsl:param name="first_column_width" />
-    <xsl:param name="second_column_width" />
-
-    <fo:block-container keep-with-next.within-page="always">
-      <xsl:attribute name="background-color">
-        <xsl:value-of select="$color_light_blue"/>
-      </xsl:attribute>
-      <fo:block xsl:use-attribute-sets="debug.color.green"
-                font-size="10pt"
-                font-weight="bold"
-                text-align="center"
-                margin="1.75mm">
-        <xsl:value-of select="votedescription" />
+      <fo:block padding-top="3.5mm">
+        <xsl:if test="pagebreak = 'true'">
+          <xsl:attribute name="page-break-after">always</xsl:attribute>
+        </xsl:if>
       </fo:block>
     </fo:block-container>
-
-    <fo:block-container>
-      <xsl:apply-templates select="vote">
-        <xsl:with-param name="first_column_width" select="$first_column_width" />
-        <xsl:with-param name="second_column_width" select="$second_column_width" />
-      </xsl:apply-templates>
-    </fo:block-container>
-
-    <fo:block padding-top="3.5mm">
-      <xsl:if test="pagebreak = 'true'">
-        <xsl:attribute name="page-break-after">always</xsl:attribute>
-      </xsl:if>
-    </fo:block>
   </xsl:template>
 
   <xsl:variable name="minimum_votes_on_same_page" select="'3'" />
 
-  <xsl:template match="vote">
+  <xsl:template match="questions">
+    <xsl:param name="first_column_width" />
+    <xsl:param name="second_column_width" />
+
+    <xsl:apply-templates select="question">
+      <xsl:with-param name="first_column_width" select="$first_column_width" />
+      <xsl:with-param name="second_column_width" select="$second_column_width" />
+    </xsl:apply-templates>
+
+  </xsl:template>
+
+  <xsl:template match="question">
     <xsl:param name="first_column_width" />
     <xsl:param name="second_column_width" />
 

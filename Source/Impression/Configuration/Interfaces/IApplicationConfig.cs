@@ -15,4 +15,5 @@ public interface IApplicationConfig
     int EngineNbWorker { get; }
     LanguageUi UiLang { get; }
     string MunicipalitiesXml { get; }
+    public LayoutType LayoutType { get; }
 }

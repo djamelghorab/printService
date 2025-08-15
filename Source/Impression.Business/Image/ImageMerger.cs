@@ -10,22 +10,22 @@ using Impression.Enums;
 
 namespace Impression.Business.Image;
 
-public class ImageMergerStandard : IImageMerger
+public class ImageMerger : IImageMerger
 {
-    private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ImageMergerStandard));
+    private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ImageMerger));
 
     private readonly IImageMergerConfig _imageMergerConfig;
 
-    public ImageMergerStandard(IImageMergerConfig imageMergerConfig)
+    public ImageMerger(IImageMergerConfig imageMergerConfig)
     {
         _imageMergerConfig = imageMergerConfig;
 
-        Ensure.IsNotNull(_imageMergerConfig.ImageCanton, Error.ImageMergerStandardCtorImageCantonNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageMunicipality, Error.ImageMergerStandardCtorImageMunicipalityNull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityA, Error.ImageMergerStandardCtorImageOutgoingMailPriorityANull);
-        Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityB, Error.ImageMergerStandardCtorImageOutgoingMailPriorityBNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageCanton, Error.ImageMergerImageCantonNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageMunicipality, Error.ImageMergerImageMunicipalityNull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityA, Error.ImageMergerImageOutgoingMailPriorityANull);
+        Ensure.IsNotNull(_imageMergerConfig.ImageOutgoingMailPriorityB, Error.ImageMergerImageOutgoingMailPriorityBNull);
 
-        Logger.Info("ImageMergerStandard config");
+        Logger.Info("ImageMerger config");
         Logger.Info("ImageCanton                      : [{0}]", _imageMergerConfig.ImageCanton);
         Logger.Info("ImageMunicipality                : [{0}]", _imageMergerConfig.ImageMunicipality);
         Logger.Info("ImageOutgoingMailPriorityA       : [{0}]", _imageMergerConfig.ImageOutgoingMailPriorityA);
@@ -57,7 +57,7 @@ public class ImageMergerStandard : IImageMerger
         {
             if (string.IsNullOrEmpty(votingCard.MunicipalityId))
             {
-                Logger.Error(Error.ImageMergerStandardMunicipalityIdIsNullOrEmpty,
+                Logger.Error(Error.ImageMergerMunicipalityIdIsNullOrEmpty,
                     "Voter Identification : [{0}]", votingCard.VoterIdentification);
                 votingCard.ImageMunicipality = string.Empty;
                 return;

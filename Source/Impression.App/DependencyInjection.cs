@@ -15,7 +15,6 @@ namespace Impression.App;
 
 public static class DependencyInjection
 {
-    private static readonly string ConfigFileName = "VotingCardPrintService.config";
     private static readonly string CrashLogFilePath = @".\Log\VCPS.Crash.log";
 
     public static IHost CreateHost()
@@ -64,10 +63,8 @@ public static class DependencyInjection
 
     private static DefaultConfiguration GetConfiguration()
     {
-        string exeDirectory = Path.GetDirectoryName(AppContext.BaseDirectory);
-        string configurationFilePath = Path.Combine(exeDirectory, ConfigFileName);
+        string configurationFilePath = ConfigurationUtil.GetVotingCardPrintServiceConfigFilePath();
         var configurationOverride = ConfigurationUtil.GetDictionaryFromConfigurationFile(configurationFilePath);
-
         var configurationUtil = new ConfigurationUtil(configurationOverride);
         return new DefaultConfiguration(configurationUtil);
     }

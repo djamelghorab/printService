@@ -15,4 +15,8 @@ public interface IVotingCardConfig
     string EvotingOpeningHoursTextFr { get; }
     string EvotingOpeningHoursTextIt { get; }
     string EvotingOpeningHoursTextRm { get; }
+    string EvotingClosingHoursTextDe { get; }
+    string EvotingClosingHoursTextFr { get; }
+    string EvotingClosingHoursTextIt { get; }
+    string EvotingClosingHoursTextRm { get; }
 }

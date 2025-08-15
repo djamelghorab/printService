@@ -30,15 +30,15 @@ var gsExe64Sha512 = "7bbb3eeaf9dc5122d9668de7f52dc88cc70706849df5568d795f886313f
 
 // Adoptium JRE
 var jreMajorVersion = "21";
-var jreVersion = "21.0.7";
-var jreBuild = "6";
+var jreVersion = "21.0.8";
+var jreBuild = "9";
 var jreBinZipDownload = $"https://github.com/adoptium/temurin{jreMajorVersion}-binaries/releases/download/jdk-{jreVersion}%2B{jreBuild}/OpenJDK21U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}.zip";
 var jreBinZip = @$"{downloadDir}\OpenJDK{jreMajorVersion}U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}.zip";
 var jreBin = @$"{downloadDir}\OpenJDK{jreMajorVersion}U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}";
 var jreBinSrc = @$"{downloadDir}\OpenJDK{jreMajorVersion}U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}\jdk-{jreVersion}+{jreBuild}-jre";
 var jreBinDeployDir = @$"{thirdPartyDir}\jdk-{jreVersion}+{jreBuild}-jre";
 // SHA512 obtained from: https://github.com/adoptium/temurin{jreMajorVersion}-binaries/releases/download/jdk-{jreVersion}%2B{jreBuild}/OpenJDK21U-jre_x64_windows_hotspot_{jreVersion}_{jreBuild}.zip.sha256.txt
-var jreZipSha256 = "b2850a96293048ed3020f8bfca2d92a785ae9bf80c7d96bbfe3ec4ccf45aef98";
+var jreZipSha256 = "238d74ec4ec9422d416fa98805ba375eecd8bc8f971bd0c61a21051a4fe42db8";
 
 //////////////////////////////////////////////////////////////////////
 // UTILS

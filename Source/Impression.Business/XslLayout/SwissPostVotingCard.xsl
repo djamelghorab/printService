@@ -11,9 +11,9 @@
   <xsl:import href="res://BlankPage.xsl" />
   <xsl:import href="res://CodeBlocks.xsl" />
   <xsl:import href="res://ContactInfo.xsl" />
-  <xsl:import href="res://Elections.xsl" />
+  <xsl:import href="res://Election.xsl" />
   <xsl:import href="res://RemainingPageHeader.xsl" />
-  <xsl:import href="res://Votes.xsl" />
+  <xsl:import href="res://Vote.xsl" />
   <xsl:import href="res://WebsiteInfo.xsl" />
 
   <xsl:template match="VotingCards">
@@ -78,6 +78,7 @@
           </openinghourstitle>
           <openinghours>
             <xsl:value-of select="EvotingOpeningHoursText/*[name() = current()/LanguageOfCorrespondance]" />
+            <xsl:value-of select="EvotingClosingHoursText/*[name() = current()/LanguageOfCorrespondance]" />
           </openinghours>
         </evotinginstructions>
 
@@ -172,51 +173,8 @@
           <xsl:with-param name="use_index_record" select="'false'" />
         </xsl:call-template>
 
-        <!-- Votes -->
-        <xsl:apply-templates select="Votes">
+        <xsl:apply-templates select="VoteElection">
           <xsl:with-param name="language" select="LanguageOfCorrespondance" />
-        </xsl:apply-templates>
-
-        <!-- Elections -->
-        <xsl:apply-templates select="Elections">
-          <xsl:with-param name="language" select="LanguageOfCorrespondance" />
-          <xsl:with-param name="label_header_no">
-            <xsl:text>N°</xsl:text>
-          </xsl:with-param>
-          <xsl:with-param name="label_header_name">
-            <xsl:call-template name="Translate">
-              <xsl:with-param name="id" select="'name'" />
-            </xsl:call-template>
-          </xsl:with-param>
-          <xsl:with-param name="label_header_code_1x">
-            <xsl:text>1x</xsl:text>
-          </xsl:with-param>
-          <xsl:with-param name="label_header_code_2x">
-            <xsl:text>2x</xsl:text>
-          </xsl:with-param>
-          <xsl:with-param name="label_header_code_3x">
-            <xsl:text>3x</xsl:text>
-          </xsl:with-param>
-          <xsl:with-param name="label_accumulation_title">
-            <xsl:call-template name="Translate">
-              <xsl:with-param name="id" select="'accumulationtitle'" />
-            </xsl:call-template>
-          </xsl:with-param>
-          <xsl:with-param name="label_accumulation_1">
-            <xsl:call-template name="Translate">
-              <xsl:with-param name="id" select="'accumulation1x'" />
-            </xsl:call-template>
-          </xsl:with-param>
-          <xsl:with-param name="label_accumulation_2">
-            <xsl:call-template name="Translate">
-              <xsl:with-param name="id" select="'accumulation2x'" />
-            </xsl:call-template>
-          </xsl:with-param>
-          <xsl:with-param name="label_accumulation_3">
-            <xsl:call-template name="Translate">
-              <xsl:with-param name="id" select="'accumulation3x'" />
-            </xsl:call-template>
-          </xsl:with-param>
         </xsl:apply-templates>
 
         <xsl:call-template name="Footer" />
@@ -232,16 +190,79 @@
     </document>
   </xsl:template>
 
+  <xsl:template match="VoteElection">
+    <xsl:param name="language" />
+
+    <voteelection>
+      <!-- Vote -->
+      <xsl:apply-templates select="Vote">
+        <xsl:with-param name="language" select="$language" />
+      </xsl:apply-templates>
+
+      <!-- Election -->
+      <xsl:apply-templates select="Election">
+        <xsl:with-param name="language" select="$language" />
+        <xsl:with-param name="label_header_no">
+          <xsl:text>N°</xsl:text>
+        </xsl:with-param>
+        <xsl:with-param name="label_header_name">
+          <xsl:call-template name="Translate">
+            <xsl:with-param name="id" select="'name'" />
+            <xsl:with-param name="language" select="$language" />
+          </xsl:call-template>
+        </xsl:with-param>
+        <xsl:with-param name="label_header_code_1x">
+          <xsl:text>1x</xsl:text>
+        </xsl:with-param>
+        <xsl:with-param name="label_header_code_2x">
+          <xsl:text>2x</xsl:text>
+        </xsl:with-param>
+        <xsl:with-param name="label_header_code_3x">
+          <xsl:text>3x</xsl:text>
+        </xsl:with-param>
+        <xsl:with-param name="label_accumulation_title">
+          <xsl:call-template name="Translate">
+            <xsl:with-param name="id" select="'accumulationtitle'" />
+            <xsl:with-param name="language" select="$language" />
+          </xsl:call-template>
+        </xsl:with-param>
+        <xsl:with-param name="label_accumulation_1">
+          <xsl:call-template name="Translate">
+            <xsl:with-param name="id" select="'accumulation1x'" />
+            <xsl:with-param name="language" select="$language" />
+          </xsl:call-template>
+        </xsl:with-param>
+        <xsl:with-param name="label_accumulation_2">
+          <xsl:call-template name="Translate">
+            <xsl:with-param name="id" select="'accumulation2x'" />
+            <xsl:with-param name="language" select="$language" />
+          </xsl:call-template>
+        </xsl:with-param>
+        <xsl:with-param name="label_accumulation_3">
+          <xsl:call-template name="Translate">
+            <xsl:with-param name="id" select="'accumulation3x'" />
+            <xsl:with-param name="language" select="$language" />
+          </xsl:call-template>
+        </xsl:with-param>
+      </xsl:apply-templates>
+    </voteelection>
+  </xsl:template>
+
   <xsl:template name="Footer">
     <footer>
       <textfooter>
-        <xsl:value-of select="TextFooter"/>
+        <xsl:value-of select="TextFooter/*[name() = current()/LanguageOfCorrespondance]"/>
       </textfooter>
-      <continuedbacklabel>
+      <continuedonbackpagelabel>
         <xsl:call-template name="Translate">
-          <xsl:with-param name="id" select="'continuedbacklabel'" />
+          <xsl:with-param name="id" select="'continuedonbackpage'" />
         </xsl:call-template>
-      </continuedbacklabel>
+      </continuedonbackpagelabel>
+      <continuedonnextpagelabel>
+        <xsl:call-template name="Translate">
+          <xsl:with-param name="id" select="'continuedonnextpage'" />
+        </xsl:call-template>
+      </continuedonnextpagelabel>
       <arrowimage>
         <xsl:value-of select="FileImageDir" />SwissPost/RightTriangle.svg
       </arrowimage>
@@ -334,7 +355,13 @@
         <it>Questa pagina è stata lasciata volutamente vuota.</it>
         <rm>Questa pagina è vegnida laschada sapientivamain vida.</rm>
       </text>
-      <text id="continuedbacklabel">
+      <text id="continuedonbackpage">
+        <de>Fortsetzung auf der Rückseite</de>
+        <fr>Suite au verso</fr>
+        <it>Continua a pagina posteriore</it>
+        <rm>Cuntinuaziun sin la pagina davos</rm>
+      </text>
+      <text id="continuedonnextpage">
         <de>Fortsetzung auf nächster Seite</de>
         <fr>Suite à la page suivante</fr>
         <it>Continua sulla pagina seguente</it>

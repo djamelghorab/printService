@@ -25,6 +25,8 @@ public static class DependencyInjection
             .AddSingleton<IAddressTransformerConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IEncryptionConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IContestMergerConfig>(sp => sp.GetService<IConfiguration>())
-            .AddSingleton<ISignatureConfig>(sp => sp.GetService<IConfiguration>());
+            .AddSingleton<ISignatureConfig>(sp => sp.GetService<IConfiguration>())
+            .AddSingleton<IDynamicDataMatrixConfig>(sp => sp.GetService<IConfiguration>())
+            .AddSingleton<ConfigurationEditor>();
     }
 }

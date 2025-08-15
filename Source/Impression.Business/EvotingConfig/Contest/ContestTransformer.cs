@@ -33,7 +33,7 @@ public class ContestTransformer
         var contestDate = configuration.contest.contestDate;
         string contestIdentification = configuration.contest.contestIdentification;
 
-        var questions = _votesTransformer.Transform(contestIdentification, configuration.contest.voteInformation);
+        var votes = _votesTransformer.Transform(contestIdentification, configuration.contest.voteInformation);
         var elections = _electionsTransformer.Transform(contestIdentification, configuration.contest.electionGroupBallot);
         var authorizations = _authorizationsTransformer.Transform(configuration.authorizations);
 
@@ -41,7 +41,7 @@ public class ContestTransformer
         {
             Date = contestDate,
             ContestIdentification = contestIdentification,
-            Questions = questions,
+            Votes = votes,
             Elections = elections,
             Authorizations = authorizations
         };

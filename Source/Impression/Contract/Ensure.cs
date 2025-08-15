@@ -2,6 +2,7 @@
 
 using Impression.Enums;
 using Impression.Exceptions;
+using System.Linq;
 
 namespace Impression.Contract;
 
@@ -39,6 +40,22 @@ public static class Ensure
     public static void IsTrue(bool checkedBool, Error errorCode)
     {
         if (!checkedBool)
+        {
+            Fail(errorCode);
+        }
+    }
+
+    public static void IsNumericAndOfCorrectLength(string input, int length, Error errorCode)
+    {
+        if (string.IsNullOrEmpty(input) || input.Length != length || input.Any(c => !char.IsDigit(c)))
+        {
+            Fail(errorCode);
+        }
+    }
+
+    public static void IsAlphanumericAndOfEnoughLength(string input, int length, Error errorCode)
+    {
+        if (string.IsNullOrEmpty(input) || input.Length < length || input.Any(c => !char.IsLetterOrDigit(c)))
         {
             Fail(errorCode);
         }

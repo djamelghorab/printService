@@ -26,6 +26,7 @@ public interface IConfiguration : IAddressTransformerConfig,
                                   IContestMergerConfig,
                                   ISignatureConfig,
                                   ISupervisorConfig,
-                                  IXslTransformerConfig
+                                  IXslTransformerConfig,
+                                  IDynamicDataMatrixConfig
 {
 }

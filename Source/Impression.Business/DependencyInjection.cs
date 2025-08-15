@@ -3,12 +3,13 @@
 using Impression.Business.Crypto.Encryption;
 using Impression.Business.Crypto.HashVerifier;
 using Impression.Business.Crypto.Signature;
+using Impression.Business.DataMatrixCode;
 using Impression.Business.EvotingConfig;
 using Impression.Business.EvotingConfig.Authorizations;
 using Impression.Business.EvotingConfig.Contest;
+using Impression.Business.EvotingConfig.DateFormatter;
 using Impression.Business.EvotingConfig.Elections;
 using Impression.Business.EvotingConfig.NameLengthChecker;
-using Impression.Business.EvotingConfig.OpeningHours;
 using Impression.Business.EvotingConfig.Register;
 using Impression.Business.EvotingConfig.Votes;
 using Impression.Business.EvotingPrint;
@@ -18,7 +19,7 @@ using Impression.Business.Messages;
 using Impression.Business.Municipalities;
 using Impression.Business.Render;
 using Impression.Business.Render.ContinuedBack;
-using Impression.Business.Render.Numbering;
+using Impression.Business.Render.PageNumbering;
 using Impression.Business.Report;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;
@@ -64,23 +65,14 @@ public static class DependencyInjection
             {
                 return new EvotingConfigReader<Generated.EvotingConfig.V70.configuration>(Encoding.UTF8);
             })
-            .AddSingleton<AnswersProvider>()
-            .AddSingleton<VotesTransformer>(serviceProvider =>
-            {
-                return new VotesTransformer(serviceProvider.GetRequiredService<AnswersProvider>(), config.Canton);
-            })
+            .AddSingleton<VotesTransformer>()
             .AddSingleton<ElectionsTransformer>()
             .AddSingleton<AuthorizationsTransformer>()
             .AddSingleton<ContestTransformer>()
             .AddSingleton<MunicipalityFileReader>()
             .AddSingleton<IndexRecordFileReader>()
             .AddSingleton<HashVerifier>(serviceProvider => new HashVerifier(config.ThirdPartyDir))
-            .AddSingleton<SignatureVerifier>(serviceProvider =>
-            {
-                return new SignatureVerifier(
-                    config,
-                    serviceProvider.GetRequiredService<ProcessManager>());
-            })
+            .AddSingleton<SignatureVerifier>()
             .AddSingleton<Signer>()
             .AddSingleton<EvotingPrintReader>()
             .AddSingleton<EvotingPrintTransformer>()
@@ -106,11 +98,9 @@ public static class DependencyInjection
                     config,
                     config.Debug);
             })
-            .AddSingleton<ReportWriter>(serviceProvider =>
-            {
-                return new ReportWriter();
-            })
+            .AddSingleton<ReportWriter>()
             .AddSingleton<ProgressManager>()
+            .AddSingleton<DynamicDataMatrixCodeWriter>()
             .AddSingleton<VotingCardXmlWriter>(serviceProvider =>
             {
                 return new VotingCardXmlWriter(config.Debug);
@@ -162,156 +152,15 @@ public static class DependencyInjection
                    : serviceProvider.GetRequiredService<StateSupervisor>();
 
                 return stateSupervisor;
-            });
-
-        switch (config.Canton)
-        {
-            case Enums.Canton.BS:
-                AddBS(services, config);
-                break;
-            case Enums.Canton.GR:
-                AddGR(services, config);
-                break;
-            case Enums.Canton.SwissPost:
-                AddSwissPost(services, config);
-                break;
-            case Enums.Canton.TG:
-                AddTG(services, config);
-                break;
-        }
+            })
+            .AddSingleton<IContinuedBackPage, ContinuedBackPage>()
+            .AddSingleton<IPageNumberingProcessor, PageNumberingProcessor>()
+            .AddSingleton<ICandidateNameLengthChecker, CandidateNameLengthChecker>()
+            .AddSingleton<IImageMerger, ImageMerger>()
+            .AddSingleton<IDateTimeFormatter, DateTimeFormatter>()
+            .AddSingleton<EvotingConfigFileFilter>()
+            .AddSingleton<PasswordComplexity>();
 
         return services;
-    }
-
-    public static IServiceCollection AddBS(this IServiceCollection services, IConfiguration config)
-    {
-        return services
-            .AddSingleton<VotingCardNumbering>(serviceProvider =>
-            {
-                return null;
-            })
-            .AddSingleton<IContinuedBackPage>(serviceProvider =>
-            {
-                return new ContinuedBackPage(active: true, config);
-            })
-            .AddSingleton<IImageMerger>(serviceProvider =>
-            {
-                return new ImageMergerStandard(config);
-            })
-            .AddSingleton<IDateTimeFormatter>(serviceProvider =>
-            {
-                return new DateTimeFormatter_dddd_dd_MMMM_yyyy_HH_mm_DE();
-            })
-            .AddSingleton<IVoteNumbering>(serviceProvider =>
-            {
-                return new VoteNumberingByDomainOfInfluence(active: false);
-            })
-            .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
-            {
-                return new CandidateNameLengthCheckerStandard(active: true, config.ElectionCandidateSurnameFirstNameMaximumLength);
-            })
-            .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
-            {
-                return new EvotingOpeningHoursFormatter(active: false);
-            });
-    }
-
-    public static IServiceCollection AddGR(this IServiceCollection services, IConfiguration config)
-    {
-        return services
-            .AddSingleton<VotingCardNumbering>(serviceProvider =>
-            {
-                return null;
-            })
-            .AddSingleton<IContinuedBackPage>(serviceProvider =>
-            {
-                return new ContinuedBackPage(active: true, config);
-            })
-            .AddSingleton<IImageMerger>(serviceProvider =>
-            {
-                return new ImageMergerStandard(config);
-            })
-            .AddSingleton<IDateTimeFormatter>(serviceProvider =>
-            {
-                return new DateTimeFormatter_dd_MM_yyyy_HH_mm();
-            })
-            .AddSingleton<IVoteNumbering>(serviceProvider =>
-            {
-                return new VoteNumberingByDomainOfInfluence(active: false);
-            })
-            .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
-            {
-                return new CandidateNameLengthCheckerStandard(active: false);
-            })
-            .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
-            {
-                return new EvotingOpeningHoursFormatter(active: true);
-            });
-    }
-
-    public static IServiceCollection AddSwissPost(this IServiceCollection services, IConfiguration config)
-    {
-        return services
-            .AddSingleton<VotingCardNumbering>(serviceProvider =>
-            {
-                return null;
-            })
-            .AddSingleton<IContinuedBackPage>(serviceProvider =>
-            {
-                return new ContinuedBackPage(active: true, config);
-            })
-            .AddSingleton<IImageMerger>(serviceProvider =>
-            {
-                return new ImageMergerSwissPost(config);
-            })
-            .AddSingleton<IDateTimeFormatter>(serviceProvider =>
-            {
-                return new DateTimeFormatterBlank();
-            })
-            .AddSingleton<IVoteNumbering>(serviceProvider =>
-            {
-                return new VoteNumberingByDomainOfInfluence(active: true);
-            })
-            .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
-            {
-                return new CandidateNameLengthCheckerStandard(active: false);
-            })
-            .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
-            {
-                return new EvotingOpeningHoursFormatter(active: true);
-            });
-    }
-
-    public static IServiceCollection AddTG(this IServiceCollection services, IConfiguration config)
-    {
-        return services
-            .AddSingleton<VotingCardNumbering>(serviceProvider =>
-            {
-                return null;
-            })
-            .AddSingleton<IContinuedBackPage>(serviceProvider =>
-            {
-                return new ContinuedBackPage(active: false, config);
-            })
-            .AddSingleton<IImageMerger>(serviceProvider =>
-            {
-                return new ImageMergerStandard(config);
-            })
-            .AddSingleton<IDateTimeFormatter>(serviceProvider =>
-            {
-                return new DateTimeFormatter_dddd_dd_MM_yyyy_HH_mm_MEZ_MESZ_DE();
-            })
-            .AddSingleton<IVoteNumbering>(serviceProvider =>
-            {
-                return new VoteNumberingByDomainOfInfluence(active: true);
-            })
-            .AddSingleton<ICandidateNameLengthChecker>(serviceProvider =>
-            {
-                return new CandidateNameLengthCheckerStandard(active: false);
-            })
-            .AddSingleton<IEvotingOpeningHoursFormatter>(serviceProvider =>
-            {
-                return new EvotingOpeningHoursFormatter(active: false);
-            });
     }
 }

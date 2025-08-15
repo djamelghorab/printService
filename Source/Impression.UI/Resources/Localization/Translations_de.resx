@@ -80,7 +80,7 @@
               <xsd:attribute name="alias" type="xsd:string" />
               <xsd:attribute name="name" type="xsd:string" />
             </xsd:complexType>
-          </xsd:element> 
+          </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
@@ -141,9 +141,6 @@
   <data name="MessageWaiting" xml:space="preserve">
     <value>Wartet</value>
   </data>
-  <data name="StatusPsCrypted" xml:space="preserve">
-    <value>Warten auf Druckprotokoll</value>
-  </data>
   <data name="StatusPdfCrypted" xml:space="preserve">
     <value>Warten auf Druckprotokoll</value>
   </data>
@@ -162,9 +159,6 @@
   <data name="StatusRendered" xml:space="preserve">
     <value>PDF erstellen</value>
   </data>
-  <data name="StatusPsSigned" xml:space="preserve">
-    <value>Druckdateien komprimieren</value>
-  </data>
   <data name="StatusPdfSigned" xml:space="preserve">
     <value>Druckdateien komprimieren</value>
   </data>
@@ -179,9 +173,6 @@
   </data>
   <data name="StatusWaiting" xml:space="preserve">
     <value>Wartet</value>
-  </data>
-  <data name="StatusPsZipped" xml:space="preserve">
-    <value>Druckdateien verschlüsseln</value>
   </data>
   <data name="StatusPdfZipped" xml:space="preserve">
     <value>Druckdateien verschlüsseln</value>
@@ -200,5 +191,14 @@
   </data>
   <data name="MessageIntegrityVerified" xml:space="preserve">
     <value>Die Softwareintegrität wurde validiert. Warten auf Druck.</value>
+  </data>
+  <data name="LabelVotingCard" xml:space="preserve">
+    <value>Stimmrechtsausweis</value>
+  </data>
+  <data name="LayoutTypeSwissAbroad" xml:space="preserve">
+    <value>Auslandschweizer</value>
+  </data>
+  <data name="LayoutTypeSwissResident" xml:space="preserve">
+    <value>Inlandschweizer</value>
   </data>
 </root>

@@ -16,25 +16,32 @@ Install the fonts in the `/Font` directory. Make sure to install them for all us
 
 ## Configure the Application
 
-Locate the application configuration file: `/Source/Impression.Config/VotingCardPrintService.config`. 
+Locate the application configuration file: `/Source/Impression.Config/VotingCardPrintService.config`.
+Adapt this file according to the following chapters.
+
+### Configure the base directory
 Set the parameter `VCPS.Directory.BaseDir` to match the directory where you extracted the source code. This directory must include /Source, /3rdparty, /Image.
 
-### Configure Signatures (optional)
+### Configure Signatures
 
-If you enable signature verification and generation using the `VCPS.Supervisor.SignatureEnabled` parameter, configure the following settings:
+Set the following parameters for signature verification and generation:
 
-	VCPS.Signature.SignatureKeyStore
-	VCPS.Signature.SignatureKeyStorePassword
-	VCPS.Signature.SignatureVerifyXmlSignatureTool
+| **Parameter Key**                                | **Description**                                        |
+| ------------------------------------------------ | ------------------------------------------------------ |
+| `VCPS.Signature.SignatureKeyStore`               | Path to the `.p12` keystore file                       |
+| `VCPS.Signature.SignatureKeyStorePassword`       | Path to a `.txt` file containing the keystore password |
+| `VCPS.Signature.SignatureVerifyXmlSignatureTool` | Path to the xml-signature `.jar` file                |
 
-### Configure Encryption (optional)
+### Configure Encryption
 
-If you enable the encryption for output files using the `VCPS.Supervisor.EncryptionPsExecution` and `VCPS.Supervisor.EncryptionPdfExecution` parameters, configure these settings:
+Set the following parameters for encryption of the output files:
 
-	VCPS.Encryption.EncryptionPassword
-	VCPS.Encryption.FileCryptorPath
+| **Parameter Key**                    | **Description**                                          |
+| ------------------------------------ | -------------------------------------------------------- |
+| `VCPS.Encryption.EncryptionPassword` | Path to a `.txt` file containing the encryption password |
+| `VCPS.Encryption.FileCryptorPath`    | Path to the file-cryptor `.jar` file                   |
 
-## Configure Logs (optional)
+### Configure Logs (optional)
 
 By default, logs are written to `C:/Temp/`. To change this, modify the logging configuration in the file `/Source/Impression.Config/Log4net.config`.
 

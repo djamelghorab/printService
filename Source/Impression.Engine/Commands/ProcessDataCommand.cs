@@ -2,6 +2,7 @@
 
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.VotingCard;
+using Impression.Business.DataMatrixCode;
 using Impression.Business.EvotingConfig.Contest;
 using Impression.Business.EvotingConfig.Register;
 using Impression.Business.EvotingPrint;
@@ -43,6 +44,7 @@ public class ProcessDataCommand : ICommand
     private readonly string _destDir;
     private readonly IStateSupervisor _stateSupervisor;
     private readonly VcpsContext _vcpsContext;
+    private readonly DynamicDataMatrixCodeWriter _dynamicDataMatrixCodeWriter;
 
     /// <summary>
     /// Initializes a new instance of the ProcessDataCommand class.
@@ -61,7 +63,8 @@ public class ProcessDataCommand : ICommand
         XmlWriterSettings xmlWriterSettings,
         string destDir,
         IStateSupervisor stateSupervisor,
-        VcpsContext vcpsContext)
+        VcpsContext vcpsContext,
+        DynamicDataMatrixCodeWriter dynamicDataMatrixCodeWriter)
     {
         _votersMerger = votersMerger;
         _contestMerger = contestMerger;
@@ -82,6 +85,7 @@ public class ProcessDataCommand : ICommand
         _destDir = destDir;
         _stateSupervisor = stateSupervisor;
         _vcpsContext = vcpsContext;
+        _dynamicDataMatrixCodeWriter = dynamicDataMatrixCodeWriter;
     }
 
     /// <summary>
@@ -93,9 +97,9 @@ public class ProcessDataCommand : ICommand
         var voter = (VoterBo)inputData.Data;
         Logger.Info("Merge [VoterIdentification: {0}]", voter.VoterIdentification);
         var votingCardLayout = new VotingCardLayout();
+        var dynamicDataMatrixCode = new DynamicDataMatrixCode();
 
         _votersMerger.MergeVoter(votingCardLayout, voter);
-        _votersMerger.MergeMetadata(votingCardLayout, voter.Metadata);
 
         var municipalities = _vcpsContext.Municipalities;
 
@@ -105,7 +109,7 @@ public class ProcessDataCommand : ICommand
             return;
         }
 
-        _municipalityMerger.Merge(municipalities, votingCardLayout);
+        _municipalityMerger.Merge(municipalities, votingCardLayout, dynamicDataMatrixCode);
 
         var contest = _vcpsContext.Contest;
 
@@ -163,6 +167,16 @@ public class ProcessDataCommand : ICommand
         if (_useIndexRecord)
         {
             _indexRecordMerger.Merge(votingCardLayout, indexRecord, municipalities);
+        }
+
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (dynamicDataMatrixCode.IsOutGoingMailDynamic || dynamicDataMatrixCode.IsReturnMailDynamic)
+        {
+            _dynamicDataMatrixCodeWriter.Write(votingCardLayout, dynamicDataMatrixCode);
         }
 
         if (cancellationToken.IsCancellationRequested)

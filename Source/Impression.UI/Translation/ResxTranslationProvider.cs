@@ -32,7 +32,7 @@ public class ResxTranslationProvider : ITranslationProvider
         };
     }
 
-    public object Translate(string key, CultureInfo cultureInfo)
+    public string Translate(string key, CultureInfo cultureInfo)
     {
         return cultureInfo.TwoLetterISOLanguageName switch
         {

@@ -8,6 +8,7 @@ using Impression.UI.View;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
+using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Data;
@@ -38,6 +39,9 @@ public class ViewMain : INotifyPropertyChanged
 
     private int _widthTabItem;
 
+    private LayoutTypeDisplay _selectedLayoutType;
+    private string _visibilityLayoutType;
+
     public bool Run
     {
         get => _run;
@@ -45,6 +49,7 @@ public class ViewMain : INotifyPropertyChanged
         {
             _run = value;
             PropertyChanged(this, new PropertyChangedEventArgs(nameof(Run)));
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(LayoutTypeSelectionEnabled)));
         }
     }
 
@@ -200,7 +205,34 @@ public class ViewMain : INotifyPropertyChanged
         }
     }
 
+    public LayoutTypeDisplay SelectedLayoutType
+    {
+        get => _selectedLayoutType;
+        set
+        {
+            if (_selectedLayoutType != value)
+            {
+                _selectedLayoutType = value;
+                PropertyChanged(this, new PropertyChangedEventArgs(nameof(SelectedLayoutType)));
+                _modelImpression.ChangeLayoutType(_selectedLayoutType.Type);
+            }
+        }
+    }
+
+    public string VisibilityLayoutType
+    {
+        get => _visibilityLayoutType;
+        set
+        {
+            _visibilityLayoutType = value;
+            PropertyChanged(this, new PropertyChangedEventArgs(nameof(VisibilityLayoutType)));
+        }
+    }
+
+    public bool LayoutTypeSelectionEnabled => !_run;
+
     public ICollectionView Languages { get; private set; }
+    public ObservableCollection<LayoutTypeDisplay> LayoutTypes { get; private set; }
 
     public ViewMain()
     {
@@ -216,10 +248,17 @@ public class ViewMain : INotifyPropertyChanged
         Languages = CollectionViewSource.GetDefaultView(TranslationManager.Instance.Languages);
         // Get the starting language (system language)
         TranslationManager.Instance.CurrentLanguage = _modelImpression.Language;
-        _ = Languages.MoveCurrentTo(_modelImpression.Language);
-        // Event handlers
+        Languages.MoveCurrentTo(_modelImpression.Language);
         Languages.CurrentChanged += (s, e) => TranslationManager.Instance.CurrentLanguage = (CultureInfo)Languages.CurrentItem;
         TranslationManager.Instance.LanguageChanged += LanguageChanged;
+
+        LayoutTypes =
+        [
+            new() { Type = LayoutType.SwissAbroad, NativeName = TranslationManager.Instance.Translate("LayoutTypeSwissAbroad") },
+            new() { Type = LayoutType.SwissResident, NativeName = TranslationManager.Instance.Translate("LayoutTypeSwissResident") }
+        ];
+
+        _selectedLayoutType = LayoutTypes.FirstOrDefault(x => x.Type == _modelImpression.LayoutType);
     }
 
     public void WindowSizeChanged(object sender, SizeChangedEventArgs e)
@@ -279,7 +318,30 @@ public class ViewMain : INotifyPropertyChanged
 
     private void LanguageChanged(object sender, System.EventArgs e)
     {
+        UpdateLayoutTypesTranslation();
         PropertyChanged(this, new PropertyChangedEventArgs(nameof(MessageState)));
         PropertyChanged(this, new PropertyChangedEventArgs("RubanButtonDescription"));
+    }
+
+    private void UpdateLayoutTypesTranslation()
+    {
+        foreach (var item in LayoutTypes)
+        {
+            switch (item.Type)
+            {
+                case LayoutType.AllPurpose:
+                    item.NativeName = TranslationManager.Instance.Translate("LayoutTypeAllPurpose");
+                    break;
+                case LayoutType.SwissAbroad:
+                    item.NativeName = TranslationManager.Instance.Translate("LayoutTypeSwissAbroad");
+                    break;
+                case LayoutType.SwissResident:
+                    item.NativeName = TranslationManager.Instance.Translate("LayoutTypeSwissResident");
+                    break;
+            }
+        }
+
+        PropertyChanged(this, new PropertyChangedEventArgs(nameof(LayoutTypes)));
+        PropertyChanged(this, new PropertyChangedEventArgs(nameof(SelectedLayoutType)));
     }
 }

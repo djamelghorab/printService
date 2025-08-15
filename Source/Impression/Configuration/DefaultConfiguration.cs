@@ -1,12 +1,14 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
-namespace Impression.Configuration;
-
 using Impression.Enums;
 using System.Text;
 
+namespace Impression.Configuration;
+
 public class DefaultConfiguration : IConfiguration
 {
+    private readonly bool _enableSignatureAndEncryption = true;
+
     private readonly ConfigurationUtil _util;
 
     public DefaultConfiguration(ConfigurationUtil util)
@@ -33,6 +35,8 @@ public class DefaultConfiguration : IConfiguration
     public LanguageUi UiLang => _util.EnumOrDefault("VCPS.Application.UiLang", LanguageUi.UserCulture);
 
     public string MunicipalitiesXml => _util.DirOrThrow("VCPS.Application.MunicipalitiesXml");
+
+    public LayoutType LayoutType => _util.EnumOrDefault("VCPS.Application.LayoutType", LayoutType.AllPurpose);
 
     #endregion
 
@@ -66,7 +70,7 @@ public class DefaultConfiguration : IConfiguration
 
     public string PdfOutputDir => _util.DirOrDefault("VCPS.Directory.PdfOutputDir", "{OutputDir}\\Pdf");
 
-    public string PsOutputDir => _util.DirOrDefault("VCPS.Directory.PsOutputDir", "{OutputDir}\\Ps");
+    public string PsOutputDir => _util.DirOrDefault("VCPS.Directory.PsOutputDir", "{TempDir}\\Ps");
 
     public string TempDir => _util.DirOrDefault("VCPS.Directory.TempDir", ConfigurationUtil.TempDirDefault);
 
@@ -80,17 +84,15 @@ public class DefaultConfiguration : IConfiguration
 
     public string ZipTempDir => _util.DirOrDefault("VCPS.Directory.ZipTempDir", "{TempDir}\\Zip");
 
-    public string JrePath => _util.DirOrDefault("VCPS.Signature.JrePath", "{3rdpartyDir}\\jdk-21.0.7+6-jre");
+    public string JrePath => _util.DirOrDefault("VCPS.Signature.JrePath", "{3rdpartyDir}\\jdk-21.0.8+9-jre");
 
     #endregion
 
     #region ISupervisorConfig
 
-    public bool SignatureEnabled => _util.BoolOrDefault("VCPS.Supervisor.SignatureEnabled", true);
+    public bool SignatureEnabled => _enableSignatureAndEncryption;
 
-    public bool EncryptionPsExecution => _util.BoolOrDefault("VCPS.Supervisor.EncryptionPsExecution", true);
-
-    public bool EncryptionPdfExecution => _util.BoolOrDefault("VCPS.Supervisor.EncryptionPdfExecution", true);
+    public bool EncryptionPdfExecution => _enableSignatureAndEncryption;
 
     #endregion
 
@@ -126,8 +128,6 @@ public class DefaultConfiguration : IConfiguration
 
     public string ImageOutgoingMailPriorityB => _util.DirOrDefault("VCPS.ImageMerger.ImageOutgoingMailPriorityB", "file:/{ImageDir}\\Shared\\Postage\\PriorityBNewLogo.jpg");
 
-    public string ImageDatamatrixFileReturnMail => _util.DirOrDefault("VCPS.ImageMerger.ImageDatamatrixFileReturnMail", "");
-
     public string ImageStartVotingKey => _util.DirOrDefault("VCPS.ImageMerger.ImageStartVotingKey", "file:/{ImageDir}\\Shared\\StartVotingKey.svg");
 
     public string ImageBallotCastingKey => _util.DirOrDefault("VCPS.ImageMerger.ImageBallotCastingKey", "file:/{ImageDir}\\Shared\\BallotCastingKey.svg");
@@ -142,23 +142,13 @@ public class DefaultConfiguration : IConfiguration
 
     public string TextReturnAddress => _util.StringOrDefault("VCPS.ElectorMerger.TextReturnAddress", "");
 
-    public string TextFooter => _util.StringOrDefault("VCPS.ElectorMerger.TextFooter", string.Empty);
+    public string TextFooterDe => _util.StringOrDefault("VCPS.ElectorMerger.TextFooterDe", string.Empty);
 
-    public string TextLegalInformationDE => _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationDE", string.Empty);
+    public string TextFooterFr => _util.StringOrDefault("VCPS.ElectorMerger.TextFooterFr", string.Empty);
 
-    public string TextLegalInformationFR => _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationFR", string.Empty);
+    public string TextFooterIt => _util.StringOrDefault("VCPS.ElectorMerger.TextFooterIt", string.Empty);
 
-    public string TextLegalInformationIT => _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationIT", string.Empty);
-
-    public string TextLegalInformationRM => _util.StringOrDefault("VCPS.ElectorMerger.TextLegalInformationRM", string.Empty);
-
-    public string TextChoiceReturnCodesDE => _util.StringOrDefault("VCPS.ElectorMerger.TextChoiceReturnCodesDE", string.Empty);
-
-    public string TextChoiceReturnCodesFR => _util.StringOrDefault("VCPS.ElectorMerger.TextChoiceReturnCodesFR", string.Empty);
-
-    public string TextChoiceReturnCodesIT => _util.StringOrDefault("VCPS.ElectorMerger.TextChoiceReturnCodesIT", string.Empty);
-
-    public string TextChoiceReturnCodesRM => _util.StringOrDefault("VCPS.ElectorMerger.TextChoiceReturnCodesRM", string.Empty);
+    public string TextFooterRm => _util.StringOrDefault("VCPS.ElectorMerger.TextFooterRm", string.Empty);
 
     #endregion
 
@@ -193,6 +183,14 @@ public class DefaultConfiguration : IConfiguration
     public string EvotingOpeningHoursTextIt => _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextIt", string.Empty);
 
     public string EvotingOpeningHoursTextRm => _util.StringOrDefault("VCPS.VotingCard.EvotingOpeningHoursTextRm", string.Empty);
+
+    public string EvotingClosingHoursTextDe => _util.StringOrDefault("VCPS.VotingCard.EvotingClosingHoursTextDe", string.Empty);
+
+    public string EvotingClosingHoursTextFr => _util.StringOrDefault("VCPS.VotingCard.EvotingClosingHoursTextFr", string.Empty);
+
+    public string EvotingClosingHoursTextIt => _util.StringOrDefault("VCPS.VotingCard.EvotingClosingHoursTextIt", string.Empty);
+
+    public string EvotingClosingHoursTextRm => _util.StringOrDefault("VCPS.VotingCard.EvotingClosingHoursTextRm", string.Empty);
 
     #endregion
 
@@ -234,8 +232,6 @@ public class DefaultConfiguration : IConfiguration
 
     #region IVotingCardXmlWriterConfig
 
-    public int XslFoPageNumberStartAt => _util.IntOrDefault("VCPS.VotingCardXmlWriter.XslFoPageNumberStartAt", 100000);
-
     public Encoding CardXmlEncoding => _util.EncodingOrDefault("VCPS.VotingCardXmlWriter.CardXmlEncoding", Encoding.UTF8);
 
     public bool CardXmlIndent => _util.BoolOrDefault("VCPS.VotingCardXmlWriter.CardXmlIndent", false);
@@ -246,19 +242,23 @@ public class DefaultConfiguration : IConfiguration
 
     #region IPostScriptProcessorConfig
 
-    public string PrimaryNumberingRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.PrimaryNumberingRegex", string.Empty);
+    public bool PageNumberingEnabled => _util.BoolOrDefault("VCPS.PostScriptProcessor.PageNumberingEnabled", true);
 
-    public int NumberingReset => _util.IntOrDefault("VCPS.PostScriptProcessor.NumberingReset", 1);
+    public string PageNumberingRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.PageNumberingRegex", @"^\(XXX_NUM_XXX(?<reset>[01])\) t$");
 
-    public string SecondaryNumberingRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.SecondaryNumberingRegex", string.Empty);
+    public bool ContinuedBackPageEnabled => _util.BoolOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageEnabled", true);
 
-    public string ContinuedBackPageRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRegex", string.Empty);
+    public string ContinuedOnBackPageRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedOnBackPageRegex", string.Empty);
 
-    public string ContinuedBackPageRemoveRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveRegex", string.Empty);
+    public string ContinuedOnNextPageRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.ContinuedOnNextPageRegex", string.Empty);
 
-    public int ContinuedBackPageRemoveNegativeOffset => _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveNegativeOffset", 0);
+    public string FirstPageRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.FirstPageRegex", @"\[\(XXX_FIRST_P\) 740 \(AGE_XXX\)\] TJ");
 
-    public int ContinuedBackPageRemovePositiveOffset => _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemovePositiveOffset", 0);
+    public string BlankPageRegex => _util.StringOrDefault("VCPS.PostScriptProcessor.BlankPageRegex", @"\[\(XXX_BLANK_P\) 740 \(AGE_XXX\)\] TJ");
+
+    public int ContinuedBackPageRemoveNegativeOffset => _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemoveNegativeOffset", -5);
+
+    public int ContinuedBackPageRemovePositiveOffset => _util.IntOrDefault("VCPS.PostScriptProcessor.ContinuedBackPageRemovePositiveOffset", 15);
 
     #endregion
 
@@ -317,6 +317,24 @@ public class DefaultConfiguration : IConfiguration
     public string FileCryptorJavaOpts => _util.DirOrDefault("VCPS.Encryption.FileCryptorJavaOpts", "5g");
 
     public int NumberOfConcurrentProcesses => _util.IntOrDefault("VCPS.Encryption.NumberOfConcurrentProcesses", 3);
+
+    #endregion
+
+    #region IDynamicDataMatrixConfig
+
+    public string DmcGenerationDir => _util.DirOrDefault("VCPS.DynamicDataMatrix.DmcGenerationDir", "{TempDir}\\DynamicDataMatrixCodes");
+
+    public string DmcType => _util.StringOrDefaultInvalidThrow("VCPS.DynamicDataMatrix.DmcType", "21", @"^\d{2}$");
+
+    public string DmcOrderNumber => _util.StringOrDefaultInvalidThrow("VCPS.DynamicDataMatrix.DmcOrderNumber", "123456", @"^\d{6}$");
+
+    public string DmcConsignmentNumber => _util.StringOrDefaultInvalidThrow("VCPS.DynamicDataMatrix.DmcConsignmentNumber", "123456789", @"^\d{9}$");
+
+    public string DmcAddressBlockFunction => _util.StringOrDefaultInvalidThrow("VCPS.DynamicDataMatrix.DmcAddressBlockFunction", "129", @"^\d{3}$");
+
+    public string DmcAddressIdReturnAddress => _util.StringOrDefaultInvalidThrow("VCPS.DynamicDataMatrix.DmcAddressIdReturnAddress", "00000000", @"^0{8}$");
+
+    public string DmcFrankingLicenseNumber => _util.StringOrDefaultInvalidThrow("VCPS.DynamicDataMatrix.DmcFrankingLicenseNumber", "000000000", @"^\d{9}$");
 
     #endregion
 }

@@ -1,7 +1,6 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Business.Utils.Process;
-using Impression.Configuration;
 using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
@@ -26,12 +25,13 @@ public class SignatureVerifier
     private readonly ProcessManager _processManager;
 
     public SignatureVerifier(
-        IConfiguration config,
+        ISignatureConfig signatureConfig,
+        IDirectoryConfig directoryConfig,
         ProcessManager processManager
         )
     {
-        _signatureConfig = config;
-        _directoryConfig = config;
+        _signatureConfig = signatureConfig;
+        _directoryConfig = directoryConfig;
         _processManager = processManager;
     }
 

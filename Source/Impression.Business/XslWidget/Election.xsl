@@ -4,7 +4,7 @@
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template match="Elections">
+  <xsl:template match="Election">
     <xsl:param name="language" select="''" />
     <xsl:param name="label_header_no" select="'N°'" />
     <xsl:param name="label_header_name" select="'Nom'" />
@@ -15,34 +15,6 @@
     <xsl:param name="label_accumulation_1" select="'&#171;1x&#187; = inscrit une fois'" />
     <xsl:param name="label_accumulation_2" select="'&#171;2x&#187; = inscrit deux fois (cumul)'" />
     <xsl:param name="label_accumulation_3" select="'&#171;3x&#187; = inscrit trois fois (cumul)'" />
-
-    <elections>
-      <xsl:apply-templates select="Election">
-        <xsl:with-param name="language" select="$language" />
-        <xsl:with-param name="label_header_no" select="$label_header_no" />
-        <xsl:with-param name="label_header_name" select="$label_header_name" />
-        <xsl:with-param name="label_header_code_1x" select="$label_header_code_1x" />
-        <xsl:with-param name="label_header_code_2x" select="$label_header_code_2x" />
-        <xsl:with-param name="label_header_code_3x" select="$label_header_code_3x" />
-        <xsl:with-param name="label_accumulation_title" select="$label_accumulation_title" />
-        <xsl:with-param name="label_accumulation_1" select="$label_accumulation_1" />
-        <xsl:with-param name="label_accumulation_2" select="$label_accumulation_2" />
-        <xsl:with-param name="label_accumulation_3" select="$label_accumulation_3" />
-      </xsl:apply-templates>
-    </elections>
-  </xsl:template>
-
-  <xsl:template match="Election">
-    <xsl:param name="language" />
-    <xsl:param name="label_header_no" />
-    <xsl:param name="label_header_name" />
-    <xsl:param name="label_header_code_1x" />
-    <xsl:param name="label_header_code_2x" />
-    <xsl:param name="label_header_code_3x" />
-    <xsl:param name="label_accumulation_title" />
-    <xsl:param name="label_accumulation_1" />
-    <xsl:param name="label_accumulation_2" />
-    <xsl:param name="label_accumulation_3" />
 
     <election>
       <electiondescription>
@@ -146,13 +118,13 @@
     <xsl:param name="label_header_code_3x" />
     <xsl:param name="party_centered" />
 
-    <liste>
-      <listempty>
-        <xsl:value-of select="IsListEmpty" />
-      </listempty>
+    <electorallist>
+      <islistempty>
+        <xsl:value-of select="IslistEmpty" />
+      </islistempty>
 
       <xsl:if test="$party_centered = 'true'">
-        <listeheader>
+        <listheader>
           <candidate>
             <no>
               <xsl:value-of select="IndentureNumber"/>
@@ -189,7 +161,7 @@
               </code3>
             </xsl:if>
           </candidate>
-        </listeheader>
+        </listheader>
       </xsl:if>
 
       <xsl:apply-templates select="Candidate">
@@ -197,7 +169,7 @@
         <xsl:sort select="ReferenceOnPosition" />
         <xsl:with-param name="language" select="$language" />
       </xsl:apply-templates>
-    </liste>
+    </electorallist>
   </xsl:template>
 
   <xsl:template match="Candidate">

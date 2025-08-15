@@ -27,7 +27,7 @@
 
                   <!-- Used for continued back page message -->
                   <fo:block color="white">
-                    <xsl:text>XXX_REMOVE_PREVIOUS_BACK_PAGE_XXX</xsl:text>
+                    <xsl:text>XXX_BLANK_PAGE_XXX</xsl:text>
                   </fo:block>
 
                   <xsl:for-each select="blankpage/textline">
