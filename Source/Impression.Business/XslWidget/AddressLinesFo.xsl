@@ -9,7 +9,7 @@
 
   <xsl:template match="addresslines">
     <xsl:param name="width" />
-    <xsl:param name="dmc_width" select="'10mm'" />
+    <xsl:param name="dmc_width" select="outgoingdmcwidth" />
 
     <!-- Some cantons specify address line widths larger than the available space in the envelope sections. -->
     <!-- This was done to prevent long lines from spanning multiple lines. -->
@@ -75,8 +75,8 @@
                     <xsl:value-of select="$width" /> - <xsl:value-of select="$left_dmc_width"/> - <xsl:value-of select="$dmc_width"/> -2mm
                   </xsl:attribute>
 
-                  <xsl:if test="outgoingdatamatriximage != ''">
-                    <fo:external-graphic src="{outgoingdatamatriximage}"
+                  <xsl:if test="imagedatamatrixfileoutgoingmail != ''">
+                    <fo:external-graphic src="{imagedatamatrixfileoutgoingmail}"
                                          border="2mm solid white">
                       <xsl:attribute name="content-width">
                         <xsl:value-of select="$dmc_width" />

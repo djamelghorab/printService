@@ -55,7 +55,7 @@ public enum Error
     CodeDisplayFormatInvalidBallotCastingKeySize,
     CodeDisplayFormatInvalidVoteCastReturnCodeSize,
 
-    ImageMergerStandardMunicipalityIdIsNullOrEmpty,
+    ImageMergerMunicipalityIdIsNullOrEmpty,
 
     VcpsEngineAddCommandDuplicateConsumer,
     VcpsEngineConsumeException,
@@ -122,7 +122,7 @@ public enum Error
 
     ContestDisTransformerTransformConfigurationNull,
 
-    VotesTransformerAnswerUnknownAnswer,
+    VotesTransformerObjectsVotePositionInvalid,
     VotesTransformerObjectsBallotPositionInvalid,
     VotesTransformerObjectsVariantBallotQuestionNull,
     VotesTransformerObjectsVariantBallotInvalidQuestion,
@@ -131,33 +131,30 @@ public enum Error
     ElectionDisTransformerListsCenteredTypeUnknown,
     ElectionDisTransformerListElectionIdentificationNull,
     ElectionDisTransformerListListIdentificationNull,
-    ElectionDisTransformerCreateWriteInsEmptyListBlankCandidatesNotExists,
+    ElectionDisTransformerCreateWriteInsEmptyListCandidatesNotExists,
 
     FileEncryptorEncryptRunStdError,
     FileEncryptorCryptExitStdError,
     FileEncryptorFileNotExists,
+    FileEncryptorPasswordNull,
+    FileEncryptorPasswordTooShort,
+    FileEncryptorPasswordTooLong,
+    FileEncryptorPasswordNoUpperChar,
+    FileEncryptorPasswordNoLowerChar,
+    FileEncryptorPasswordNoSpecialChar,
+    FileEncryptorPasswordNoDigit,
+
     VotingCardEncryptionError,
     VotingCardEncryptionException,
 
-    ImageMergerSwissPostCtorImageCantonNull,
-    ImageMergerSwissPostCtorImageOutgoingMailPriorityANull,
-    ImageMergerSwissPostCtorImageReturnNoPostageSwissPaidANull,
-
-    ImageMergerStandardCtorImageCantonNull,
-    ImageMergerStandardCtorImageMunicipalityNull,
-    ImageMergerStandardCtorImageOutgoingMailPriorityANull,
-    ImageMergerStandardCtorImageOutgoingMailPriorityBNull,
-    ImageMergerStandardCtorImageReturnPleaseApplyPostageNull,
-    ImageMergerStandardCtorImageReturnNoPostageANull,
-    ImageMergerStandardCtorImageReturnNoPostageSwissPaidANull,
-    ImageMergerStandardCtorImageReturnNoPostageSwissPaidBNull,
-    ImageMergerStandardCtorImageReturnSwissPostECRNoPostageNull,
+    ImageMergerImageCantonNull,
+    ImageMergerImageMunicipalityNull,
+    ImageMergerImageOutgoingMailPriorityANull,
+    ImageMergerImageOutgoingMailPriorityBNull,
 
     VotingCardConfigReaderReadXslFoPageBreakVoteElectionConfigOddValues,
     VotingCardConfigReaderReadXslFoPageBreakVoteElectionConfigTryParseError,
 
-    DecryptorDecryptArgumentNull,
-    DecryptorDecryptDecryptFailed,
     ConfigurationUtilGetCantonConfigurationCantonInvalid,
     ConfigurationUtilGetCantonConfigurationCantonNotConfigured,
 
@@ -178,4 +175,14 @@ public enum Error
     FileEncryptorException,
     UriExtensions_OpenFileExplorer,
     VotersTransformerLanguageOfCorrespondanceUnknown,
+    ElectionsTransformerCandidatePartyCentered,
+    VotingCardXmlWriterWriteVoteElections,
+
+    DynamicDataMatrixOutgoingSenderInvoiceReferenceNumberInvalid,
+    DynamicDataMatrixReturnSenderInvoiceReferenceNumberInvalid,
+    DynamicDataMatrixVotingCardIdInvalid,
+
+    DateTimeFormatter_Format,
+    ConfigurationEditor_SetBaseCantonConfiguration,
+    VerifySignatureEvotingConfigCommand_Consume,
 }

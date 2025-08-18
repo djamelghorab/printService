@@ -11,10 +11,11 @@ namespace Impression.Business.Render.ContinuedBack;
 
 public class ContinuedBackPage : IContinuedBackPage
 {
-    private readonly bool _active;
-
-    private readonly Regex _continuedBackPageRegex;
-    private readonly Regex _removePreviousBackPageRegex;
+    private readonly IPostScriptProcessorConfig _postScriptProcessorConfig;
+    private readonly Regex _firstPageRegex;
+    private readonly Regex _continuedOnBackPageRegex;
+    private readonly Regex _continuedOnNextPageRegex;
+    private readonly Regex _blankPageRegex;
 
     private readonly int _negativeOffset;
     private readonly int _positiveOffset;
@@ -37,35 +38,45 @@ public class ContinuedBackPage : IContinuedBackPage
     /// 15:%FOPEndSVG
     /// </summary>
 
-    public ContinuedBackPage(bool active, IPostScriptProcessorConfig postScriptProcessorConfig)
+    public ContinuedBackPage(IPostScriptProcessorConfig postScriptProcessorConfig)
     {
-        if (!active)
+        _postScriptProcessorConfig = postScriptProcessorConfig;
+
+        if (!postScriptProcessorConfig.ContinuedBackPageEnabled)
         {
             return;
         }
 
-        _active = active;
-        _continuedBackPageRegex = new Regex(
-            postScriptProcessorConfig.ContinuedBackPageRegex,
+        _firstPageRegex = new Regex(
+            _postScriptProcessorConfig.FirstPageRegex,
             RegexOptions.Compiled,
             TimeSpan.FromSeconds(1));
-        _removePreviousBackPageRegex = new Regex(
-            postScriptProcessorConfig.ContinuedBackPageRemoveRegex,
+        _continuedOnBackPageRegex = new Regex(
+            postScriptProcessorConfig.ContinuedOnBackPageRegex,
             RegexOptions.Compiled,
             TimeSpan.FromSeconds(1));
+        _continuedOnNextPageRegex = new Regex(
+            postScriptProcessorConfig.ContinuedOnNextPageRegex,
+            RegexOptions.Compiled,
+            TimeSpan.FromSeconds(1));
+        _blankPageRegex = new Regex(
+            postScriptProcessorConfig.BlankPageRegex,
+            RegexOptions.Compiled,
+            TimeSpan.FromSeconds(1));
+
         _negativeOffset = postScriptProcessorConfig.ContinuedBackPageRemoveNegativeOffset;
         _positiveOffset = postScriptProcessorConfig.ContinuedBackPageRemovePositiveOffset;
     }
 
     public ContinuedBackPageAnalysis Analyse(Stream inputStream)
     {
-        if (!_active || inputStream == null)
+        if (!_postScriptProcessorConfig.ContinuedBackPageEnabled || inputStream == null)
         {
             return new ContinuedBackPageAnalysis();
         }
 
         // List containing tuples in the form:
-        // <line number, line type ("see back" or "XXX_REMOVE...")>
+        // <line number, line type>
         var linesMatchingRegex = new List<Tuple<long, MatchingLineType>>();
         long linesReadCounter = 0;
 
@@ -79,19 +90,31 @@ public class ContinuedBackPage : IContinuedBackPage
             {
                 string line = reader.ReadLine();
                 linesReadCounter++;
+
                 if (line == null)
                 {
+                    var tupleLineType = new Tuple<long, MatchingLineType>(linesReadCounter, MatchingLineType.EndOfDocument);
+                    linesMatchingRegex.Add(tupleLineType);
                     break;
                 }
-
-                if (_continuedBackPageRegex.IsMatch(line))
+                if (_firstPageRegex.IsMatch(line))
                 {
-                    var tupleLineType = new Tuple<long, MatchingLineType>(linesReadCounter, MatchingLineType.Continued);
+                    var tupleLineType = new Tuple<long, MatchingLineType>(linesReadCounter, MatchingLineType.FirstPage);
                     linesMatchingRegex.Add(tupleLineType);
                 }
-                else if (_removePreviousBackPageRegex.IsMatch(line))
+                else if (_continuedOnBackPageRegex.IsMatch(line))
                 {
-                    var tupleLineType = new Tuple<long, MatchingLineType>(linesReadCounter, MatchingLineType.RemovePrevious);
+                    var tupleLineType = new Tuple<long, MatchingLineType>(linesReadCounter, MatchingLineType.ContinuedOnBackPage);
+                    linesMatchingRegex.Add(tupleLineType);
+                }
+                else if (_continuedOnNextPageRegex.IsMatch(line))
+                {
+                    var tupleLineType = new Tuple<long, MatchingLineType>(linesReadCounter, MatchingLineType.ContinuedOnNextPage);
+                    linesMatchingRegex.Add(tupleLineType);
+                }
+                else if (_blankPageRegex.IsMatch(line))
+                {
+                    var tupleLineType = new Tuple<long, MatchingLineType>(linesReadCounter, MatchingLineType.BlankPage);
                     linesMatchingRegex.Add(tupleLineType);
                 }
             }
@@ -111,16 +134,16 @@ public class ContinuedBackPage : IContinuedBackPage
             long currentLine = currentTuple.Item1;
             var currentType = currentTuple.Item2;
 
-            // Is this the line containing "See back"?
-            if (currentType == MatchingLineType.Continued)
+            // Is this the line containing "Continued on back" or "Continued on next page"?
+            if (currentType == MatchingLineType.ContinuedOnBackPage || currentType == MatchingLineType.ContinuedOnNextPage)
             {
                 var nextTuple = linesMatchingRegex[i + 1];
                 var nextType = nextTuple.Item2;
 
-                // Is there a "XXX_REMOVE_PREVIOUS_XXX" immediately after?
-                if (nextType == MatchingLineType.RemovePrevious)
+                // Is there a "XXX_BLANK_PAGE_XXX" or "XXX_FIRST_PAGE_XXX" immediately after or is it the last page of the document ?
+                if (nextType == MatchingLineType.BlankPage || nextType == MatchingLineType.FirstPage || nextType == MatchingLineType.EndOfDocument)
                 {
-                    // Add the lines that need to be removed around the "See back" line
+                    // Add the lines that need to be removed around the "Continued on back/next page" line
                     for (int j = _negativeOffset; j <= _positiveOffset; j++)
                     {
                         continuedBackPageAnalysis.LinesToRemove.Add(currentLine + j);
@@ -134,10 +157,11 @@ public class ContinuedBackPage : IContinuedBackPage
 
     public bool ShouldRemove(long lineNumber, ContinuedBackPageAnalysis analysis)
     {
-        if (!_active)
+        if (!_postScriptProcessorConfig.ContinuedBackPageEnabled)
         {
             return false;
         }
+
         return analysis.LinesToRemove.Contains(lineNumber);
     }
 }

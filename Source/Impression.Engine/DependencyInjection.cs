@@ -2,6 +2,7 @@
 
 using Impression.Business.Crypto.Encryption;
 using Impression.Business.Crypto.Signature;
+using Impression.Business.DataMatrixCode;
 using Impression.Business.EvotingConfig;
 using Impression.Business.EvotingConfig.Contest;
 using Impression.Business.EvotingConfig.Register;
@@ -34,16 +35,7 @@ public static class DependencyInjection
             {
                 return serviceProvider.GetRequiredService<VcpsContextWrapper>().Instance;
             })
-            .AddTransient<VerifySignatureEvotingConfigCommand>(serviceProvider =>
-            {
-                return new VerifySignatureEvotingConfigCommand(
-                    serviceProvider.GetRequiredService<VcpsContext>(),
-                    serviceProvider.GetRequiredService<DisFileFinder>(),
-                    serviceProvider.GetRequiredService<IStateSupervisor>(),
-                    config.SignatureEnabled,
-                    serviceProvider.GetRequiredService<SignatureVerifier>(),
-                    config.ContestDir);
-            })
+            .AddTransient<VerifySignatureEvotingConfigCommand>()
             .AddTransient<InitCommand>()
             .AddTransient<MonitorXslFileChangesCommand>()
             .AddTransient<WaitToStartReportCommand>()
@@ -63,7 +55,8 @@ public static class DependencyInjection
                     serviceProvider.GetRequiredService<XmlWriterSettings>(),
                     config.CardXmlTempDir,
                     serviceProvider.GetRequiredService<IStateSupervisor>(),
-                    serviceProvider.GetRequiredService<VcpsContext>());
+                    serviceProvider.GetRequiredService<VcpsContext>(),
+                    serviceProvider.GetRequiredService<DynamicDataMatrixCodeWriter>());
             })
             .AddTransient<VerifySignatureEvotingPrintCommand>(serviceProvider =>
             {
@@ -78,7 +71,7 @@ public static class DependencyInjection
             .AddTransient<ReadInputVotersCommand>(serviceProvider =>
             {
                 return new ReadInputVotersCommand(
-                    serviceProvider.GetRequiredService<EvotingConfigReader<Generated.EvotingConfig.V60.configuration>>(),
+                    serviceProvider.GetRequiredService<EvotingConfigReader<Generated.EvotingConfig.V70.configuration>>(),
                     serviceProvider.GetRequiredService<VotersTransformer>(),
                     serviceProvider.GetRequiredService<VcpsContext>(),
                     serviceProvider.GetRequiredService<IStateSupervisor>());
@@ -93,7 +86,8 @@ public static class DependencyInjection
                     serviceProvider.GetRequiredService<IndexRecordFileReader>(),
                     config.IndexRecordXml,
                     serviceProvider.GetRequiredService<VotingCardConfigReader>(),
-                    serviceProvider.GetRequiredService<IVotingCardConfig>());
+                    serviceProvider.GetRequiredService<IVotingCardConfig>(),
+                    serviceProvider.GetRequiredService<FileEncryptor>());
             })
             .AddTransient<SynchroniseContextCommand>()
             .AddTransient<GenerateVotingCardCommand>(serviceProvider =>
@@ -125,7 +119,6 @@ public static class DependencyInjection
                     serviceProvider.GetRequiredService<FileZipper>(),
                     config.ZipTempDir,
                     serviceProvider.GetRequiredService<VcpsContext>(),
-                    config.EncryptionPsExecution,
                     config.EncryptionPdfExecution,
                     serviceProvider.GetRequiredService<FileEncryptor>(),
                     config.EncryptedOutputDir);
@@ -145,7 +138,6 @@ public static class DependencyInjection
                     serviceProvider.GetRequiredService<Signer>(),
                     serviceProvider.GetRequiredService<FileZipper>(),
                     config.ZipTempDir,
-                    config.EncryptionPsExecution,
                     config.EncryptionPdfExecution,
                     serviceProvider.GetRequiredService<FileEncryptor>(),
                     config.EncryptedOutputDir,

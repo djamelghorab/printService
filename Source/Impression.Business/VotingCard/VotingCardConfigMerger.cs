@@ -2,10 +2,11 @@
 
 using Impression.Bo.EvotingConfig.Contest;
 using Impression.Bo.VotingCard;
-using Impression.Business.EvotingConfig.OpeningHours;
+using Impression.Business.EvotingConfig.DateFormatter;
 using Impression.Enums;
 using System;
 using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace Impression.Business.VotingCard;
@@ -13,13 +14,13 @@ namespace Impression.Business.VotingCard;
 public class VotingCardConfigMerger
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VotingCardConfigMerger));
-    private readonly IEvotingOpeningHoursFormatter _evotingOpeningHoursFormatter;
+    private readonly IDateTimeFormatter _dateTimeFormatter;
     private const string GermanDayRegexString = "(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)";
     private readonly Regex _germanDayRegex;
 
-    public VotingCardConfigMerger(IEvotingOpeningHoursFormatter evotingOpeningHoursFormatter)
+    public VotingCardConfigMerger(IDateTimeFormatter dateTimeFormatter)
     {
-        _evotingOpeningHoursFormatter = evotingOpeningHoursFormatter;
+        _dateTimeFormatter = dateTimeFormatter;
         _germanDayRegex = new(GermanDayRegexString, RegexOptions.IgnoreCase | RegexOptions.Compiled, TimeSpan.FromSeconds(1));
     }
 
@@ -46,12 +47,12 @@ public class VotingCardConfigMerger
         VotingCardLayout votingCard,
         VotingCardConfig votingCardConfig)
     {
-        if (votingCard.Elections == null)
+        if (votingCard.VoteElections == null)
         {
             return;
         }
 
-        foreach (var election in votingCard.Elections)
+        foreach (var election in votingCard.VoteElections.OfType<Election>())
         {
             if (votingCardConfig.XslFoPageBreakElectionConfig.WildCardAllSpecified)
             {
@@ -74,12 +75,12 @@ public class VotingCardConfigMerger
         VotingCardLayout votingCard,
         VotingCardConfig votingCardConfig)
     {
-        if (votingCard.Votes == null)
+        if (votingCard.VoteElections == null)
         {
             return;
         }
 
-        foreach (var vote in votingCard.Votes)
+        foreach (var vote in votingCard.VoteElections.OfType<Vote>())
         {
             if (votingCardConfig.XslFoPageBreakVoteConfig.WildCardAllSpecified)
             {
@@ -185,14 +186,30 @@ public class VotingCardConfigMerger
             return;
         }
 
-        foreach (var entry in votingCardConfig.EvotingOpeningHoursText.LanguageValuesDictionary)
+        if (votingCardConfig.EvotingOpeningHoursText != null)
         {
-            string evotingOpeningHoursText = _evotingOpeningHoursFormatter.Format(
-                entry.Value,
-                matchingAuthorization.AuthorizationFromDate,
-                matchingAuthorization.AuthorizationToDate);
+            foreach (var entry in votingCardConfig.EvotingOpeningHoursText.LanguageValuesDictionary)
+            {
+                string evotingOpeningHoursText = _dateTimeFormatter.Format(
+                    entry.Value,
+                    matchingAuthorization.AuthorizationFromDate,
+                    entry.Key);
 
-            votingCard.EvotingOpeningHoursText.LanguageValuesDictionary.Add(entry.Key, evotingOpeningHoursText);
+                votingCard.EvotingOpeningHoursText.LanguageValuesDictionary.Add(entry.Key, evotingOpeningHoursText);
+            }
+        }
+
+        if (votingCardConfig.EvotingClosingHoursText != null)
+        {
+            foreach (var entry in votingCardConfig.EvotingClosingHoursText.LanguageValuesDictionary)
+            {
+                string evotingClosingHoursText = _dateTimeFormatter.Format(
+                    entry.Value,
+                    matchingAuthorization.AuthorizationToDate,
+                    entry.Key);
+
+                votingCard.EvotingClosingHoursText.LanguageValuesDictionary.Add(entry.Key, evotingClosingHoursText);
+            }
         }
     }
 }

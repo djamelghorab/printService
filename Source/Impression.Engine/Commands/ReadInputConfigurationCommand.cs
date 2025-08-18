@@ -1,5 +1,6 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
+using Impression.Business.Crypto.Encryption;
 using Impression.Business.IndexRecord;
 using Impression.Business.Municipalities;
 using Impression.Business.VotingCard;
@@ -28,6 +29,7 @@ public class ReadInputConfigurationCommand : ICommand
     private readonly string _indexRecordFilePath;
     private readonly VotingCardConfigReader _votingCardConfigReader;
     private readonly IVotingCardConfig _votingCardConfig;
+    private readonly FileEncryptor _fileEncryptor;
 
     /// <summary>
     /// Initializes a new instance of the ReadInputConfigurationCommand class.
@@ -40,7 +42,8 @@ public class ReadInputConfigurationCommand : ICommand
         IndexRecordFileReader indexRecordFileReader,
         string indexRecordFilePath,
         VotingCardConfigReader votingCardConfigReader,
-        IVotingCardConfig votingCardConfig)
+        IVotingCardConfig votingCardConfig,
+        FileEncryptor fileEncryptor)
     {
         _municipalityFileReader = municipalityFileReader;
         _xmlMunicipalitiesResource = xmlMunicipalitiesResource;
@@ -50,6 +53,7 @@ public class ReadInputConfigurationCommand : ICommand
         _indexRecordFilePath = indexRecordFilePath;
         _votingCardConfigReader = votingCardConfigReader;
         _votingCardConfig = votingCardConfig;
+        _fileEncryptor = fileEncryptor;
     }
 
     /// <summary>
@@ -72,6 +76,7 @@ public class ReadInputConfigurationCommand : ICommand
         }
 
         ReadVotingCardConfig();
+        ValidateEncryptionConfig();
 
         producer.Produce<SynchroniseContextCommand>(inputData);
     }
@@ -115,5 +120,13 @@ public class ReadInputConfigurationCommand : ICommand
     {
         var votingCardConfig = _votingCardConfigReader.Read(_votingCardConfig);
         _vcpsContext.VotingCardConfig = votingCardConfig;
+    }
+
+    /// <summary>
+    /// Reads the Encryption Config and make sure that the password is strong enough
+    /// </summary>
+    private void ValidateEncryptionConfig()
+    {
+        _fileEncryptor.CheckPasswordComplexity();
     }
 }

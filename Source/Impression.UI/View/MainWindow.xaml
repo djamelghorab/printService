@@ -45,16 +45,21 @@
 
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <!-- The first column acts as a margin -->
+                    <!-- The column 0 acts as a margin -->
                     <ColumnDefinition Width="35" />
                     <ColumnDefinition Width="Auto"/>
-                    <!-- The third column acts as a margin -->
+                    <!-- The column 2 acts as a margin -->
                     <ColumnDefinition Width="35" />
                     <ColumnDefinition Width="Auto" />
-                    <!-- The fifth column acts as a margin -->
+                    <!-- The column 4 acts as a margin -->
                     <ColumnDefinition Width="35" />
+                    <!-- The column 5 is blank space -->
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="250" />
+                    <!-- The column 7 is blank space -->
+                    <ColumnDefinition Width="35" />
+                    <ColumnDefinition Width="250" />
+                    <!-- The column 9 acts as a margin -->
                     <ColumnDefinition Width="35" />
                 </Grid.ColumnDefinitions>
 
@@ -91,8 +96,26 @@
         			   Style="{StaticResource MyRubanLabel}"
         			   Content="{Binding RubanButtonDescription, Converter={StaticResource TranslationConverter}}" />
 
-                <!-- Language -->
+                <!-- Layout Type -->
                 <StackPanel Grid.Column="6" Grid.Row="0"
+                            Orientation="Vertical"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Visibility="{Binding VisibilityLayoutType}">
+                    <TextBlock Text="{l:Translate LabelVotingCard}"
+                               Style="{StaticResource MyRubanLanguageTextBlock}"/>
+                    <ComboBox ItemsSource="{Binding LayoutTypes}"
+                              SelectedItem="{Binding SelectedLayoutType, Mode=TwoWay}"
+                              DisplayMemberPath="NativeName"
+                              Margin="0,2,0,0"
+                              FontSize="18pt"
+                              FontFamily="Calibri light"
+                              Background="White"
+                              IsEnabled="{Binding LayoutTypeSelectionEnabled}" />
+                </StackPanel>
+                
+                <!-- Language -->
+                <StackPanel Grid.Column="8" Grid.Row="0"
                             Orientation="Vertical"
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Center">

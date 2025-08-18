@@ -63,7 +63,7 @@ public class IndexRecordAbraxasMerger
             AnnexesLabel = indexRecord.Annexes.Label,
             AnnexesValue = _indexRecordCommonMerger.GetAnnexesValue(indexRecord.Annexes, votingCard),
             AdditionalInformationLabel = indexRecord.AdditionalInformation.Label,
-            AdditionalInformationValue = votingCard.AdditionalInformationValue,
+            AdditionalInformationValue = votingCard.VotingCardId,
         };
 
         string firstPageIndexRecord = GetFirstPageIndexRecord(indexRecord, indexRecordStructure);

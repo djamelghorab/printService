@@ -9,7 +9,7 @@ namespace Impression.Bo.EvotingConfig.Contest
         public string ContestIdentification { get; set; }
         public DateTime Date { get; set; }
         public AuthorizationBo[] Authorizations { get; set; }
-        public QuestionBo[] Questions { get; set; }
+        public VoteBo[] Votes { get; set; }
         public ElectionBo[] Elections { get; set; }
     }
 }

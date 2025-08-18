@@ -41,7 +41,8 @@ public class MunicipalityMerger
 
     public void Merge(
         Dictionary<string, Municipality> municipalities,
-        VotingCardLayout votingCard)
+        VotingCardLayout votingCard,
+        Bo.VotingCard.DynamicDataMatrixCode dynamicDataMatrixCode)
     {
         Logger.Info("Merge [Reference: {0}]", votingCard.VoterIdentification);
 
@@ -69,12 +70,13 @@ public class MunicipalityMerger
             return;
         }
 
-        MergeSwissAbroad(municipality, votingCard);
+        MergeSwissAbroad(municipality, votingCard, dynamicDataMatrixCode);
     }
 
     internal void MergeSwissAbroad(
         Municipality municipality,
-        VotingCardLayout votingCard)
+        VotingCardLayout votingCard,
+        Bo.VotingCard.DynamicDataMatrixCode dynamicDataMatrixCode)
     {
         votingCard.ZipCodeMunicipalityName = municipality.ZipCodeMunicipalityName;
         votingCard.ReturnAddress = TrimText(municipality.ReturnAddress);
@@ -85,7 +87,7 @@ public class MunicipalityMerger
             votingCard.ReturnMail = string.Format("{0}/{1}", _imageDir, municipality.ReturnMail).FopFilePath();
         }
 
-        MergeDatamatrix(municipality.Datamatrix, votingCard);
+        MergeDataMatrixCode(municipality.DataMatrixCode, votingCard, dynamicDataMatrixCode);
         MergeFreeTextLines(municipality.FreeTextLines, votingCard);
         MergeEvotingHelpdeskInfoTextLines(municipality.EvotingHelpdeskInfoTextLines, votingCard);
 
@@ -101,6 +103,8 @@ public class MunicipalityMerger
         {
             return;
         }
+
+        dynamicDataMatrixCode.IsSwissAbroad = true;
 
         if (!string.IsNullOrEmpty(swissAbroad.ZipCodeMunicipalityName))
         {
@@ -122,9 +126,9 @@ public class MunicipalityMerger
             votingCard.ReturnMail = string.Format("{0}/{1}", _imageDir, swissAbroad.ReturnMail).FopFilePath();
         }
 
-        if (swissAbroad.Datamatrix != null)
+        if (swissAbroad.DataMatrixCode != null)
         {
-            MergeDatamatrix(swissAbroad.Datamatrix, votingCard);
+            MergeDataMatrixCode(swissAbroad.DataMatrixCode, votingCard, dynamicDataMatrixCode);
         }
     }
 
@@ -248,24 +252,45 @@ public class MunicipalityMerger
         return result;
     }
 
-    internal void MergeDatamatrix(Datamatrix datamatrix, VotingCardLayout votingCard)
+    internal void MergeDataMatrixCode(
+        Generated.MunicipalitiesXml.DataMatrixCode dataMatrixCode,
+        VotingCardLayout votingCard,
+        DynamicDataMatrixCode dynamicDataMatrixCode)
     {
-        votingCard.ImageDatamatrixFileOutgoingMail = string.Empty;
-        votingCard.ImageDatamatrixFileReturnMail = string.Empty;
+        votingCard.ImageDataMatrixFileOutgoingMail = string.Empty;
+        votingCard.ImageDataMatrixFileReturnMail = string.Empty;
 
-        if (datamatrix == null)
+        if (dataMatrixCode == null)
         {
             return;
         }
 
-        if (!string.IsNullOrEmpty(datamatrix.FileOutgoingMail))
+        if (dataMatrixCode.OutgoingMail != null)
         {
-            votingCard.ImageDatamatrixFileOutgoingMail = string.Format("{0}/{1}", _imageDir, datamatrix.FileOutgoingMail).FopFilePath();
+            if (dataMatrixCode.OutgoingMail.Item is StaticDmcSettings staticDataSettings && !string.IsNullOrEmpty(staticDataSettings.FilePath))
+            {
+                votingCard.ImageDataMatrixFileOutgoingMail = string.Format("{0}/{1}", _imageDir, staticDataSettings.FilePath).FopFilePath();
+                votingCard.OutgoingDmcWidth = staticDataSettings.Size ?? "10mm";
+            }
+            else if (dataMatrixCode.OutgoingMail.Item is DynamicDmcSettings dynamicDmcSettings && !string.IsNullOrEmpty(dynamicDmcSettings.SenderInvoiceReferenceNumber))
+            {
+                dynamicDataMatrixCode.IsOutGoingMailDynamic = true;
+                dynamicDataMatrixCode.OutgoingSenderInvoiceReferenceNumber = dynamicDmcSettings.SenderInvoiceReferenceNumber;
+            }
         }
 
-        if (!string.IsNullOrEmpty(datamatrix.FileReturnMail))
+        if (dataMatrixCode.ReturnMail != null)
         {
-            votingCard.ImageDatamatrixFileReturnMail = string.Format("{0}/{1}", _imageDir, datamatrix.FileReturnMail).FopFilePath();
+            if (dataMatrixCode.ReturnMail.Item is StaticDmcSettings staticDataSettings && !string.IsNullOrEmpty(staticDataSettings.FilePath))
+            {
+                votingCard.ImageDataMatrixFileReturnMail = string.Format("{0}/{1}", _imageDir, staticDataSettings.FilePath).FopFilePath();
+                votingCard.ReturnDmcWidth = staticDataSettings.Size ?? "10mm";
+            }
+            else if (dataMatrixCode.ReturnMail.Item is DynamicDmcSettings dynamicDmcSettings && !string.IsNullOrEmpty(dynamicDmcSettings.SenderInvoiceReferenceNumber))
+            {
+                dynamicDataMatrixCode.IsReturnMailDynamic = true;
+                dynamicDataMatrixCode.ReturnSenderInvoiceReferenceNumber = dynamicDmcSettings.SenderInvoiceReferenceNumber;
+            }
         }
     }
 

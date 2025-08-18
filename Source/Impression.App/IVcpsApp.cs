@@ -11,6 +11,8 @@ public interface IVcpsApp
     string PdfDir { get; }
     string Title { get; }
     CultureInfo Language { get; }
+    LayoutType LayoutType { get; }
+    Canton Canton { get; }
     event Action<int> QueueEvent;
     event Action<string, FileState> Progress;
     event Action<ApplicationState> Running;

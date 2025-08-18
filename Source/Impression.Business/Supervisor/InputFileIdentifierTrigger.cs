@@ -10,11 +10,8 @@ public enum InputFileIdentifierTrigger
     Transform,
     Render,
     PdfRender,
-    SignPs,
     SignPdf,
-    ZipPs,
     ZipPdf,
-    EncryptPs,
     EncryptPdf,
     Finish,
     Empty

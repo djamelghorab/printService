@@ -52,7 +52,6 @@ public class VotersMerger
         votingCardLayout.AddressSpace6 = voter.AddressSpace6;
         votingCardLayout.AddressSpace7 = voter.AddressSpace7;
         votingCardLayout.FrankingArea = voter.FrankingArea;
-        votingCardLayout.AdditionalInformationValue = voter.VoterIdentification;
         votingCardLayout.VoterIdentification = voter.VoterIdentification;
         votingCardLayout.LanguageOfCorrespondance = voter.LanguageOfCorrespondance;
         votingCardLayout.FingerPrint = voter.FingerPrint.Replace(" ", "  ");
@@ -70,44 +69,26 @@ public class VotersMerger
         }
 
         votingCardLayout.ReturnAddress = _electorMergerConfig.TextReturnAddress;
-        votingCardLayout.TextFooter = _electorMergerConfig.TextFooter;
-
-        votingCardLayout.TextLegalInformationDE = _electorMergerConfig.TextLegalInformationDE;
-        votingCardLayout.TextLegalInformationFR = _electorMergerConfig.TextLegalInformationFR;
-        votingCardLayout.TextLegalInformationIT = _electorMergerConfig.TextLegalInformationIT;
-        votingCardLayout.TextLegalInformationRM = _electorMergerConfig.TextLegalInformationRM;
-
-        votingCardLayout.TextChoiceReturnCodesDE = _electorMergerConfig.TextChoiceReturnCodesDE;
-        votingCardLayout.TextChoiceReturnCodesFR = _electorMergerConfig.TextChoiceReturnCodesFR;
-        votingCardLayout.TextChoiceReturnCodesIT = _electorMergerConfig.TextChoiceReturnCodesIT;
-        votingCardLayout.TextChoiceReturnCodesRM = _electorMergerConfig.TextChoiceReturnCodesRM;
+        votingCardLayout.TextFooter = new LanguageLabels()
+        {
+            LanguageValuesDictionary = new()
+                {
+                    { "de", _electorMergerConfig.TextFooterDe },
+                    { "fr", _electorMergerConfig.TextFooterFr },
+                    { "it", _electorMergerConfig.TextFooterIt },
+                    { "rm", _electorMergerConfig.TextFooterRm }
+                }
+        };
 
         votingCardLayout.FileImageDir = string.Format("{0}/", _directoryConfig.ImageDir.FopFilePath());
 
+        votingCardLayout.ImageCanton = _imageMergerConfig.ImageCanton.FopPath();
         votingCardLayout.ImageStartVotingKey = _imageMergerConfig.ImageStartVotingKey.FopPath();
         votingCardLayout.ImageBallotCastingKey = _imageMergerConfig.ImageBallotCastingKey.FopPath();
         votingCardLayout.ImageVoteCastReturnCode = _imageMergerConfig.ImageVoteCastReturnCode.FopPath();
         votingCardLayout.ImageChoiceReturnCode = _imageMergerConfig.ImageChoiceReturnCode.FopPath();
 
-        votingCardLayout.ImageDatamatrixFileReturnMail = _imageMergerConfig.ImageDatamatrixFileReturnMail.FopPath();
-
-        votingCardLayout.ContestDate = "";
-
         votingCardLayout.VoterAuthorization = voter.AuthorizationIdentification;
-
-        return true;
-    }
-
-    public bool MergeMetadata(VotingCardLayout votingCardLayout, MetadataBo metadata)
-    {
-        Logger.Debug("Merge [Metadata : {0}]", metadata.EvotingConfigFileName);
-
-        votingCardLayout.ImageCanton = _imageMergerConfig.ImageCanton.FopPath();
-
-        if (_imageMergerConfig.ImageDatamatrixFileReturnMail != null)
-        {
-            votingCardLayout.ImageDatamatrixFileReturnMail = _imageMergerConfig.ImageDatamatrixFileReturnMail.FopPath();
-        }
 
         return true;
     }

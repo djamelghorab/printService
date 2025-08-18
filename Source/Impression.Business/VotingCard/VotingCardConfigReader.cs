@@ -37,6 +37,16 @@ public class VotingCardConfigReader
                     { "rm", votingCardConfig.EvotingOpeningHoursTextRm }
                 }
             },
+            EvotingClosingHoursText = new LanguageLabels()
+            {
+                LanguageValuesDictionary = new()
+                {
+                    { "de", votingCardConfig.EvotingClosingHoursTextDe },
+                    { "fr", votingCardConfig.EvotingClosingHoursTextFr },
+                    { "it", votingCardConfig.EvotingClosingHoursTextIt },
+                    { "rm", votingCardConfig.EvotingClosingHoursTextRm }
+                }
+            },
         };
     }
 

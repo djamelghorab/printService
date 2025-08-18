@@ -1,8 +1,10 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Business.Crypto.Signature;
+using Impression.Business.EvotingConfig;
 using Impression.Business.Supervisor;
 using Impression.Business.Utils;
+using Impression.Configuration.Interfaces;
 using Impression.Engine.Commands.Utils;
 using Impression.Engine.Data;
 using Impression.Enums;
@@ -19,10 +21,11 @@ public class VerifySignatureEvotingConfigCommand : ICommand
 
     private readonly VcpsContext _vcpsContext;
     private readonly DisFileFinder _disFileFinder;
+    private readonly EvotingConfigFileFilter _evotingConfigFileFilter;
     private readonly IStateSupervisor _stateSupervisor;
-    private readonly bool _verificationEnabled;
     private readonly SignatureVerifier _signatureVerifier;
-    private readonly string _evotingFilesDirectory;
+    private readonly ISupervisorConfig _supervisorConfig;
+    private readonly string _contestDir;
 
     private bool _firstContest;
 
@@ -32,17 +35,20 @@ public class VerifySignatureEvotingConfigCommand : ICommand
     public VerifySignatureEvotingConfigCommand(
         VcpsContext vcpsContext,
         DisFileFinder disFileFinder,
+        EvotingConfigFileFilter evotingConfigFileFilter,
         IStateSupervisor stateSupervisor,
-        bool verificationEnabled,
         SignatureVerifier signatureVerifier,
-        string evotingFilesDirectory)
+        ISupervisorConfig supervisorConfig,
+        IDirectoryConfig directoryConfig)
     {
         _vcpsContext = vcpsContext;
         _disFileFinder = disFileFinder;
+        _evotingConfigFileFilter = evotingConfigFileFilter;
         _stateSupervisor = stateSupervisor;
-        _verificationEnabled = verificationEnabled;
         _signatureVerifier = signatureVerifier;
-        _evotingFilesDirectory = evotingFilesDirectory;
+        _supervisorConfig = supervisorConfig;
+        _contestDir = directoryConfig.ContestDir;
+
         _firstContest = true;
     }
 
@@ -53,9 +59,32 @@ public class VerifySignatureEvotingConfigCommand : ICommand
     /// </summary>
     public void Consume(ProducedData inputData, IProducer producer, CancellationToken cancellationToken)
     {
-        Logger.Info("List [configurationDir: {0}]", _evotingFilesDirectory);
-        var files = _disFileFinder.FindEvotingConfig(_evotingFilesDirectory);
+        Logger.Info("List [configurationDir: {0}]", _contestDir);
+        var files = _disFileFinder.FindEvotingConfig(_contestDir);
         Logger.Info("List [Number of files in configurationDir : {0}]", files.Count);
+
+        files = _evotingConfigFileFilter.Filter(files);
+
+        if (files.Count == 0)
+        {
+            Logger.Error(
+                Error.VerifySignatureEvotingConfigCommand_Consume,
+                "No XML e-voting configuration file have been found.");
+        }
+
+        if (!_supervisorConfig.SignatureEnabled)
+        {
+            Logger.Warning(
+                Warning.VerifySignatureEvotingConfigCommand_Consume,
+                "Signature verification disabled");
+        }
+
+        if (!_supervisorConfig.EncryptionPdfExecution)
+        {
+            Logger.Warning(
+                Warning.VerifySignatureEvotingConfigCommand_Consume,
+                "PDF encryption disabled");
+        }
 
         foreach (string file in files)
         {
@@ -101,7 +130,7 @@ public class VerifySignatureEvotingConfigCommand : ICommand
     /// </summary>
     private void VerifySignature(string file)
     {
-        if (!_verificationEnabled)
+        if (!_supervisorConfig.SignatureEnabled)
         {
             return;
         }
@@ -111,8 +140,10 @@ public class VerifySignatureEvotingConfigCommand : ICommand
 
         if (!verified)
         {
-            Logger.ErrorAndException(Error.VerifySignatureVotingConfigCommandConsumeVerifyFailed,
-                "File : [{0}]", file);
+            Logger.ErrorAndException(
+                Error.VerifySignatureVotingConfigCommandConsumeVerifyFailed,
+                "File : [{0}]",
+                file);
         }
     }
 }

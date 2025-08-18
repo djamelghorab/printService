@@ -9,7 +9,6 @@ public interface IImageMergerConfig
     string ImageMunicipalitySwissAbroad { get; }
     string ImageOutgoingMailPriorityA { get; }
     string ImageOutgoingMailPriorityB { get; }
-    string ImageDatamatrixFileReturnMail { get; }
     string ImageStartVotingKey { get; }
     string ImageBallotCastingKey { get; }
     string ImageVoteCastReturnCode { get; }

@@ -14,7 +14,6 @@ public static class DependencyInjection
             .AddSingleton<IApplicationConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IDirectoryConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IReportConfig>(sp => sp.GetService<IConfiguration>())
-            .AddSingleton<IElectionsConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IElectorMergerConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IImageMergerConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IReportMergerConfig>(sp => sp.GetService<IConfiguration>())
@@ -26,6 +25,8 @@ public static class DependencyInjection
             .AddSingleton<IAddressTransformerConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IEncryptionConfig>(sp => sp.GetService<IConfiguration>())
             .AddSingleton<IContestMergerConfig>(sp => sp.GetService<IConfiguration>())
-            .AddSingleton<ISignatureConfig>(sp => sp.GetService<IConfiguration>());
+            .AddSingleton<ISignatureConfig>(sp => sp.GetService<IConfiguration>())
+            .AddSingleton<IDynamicDataMatrixConfig>(sp => sp.GetService<IConfiguration>())
+            .AddSingleton<ConfigurationEditor>();
     }
 }

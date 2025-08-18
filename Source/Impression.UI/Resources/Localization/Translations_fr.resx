@@ -141,9 +141,6 @@
   <data name="MessageWaiting" xml:space="preserve">
     <value>En attente</value>
   </data>
-  <data name="StatusPsCrypted" xml:space="preserve">
-    <value>En attente du rapport d'impression</value>
-  </data>
   <data name="StatusPdfCrypted" xml:space="preserve">
     <value>En attente du rapport d'impression</value>
   </data>
@@ -162,9 +159,6 @@
   <data name="StatusRendered" xml:space="preserve">
     <value>Création du PDF</value>
   </data>
-  <data name="StatusPsSigned" xml:space="preserve">
-    <value>Compression des fichiers d'impression</value>
-  </data>
   <data name="StatusPdfSigned" xml:space="preserve">
     <value>Compression des fichiers d'impression</value>
   </data>
@@ -179,9 +173,6 @@
   </data>
   <data name="StatusWaiting" xml:space="preserve">
     <value>En attente</value>
-  </data>
-  <data name="StatusPsZipped" xml:space="preserve">
-    <value>Chiffrement des fichiers d'impression</value>
   </data>
   <data name="StatusPdfZipped" xml:space="preserve">
     <value>Chiffrement des fichiers d'impression</value>
@@ -200,5 +191,14 @@
   </data>
   <data name="MessageIntegrityVerified" xml:space="preserve">
     <value>L’intégrité du logiciel a été validée. En attente d’impression.</value>
+  </data>
+  <data name="LabelVotingCard" xml:space="preserve">
+    <value>Carte de vote</value>
+  </data>
+  <data name="LayoutTypeSwissAbroad" xml:space="preserve">
+    <value>Suisse de l'étranger</value>
+  </data>
+  <data name="LayoutTypeSwissResident" xml:space="preserve">
+    <value>Résident suisse</value>
   </data>
 </root>

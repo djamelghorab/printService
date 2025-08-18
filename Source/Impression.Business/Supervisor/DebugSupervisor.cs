@@ -25,12 +25,6 @@ public class DebugSupervisor : IStateSupervisor
         remove => Progress -= value;
     }
 
-    public StateChangeResult EncryptPs(string identifier, CancellationToken cancellationToken = default)
-    {
-        Progress(identifier, InputFileIdentifierState.PsEncrypted);
-        return StateChangeResult.Ok;
-    }
-
     public StateChangeResult EncryptPdf(string identifier, CancellationToken cancellationToken = default)
     {
         Progress(identifier, InputFileIdentifierState.PdfEncrypted);
@@ -82,12 +76,6 @@ public class DebugSupervisor : IStateSupervisor
         return StateChangeResult.Ok;
     }
 
-    public StateChangeResult SignPs(string identifier, CancellationToken cancellationToken = default)
-    {
-        Progress(identifier, InputFileIdentifierState.PsSigned);
-        return StateChangeResult.Ok;
-    }
-
     public StateChangeResult SignPdf(string identifier, CancellationToken cancellationToken = default)
     {
         Progress(identifier, InputFileIdentifierState.PdfSigned);
@@ -110,11 +98,6 @@ public class DebugSupervisor : IStateSupervisor
     }
 
     public StateChangeResult Transform(string identifier, CancellationToken cancellationToken = default)
-    {
-        return StateChangeResult.Ok;
-    }
-
-    public StateChangeResult ZipPs(string identifier, CancellationToken cancellationToken = default)
     {
         return StateChangeResult.Ok;
     }
