@@ -3,8 +3,8 @@
 using Impression.Bo.EvotingConfig.Contest;
 using Impression.Bo.EvotingConfig.Register;
 using Impression.Bo.VotingCard;
+using Impression.Bo.VotingCard.Interfaces;
 using Impression.Business.EvotingConfig.NameLengthChecker;
-using Impression.Business.EvotingConfig.OpeningHours;
 using Impression.Business.EvotingPrint;
 using Impression.Contract;
 using Impression.Enums;
@@ -24,14 +24,10 @@ public class ContestMerger
 {
     private Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(ContestMerger));
 
-    private readonly IDateTimeFormatter _dateTimeFormatter;
     private readonly ICandidateNameLengthChecker _candidateNameLengthChecker;
 
-    public ContestMerger(
-        IDateTimeFormatter dateTimeFormatter,
-        ICandidateNameLengthChecker candidateNameLengthChecker)
+    public ContestMerger(ICandidateNameLengthChecker candidateNameLengthChecker)
     {
-        _dateTimeFormatter = dateTimeFormatter;
         _candidateNameLengthChecker = candidateNameLengthChecker;
     }
 
@@ -47,42 +43,13 @@ public class ContestMerger
         votingCardLayout.ContestDate_DD_MM_YYYY = Date_DD_MMMM_YYYY(contest.Date);
         votingCardLayout.ContestDate_DD_MMMM_YYYY_DE = Date_DD_MMMM_YYYY_DE(contest.Date);
 
-        OpeningAndClosingHourBallotBox(votingCardLayout, contest);
+        var votes = Votes(contest, votingCardLayout.DomainsOfInfluence);
 
-        var questions = Questions(contest, votingCardLayout.DomainsOfInfluence);
-        votingCardLayout.Votes = Votes(
-            questions,
-            votingCardLayout.DomainsOfInfluence);
-
-        votingCardLayout.Elections = Elections(elections, votingCardLayout.DomainsOfInfluence);
-
+        votingCardLayout.VoteElections = new List<IVoteElection>();
+        votingCardLayout.VoteElections.AddRange(Votes(votes, votingCardLayout.DomainsOfInfluence));
+        votingCardLayout.VoteElections.AddRange(Elections(elections, votingCardLayout.DomainsOfInfluence));
+        votingCardLayout.VoteElections = votingCardLayout.VoteElections.OrderBy(sort => sort.Position).ToList();
         OnlyKeepOfficialMunicipalityLanguages(votingCardLayout);
-
-        votingCardLayout.ContestOfFrDe = ContestOfFrDe(votingCardLayout.Votes, votingCardLayout.Elections);
-    }
-
-    internal void OpeningAndClosingHourBallotBox(VotingCardLayout votingCardLayout, ContestBo contest)
-    {
-        votingCardLayout.StartDateEvoteFr = string.Empty;
-        votingCardLayout.StartDateEvoteDe = string.Empty;
-
-        if (votingCardLayout.VoterAuthorization == null || contest.Authorizations == null)
-        {
-            return;
-        }
-
-        var authorizationMatchingVoter = Array.Find(
-            contest.Authorizations,
-            x => x.AuthorizationIdentification.Equals(
-                votingCardLayout.VoterAuthorization,
-                StringComparison.Ordinal));
-
-        votingCardLayout.StartDateEvoteFr = _dateTimeFormatter.FormatFr(
-            authorizationMatchingVoter.AuthorizationFromDate,
-            authorizationMatchingVoter.AuthorizationToDate);
-        votingCardLayout.StartDateEvoteDe = _dateTimeFormatter.FormatDe(
-            authorizationMatchingVoter.AuthorizationFromDate,
-            authorizationMatchingVoter.AuthorizationToDate);
     }
 
     internal string Date_DD_MMMM_YYYY(DateTime contestDate)
@@ -94,29 +61,6 @@ public class ContestMerger
     {
         var culture = CultureInfo.CreateSpecificCulture("de-DE");
         return contestDate.ToString("d. MMMM yyyy", culture);
-    }
-
-    private string ContestOfFrDe(List<Vote> votes, List<Election> elections)
-    {
-        string contestOfFrDe = "Scrutin du / Urnengang vom";
-        string voteOfFrDe = "Votation du / Abstimmung vom";
-        string electionOfFrDe = "Election du / Wahl vom";
-
-        bool hasVotes = votes != null && votes.Count != 0;
-        bool hasElections = elections != null && elections.Count != 0;
-
-        if (hasVotes && !hasElections)
-        {
-            return voteOfFrDe;
-        }
-        else if (hasElections && !hasVotes)
-        {
-            return electionOfFrDe;
-        }
-        else
-        {
-            return contestOfFrDe;
-        }
     }
 
     private ElectionBo ElectionInDomainOfInfluence(ElectionBo election, DomainOfInfluenceBo[] domainsOfInfluence)
@@ -216,6 +160,7 @@ public class ContestMerger
             ElectionDescription = LanguageLabels(electionXml.ElectionDescription),
             ElectionDescriptionShort = LanguageLabels(electionXml.ElectionDescriptionShort),
             DomainOfInfluence = DomainOfInfluence(electionXml.DomainOfInfluence, domainsOfInfluence),
+            Position = electionXml.ElectionGroupPosition,
 
             Lists = (from list in electionXml.Lists
                      select ElectoralList(list, electionXml, blankCandidatesEmptyList)).ToList()
@@ -444,31 +389,6 @@ public class ContestMerger
         return result;
     }
 
-    private List<QuestionBo> Questions(ContestBo contest, DomainOfInfluenceBo[] domainsOfInfluence)
-    {
-        if (contest.Questions == null)
-        {
-            return [];
-        }
-        if (domainsOfInfluence == null)
-        {
-            return [];
-        }
-
-        var result = new List<QuestionBo>();
-        foreach (var question in contest.Questions)
-        {
-            foreach (var domainOfInfluence in domainsOfInfluence)
-            {
-                if (question.DomainOfInfluence == domainOfInfluence.Id)
-                {
-                    result.Add(question);
-                }
-            }
-        }
-        return result;
-    }
-
     private List<Question> Questions(IEnumerable<QuestionBo> questions)
     {
         var result = from question in questions
@@ -476,15 +396,8 @@ public class ContestMerger
                      {
                          Number = question.Number,
                          Position = question.Position,
-                         IsGrouped = false,
-                         BallotQuestionFr = question.BallotQuestionFr,
                          BallotQuestion = LanguageLabels(question.BallotQuestion),
                          BallotQuestionTitle = LanguageLabels(question.BallotQuestionTitle),
-                         YesIdentificationCode = OptionId(AnswerType.Yes, question.Answers),
-                         NoIdentificationCode = OptionId(AnswerType.No, question.Answers),
-                         BlankIdentificationCode = OptionId(AnswerType.Empty, question.Answers),
-                         InitiativeIdentificationCode = OptionId(AnswerType.Initiative, question.Answers),
-                         CounterProposalIdentificationCode = OptionId(AnswerType.CounterProposal, question.Answers),
                          Answers = question.Answers.Select(answer => new Answer
                          {
                              AnswerLabel = LanguageLabels(answer.AnswerLabel),
@@ -493,53 +406,55 @@ public class ContestMerger
                          IsTieBreakQuestion = question.IsTieBreakQuestion,
                      };
 
-        var questionsList = result.ToList();
+        return result.ToList();
+    }
 
-        ApplyGroup(questionsList);
+    private List<VoteBo> Votes(ContestBo contest, DomainOfInfluenceBo[] domainsOfInfluence)
+    {
+        if (contest.Votes == null)
+        {
+            return [];
+        }
+        if (domainsOfInfluence == null)
+        {
+            return [];
+        }
 
-        return questionsList;
+        var result = new List<VoteBo>();
+        foreach (var vote in contest.Votes)
+        {
+            foreach (var domainOfInfluence in domainsOfInfluence)
+            {
+                if (vote.DomainOfInfluence == domainOfInfluence.Id)
+                {
+                    result.Add(vote);
+                }
+            }
+        }
+        return result;
     }
 
     private List<Vote> Votes(
-        IEnumerable<QuestionBo> questions,
+        IEnumerable<VoteBo> voteBos,
         DomainOfInfluenceBo[] domainsOfInfluence)
     {
-        var dictionary =
-            new Dictionary<string, List<QuestionBo>>();
-
-        var keys = questions.Select(question => question.DomainOfInfluence).Distinct();
-
-        foreach (string key in keys)
-        {
-            dictionary.Add(key, []);
-        }
-
-        foreach (var question in questions)
-        {
-            dictionary[question.DomainOfInfluence].Add(question);
-        }
-
         var votes = new List<Vote>();
 
-        foreach (string key in keys)
+        foreach (var voteBo in voteBos)
         {
-            var domainOfInfluence = DomainOfInfluence(key, domainsOfInfluence);
-            var voteDescription = LanguageLabels(dictionary[key][0].VoteDescription);
+            var domainOfInfluence = DomainOfInfluence(voteBo.DomainOfInfluence, domainsOfInfluence);
+            var voteDescription = LanguageLabels(voteBo.VoteDescription);
 
             votes.Add(
                 new Vote
                 {
+                    Position = voteBo.VotePosition,
                     DomainOfInfluence = domainOfInfluence,
-                    Identification = dictionary[key][0].VoteIdentification,
+                    Identification = voteBo.VoteIdentification,
                     Description = voteDescription,
-                    Questions = Questions(dictionary[key])
+                    Questions = Questions(voteBo.Questions)
                 }
             );
-        }
-
-        foreach (var vote in votes)
-        {
-            ApplyGroup(vote.Questions);
         }
 
         return votes;
@@ -560,67 +475,6 @@ public class ContestMerger
         Logger.Error(Error.ContestMergerDomainOfInfluenceNotFound, "Domain of influence ID : {0}", domainOfInfluenceId);
 
         return new DomainOfInfluenceBo();
-    }
-
-    /// <summary>
-    /// The lines separating the items of the same complex vote 1a, 1b, 1c
-    /// should be removed or simplified.
-    /// To do this, we need to know that the items belong
-    /// to the same group, and the items of the same group must follow one another.
-    /// 
-    /// So :
-    /// 
-    /// question 1a
-    /// question 1b
-    /// question 1c
-    /// question 2
-    /// question 3
-    /// 
-    /// Will output :
-    /// 
-    /// question 1a  |  Grouped 
-    /// question 1b  |  Grouped 
-    /// question 1c  |
-    /// question 2   |
-    /// question 3   |
-    /// 
-    /// </summary>
-    /// <param name="questions"></param>
-    private void ApplyGroup(List<Question> questions)
-    {
-        Question previousQuestion = null;
-        foreach (var question in questions)
-        {
-            if (previousQuestion == null)
-            {
-                previousQuestion = question;
-                continue;
-            }
-
-            if (question == null)
-            {
-                continue;
-            }
-
-            if (question.Position == previousQuestion.Position)
-            {
-                previousQuestion.IsGrouped = true;
-            }
-
-            previousQuestion = question;
-        }
-    }
-
-    private string OptionId(AnswerType AnswerType, AnswerBo[] answers)
-    {
-        foreach (var answer in answers)
-        {
-            if (answer.StandardAnswerType == AnswerType)
-            {
-                return answer.CodeIdentifierKey;
-            }
-        }
-        return string.Empty;
     }
 
     internal LanguageLabels LanguageLabels(LabelLanguageValueBo[] labelLanguageValues)
@@ -653,52 +507,58 @@ public class ContestMerger
 
         var languagesToShow = votingCardLayout.MunicipalityLanguages.Select(l => l.ToIsoString());
 
-        FilterLanguagesInVotes(votingCardLayout, languagesToShow);
-        FilterLanguagesInElections(votingCardLayout, languagesToShow);
-    }
-
-    private void FilterLanguagesInVotes(VotingCardLayout votingCardLayout, IEnumerable<string> languagesToShow)
-    {
-        foreach (var vote in votingCardLayout.Votes)
+        foreach (var voteElection in votingCardLayout.VoteElections)
         {
-            if (vote.DomainOfInfluence == null
-                || vote.DomainOfInfluence.Type == null
-                || !vote.DomainOfInfluence.Type.Equals(DomainOfInfluenceType.Municipality, StringComparison.InvariantCultureIgnoreCase))
+            switch (voteElection)
             {
-                continue;
-            }
-
-            FilterLanguageInLanguageLabels(vote.Description, languagesToShow);
-
-            foreach (var question in vote.Questions)
-            {
-                FilterLanguageInLanguageLabels(question.BallotQuestion, languagesToShow);
-                FilterLanguageInLanguageLabels(question.BallotQuestionTitle, languagesToShow);
-
-                foreach (var answer in question.Answers)
-                {
-                    FilterLanguageInLanguageLabels(answer.AnswerLabel, languagesToShow);
-                }
+                case Vote v:
+                    FilterLanguagesInVotes(v, languagesToShow);
+                    break;
+                case Election e:
+                    FilterLanguagesInElections(e, languagesToShow);
+                    break;
+                default:
+                    break;
             }
         }
     }
 
-    private void FilterLanguagesInElections(VotingCardLayout votingCardLayout, IEnumerable<string> languagesToShow)
+    private void FilterLanguagesInVotes(Vote vote, IEnumerable<string> languagesToShow)
     {
-        foreach (var election in votingCardLayout.Elections)
+        if (vote.DomainOfInfluence == null
+            || vote.DomainOfInfluence.Type == null
+            || !vote.DomainOfInfluence.Type.Equals(DomainOfInfluenceType.Municipality, StringComparison.InvariantCultureIgnoreCase))
         {
-            if (election.DomainOfInfluence == null
-                || election.DomainOfInfluence.Type == null
-                || !election.DomainOfInfluence.Type.Equals(DomainOfInfluenceType.Municipality, StringComparison.InvariantCultureIgnoreCase))
-            {
-                continue;
-            }
-
-            FilterLanguageInLanguageLabels(election.ElectionDescription, languagesToShow);
-            FilterLanguageInLanguageLabels(election.ElectionDescriptionShort, languagesToShow);
-
-            FilterLanguagesInLists(languagesToShow, election);
+            return;
         }
+
+        FilterLanguageInLanguageLabels(vote.Description, languagesToShow);
+
+        foreach (var question in vote.Questions)
+        {
+            FilterLanguageInLanguageLabels(question.BallotQuestion, languagesToShow);
+            FilterLanguageInLanguageLabels(question.BallotQuestionTitle, languagesToShow);
+
+            foreach (var answer in question.Answers)
+            {
+                FilterLanguageInLanguageLabels(answer.AnswerLabel, languagesToShow);
+            }
+        }
+    }
+
+    private void FilterLanguagesInElections(Election election, IEnumerable<string> languagesToShow)
+    {
+        if (election.DomainOfInfluence == null
+            || election.DomainOfInfluence.Type == null
+            || !election.DomainOfInfluence.Type.Equals(DomainOfInfluenceType.Municipality, StringComparison.InvariantCultureIgnoreCase))
+        {
+            return;
+        }
+
+        FilterLanguageInLanguageLabels(election.ElectionDescription, languagesToShow);
+        FilterLanguageInLanguageLabels(election.ElectionDescriptionShort, languagesToShow);
+
+        FilterLanguagesInLists(languagesToShow, election);
     }
 
     private void FilterLanguagesInLists(IEnumerable<string> languagesToShow, Election election)

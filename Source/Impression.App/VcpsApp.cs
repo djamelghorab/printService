@@ -30,20 +30,20 @@ public class VcpsApp : IVcpsApp
     private readonly object _lock = new();
 
     public string PdfDir { get; }
-
     public string Title
     {
         get
         {
             string canton = _configuration.Canton.ToString();
             var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
-            string versionOnThreeLevels = string.Format("{0}.{1}.{2}", version.Major, version.Minor, version.Build);
-            string title = string.Format("Voting Card Print Service {0} (version {1})", canton, versionOnThreeLevels);
-            return title;
+            string versionFormatted = string.Format("{0}.{1}.{2}.{3}", version.Major, version.Minor, version.Build, version.Revision);
+            return string.Format("Voting Card Print Service {0} (version {1})", canton, versionFormatted);
         }
     }
-
     public CultureInfo Language => _language.GetLanguage();
+    public LayoutType LayoutType { get; }
+    public Canton Canton { get; }
+
 
     public event Action<int> QueueEvent = delegate { };
     public event Action<string, FileState> Progress = delegate { };
@@ -70,6 +70,8 @@ public class VcpsApp : IVcpsApp
         _hashVerifier = hashVerifier;
         _disFileFinder = disFileFinder;
         PdfDir = _configuration.PdfOutputDir;
+        LayoutType = _configuration.LayoutType;
+        Canton = _configuration.Canton;
 
         Log4NetLogger.NotifyError += (error, detail) =>
         {

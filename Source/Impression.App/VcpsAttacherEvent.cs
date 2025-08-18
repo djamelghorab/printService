@@ -1,21 +1,32 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
+using Impression.Enums;
+
 namespace Impression.App;
 
 public class VcpsAttacherEvent
 {
     private static Logging.ILogger Logger => Logging.Logger.GetInstance(typeof(VcpsAttacherEvent));
 
-    public void AttachEvent(IVcpsApp vcpsApp)
+    public void AttachEvents(IVcpsApp vcpsApp)
     {
-        vcpsApp.Progress += (id, fileState) =>
-        {
-            Logger.Info("Progress : {0} - {1}", id, fileState);
-        };
+        vcpsApp.Progress += ProgessEvent;
+        vcpsApp.Running += RunningEvent;
+    }
 
-        vcpsApp.Running += (applicationState) =>
-        {
-            Logger.Info("Total : {0}", applicationState);
-        };
+    public void DetachEvents(IVcpsApp vcpsApp)
+    {
+        vcpsApp.Progress -= ProgessEvent;
+        vcpsApp.Running -= RunningEvent;
+    }
+
+    private void ProgessEvent(string id, FileState fileState)
+    {
+        Logger.Info("Progress : {0} - {1}", id, fileState);
+    }
+
+    private void RunningEvent(ApplicationState applicationState)
+    {
+        Logger.Info("Total : {0}", applicationState);
     }
 }

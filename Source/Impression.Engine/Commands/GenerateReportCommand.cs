@@ -45,7 +45,6 @@ public class GenerateReportCommand : ICommand
     private readonly Signer _signer;
     private readonly FileZipper _fileZipper;
     private readonly string _zipDir;
-    private readonly bool _encryptionPsExecution;
     private readonly bool _encryptionPdfExecution;
     private readonly FileEncryptor _fileEncryptor;
     private readonly string _encryptedDir;
@@ -72,7 +71,6 @@ public class GenerateReportCommand : ICommand
         Signer signer,
         FileZipper fileZipper,
         string zipDir,
-        bool encryptionPsExecution,
         bool encryptionPdfExecution,
         FileEncryptor fileEncryptor,
         string encryptedDir,
@@ -90,7 +88,6 @@ public class GenerateReportCommand : ICommand
         _signer = signer;
         _fileZipper = fileZipper;
         _zipDir = zipDir;
-        _encryptionPsExecution = encryptionPsExecution;
         _encryptionPdfExecution = encryptionPdfExecution;
         _fileEncryptor = fileEncryptor;
         _encryptedDir = encryptedDir;
@@ -119,20 +116,8 @@ public class GenerateReportCommand : ICommand
         outputFilePathHolder = GhostScriptConverter(outputFilePathHolder, cancellationToken);
         _stateSupervisor.RenderPdf(_stateSupervisor.ReportIdentifier, cancellationToken);
 
-        Sign(ReportProcessStep.DeliveryNotePsSigned, outputFilePathHolder, cancellationToken);
-        Zip(outputFilePathHolder, ReportProcessStep.DeliveryNotePsZipped, cancellationToken);
-
         Sign(ReportProcessStep.DeliveryNotePdfSigned, outputFilePathHolder, cancellationToken);
         Zip(outputFilePathHolder, ReportProcessStep.DeliveryNotePdfZipped, cancellationToken);
-
-        Sign(ReportProcessStep.PrintedCardListPsSigned, outputFilePathHolder, cancellationToken);
-        if (_signatureEnabled)
-        {
-            _stateSupervisor.SignPs(_stateSupervisor.ReportIdentifier, cancellationToken);
-        }
-
-        Zip(outputFilePathHolder, ReportProcessStep.PrintedCardListPsZipped, cancellationToken);
-        _stateSupervisor.ZipPs(_stateSupervisor.ReportIdentifier, cancellationToken);
 
         Sign(ReportProcessStep.PrintedCardListPdfSigned, outputFilePathHolder, cancellationToken);
         if (_signatureEnabled)
@@ -142,13 +127,6 @@ public class GenerateReportCommand : ICommand
 
         Zip(outputFilePathHolder, ReportProcessStep.PrintedCardListPdfZipped, cancellationToken);
         _stateSupervisor.ZipPdf(_stateSupervisor.ReportIdentifier, cancellationToken);
-
-        Encrypt(_encryptionPsExecution, outputFilePathHolder, ReportProcessStep.DeliveryNotePsCrypted, cancellationToken);
-        Encrypt(_encryptionPsExecution, outputFilePathHolder, ReportProcessStep.PrintedCardListPsCrypted, cancellationToken);
-        if (_encryptionPsExecution)
-        {
-            _stateSupervisor.EncryptPs(_stateSupervisor.ReportIdentifier, cancellationToken);
-        }
 
         Encrypt(_encryptionPdfExecution, outputFilePathHolder, ReportProcessStep.DeliveryNotePdfCrypted, cancellationToken);
         Encrypt(_encryptionPdfExecution, outputFilePathHolder, ReportProcessStep.PrintedCardListPdfCrypted, cancellationToken);
@@ -567,14 +545,8 @@ public class GenerateReportCommand : ICommand
 
         switch (reportProcessStep)
         {
-            case ReportProcessStep.DeliveryNotePsSigned:
-                result = outputFilePathHolder.DeliveryNotePsPath;
-                break;
             case ReportProcessStep.DeliveryNotePdfSigned:
                 result = outputFilePathHolder.DeliveryNotePdfPath;
-                break;
-            case ReportProcessStep.PrintedCardListPsSigned:
-                result = outputFilePathHolder.PrintedCardListPsPath;
                 break;
             case ReportProcessStep.PrintedCardListPdfSigned:
                 result = outputFilePathHolder.PrintedCardListPdfPath;
@@ -710,16 +682,6 @@ public class GenerateReportCommand : ICommand
 
         var filesToAdd = new List<string>();
 
-        if (reportProcessStep == ReportProcessStep.DeliveryNotePsZipped)
-        {
-            filesToAdd.Add(outputFilePathHolder.DeliveryNotePsPath);
-
-            if (!string.IsNullOrEmpty(outputFilePathHolder.DeliveryNotePsSignedPath))
-            {
-                filesToAdd.Add(outputFilePathHolder.DeliveryNotePsSignedPath);
-            }
-        }
-
         if (reportProcessStep == ReportProcessStep.DeliveryNotePdfZipped)
         {
             filesToAdd.Add(outputFilePathHolder.DeliveryNotePdfPath);
@@ -727,16 +689,6 @@ public class GenerateReportCommand : ICommand
             if (!string.IsNullOrEmpty(outputFilePathHolder.DeliveryNotePdfSignedPath))
             {
                 filesToAdd.Add(outputFilePathHolder.DeliveryNotePdfSignedPath);
-            }
-        }
-
-        if (reportProcessStep == ReportProcessStep.PrintedCardListPsZipped)
-        {
-            filesToAdd.Add(outputFilePathHolder.PrintedCardListPsPath);
-
-            if (!string.IsNullOrEmpty(outputFilePathHolder.PrintedCardListPsSignedPath))
-            {
-                filesToAdd.Add(outputFilePathHolder.PrintedCardListPsSignedPath);
             }
         }
 
@@ -770,14 +722,8 @@ public class GenerateReportCommand : ICommand
 
         switch (reportProcessStep)
         {
-            case ReportProcessStep.DeliveryNotePsCrypted:
-                result = outputFilePathHolder.DeliveryNotePsZippedPath;
-                break;
             case ReportProcessStep.DeliveryNotePdfCrypted:
                 result = outputFilePathHolder.DeliveryNotePdfZippedPath;
-                break;
-            case ReportProcessStep.PrintedCardListPsCrypted:
-                result = outputFilePathHolder.PrintedCardListPsZippedPath;
                 break;
             case ReportProcessStep.PrintedCardListPdfCrypted:
                 result = outputFilePathHolder.PrintedCardListPdfZippedPath;
@@ -797,23 +743,11 @@ public class GenerateReportCommand : ICommand
     {
         switch (reportProcessStep)
         {
-            case ReportProcessStep.DeliveryNotePsSigned:
-                outputFilePathHolder.DeliveryNotePsSignedPath = path;
-                return;
-            case ReportProcessStep.DeliveryNotePsZipped:
-                outputFilePathHolder.DeliveryNotePsZippedPath = path;
-                return;
             case ReportProcessStep.DeliveryNotePdfSigned:
                 outputFilePathHolder.DeliveryNotePdfSignedPath = path;
                 return;
             case ReportProcessStep.DeliveryNotePdfZipped:
                 outputFilePathHolder.DeliveryNotePdfZippedPath = path;
-                return;
-            case ReportProcessStep.PrintedCardListPsSigned:
-                outputFilePathHolder.PrintedCardListPsSignedPath = path;
-                return;
-            case ReportProcessStep.PrintedCardListPsZipped:
-                outputFilePathHolder.PrintedCardListPsZippedPath = path;
                 return;
             case ReportProcessStep.PrintedCardListPdfZipped:
                 outputFilePathHolder.PrintedCardListPdfZippedPath = path;
@@ -821,14 +755,8 @@ public class GenerateReportCommand : ICommand
             case ReportProcessStep.PrintedCardListPdfSigned:
                 outputFilePathHolder.PrintedCardListPdfSignedPath = path;
                 return;
-            case ReportProcessStep.DeliveryNotePsCrypted:
-                outputFilePathHolder.DeliveryNotePsCryptedPath = path;
-                return;
             case ReportProcessStep.DeliveryNotePdfCrypted:
                 outputFilePathHolder.DeliveryNotePdfCryptedPath = path;
-                return;
-            case ReportProcessStep.PrintedCardListPsCrypted:
-                outputFilePathHolder.PrintedCardListPsCryptedPath = path;
                 return;
             case ReportProcessStep.PrintedCardListPdfCrypted:
                 outputFilePathHolder.PrintedCardListPdfCryptedPath = path;

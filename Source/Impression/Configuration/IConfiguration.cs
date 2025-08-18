@@ -15,7 +15,6 @@ public interface IConfiguration : IAddressTransformerConfig,
                                   IElectorCsvConfig,
                                   IElectorMergerConfig,
                                   IElectorTransformerConfig,
-                                  IElectionsConfig,
                                   IEncryptionConfig,
                                   IFopRendererConfig,
                                   IGsConfig,
@@ -27,6 +26,7 @@ public interface IConfiguration : IAddressTransformerConfig,
                                   IContestMergerConfig,
                                   ISignatureConfig,
                                   ISupervisorConfig,
-                                  IXslTransformerConfig
+                                  IXslTransformerConfig,
+                                  IDynamicDataMatrixConfig
 {
 }

@@ -1,6 +1,7 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.App;
+using Impression.Configuration;
 using Impression.Enums;
 using Impression.UI.Resources.Localization;
 using Impression.UI.ViewModel;
@@ -15,45 +16,64 @@ namespace Impression.UI.Model;
 public class ModelImpression
 {
     private readonly ViewMain _viewMain;
-    private readonly IVcpsApp _vcpsApp;
-    public string PdfDir { get; set; }
-    public string Title => _vcpsApp.Title;
-    public CultureInfo Language => _vcpsApp.Language;
+    private IVcpsApp _vcpsApp;
+    private ConfigurationEditor _configurationEditor;
+    private VcpsAttacherEvent _vcpsAttacherEvent;
+    private bool _integrityValidationSucceed = false;
+
+    public string PdfDir { get; private set; }
+    public string Title { get; private set; }
+    public CultureInfo Language { get; private set; }
+    public LayoutType LayoutType { get; private set; }
+    public Canton Canton { get; private set; }
 
     public ModelImpression(ViewMain view)
     {
         _viewMain = view;
-
-        var host = DependencyInjection.CreateHost();
-        _vcpsApp = host.Services.GetRequiredService<IVcpsApp>();
-
-        var attacherEvent = host.Services.GetRequiredService<VcpsAttacherEvent>();
-        attacherEvent.AttachEvent(_vcpsApp);
-
-        PdfDir = _vcpsApp.PdfDir;
-
-        Subscribe();
-
-        InitOrClearViewMain(true);
+        LoadHost();
     }
 
-    private void InitOrClearViewMain(bool init)
+    private void LoadHost()
     {
-        _viewMain.Run = true;
+        var host = Impression.App.DependencyInjection.CreateHost();
+        _vcpsApp = host.Services.GetRequiredService<IVcpsApp>();
+        _configurationEditor = host.Services.GetRequiredService<ConfigurationEditor>();
+        _vcpsAttacherEvent = host.Services.GetRequiredService<VcpsAttacherEvent>();
+        _vcpsAttacherEvent.AttachEvents(_vcpsApp);
+
+        PdfDir = _vcpsApp.PdfDir;
+        Title = _vcpsApp.Title;
+        Language = _vcpsApp.Language;
+        LayoutType = _vcpsApp.LayoutType;
+        Canton = _vcpsApp.Canton;
+
+        Subscribe();
+        InitOrClearViewMain();
+    }
+
+    public void ReloadHost()
+    {
+        _vcpsApp.Stop();
+        _vcpsAttacherEvent.DetachEvents(_vcpsApp);
+        Unsubscribe();
+        LoadHost();
+    }
+
+    private void InitOrClearViewMain()
+    {
+        _viewMain.Run = false;
         _viewMain.Files.Clear();
         _viewMain.Errors.Clear();
         _viewMain.NbErrors = 0;
         _viewMain.Warnings.Clear();
         _viewMain.NbWarnings = 0;
 
-        _viewMain.StartButtonVisibility = init ? Visibility.Hidden : Visibility.Visible;
+        _viewMain.StartButtonVisibility = _integrityValidationSucceed ? Visibility.Visible : Visibility.Hidden;
         _viewMain.StopButtonVisibility = Visibility.Hidden;
         _viewMain.ClearButtonVisibility = Visibility.Hidden;
 
         _viewMain.Debug = string.Empty;
         _viewMain.Queue = 0;
-
-        _viewMain.Run = true;
 
         _viewMain.MessageState = Translations.MessageWaiting.ToString();
 
@@ -61,7 +81,15 @@ public class ModelImpression
         _viewMain.VisibilityProgressBar = Visibility.Hidden.ToString();
         _viewMain.VisibilityFinishBar = Visibility.Hidden.ToString();
 
-        _vcpsApp.Stop();
+        if (Canton == Canton.TG)
+        {
+            _viewMain.VisibilityLayoutType = Visibility.Visible.ToString();
+        }
+        else
+        {
+            _viewMain.VisibilityLayoutType = Visibility.Hidden.ToString();
+        }
+
         _vcpsApp.ListEvotingConfigFiles();
     }
 
@@ -73,6 +101,16 @@ public class ModelImpression
         _vcpsApp.ErrorEvent += Error;
         _vcpsApp.WarningEvent += Warning;
         _vcpsApp.IntegrityValidationEvent += IntegrityValidation;
+    }
+
+    private void Unsubscribe()
+    {
+        _vcpsApp.QueueEvent -= QueueChanged;
+        _vcpsApp.Progress -= FileStateChanged;
+        _vcpsApp.Running -= ApplicationStateChanged;
+        _vcpsApp.ErrorEvent -= Error;
+        _vcpsApp.WarningEvent -= Warning;
+        _vcpsApp.IntegrityValidationEvent -= IntegrityValidation;
     }
 
     public void Start()
@@ -103,7 +141,8 @@ public class ModelImpression
 
     public void Clear()
     {
-        InitOrClearViewMain(false);
+        _vcpsApp.Stop();
+        InitOrClearViewMain();
     }
 
     public void QueueChanged(int value)
@@ -141,14 +180,24 @@ public class ModelImpression
         switch (applicationState)
         {
             case ApplicationState.Running:
-                ImpressionIsRunning();
+                VcpsRunning();
                 break;
             case ApplicationState.Finished:
-                ImpressionFinished();
+                VcpsFinished();
                 break;
             case ApplicationState.Stopped:
-                ImpressionStopped();
+                VcpsStopped();
                 break;
+        }
+    }
+
+    public void ChangeLayoutType(LayoutType layoutType)
+    {
+        bool success = _configurationEditor.SetBaseCantonConfiguration(layoutType);
+
+        if (success)
+        {
+            ReloadHost();
         }
     }
 
@@ -212,11 +261,13 @@ public class ModelImpression
         {
             if (integrityVerified)
             {
+                _integrityValidationSucceed = true;
                 _viewMain.StartButtonVisibility = Visibility.Visible;
                 _viewMain.MessageState = Translations.MessageIntegrityVerified.ToString();
             }
             else
             {
+                _integrityValidationSucceed = false;
                 _viewMain.StartButtonVisibility = ignoreDependencyIntegrity ? Visibility.Visible : _viewMain.StartButtonVisibility;
                 _viewMain.MessageState = Translations.MessageIntegrityNotVerified.ToString();
             }
@@ -261,7 +312,7 @@ public class ModelImpression
         return false;
     }
 
-    private void ImpressionIsRunning()
+    private void VcpsRunning()
     {
         _viewMain.StartButtonVisibility = Visibility.Hidden;
         _viewMain.StopButtonVisibility = Visibility.Visible;
@@ -276,9 +327,9 @@ public class ModelImpression
         _viewMain.VisibilityFinishBar = Visibility.Hidden.ToString();
     }
 
-    private void ImpressionFinished()
+    private void VcpsFinished()
     {
-        _viewMain.StartButtonVisibility = Visibility.Visible;
+        _viewMain.StartButtonVisibility = Visibility.Hidden;
         _viewMain.StopButtonVisibility = Visibility.Hidden;
         _viewMain.ClearButtonVisibility = Visibility.Visible;
 
@@ -291,7 +342,7 @@ public class ModelImpression
         _viewMain.VisibilityFinishBar = Visibility.Visible.ToString();
     }
 
-    private void ImpressionStopped()
+    private void VcpsStopped()
     {
         _viewMain.StartButtonVisibility = Visibility.Visible;
         _viewMain.StopButtonVisibility = Visibility.Hidden;
@@ -328,11 +379,8 @@ public class ModelImpression
             { FileState.Transformed, Translations.StatusTransformed.ToString() },
             { FileState.Rendered, Translations.StatusRendered.ToString() },
             { FileState.PdfRendered, Translations.StatusPdfRendered.ToString() },
-            { FileState.PsSigned, Translations.StatusPsSigned.ToString() },
             { FileState.PdfSigned, Translations.StatusPdfSigned.ToString() },
-            { FileState.PsZipped, Translations.StatusPsZipped.ToString() },
             { FileState.PdfZipped, Translations.StatusPdfZipped.ToString() },
-            { FileState.PsCrypted, Translations.StatusPsCrypted.ToString() },
             { FileState.PdfCrypted, Translations.StatusPdfCrypted.ToString() },
             { FileState.Finished, Translations.StatusFinished.ToString() },
             { FileState.Empty, Translations.StatusEmpty.ToString() },
@@ -361,11 +409,8 @@ public class ModelImpression
             { FileState.Transformed, paleOrangeColor },
             { FileState.Rendered, paleOrangeColor },
             { FileState.PdfRendered, paleOrangeColor },
-            { FileState.PsSigned, paleOrangeColor },
             { FileState.PdfSigned, paleOrangeColor },
-            { FileState.PsZipped, paleOrangeColor },
             { FileState.PdfZipped, paleOrangeColor },
-            { FileState.PsCrypted, paleOrangeColor },
             { FileState.PdfCrypted, paleOrangeColor },
             { FileState.Finished, paleBlueColor },
             { FileState.Empty, paleBlueColor },

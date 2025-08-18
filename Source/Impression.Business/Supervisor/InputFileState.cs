@@ -7,7 +7,6 @@ namespace Impression.Business.Supervisor;
 public class InputFileState
 {
     private readonly bool _signatureEnabled;
-    private readonly bool _encryptionPsExecution;
     private readonly bool _encryptionPdfExecution;
 
     public InputFileState(string identifier)
@@ -15,11 +14,10 @@ public class InputFileState
         Identifier = identifier;
     }
 
-    public InputFileState(string identifier, bool signatureEnabled, bool encryptionPsExecution, bool encryptionPdfExecution)
+    public InputFileState(string identifier, bool signatureEnabled, bool encryptionPdfExecution)
     {
         Identifier = identifier;
         _signatureEnabled = signatureEnabled;
-        _encryptionPsExecution = encryptionPsExecution;
         _encryptionPdfExecution = encryptionPdfExecution;
         ConfigureStateMachine();
     }
@@ -57,19 +55,6 @@ public class InputFileState
             .Permit(InputFileIdentifierTrigger.Stop, InputFileIdentifierState.Stopped);
 
         StateMachine.Configure(InputFileIdentifierState.PdfRendered)
-            .PermitIf(InputFileIdentifierTrigger.SignPs, InputFileIdentifierState.PsSigned,
-                () => _signatureEnabled,
-                "_sign == true")
-            .PermitIf(InputFileIdentifierTrigger.ZipPs, InputFileIdentifierState.PsZipped,
-                () => !_signatureEnabled,
-                "_sign == false")
-            .Permit(InputFileIdentifierTrigger.Stop, InputFileIdentifierState.Stopped);
-
-        StateMachine.Configure(InputFileIdentifierState.PsSigned)
-            .Permit(InputFileIdentifierTrigger.ZipPs, InputFileIdentifierState.PsZipped)
-            .Permit(InputFileIdentifierTrigger.Stop, InputFileIdentifierState.Stopped);
-
-        StateMachine.Configure(InputFileIdentifierState.PsZipped)
             .PermitIf(InputFileIdentifierTrigger.SignPdf, InputFileIdentifierState.PdfSigned,
                 () => _signatureEnabled,
                 "_sign == true")
@@ -83,18 +68,6 @@ public class InputFileState
             .Permit(InputFileIdentifierTrigger.Stop, InputFileIdentifierState.Stopped);
 
         StateMachine.Configure(InputFileIdentifierState.PdfZipped)
-            .PermitIf(InputFileIdentifierTrigger.EncryptPs, InputFileIdentifierState.PsEncrypted,
-                () => _encryptionPsExecution,
-                "_cryptPs == true")
-            .PermitIf(InputFileIdentifierTrigger.EncryptPdf, InputFileIdentifierState.PdfEncrypted,
-                () => !_encryptionPsExecution && _encryptionPdfExecution,
-                "_cryptPs == false && _cryptPdf == true")
-            .PermitIf(InputFileIdentifierTrigger.Finish, InputFileIdentifierState.Finished,
-                () => !_encryptionPsExecution && !_encryptionPdfExecution,
-                "_cryptPs == false && _cryptPdf == false")
-            .Permit(InputFileIdentifierTrigger.Stop, InputFileIdentifierState.Stopped);
-
-        StateMachine.Configure(InputFileIdentifierState.PsEncrypted)
             .PermitIf(InputFileIdentifierTrigger.EncryptPdf, InputFileIdentifierState.PdfEncrypted,
                 () => _encryptionPdfExecution,
                 "_cryptPdf == true")

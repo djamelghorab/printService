@@ -36,12 +36,39 @@
 			<xs:element name="WaybackMailValue" type="xs:token" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
-	<xs:complexType name="Datamatrix">
+	<xs:complexType name="DataMatrixCode">
 		<xs:sequence>
-			<xs:element name="FileOutgoingMail" type="xs:string" minOccurs="0"/>
-			<xs:element name="FileReturnMail" type="xs:string" minOccurs="0"/>
+			<xs:element name="OutgoingMail" type="DmcSettings" minOccurs="0"/>
+			<xs:element name="ReturnMail" type="DmcSettings" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
+	<xs:complexType name="DmcSettings">
+		<xs:choice>
+			<xs:element name="StaticDmcSettings" type="StaticDmcSettings"/>
+			<xs:element name="DynamicDmcSettings" type="DynamicDmcSettings"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="StaticDmcSettings">
+		<xs:sequence>
+			<xs:element name="Size" type="DmcSize" minOccurs="0"/>
+			<xs:element name="FilePath" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DynamicDmcSettings">
+		<xs:sequence>
+			<xs:element name="SenderInvoiceReferenceNumber" type="SenderInvoiceReferenceNumberType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="SenderInvoiceReferenceNumberType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]{8}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DmcSize">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]{2}mm"/>
+		</xs:restriction>
+	</xs:simpleType>
 	<xs:complexType name="TextLines">
 		<xs:sequence>
 			<xs:element name="TextLine" type="xs:string" maxOccurs="unbounded"/>
@@ -54,7 +81,7 @@
 			<xs:element name="ReturnAddress" type="xs:string" minOccurs="0"/>
 			<xs:element name="OutgoingMail" type="OutgoingMail" minOccurs="0"/>
 			<xs:element name="ReturnMail" type="ReturnMail" minOccurs="0"/>
-			<xs:element name="Datamatrix" type="Datamatrix" minOccurs="0"/>
+			<xs:element name="DataMatrixCode" type="DataMatrixCode" minOccurs="0"/>
 		</xs:sequence>
 	</xs:complexType>
 	<xs:complexType name="PollingStation">
@@ -97,7 +124,7 @@
 			<xs:element name="ReturnAddress" type="xs:string"/>
 			<xs:element name="OutgoingMail" type="OutgoingMail"/>
 			<xs:element name="ReturnMail" type="ReturnMail"/>
-			<xs:element name="Datamatrix" type="Datamatrix" minOccurs="0"/>
+			<xs:element name="DataMatrixCode" type="DataMatrixCode" minOccurs="0"/>
 			<xs:element name="IndexRecord" type="IndexRecord" minOccurs="0"/>
 			<xs:element name="FreeTextLines" type="TextLines" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="EvotingHelpdeskInfoTextLines" type="TextLines" minOccurs="0" maxOccurs="unbounded"/>

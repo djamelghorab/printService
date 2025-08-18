@@ -1,6 +1,7 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Bo.EvotingConfig.Register;
+using Impression.Bo.VotingCard.Interfaces;
 using Impression.Enums;
 using System.Collections.Generic;
 
@@ -68,13 +69,6 @@ public class VotingCardLayout
 
     public string ZipCodeMunicipalityName { get; set; }
 
-    /// <summary>
-    /// Title that will be written on the first page of the civic capacity certificates.
-    /// The title changes depending on the number of votings and elections
-    /// associated with the voting card.
-    /// </summary>
-    public string ContestOfFrDe { get; set; }
-
     public string FingerPrint { get; set; }
     public string Barcode128 { get; set; }
     public string EvotingWebSite { get; set; }
@@ -87,8 +81,10 @@ public class VotingCardLayout
     public string ImageCanton { get; set; }
     public string ImageOutgoingMailPriority { get; set; }
     public string ImageReturnMailPriority { get; set; }
-    public string ImageDatamatrixFileOutgoingMail { get; set; }
-    public string ImageDatamatrixFileReturnMail { get; set; }
+    public string ImageDataMatrixFileOutgoingMail { get; set; }
+    public string ImageDataMatrixFileReturnMail { get; set; }
+    public string ReturnDmcWidth { get; set; }
+    public string OutgoingDmcWidth { get; set; }
 
     public string ImageStartVotingKey { get; set; }
     public string ImageBallotCastingKey { get; set; }
@@ -96,39 +92,24 @@ public class VotingCardLayout
     public string ImageChoiceReturnCode { get; set; }
 
 
-    public List<Vote> Votes { get; set; }
-    public List<Election> Elections { get; set; }
+    public List<IVoteElection> VoteElections { get; set; }
 
     public FrankingArea FrankingArea { get; set; }
     public PriorityType OutgoingMailPriorityType { get; set; }
     public string ReturnMail { get; set; }
     public string ReturnAddress { get; set; }
-    public string TextFooter { get; set; }
+    public LanguageLabels TextFooter { get; set; } = new LanguageLabels();
 
     public string EndDatePostalVote { get; set; }
 
-    public string TextLegalInformationDE { get; set; }
-    public string TextLegalInformationFR { get; set; }
-    public string TextLegalInformationIT { get; set; }
-    public string TextLegalInformationRM { get; set; }
-
-    public string TextChoiceReturnCodesDE { get; set; }
-    public string TextChoiceReturnCodesFR { get; set; }
-    public string TextChoiceReturnCodesIT { get; set; }
-    public string TextChoiceReturnCodesRM { get; set; }
     public DomainOfInfluenceBo[] DomainsOfInfluence { get; set; }
 
     public LanguageLabels EvotingInstructionsText { get; set; } = new LanguageLabels();
     public LanguageLabels EvotingOpeningHoursText { get; set; } = new LanguageLabels();
-
-    public string ContestDate { get; set; }
-
-    public string StartDateEvoteFr { get; set; }
-    public string StartDateEvoteDe { get; set; }
+    public LanguageLabels EvotingClosingHoursText { get; set; } = new LanguageLabels();
 
     public string ContestDate_DD_MM_YYYY { get; set; }
     public string ContestDate_DD_MMMM_YYYY_DE { get; set; }
-    public string AdditionalInformationValue { get; set; }
 
     /// <summary>
     /// Voting card ID formatted with spaces every five characters.

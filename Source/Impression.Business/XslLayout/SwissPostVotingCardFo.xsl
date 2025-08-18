@@ -12,10 +12,10 @@
   <xsl:import href="res://CodeBlocksFo.xsl" />
   <xsl:import href="res://ContactInfoFo.xsl" />
   <xsl:import href="res://DebugColorsFo.xsl" />
-  <xsl:import href="res://ElectionsFo.xsl" />
+  <xsl:import href="res://ElectionFo.xsl" />
   <xsl:import href="res://IndexRecordFo.xsl" />
   <xsl:import href="res://RemainingPageHeaderFo.xsl" />
-  <xsl:import href="res://VotesFo.xsl" />
+  <xsl:import href="res://VoteFo.xsl" />
   <xsl:import href="res://WebsiteInfoFo.xsl" />
 
   <!-- Global variables -->
@@ -134,7 +134,7 @@
               <xsl:value-of select="$global_margin_right"/>
             </xsl:attribute>
             <xsl:attribute name="margin-bottom">
-              <xsl:value-of select="$global_margin_bottom"/>
+              <xsl:value-of select="'12mm'"/>
             </xsl:attribute>
           </fo:region-body>
 
@@ -145,7 +145,7 @@
           <fo:region-after xsl:use-attribute-sets="debug.color.blue"
                            region-name="region-after-remaining-first">
             <xsl:attribute name="extent">
-              <xsl:value-of select="$global_margin_bottom"/>
+              <xsl:value-of select="'12mm'"/>
             </xsl:attribute>
             <xsl:attribute name="background-color">
               <xsl:value-of select="$color_yellow"/>
@@ -199,7 +199,7 @@
               <xsl:value-of select="$global_margin_right"/>
             </xsl:attribute>
             <xsl:attribute name="margin-bottom">
-              <xsl:value-of select="$global_margin_bottom"/>
+              <xsl:value-of select="'12mm'"/>
             </xsl:attribute>
           </fo:region-body>
 
@@ -210,7 +210,7 @@
           <fo:region-after xsl:use-attribute-sets="debug.color.blue"
                            region-name="region-after-remaining-even">
             <xsl:attribute name="extent">
-              <xsl:value-of select="$global_margin_bottom"/>
+              <xsl:value-of select="'12mm'"/>
             </xsl:attribute>
             <xsl:attribute name="background-color">
               <xsl:value-of select="$color_yellow"/>
@@ -319,6 +319,7 @@
       <xsl:apply-templates select="footer">
         <xsl:with-param name="is_first_page" select="'true'"/>
         <xsl:with-param name="display_continued_on_back_page" select="'false'"/>
+        <xsl:with-param name="display_continued_on_next_page" select="'false'"/>
       </xsl:apply-templates>
     </fo:static-content>
 
@@ -469,9 +470,10 @@
   <xsl:template match="footer">
     <xsl:param name="is_first_page" />
     <xsl:param name="display_continued_on_back_page" />
+    <xsl:param name="display_continued_on_next_page" />
 
     <fo:block-container font-size="10pt">
-      <xsl:if test="$display_continued_on_back_page = 'true'">
+      <xsl:if test="$is_first_page = 'false'">
         <fo:table background-color="white">
           <fo:table-column column-width="{$global_margin_left}" />
           <fo:table-column column-width="auto" />
@@ -488,7 +490,12 @@
               <fo:table-cell>
                 <fo:block>
                   <fo:inline padding-right="1.5mm">
-                    <xsl:apply-templates select="continuedbacklabel" />
+                    <xsl:if test="$display_continued_on_back_page = 'true'">
+                      <xsl:apply-templates select="continuedonbackpagelabel" />
+                    </xsl:if>
+                    <xsl:if test="$display_continued_on_next_page = 'true'">
+                      <xsl:apply-templates select="continuedonnextpagelabel" />
+                    </xsl:if>
                   </fo:inline>
                   <fo:inline>
                     <fo:external-graphic src="{arrowimage}"
@@ -517,6 +524,13 @@
                         display-align="center">
             <fo:table-cell>
               <fo:block>
+                <xsl:attribute name="color">
+                  <xsl:value-of select="$color_yellow"/>
+                </xsl:attribute>
+
+                <xsl:if test="$is_first_page = 'true'">
+                  <xsl:text>XXX_FIRST_PAGE_XXX</xsl:text>
+                </xsl:if>
               </fo:block>
             </fo:table-cell>
 
@@ -529,11 +543,6 @@
 
             <fo:table-cell>
               <fo:block text-align="right">
-                <xsl:if test="$is_first_page = 'true'">
-                  <xsl:attribute name="color">
-                    <xsl:value-of select="$color_yellow"/>
-                  </xsl:attribute>
-                </xsl:if>
 
                 <fo:inline xsl:use-attribute-sets="debug.color.purple"
                            padding-right="2.5mm">
@@ -572,19 +581,19 @@
       </xsl:apply-templates>
     </fo:static-content>
 
-    <fo:static-content flow-name="region-before-remaining-odd">
-      <xsl:apply-templates select="remainingpageheader">
-        <xsl:with-param name="display_index_record" select="'false'"/>
-        <xsl:with-param name="display_abraxas_index_record" select="'false'"/>
-        <xsl:with-param name="display_barcode_header" select="'true'"/>
-      </xsl:apply-templates>
-    </fo:static-content>
-
     <fo:static-content flow-name="region-before-remaining-even">
       <xsl:apply-templates select="remainingpageheader">
         <xsl:with-param name="display_index_record" select="'false'"/>
         <xsl:with-param name="display_abraxas_index_record" select="'false'"/>
         <xsl:with-param name="display_barcode_header" select="'false'"/>
+      </xsl:apply-templates>
+    </fo:static-content>
+
+    <fo:static-content flow-name="region-before-remaining-odd">
+      <xsl:apply-templates select="remainingpageheader">
+        <xsl:with-param name="display_index_record" select="'false'"/>
+        <xsl:with-param name="display_abraxas_index_record" select="'false'"/>
+        <xsl:with-param name="display_barcode_header" select="'true'"/>
       </xsl:apply-templates>
     </fo:static-content>
 
@@ -597,6 +606,7 @@
       <xsl:apply-templates select="footer">
         <xsl:with-param name="is_first_page" select="'false'"/>
         <xsl:with-param name="display_continued_on_back_page" select="'false'"/>
+        <xsl:with-param name="display_continued_on_next_page" select="'true'"/>
       </xsl:apply-templates>
     </fo:static-content>
 
@@ -604,13 +614,7 @@
       <xsl:apply-templates select="footer">
         <xsl:with-param name="is_first_page" select="'false'"/>
         <xsl:with-param name="display_continued_on_back_page" select="'true'"/>
-      </xsl:apply-templates>
-    </fo:static-content>
-
-    <fo:static-content flow-name="region-after-remaining-odd">
-      <xsl:apply-templates select="footer">
-        <xsl:with-param name="is_first_page" select="'false'"/>
-        <xsl:with-param name="display_continued_on_back_page" select="'true'"/>
+        <xsl:with-param name="display_continued_on_next_page" select="'false'"/>
       </xsl:apply-templates>
     </fo:static-content>
 
@@ -618,29 +622,42 @@
       <xsl:apply-templates select="footer">
         <xsl:with-param name="is_first_page" select="'false'"/>
         <xsl:with-param name="display_continued_on_back_page" select="'false'"/>
+        <xsl:with-param name="display_continued_on_next_page" select="'true'"/>
+      </xsl:apply-templates>
+    </fo:static-content>
+
+    <fo:static-content flow-name="region-after-remaining-odd">
+      <xsl:apply-templates select="footer">
+        <xsl:with-param name="is_first_page" select="'false'"/>
+        <xsl:with-param name="display_continued_on_back_page" select="'true'"/>
+        <xsl:with-param name="display_continued_on_next_page" select="'false'"/>
       </xsl:apply-templates>
     </fo:static-content>
 
     <!-- Body -->
     <fo:flow flow-name="xsl-region-body">
-      <!-- Votes -->
-      <xsl:apply-templates select="votes">
-        <xsl:with-param name="first_column_width" select="'76mm'" />
-        <xsl:with-param name="second_column_width" select="'76mm'" />
-      </xsl:apply-templates>
-
-      <!-- Elections -->
-      <xsl:apply-templates select="elections">
-        <xsl:with-param name="col_code_solo_width" select="'18mm'" />
-        <xsl:with-param name="col_1x_2x_width" select="'13mm'" />
-      </xsl:apply-templates>
-
-      <!-- Putting the block in all cases is not possible because you'd lose the blank page. -->
-      <xsl:if test="count(votes) = 0 and count(elections) = 0">
-        <fo:block>
-        </fo:block>
-      </xsl:if>
+      <xsl:apply-templates select="voteelection" />
     </fo:flow>
+  </xsl:template>
+
+  <xsl:template match="voteelection">
+    <!-- Vote -->
+    <xsl:apply-templates select="vote">
+      <xsl:with-param name="first_column_width" select="'76mm'" />
+      <xsl:with-param name="second_column_width" select="'76mm'" />
+    </xsl:apply-templates>
+
+    <!-- Election -->
+    <xsl:apply-templates select="election">
+      <xsl:with-param name="col_code_solo_width" select="'18mm'" />
+      <xsl:with-param name="col_1x_2x_width" select="'13mm'" />
+    </xsl:apply-templates>
+
+    <!-- Putting the block in all cases is not possible because you'd lose the blank page. -->
+    <xsl:if test="count(vote) = 0 and count(election) = 0">
+      <fo:block>
+      </fo:block>
+    </xsl:if>
   </xsl:template>
 
 </xsl:stylesheet>

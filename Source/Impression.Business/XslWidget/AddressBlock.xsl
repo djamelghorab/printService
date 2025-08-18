@@ -7,10 +7,10 @@
   <xsl:import href="res://PriorityBlock.xsl" />
   <xsl:import href="res://AddressLines.xsl" />
 
-  <xsl:template name="addressblock">
+  <xsl:template name="AddressBlock">
     <addressblock>
-      <xsl:call-template name="priorityblock"/>
-      <xsl:call-template name="addresslines" />
+      <xsl:call-template name="PriorityBlock"/>
+      <xsl:call-template name="AddressLines" />
     </addressblock>
   </xsl:template>
 

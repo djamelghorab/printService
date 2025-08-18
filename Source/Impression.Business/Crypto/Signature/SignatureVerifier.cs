@@ -1,7 +1,6 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Business.Utils.Process;
-using Impression.Configuration;
 using Impression.Configuration.Interfaces;
 using Impression.Contract;
 using Impression.Enums;
@@ -26,12 +25,13 @@ public class SignatureVerifier
     private readonly ProcessManager _processManager;
 
     public SignatureVerifier(
-        IConfiguration config,
+        ISignatureConfig signatureConfig,
+        IDirectoryConfig directoryConfig,
         ProcessManager processManager
         )
     {
-        _signatureConfig = config;
-        _directoryConfig = config;
+        _signatureConfig = signatureConfig;
+        _directoryConfig = directoryConfig;
         _processManager = processManager;
     }
 
@@ -69,11 +69,11 @@ public class SignatureVerifier
             commandExe
         );
 
-        string argumentTemplate = "-Ddirect.trust.signingAlias={0} -Ddirect.trust.keystore.location={1} -Ddirect.trust.keystore.password.location={2} -Dlogging.file.name={3} -jar {4} {5} VERIFY {6}";
+        string argumentTemplate = "-Ddirect-trust.signingAlias={0} -Ddirect-trust.keystore.location={1} -Ddirect-trust.password.location={2} -Dlogging.file.name={3} -jar {4} {5} VERIFY {6}";
 
         string[] argumentValues =
         [
-            _signatureConfig.SignatureSignKeyName.ToUpperInvariant(),
+            _signatureConfig.SignatureSignKeyName,
             _signatureConfig.SignatureKeyStore,
             _signatureConfig.SignatureKeyStorePassword,
             _signatureConfig.SignatureLogFile,

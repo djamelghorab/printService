@@ -13,6 +13,7 @@ namespace Impression.Bo.EvotingConfig.Contest
         public LabelLanguageValueBo[] ElectionDescriptionShort { get; set; }
         public string DomainOfInfluence { get; set; }
         public ElectoralListBo[] Lists { get; set; }
+        public int ElectionGroupPosition { get; set; }
     }
 
 }

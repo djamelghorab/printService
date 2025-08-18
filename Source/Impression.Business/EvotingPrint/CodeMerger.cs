@@ -6,6 +6,7 @@ using Impression.Business.Utils.Code128;
 using Impression.Enums;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace Impression.Business.EvotingPrint;
@@ -48,13 +49,11 @@ public class CodeMerger
         if (!string.IsNullOrEmpty(votingCardId))
         {
             _code128BConverter.TryConvertTo128B(votingCardId, out string barcode128);
-            votingCard.AdditionalInformationValue = votingCardId;
             votingCard.Barcode128 = barcode128;
             votingCard.VotingCardIdFormatted = FormatterVotingCardId(votingCardId);
         }
 
         MergeVotes(votingCard, codeIndex, voter);
-        MergeInitiativeCounterProposal(votingCard);
         MergeElections(votingCard, codeIndex, voter);
 
         return true;
@@ -89,38 +88,6 @@ public class CodeMerger
         return result;
     }
 
-    private void MergeInitiativeCounterProposal(VotingCardLayout votingCard)
-    {
-        var votes = votingCard.Votes ?? [];
-
-        foreach (var vote in votes)
-        {
-            vote.HasInitiativeOrCounterProposal = IsInitiativeCounterProposal(vote.Questions);
-        }
-    }
-
-    private bool IsInitiativeCounterProposal(List<Question> questions)
-    {
-        bool isInitiativeCouterProposal = false;
-
-        foreach (var question in questions)
-        {
-            if (!string.IsNullOrEmpty(question.Initiative))
-            {
-                isInitiativeCouterProposal = true;
-                break;
-            }
-
-            if (!string.IsNullOrEmpty(question.CounterProposal))
-            {
-                isInitiativeCouterProposal = true;
-                break;
-            }
-        }
-
-        return isInitiativeCouterProposal;
-    }
-
     private void MergeVotes(
         VotingCardLayout votingCardLayout,
         CodeIndex index,
@@ -129,7 +96,7 @@ public class CodeMerger
         var questions = new List<Question>();
         var votes = new List<Vote>();
 
-        votes.AddRange(votingCardLayout.Votes ?? []);
+        votes.AddRange(votingCardLayout.VoteElections.OfType<Vote>() ?? []);
 
         // So that the subsequent processing is also performed on the voting groups
         foreach (var vote in votes)
@@ -143,12 +110,6 @@ public class CodeMerger
             {
                 continue;
             }
-
-            question.Yes = ReturnCode(index, votingCardCode, question.YesIdentificationCode);
-            question.No = ReturnCode(index, votingCardCode, question.NoIdentificationCode);
-            question.Blank = ReturnCode(index, votingCardCode, question.BlankIdentificationCode);
-            question.Initiative = ReturnCode(index, votingCardCode, question.InitiativeIdentificationCode);
-            question.CounterProposal = ReturnCode(index, votingCardCode, question.CounterProposalIdentificationCode);
 
             foreach (var answer in question.Answers)
             {
@@ -183,9 +144,9 @@ public class CodeMerger
     {
         var elections = new List<Election>();
 
-        if (votingCardLayout.Elections != null)
+        if (votingCardLayout.VoteElections != null)
         {
-            elections.AddRange(votingCardLayout.Elections);
+            elections.AddRange(votingCardLayout.VoteElections.OfType<Election>());
         }
 
         foreach (var election in elections)

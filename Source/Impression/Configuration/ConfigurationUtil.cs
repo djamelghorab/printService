@@ -15,7 +15,9 @@ namespace Impression.Configuration;
 public class ConfigurationUtil
 {
     private readonly ConcurrentDictionary<string, Regex> _regexCache = [];
-    private static readonly string BaseCantonConfigurationKeyName = "VCPS.Application.BaseCantonConfiguration";
+
+    public static readonly string ConfigFileName = "VotingCardPrintService.config";
+    public static readonly string BaseCantonConfigurationKeyName = "VCPS.Application.BaseCantonConfiguration";
 
     public static readonly string BinDirDefault = @"{BinDir}";
     public static readonly string BaseDirDefault = @"{BinDir}";
@@ -54,6 +56,12 @@ public class ConfigurationUtil
         {
             ConfigurationOverride = configurationOverride.ToImmutableDictionary();
         }
+    }
+
+    public static string GetVotingCardPrintServiceConfigFilePath()
+    {
+        string exeDirectory = Path.GetDirectoryName(AppContext.BaseDirectory);
+        return Path.Combine(exeDirectory, ConfigFileName);
     }
 
     public static Dictionary<string, string> GetDictionaryFromConfigurationFile(string configurationFilePath)
@@ -104,6 +112,21 @@ public class ConfigurationUtil
         if (!TryGetBaseOrOverridenValue(key, out string value))
         {
             return defaultValue;
+        }
+
+        return value;
+    }
+
+    public string StringOrDefaultInvalidThrow(string key, string defaultValue, string pattern)
+    {
+        if (!TryGetBaseOrOverridenValue(key, out string value))
+        {
+            return defaultValue;
+        }
+
+        if (!Regex.IsMatch(value, pattern, RegexOptions.None, TimeSpan.FromSeconds(1)))
+        {
+            throw new InvalidConfigurationException(key);
         }
 
         return value;

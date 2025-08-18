@@ -26,7 +26,6 @@ public class PackageOutputFilesCommand : ICommand
     private readonly FileZipper _fileZipper;
     private readonly string _zipDir;
     private readonly VcpsContext _vcpsContext;
-    private readonly bool _encryptionPsExecution;
     private readonly bool _encryptionPdfExecution;
     private readonly FileEncryptor _fileEncryptor;
     private readonly string _encryptedDir;
@@ -45,7 +44,6 @@ public class PackageOutputFilesCommand : ICommand
         FileZipper fileZipper,
         string zipDir,
         VcpsContext vcpsContext,
-        bool encryptionPsExecution,
         bool encryptionPdfExecution,
         FileEncryptor fileEncryptor,
         string encryptedDir)
@@ -56,7 +54,6 @@ public class PackageOutputFilesCommand : ICommand
         _fileZipper = fileZipper;
         _zipDir = zipDir;
         _vcpsContext = vcpsContext;
-        _encryptionPsExecution = encryptionPsExecution;
         _encryptionPdfExecution = encryptionPdfExecution;
         _fileEncryptor = fileEncryptor;
         _encryptedDir = encryptedDir;
@@ -71,27 +68,12 @@ public class PackageOutputFilesCommand : ICommand
 
         if (_signatureEnabled)
         {
-            SignPs(outputFilePathHolder, cancellationToken);
-            _stateSupervisor.SignPs(inputData.SourceId, cancellationToken);
-        }
-
-        ZipPs(outputFilePathHolder, cancellationToken);
-        _stateSupervisor.ZipPs(inputData.SourceId, cancellationToken);
-
-        if (_signatureEnabled)
-        {
             SignPdf(outputFilePathHolder, cancellationToken);
             _stateSupervisor.SignPdf(inputData.SourceId, cancellationToken);
         }
 
         ZipPdf(outputFilePathHolder, cancellationToken);
         _stateSupervisor.ZipPdf(inputData.SourceId, cancellationToken);
-
-        Encrypt(inputData.SourceId, outputFilePathHolder, FileFormat.Ps, _encryptionPsExecution, cancellationToken);
-        if (_encryptionPsExecution)
-        {
-            _stateSupervisor.EncryptPs(inputData.SourceId, cancellationToken);
-        }
 
         Encrypt(inputData.SourceId, outputFilePathHolder, FileFormat.Pdf, _encryptionPdfExecution, cancellationToken);
         if (_encryptionPdfExecution)
@@ -102,24 +84,6 @@ public class PackageOutputFilesCommand : ICommand
         _stateSupervisor.Finish(inputData.SourceId, cancellationToken);
 
         // This command is the last of the pipeline so there's nothing to produce
-    }
-
-    /// <summary>
-    /// Signs the generated PostScript (PS) file.
-    /// </summary>
-    private void SignPs(OutputFilePathHolder outputFilePathHolder, CancellationToken cancellationToken)
-    {
-        if (cancellationToken.IsCancellationRequested)
-        {
-            return;
-        }
-
-        string psFileToSign = outputFilePathHolder.PsPath;
-        string signedPsFilePath = string.Format("{0}.p7", psFileToSign);
-
-        _signer.Sign(psFileToSign, signedPsFilePath);
-
-        outputFilePathHolder.PsSignedPath = signedPsFilePath;
     }
 
     /// <summary>
@@ -138,63 +102,6 @@ public class PackageOutputFilesCommand : ICommand
         _signer.Sign(pdfFileToSign, signedPdfFilePath);
 
         outputFilePathHolder.PdfSignedPath = signedPdfFilePath;
-    }
-
-    /// <summary>
-    /// Compresses the PostScript (PS) files into a ZIP archive.
-    /// </summary>
-    private void ZipPs(OutputFilePathHolder outputFilePathHolder, CancellationToken cancellationToken)
-    {
-        if (cancellationToken.IsCancellationRequested)
-        {
-            return;
-        }
-
-        if (_vcpsContext.EvotingConfigFileCounter <= 0)
-        {
-            Logger.Error(Error.GenerateReportEvotingConfigFileCounterNotSet,
-                "Zip EvotingConfigFileCounterNotSet");
-            return;
-        }
-
-        var filesToAdd = new List<string>
-        {
-            outputFilePathHolder.PsPath
-        };
-
-        if (!string.IsNullOrEmpty(outputFilePathHolder.PsSignedPath))
-        {
-            filesToAdd.Add(outputFilePathHolder.PsSignedPath);
-        }
-
-        // If the signature is enabled, the received file has the .ps.p7s extension
-        // Otherwise, the received file has the .ps extension
-        // Regardless of the case, we want to remove everything.
-        string fileWithoutExtension = Path.GetFileName(filesToAdd[0]);
-
-        string zipFullPath = Path.Combine(_zipDir, fileWithoutExtension + ".zip");
-
-        outputFilePathHolder.PsZippedPath = zipFullPath;
-
-        Logger.Info("Zip [File: {0}]", zipFullPath);
-
-        foreach (string fileToAdd in filesToAdd)
-        {
-            Logger.Info("Zip [Add: {0}]", fileToAdd);
-        }
-
-        lock (_syncRoot)
-        {
-            Interlocked.Increment(ref _counter);
-
-            var fileInfo = new FileInfo(zipFullPath);
-            Directory.CreateDirectory(fileInfo.Directory.FullName);
-            File.Delete(fileInfo.FullName);
-
-            _fileZipper.Add(zipFullPath, filesToAdd);
-            Logger.Debug("Zip [Count: {0}/{1}]", _counter,
-                _vcpsContext.EvotingConfigFileCounter);
-        }
     }
 
     /// <summary>
@@ -270,11 +177,7 @@ public class PackageOutputFilesCommand : ICommand
         }
 
         string zipFullPath = string.Empty;
-        if (fileFormat == FileFormat.Ps)
-        {
-            zipFullPath = outputFilePathHolder.PsZippedPath;
-        }
-        else if (fileFormat == FileFormat.Pdf)
+        if (fileFormat == FileFormat.Pdf)
         {
             zipFullPath = outputFilePathHolder.PdfZippedPath;
         }
@@ -295,11 +198,7 @@ public class PackageOutputFilesCommand : ICommand
             Path.GetDirectoryName(zipFullPath),
             Path.GetFileName(zipFullPath) + ".aes");
 
-        if (fileFormat == FileFormat.Ps)
-        {
-            outputFilePathHolder.PsCryptedPath = zipCryptedFullPath;
-        }
-        else if (fileFormat == FileFormat.Pdf)
+        if (fileFormat == FileFormat.Pdf)
         {
             outputFilePathHolder.PdfCryptedPath = zipCryptedFullPath;
         }

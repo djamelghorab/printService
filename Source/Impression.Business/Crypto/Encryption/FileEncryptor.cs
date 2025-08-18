@@ -21,13 +21,15 @@ public class FileEncryptor
     private readonly IDirectoryConfig _directoryConfig;
     private readonly ProcessManager _processManager;
     private readonly SemaphoreSlim _processSemaphore;
+    private readonly PasswordComplexity _passwordComplexity;
 
-    public FileEncryptor(ProcessManager processManager, IConfiguration config)
+    public FileEncryptor(ProcessManager processManager, IConfiguration config, PasswordComplexity passwordComplexity)
     {
         _encryptionConfig = config;
         _directoryConfig = config;
         _processManager = processManager;
         _processSemaphore = new SemaphoreSlim(_encryptionConfig.NumberOfConcurrentProcesses);
+        _passwordComplexity = passwordComplexity;
 
         Logger.Debug("Crypt - FileCryptorPath [{0}]", _encryptionConfig.FileCryptorPath);
         Logger.Debug("Crypt - JrePath [{0}]", _directoryConfig.JrePath);
@@ -50,8 +52,6 @@ public class FileEncryptor
                 fileOrDir
             );
 
-            string password = File.ReadAllText(_encryptionConfig.EncryptionPassword);
-
             string newFileOrDir = fileOrDir + ".aes";
 
             if (File.Exists(newFileOrDir))
@@ -59,17 +59,16 @@ public class FileEncryptor
                 File.Delete(newFileOrDir);
             }
 
-            string argumentTemplate = "-Xmx{0} -XX:-UseGCOverheadLimit -Dmode={1} -Dpassword={2} -Dsource.file-path={3} -Dtarget.file-path={4} -jar {5}";
+            string argumentTemplate = "-Xmx{0} -XX:-UseGCOverheadLimit -Dmode={1} -Dpassword-file-path={2} -Dsource.file-path={3} -Dtarget.file-path={4} -jar {5}";
 
             string[] argumentValues = [
                 _encryptionConfig.FileCryptorJavaOpts,
                 FileEncryptionMode,
-                password,
+                _encryptionConfig.EncryptionPassword,
                 fileOrDir,
                 newFileOrDir,
                 _encryptionConfig.FileCryptorPath
             ];
-
 
             var result = _processManager.Run(
                 (_, dataReceived) =>
@@ -125,5 +124,28 @@ public class FileEncryptor
         }
 
         Ensure.IsTrue(allFilesExist, Error.FileEncryptorFileNotExists);
+    }
+
+
+    public void CheckPasswordComplexity()
+    {
+        string pathKeyStorePassword = _encryptionConfig.EncryptionPassword;
+        if (!File.Exists(pathKeyStorePassword))
+        {
+            Logger.Error(Error.FileEncryptorFileNotExists, $"The text file containing the password has not been found [Path: {pathKeyStorePassword}]");
+            return;
+        }
+
+        string password = File.ReadAllText(pathKeyStorePassword);
+        if (password == null)
+        {
+            Logger.Error(Error.FileEncryptorPasswordNull, "The password must be not null.");
+            return;
+        }
+
+        foreach (var result in _passwordComplexity.CheckEncryptionPasswordComplexity(password))
+        {
+            Logger.Error(result.Code, result.Message);
+        }
     }
 }

@@ -1,7 +1,7 @@
 ﻿// (c) Copyright 2025 Swiss Post Ltd.
 
 using Impression.Enums;
-using Impression.Generated.EvotingPrint.V13;
+using Impression.Generated.EvotingPrint.V20;
 using System.IO;
 using System.Xml.Serialization;
 

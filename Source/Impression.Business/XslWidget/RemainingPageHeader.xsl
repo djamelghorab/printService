@@ -6,25 +6,25 @@
 
   <xsl:import href="res://IndexRecord.xsl" />
 
-  <xsl:template name="remainingpageheader">
+  <xsl:template name="RemainingPageHeader">
     <xsl:param name="verification_codes_title" />
     <xsl:param name="use_index_record" />
 
     <remainingpageheader>
       <xsl:if test="$use_index_record = 'true'">
-        <xsl:call-template name="indexrecord">
+        <xsl:call-template name="IndexRecord">
           <xsl:with-param name="remainingpage" select="'true'" />
         </xsl:call-template>
       </xsl:if>
       <barcodeheader>
         <lastnamefirstname>
-          <xsl:value-of select="lastNameFirstName"/>
+          <xsl:value-of select="LastNameFirstName"/>
         </lastnamefirstname>
         <barcode128>
-          <xsl:value-of select="codebarre"/>
+          <xsl:value-of select="Barcode128"/>
         </barcode128>
         <votingcardidformatted>
-          <xsl:value-of select="refelecteurprintstandard"/>
+          <xsl:value-of select="VotingCardIdFormatted"/>
         </votingcardidformatted>
       </barcodeheader>
       <verificationcodesheader>
@@ -32,7 +32,7 @@
           <xsl:value-of select="$verification_codes_title" />
         </title>
         <image>
-          <xsl:value-of select="imagecodedeverification"/>
+          <xsl:value-of select="ImageChoiceReturnCode"/>
         </image>
       </verificationcodesheader>
     </remainingpageheader>

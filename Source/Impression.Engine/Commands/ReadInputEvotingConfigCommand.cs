@@ -6,7 +6,7 @@ using Impression.Business.EvotingConfig.Votes;
 using Impression.Engine.Commands.Utils;
 using Impression.Engine.Data;
 using Impression.Enums;
-using Impression.Generated.EvotingConfig.V60;
+using Impression.Generated.EvotingConfig.V70;
 using System.Threading;
 
 namespace Impression.Engine.Commands;
@@ -21,7 +21,6 @@ public class ReadInputEvotingConfigCommand : ICommand
 
     private readonly EvotingConfigReader<configuration> _evotingConfigReader;
     private readonly ContestTransformer _contestTransformer;
-    private readonly IVoteNumbering _voteNumbering;
     private readonly BallotQuestionFormatter _ballotQuestionFormatter;
     private readonly VcpsContext _vcpsContext;
 
@@ -31,13 +30,11 @@ public class ReadInputEvotingConfigCommand : ICommand
     public ReadInputEvotingConfigCommand(
         EvotingConfigReader<configuration> evotingConfigReader,
         ContestTransformer contestTransformer,
-        IVoteNumbering voteNumbering,
         BallotQuestionFormatter ballotQuestionFormatter,
         VcpsContext vcpsContext)
     {
         _evotingConfigReader = evotingConfigReader;
         _contestTransformer = contestTransformer;
-        _voteNumbering = voteNumbering;
         _ballotQuestionFormatter = ballotQuestionFormatter;
         _vcpsContext = vcpsContext;
     }
@@ -66,9 +63,6 @@ public class ReadInputEvotingConfigCommand : ICommand
             Logger.Error(Error.ReadInputContestCommandContestIsNull, "Missing definition");
         }
 
-        Logger.Info("Renumbering");
-        _voteNumbering.Renumbering(contest.Questions);
-
         Logger.Info("Transform");
         _ballotQuestionFormatter.Transform(contest);
 
@@ -80,7 +74,7 @@ public class ReadInputEvotingConfigCommand : ICommand
         _vcpsContext.AddOrUpdateContest(contest, (alreadyAdded) =>
         {
             alreadyAdded.Elections ??= contest.Elections;
-            alreadyAdded.Questions ??= contest.Questions;
+            alreadyAdded.Votes ??= contest.Votes;
             return alreadyAdded;
         });
 

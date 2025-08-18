@@ -35,7 +35,6 @@ public class StateSupervisor : IStateSupervisor
     }
 
     private readonly bool _signatureEnabled;
-    private readonly bool _encryptionPsExecution;
     private readonly bool _encryptionPdfExecution;
 
     private readonly ConcurrentDictionary<string, InputFileState> _identifiers;
@@ -43,7 +42,6 @@ public class StateSupervisor : IStateSupervisor
     public StateSupervisor(ISupervisorConfig supervisorConfig)
     {
         _signatureEnabled = supervisorConfig.SignatureEnabled;
-        _encryptionPsExecution = supervisorConfig.EncryptionPsExecution;
         _encryptionPdfExecution = supervisorConfig.EncryptionPdfExecution;
         _identifiers = new ConcurrentDictionary<string, InputFileState>();
     }
@@ -84,7 +82,7 @@ public class StateSupervisor : IStateSupervisor
 
     public void Start(string identifier)
     {
-        var inputFile = new InputFileState(identifier, _signatureEnabled, _encryptionPsExecution, _encryptionPdfExecution);
+        var inputFile = new InputFileState(identifier, _signatureEnabled, _encryptionPdfExecution);
 
         bool added = _identifiers.TryAdd(identifier, inputFile);
 
@@ -150,29 +148,14 @@ public class StateSupervisor : IStateSupervisor
         return ChangeStateWithCheck(InputFileIdentifierTrigger.PdfRender, identifier, cancellationToken);
     }
 
-    public StateChangeResult SignPs(string identifier, CancellationToken cancellationToken = default)
-    {
-        return ChangeStateWithCheck(InputFileIdentifierTrigger.SignPs, identifier, cancellationToken);
-    }
-
     public StateChangeResult SignPdf(string identifier, CancellationToken cancellationToken = default)
     {
         return ChangeStateWithCheck(InputFileIdentifierTrigger.SignPdf, identifier, cancellationToken);
     }
 
-    public StateChangeResult ZipPs(string identifier, CancellationToken cancellationToken = default)
-    {
-        return ChangeStateWithCheck(InputFileIdentifierTrigger.ZipPs, identifier, cancellationToken);
-    }
-
     public StateChangeResult ZipPdf(string identifier, CancellationToken cancellationToken = default)
     {
         return ChangeStateWithCheck(InputFileIdentifierTrigger.ZipPdf, identifier, cancellationToken);
-    }
-
-    public StateChangeResult EncryptPs(string identifier, CancellationToken cancellationToken = default)
-    {
-        return ChangeStateWithCheck(InputFileIdentifierTrigger.EncryptPs, identifier, cancellationToken);
     }
 
     public StateChangeResult EncryptPdf(string identifier, CancellationToken cancellationToken = default)
