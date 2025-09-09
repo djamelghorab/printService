@@ -12,6 +12,8 @@
     <xsl:param name="display_index_record" />
     <xsl:param name="display_abraxas_index_record" />
     <xsl:param name="display_barcode_header" />
+    <xsl:param name="display_name_header" select="$display_barcode_header"/>
+    <xsl:param name="display_verificationcodes_header" select="'true'"/>
 
     <fo:block-container xsl:use-attribute-sets="debug.color.green">
 
@@ -35,11 +37,16 @@
           </fo:block>
         </fo:block-container>
 
-        <xsl:if test="$display_barcode_header = 'true'">
-          <xsl:apply-templates select="barcodeheader" />
+        <xsl:if test="$display_barcode_header = 'true' or $display_name_header = 'true'">
+          <xsl:apply-templates select="barcodeheader">
+            <xsl:with-param name="display_barcode_header" select="$display_barcode_header"/>
+            <xsl:with-param name="display_name_header" select="$display_name_header"/>
+          </xsl:apply-templates>
         </xsl:if>
 
-        <xsl:apply-templates select="verificationcodesheader" />
+        <xsl:if test="$display_verificationcodes_header = 'true'">
+          <xsl:apply-templates select="verificationcodesheader" />
+        </xsl:if>
       </fo:block-container>
     </fo:block-container>
   </xsl:template>
@@ -77,6 +84,8 @@
   </xsl:template>
 
   <xsl:template match="barcodeheader">
+    <xsl:param name="display_barcode_header" />
+    <xsl:param name="display_name_header" />
     <fo:block xsl:use-attribute-sets="debug.color.orange">
 
       <fo:table>
@@ -85,17 +94,20 @@
         <fo:table-body>
           <fo:table-row>
             <fo:table-cell>
-              <fo:block font-size="10pt">
-                <fo:block>
-                  <xsl:apply-templates select="lastnamefirstname"/>
-                </fo:block>
+              <fo:block font-size="10pt" margin-bottom="10pt">
+                <xsl:if test="$display_name_header = 'true'">
+                  <fo:block>
+                    <xsl:apply-templates select="lastnamefirstname"/>
+                  </fo:block>
+                </xsl:if>
               </fo:block>
             </fo:table-cell>
 
             <fo:table-cell>
               <fo:block text-align="right"
                         margin-right="8mm">
-                <!--
+                <xsl:if test="$display_barcode_header = 'true'">
+                  <!--
                 Barcode 128 has silent zones (white) at the beginning and end.
                 To give the impression that the barcode is aligned to the right with the
                 rest of the content, we add a negative margin-right.
@@ -104,17 +116,18 @@
                 between the top of the text on the left and the top of the OG barcode -1.4.
                 -->
 
-                <fo:block font-family="Code 128"
-                          font-size="20pt"
-                          margin-right="-9.4mm"
-                          margin-top="-1mm">
-                  <xsl:apply-templates select="barcode128"/>
-                </fo:block>
+                  <fo:block font-family="Code 128"
+                            font-size="20pt"
+                            margin-right="-9.4mm"
+                            margin-top="-1mm">
+                    <xsl:apply-templates select="barcode128"/>
+                  </fo:block>
 
-                <fo:block margin-right="-8mm"
-                          font-size="9pt">
-                  <xsl:apply-templates select="votingcardidformatted"/>
-                </fo:block>
+                  <fo:block margin-right="-8mm"
+                            font-size="9pt">
+                    <xsl:apply-templates select="votingcardidformatted"/>
+                  </fo:block>
+                </xsl:if>
               </fo:block>
             </fo:table-cell>
           </fo:table-row>

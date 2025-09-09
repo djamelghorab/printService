@@ -41,7 +41,7 @@ Verify the installation and configuration by running this command:
 
 ### Install Dependencies
 
-Run the `download-dependencies.bat` script via command line with `.\dependencies.bat`.
+Run the `download-dependencies.bat` script via command line with `.\download-dependencies.bat`.
 
 ## Build
 
@@ -52,7 +52,7 @@ Run the `build-swisspost.bat` script by double clicking it in the current direct
 
 #### Output
 
-The resulting build will be available as a `.zip` and a `.exe` in the Build\Output directory:`vcps-x.x.x-swisspost.zip` and `VotingCardPrintService-x.x.x.exe`
+The resulting build will be available as a `.zip` and a `.exe` in the `.\Output` directory: `vcps-x.x.x.x-swisspost.zip` and `VotingCardPrintService-x.x.x.x.exe`
 
 
 ### Verify the hashes

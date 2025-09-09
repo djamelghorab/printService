@@ -12,6 +12,7 @@
   <xsl:template match="addressblock">
     <xsl:param name="width" />
     <xsl:param name="height" />
+    <xsl:param name="font_size" select="'10pt'"/>
 
     <fo:block-container xsl:use-attribute-sets="debug.color.yellow">
       <xsl:attribute name="width">
@@ -24,11 +25,12 @@
       <xsl:apply-templates select="priorityblock" />
 
       <fo:block-container xsl:use-attribute-sets="debug.color.orange">
-        <fo:block font-size="10pt"
-                  margin-top="1mm"
+        <fo:block margin-top="1mm"
                   border-top="0.4mm solid black"
                   padding-top="3mm">
-
+          <xsl:attribute name="font-size">
+            <xsl:value-of select="$font_size" />
+          </xsl:attribute>
           <xsl:apply-templates select="addresslines">
             <xsl:with-param name="width" select="$width" />
           </xsl:apply-templates>
