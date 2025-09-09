@@ -7,6 +7,8 @@
   <xsl:template name="ContactInfo">
     <xsl:param name="support_title" />
     <xsl:param name="address_title" />
+    <xsl:param name="timetable_title" />
+    <xsl:param name="language" select="'de'" />
 
     <contactinfo>
       <support>
@@ -14,16 +16,16 @@
           <xsl:value-of select="$support_title"/>
         </title>
         <contactline>
-          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/de/TextLine1"/>
+          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/*[name()=$language]/TextLine1"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/de/TextLine2"/>
+          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/*[name()=$language]/TextLine2"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/de/TextLine3"/>
+          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/*[name()=$language]/TextLine3"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/de/TextLine4"/>
+          <xsl:apply-templates select="EvotingHelpdeskInfoTextLines/*[name()=$language]/TextLine4"/>
         </contactline>
       </support>
 
@@ -32,18 +34,36 @@
           <xsl:value-of select="$address_title"/>
         </title>
         <contactline>
-          <xsl:apply-templates select="FreeTextLines/de/TextLine1"/>
+          <xsl:apply-templates select="FreeTextLines/*[name()=$language]/TextLine1"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="FreeTextLines/de/TextLine2"/>
+          <xsl:apply-templates select="FreeTextLines/*[name()=$language]/TextLine2"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="FreeTextLines/de/TextLine3"/>
+          <xsl:apply-templates select="FreeTextLines/*[name()=$language]/TextLine3"/>
         </contactline>
         <contactline>
-          <xsl:apply-templates select="FreeTextLines/de/TextLine4"/>
+          <xsl:apply-templates select="FreeTextLines/*[name()=$language]/TextLine4"/>
         </contactline>
       </address>
+
+      <timetable>
+        <title>
+          <xsl:value-of select="$timetable_title"/>
+        </title>
+        <contactline>
+          <xsl:apply-templates select="FreeTextLines/*[name()=$language]/TextLine5"/>
+        </contactline>
+        <contactline>
+          <xsl:apply-templates select="FreeTextLines/*[name()=$language]/TextLine6"/>
+        </contactline>
+        <contactline>
+          <xsl:apply-templates select="FreeTextLines/*[name()=$language]/TextLine7"/>
+        </contactline>
+        <contactline>
+          <xsl:apply-templates select="FreeTextLines/*[name()=$language]/TextLine8"/>
+        </contactline>
+      </timetable>
     </contactinfo>
   </xsl:template>
 

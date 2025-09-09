@@ -8,7 +8,7 @@ Install Microsoft Visual Studio 2022 with the **.NET desktop development** workl
 
 ## Install Third-party Dependencies
 
-Follow the instructions in the "Dependencies" chapter of the [README.md](/Build/README.md#install-dependencies) to install the necessary third-party dependencies.
+Follow the instructions in the "Dependencies" chapter of the `README.md` file located in the `/Build` directory to install the necessary third-party dependencies.
 
 ## Install Fonts
 

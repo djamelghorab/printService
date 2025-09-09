@@ -6,7 +6,7 @@ var target = Argument("target", "Main");
 var canton = Argument("canton", "");
 var debug = false;
 var configuration = "Release";
-var version = "3.3.1.0";
+var version = "3.3.1.1";
 
 var solutionDir = debug ? @"..\solution\" : @"..\Source\";
 var solutionFile = @$"{solutionDir}Impression.sln";
